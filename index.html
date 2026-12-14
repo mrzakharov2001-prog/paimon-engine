@@ -2,129 +2,97 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Paimon's Choice — Оптимизатор отрядов Genshin Impact 7.3</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Paimon's Choice 7.3 — Adaptive</title>
 <style>
-  :root {
-    --bg: #0f111a;
-    --panel: #181c2b;
-    --panel2: #20263a;
-    --border: #2e3650;
-    --text: #eef1f8;
-    --muted: #9aa4bf;
-    --accent: #ffcc4d;
-    --green: #45d483;
-    --red: #ff5c6c;
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-size: 15px;
-    line-height: 1.45;
-    padding-bottom: 76px;
-  }
-  header {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(15,17,26,0.95);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-    padding: 10px 14px;
-  }
-  .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .brand { font-weight: 800; font-size: 18px; display: flex; align-items: center; gap: 8px; }
-  .brand span.badge { font-size: 11px; background: #2b3150; color: var(--accent); padding: 2px 7px; border-radius: 99px; font-weight: 700; }
-  .lang-btn { background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-weight: 700; font-size: 13px; }
-  main { padding: 12px 12px 20px; max-width: 760px; margin: 0 auto; }
-  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
-  .card h2 { margin: 0 0 10px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
-  .muted { color: var(--muted); font-size: 13px; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: none; border-radius: 12px; padding: 12px 16px; font-weight: 700; font-size: 15px; cursor: pointer; background: var(--accent); color: #1a1600; width: 100%; }
-  .btn.secondary { background: var(--panel2); color: var(--text); border: 1px solid var(--border); }
-  .btn.danger { background: #3a1f28; color: #ff9ca8; border: 1px solid #6b2d3b; }
-  .btn.small { padding: 8px 12px; font-size: 13px; width: auto; }
-  input, select { width: 100%; background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 15px; outline: none; }
-  input:focus, select:focus { border-color: var(--accent); }
-  .row { display: flex; gap: 8px; align-items: center; }
-  .row > * { flex: 1; }
-  .row > .fixed { flex: 0 0 auto; }
-  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .stat-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; }
-  .stat-box .label { font-size: 11px; color: var(--muted); text-transform: uppercase; }
-  .stat-box .val { font-size: 15px; font-weight: 700; margin-top: 2px; }
-  .pill { display: inline-block; padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; background: #2b3150; color: var(--text); }
-  .pill.pyro { background: #4a211d; color: #ff9e80; }
-  .pill.hydro { background: #17344d; color: #7cc8ff; }
-  .pill.anemo { background: #1d423a; color: #77e6c3; }
-  .pill.electro { background: #362254; color: #cfa8ff; }
-  .pill.dendro { background: #24401f; color: #a6e86f; }
-  .pill.cryo { background: #214054; color: #9fe3ff; }
-  .pill.geo { background: #493d1c; color: #ffd76e; }
-  .grade-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 30px; border-radius: 9px; font-weight: 800; font-size: 13px; padding: 0 8px; }
-  .g-SSP { background: #4a2b6b; color: #f0c3ff; border: 1px solid #b388ff; }
-  .g-SS { background: #4d3319; color: #ffd58a; border: 1px solid #ffb84d; }
-  .g-S { background: #1d4731; color: #8ff2b5; border: 1px solid #45d483; }
-  .g-A { background: #1b3d54; color: #9de2ff; border: 1px solid #5ac8fa; }
-  .g-B { background: #2f3448; color: #cbd4ee; border: 1px solid #69769c; }
-  .g-C { background: #3b2f22; color: #e6c39c; border: 1px solid #9c7752; }
-  .g-D { background: #3d2027; color: #ff9eab; border: 1px solid #9c3a4b; }
-  .char-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 10px; margin-bottom: 8px; cursor: pointer; }
-  .char-card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
-  .char-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .char-name { font-weight: 800; font-size: 15px; }
-  .relic-row { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
-  .advice { background: #2a2414; border: 1px solid #6b5a24; color: #ffe28a; border-radius: 10px; padding: 8px 10px; font-size: 13px; margin-top: 6px; }
-  .advice.ok { background: #163322; border-color: #2c6e49; color: #a7f3c7; }
-  .timeline-row { display: grid; grid-template-columns: 56px 1fr auto; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
-  .timeline-row:last-child { border-bottom: none; }
-  nav.bottom { position: fixed; bottom: 0; left: 0; right: 0; z-index: 60; background: rgba(24,28,43,0.97); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); gap: 4px; }
-  nav.bottom button { background: transparent; border: none; color: var(--muted); padding: 8px 4px; border-radius: 10px; font-size: 11px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; }
-  nav.bottom button.active { color: var(--accent); background: #262c44; }
-  nav.bottom button .ico { font-size: 17px; line-height: 1; }
-  .hidden { display: none !important; }
-  .status-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 5px; background: var(--muted); }
-  .status-dot.ok { background: var(--green); }
-  .status-dot.err { background: var(--red); }
-  .status-dot.load { background: var(--accent); }
-  .set-chip { display: inline-block; background: #263248; border: 1px solid #3e5073; border-radius: 8px; padding: 4px 8px; font-size: 12px; margin: 2px 4px 2px 0; }
-  .set-chip.active { border-color: var(--green); color: #a7f3c7; }
-  @media (min-width: 600px) { .grid3 { grid-template-columns: repeat(5, 1fr); } }
+  :root{--bg:#0f111a;--panel:#181c2b;--panel2:#20263a;--border:#2e3650;--text:#eef1f8;--muted:#9aa4bf;--accent:#ffcc4d;--green:#45d483;--red:#ff5c6c}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.45;padding-bottom:76px}
+  header{position:sticky;top:0;z-index:50;background:rgba(15,17,26,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:10px 14px}
+  .top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px}
+  .brand .badge{font-size:11px;background:#2b3150;color:var(--accent);padding:2px 7px;border-radius:99px;font-weight:700}
+  .lang-btn{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px}
+  main{padding:12px 12px 20px;max-width:760px;margin:0 auto}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px}
+  .card h2{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}
+  .muted{color:var(--muted);font-size:13px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:12px;padding:12px 16px;font-weight:700;font-size:15px;cursor:pointer;background:var(--accent);color:#1a1600;width:100%}
+  .btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+  .btn.danger{background:#3a1f28;color:#ff9ca8;border:1px solid #6b2d3b}
+  .btn.small{padding:8px 12px;font-size:13px;width:auto}
+  input,select{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px;font-size:15px;outline:none}
+  input:focus,select:focus{border-color:var(--accent)}
+  .row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.fixed{flex:0 0 auto}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat-box{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:8px 10px}
+  .stat-box .label{font-size:11px;color:var(--muted);text-transform:uppercase}
+  .stat-box .val{font-size:15px;font-weight:700;margin-top:2px}
+  .pill{display:inline-block;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:700;background:#2b3150;color:var(--text)}
+  .pill.pyro{background:#4a211d;color:#ff9e80}.pill.hydro{background:#17344d;color:#7cc8ff}
+  .pill.anemo{background:#1d423a;color:#77e6c3}.pill.electro{background:#362254;color:#cfa8ff}
+  .pill.dendro{background:#24401f;color:#a6e86f}.pill.cryo{background:#214054;color:#9fe3ff}
+  .pill.geo{background:#493d1c;color:#ffd76e}
+  .pill.pres-onField{background:#4a211d;color:#ff9e80}.pill.pres-offField{background:#17344d;color:#7cc8ff}
+  .pill.pres-quickswap{background:#1d423a;color:#77e6c3}.pill.pres-hybrid{background:#362254;color:#cfa8ff}
+  .grade-badge{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:30px;border-radius:9px;font-weight:800;font-size:13px;padding:0 8px}
+  .g-SSP{background:#4a2b6b;color:#f0c3ff;border:1px solid #b388ff}.g-SS{background:#4d3319;color:#ffd58a;border:1px solid #ffb84d}
+  .g-S{background:#1d4731;color:#8ff2b5;border:1px solid #45d483}.g-A{background:#1b3d54;color:#9de2ff;border:1px solid #5ac8fa}
+  .g-B{background:#2f3448;color:#cbd4ee;border:1px solid #69769c}.g-C{background:#3b2f22;color:#e6c39c;border:1px solid #9c7752}
+  .g-D{background:#3d2027;color:#ff9eab;border:1px solid #9c3a4b}
+  .char-card{background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:10px;margin-bottom:8px;cursor:pointer}
+  .char-card.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .char-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .char-name{font-weight:800;font-size:15px}
+  .relic-row{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:8px}
+  .advice{background:#2a2414;border:1px solid #6b5a24;color:#ffe28a;border-radius:10px;padding:8px 10px;font-size:13px;margin-top:6px}
+  .advice.ok{background:#163322;border-color:#2c6e49;color:#a7f3c7}
+  .advice.err{background:#3a1f28;border-color:#6b2d3b;color:#ff9ca8}
+  .timeline-row{display:grid;grid-template-columns:52px 1fr auto;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+  .timeline-row:last-child{border-bottom:none}
+  nav.bottom{position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(24,28,43,.97);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:4px}
+  nav.bottom button{background:transparent;border:none;color:var(--muted);padding:8px 4px;border-radius:10px;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px}
+  nav.bottom button.active{color:var(--accent);background:#262c44}
+  nav.bottom button .ico{font-size:17px;line-height:1}
+  .hidden{display:none!important}
+  .status-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px;background:var(--muted)}
+  .status-dot.ok{background:var(--green)}.status-dot.err{background:var(--red)}.status-dot.load{background:var(--accent)}
+  .set-chip{display:inline-block;background:#263248;border:1px solid #3e5073;border-radius:8px;padding:4px 8px;font-size:12px;margin:2px 4px 2px 0}
+  .set-chip.active{border-color:var(--green);color:#a7f3c7}
+  .skill-chip{display:inline-block;background:#1e2a3f;border:1px solid #3e5073;border-radius:8px;padding:3px 7px;font-size:11px;margin:2px 3px 2px 0;color:#cbd4ee}
 </style>
 </head>
 <body>
-
 <header>
   <div class="top-row">
     <div class="brand">⭐ Paimon's Choice <span class="badge" id="verBadge">7.3</span></div>
     <button class="lang-btn" id="langBtn">RU</button>
   </div>
-  <div class="muted" style="margin-top:4px">Калькулятор урона, оптимальных отрядов и оценка артефактов</div>
+  <div class="muted" style="margin-top:4px">Адаптивный калькулятор урона, полевого времени и грейдинга</div>
 </header>
-
 <main>
-  <div class="card" id="uidCard">
+  <div class="card">
     <h2>🔍 Загрузка из Enka.network</h2>
     <div class="row">
-      <input id="uidInput" type="tel" inputmode="numeric" maxlength="10" placeholder="UID (например 700000001)" />
+      <input id="uidInput" type="tel" inputmode="numeric" maxlength="10" placeholder="UID (например 700000001)">
       <button class="btn fixed" style="width:auto" id="loadUidBtn">Загрузить</button>
     </div>
-    <div class="muted" style="margin-top:8px">
-      <span class="status-dot" id="proxyDot"></span>
-      <span id="proxyStatus">Прокси: готов • данные движка загружаются…</span>
-    </div>
+    <div class="muted" style="margin-top:8px"><span class="status-dot" id="proxyDot"></span><span id="proxyStatus">Загрузка…</span></div>
   </div>
 
   <section id="tab-optimizer">
     <div class="card">
       <h2>🏆 Оптимальные отряды</h2>
-      <div id="teamsContainer" class="muted">Загрузи UID или добавь персонажей в ростер.</div>
+      <div class="row" style="margin-bottom:8px">
+        <label class="muted" style="flex:0 0 auto">Ур. талантов:</label>
+        <select id="talentLevelSelect"><option value="8">8</option><option value="9">9</option><option value="10" selected>10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option></select>
+      </div>
+      <div id="teamsContainer" class="muted">Загрузи UID или добавь персонажей.</div>
     </div>
     <div class="card">
       <h2>👥 Ростер (<span id="rosterCount">0</span>)</h2>
       <div class="row" style="margin-bottom:8px">
-        <select id="addCharSelect"><option value="">+ Добавить персонажа вручную…</option></select>
+        <select id="addCharSelect"><option value="">+ Добавить вручную…</option></select>
         <button class="btn secondary fixed" style="width:auto" id="addCharBtn">Добавить</button>
       </div>
       <div id="rosterList"></div>
@@ -133,7 +101,7 @@
 
   <section id="tab-rotation" class="hidden">
     <div class="card">
-      <h2>⏱ Симуляция ротации</h2>
+      <h2>⏱ Адаптивная симуляция</h2>
       <div class="row" style="margin-bottom:8px">
         <select id="simTeamSelect"></select>
         <select id="simTemplateSelect" style="max-width:150px"></select>
@@ -147,22 +115,14 @@
   <section id="tab-grading" class="hidden">
     <div class="card">
       <h2>💎 Оценка артефактов (KQM RV)</h2>
-      <div class="row" style="margin-bottom:8px">
-        <select id="gradeCharSelect"></select>
-      </div>
+      <select id="gradeCharSelect" style="margin-bottom:8px"></select>
       <div id="gradeSummary"></div>
       <div id="gradeList" style="margin-top:8px"></div>
     </div>
   </section>
 
   <section id="tab-settings" class="hidden">
-    <div class="card">
-      <h2>⚙️ Настройки и диагностика</h2>
-      <div id="diagInfo" class="muted"></div>
-      <hr style="border-color:var(--border); margin:12px 0">
-      <h2>📊 Формулы движка</h2>
-      <div id="formulaInfo" class="muted"></div>
-    </div>
+    <div class="card"><h2>⚙️ Движок</h2><div id="diagInfo" class="muted"></div></div>
   </section>
 </main>
 
@@ -173,913 +133,299 @@
   <button data-tab="settings"><span class="ico">⚙️</span><span>Движок</span></button>
 </nav>
 
+<script src="./sim.js"></script>
 <script>
-const BASE_URL = 'https://mrzakharov2001-prog.github.io/paimon-engine/';
-const DEFAULT_PROXY = 'https://script.google.com/macros/s/AKfycbwJGhnaDSCVqqKQOD_rydQaRHRMusixGqh610-HlYV__NBhgeghHapgyng4xNEgGg6Nlw/exec';
+const BASE = 'https://mrzakharov2001-prog.github.io/paimon-engine/';
+const PROXY = 'https://script.google.com/macros/s/AKfycbwJGhnaDSCVqqKQOD_rydQaRHRMusixGqh610-HlYV__NBhgeghHapgyng4xNEgGg6Nlw/exec';
+const DB = { engine:null, rules:null, grading:null, characters:[], weapons:[], artifacts:[] };
+const state = { lang:'ru', roster:[], selectedCharId:null, teams:[], talentLevel:10 };
 
-const DB = { engine: null, rules: null, grading: null, characters: [], weapons: [], artifacts: [] };
-let state = { lang: 'ru', roster: [], selectedCharId: null, teams: [] };
+const RU = {"Odette":"Одетта","Anastasya":"Анастасия (Царица)","Danica":"Даника","Vesna":"Весна","Vodyanitsa":"Водяница","Mitya":"Мития","Valery":"Валерий","Qiqi":"Ци Ци","Bennett":"Беннет","Furina":"Фурина","Xiangling":"Сян Лин","Xingqiu":"Син Цю","Yelan":"Е Лань","Nahida":"Нахида","Kazuha":"Кадзуха","Zhongli":"Чжун Ли","Hu Tao":"Ху Тао","Raiden Shogun":"Райдэн Сёгун","Neuvillette":"Нёвиллет","Kuki Shinobu":"Куки Синобу","Kokomi":"Кокоми","Xiao":"Сяо","Yae Miko":"Яэ Мико","Alhaitham":"Аль-Хайтам","Arlecchino":"Арлекино","Mavuika":"Мавуика","Citlali":"Ситлали","Xilonen":"Шилонен","Kinich":"Кинич","Mualani":"Муалани","Chasca":"Часка","Ororon":"Оророн"};
+const EL_RU = {pyro:"Пиро",hydro:"Гидро",anemo:"Анемо",electro:"Электро",dendro:"Дендро",cryo:"Крио",geo:"Гео",unknown:"—"};
+const ROLE_RU = {unknown:"Роль не указана",mainDps:"Основной ДД",subDps:"Саб-ДД",support:"Поддержка",healer:"Целитель",shielder:"Щитовик",emTrigger:"EM-триггер",hpScaler:"HP-скейлер",defScaler:"DEF-скейлер",stellarDps:"Звёздный ДД",stellarSupport:"Звёздная поддержка",atkBuffer:"ATK-баффер"};
+const PRES_RU = {onField:"Полевой",offField:"Закадровый",quickswap:"Быстрый свап",hybrid:"Гибрид"};
+const SLOT_RU = {EQUIP_BRACER:"Цветок",EQUIP_NECKLACE:"Перо",EQUIP_SHOES:"Часы",EQUIP_RING:"Кубок",EQUIP_DRESS:"Корона"};
+const PROP_RU = {FIGHT_PROP_HP:"HP",FIGHT_PROP_HP_PERCENT:"HP%",FIGHT_PROP_ATTACK:"ATK",FIGHT_PROP_ATTACK_PERCENT:"ATK%",FIGHT_PROP_DEFENSE:"DEF",FIGHT_PROP_DEFENSE_PERCENT:"DEF%",FIGHT_PROP_CRITICAL:"Крит. шанс",FIGHT_PROP_CRITICAL_HURT:"Крит. урон",FIGHT_PROP_CHARGE_EFFICIENCY:"Восст. энергии",FIGHT_PROP_ELEMENT_MASTERY:"Мастерство стихий",FIGHT_PROP_FIRE_ADD_HURT:"Пиро урон",FIGHT_PROP_ELEC_ADD_HURT:"Электро урон",FIGHT_PROP_WATER_ADD_HURT:"Гидро урон",FIGHT_PROP_GRASS_ADD_HURT:"Дендро урон",FIGHT_PROP_WIND_ADD_HURT:"Анемо урон",FIGHT_PROP_ROCK_ADD_HURT:"Гео урон",FIGHT_PROP_ICE_ADD_HURT:"Крио урон",FIGHT_PROP_PHYSICAL_ADD_HURT:"Физ. урон",FIGHT_PROP_HEAL_ADD:"Бонус лечения"};
+const APPKEY_RU = {critRate:"Крит. шанс",critDmg:"Крит. урон",atkPercent:"ATK%",hpPercent:"HP%",defPercent:"DEF%",energyRecharge:"Восст. энергии",elementalMastery:"EM",flatAtk:"ATK",flatDef:"DEF",flatHp:"HP"};
+const PCT = new Set(["critRate","critDmg","atkPercent","hpPercent","defPercent","energyRecharge"]);
 
-const RU_NAMES = {
-  "Odette": "Одетта",
-  "Anastasya": "Анастасия (Царица)",
-  "Danica": "Даника",
-  "Vesna": "Весна",
-  "Vodyanitsa": "Водяница",
-  "Mitya": "Мития",
-  "Valery": "Валерий",
-  "Alyosha": "Алёша",
-  "Mavuika": "Мавуика",
-  "Citlali": "Ситлали",
-  "Xilonen": "Шилонен",
-  "Mualani": "Муалани",
-  "Kinich": "Кинич",
-  "Chasca": "Часка",
-  "Ororon": "Оророн",
-  "Lan Yan": "Лань Янь",
-  "Mizuki": "Мидзуки",
-  "Iansan": "Иансан",
-  "Varesa": "Вареса",
-  "Hu Tao": "Ху Тао",
-  "Raiden Shogun": "Райдэн Сёгун",
-  "Nahida": "Нахида",
-  "Xingqiu": "Син Цю",
-  "Yelan": "Е Лань",
-  "Bennett": "Беннет",
-  "Xiangling": "Сян Лин",
-  "Kazuha": "Кадзуха",
-  "Zhongli": "Чжун Ли",
-  "Furina": "Фурина",
-  "Neuvillette": "Нёвиллет"
-};
+const $ = id => document.getElementById(id);
+const fmt = (n,d=0) => Number(n).toLocaleString('ru-RU',{maximumFractionDigits:d});
+const pct = n => (Number(n)*100).toFixed(1)+'%';
+const hasCyr = s => typeof s==='string' && /[А-Яа-яЁё]/.test(s);
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
 
-const ELEMENT_RU = { pyro: "Пиро", hydro: "Гидро", anemo: "Анемо", electro: "Электро", dendro: "Дендро", cryo: "Крио", geo: "Гео", physical: "Физ.", unknown: "—" };
-
-const ROLE_RU = {
-  unknown: "Роль не указана",
-  mainDps: "Основной ДД", subDps: "Саб-ДД", support: "Поддержка", healer: "Целитель", shielder: "Щитовик",
-  emTrigger: "EM-триггер", hpScaler: "HP-скейлер", defScaler: "DEF-скейлер",
-  stellarDps: "Звёздный ДД (7.x)", stellarSupport: "Звёздная поддержка (7.x)", atkBuffer: "ATK-баффер"
-};
-
-const SLOT_RU = { EQUIP_BRACER: "Цветок", EQUIP_NECKLACE: "Перо", EQUIP_SHOES: "Часы", EQUIP_RING: "Кубок", EQUIP_DRESS: "Корона" };
-
-const PROP_MAP_RU = {
-  FIGHT_PROP_HP: "HP", FIGHT_PROP_HP_PERCENT: "HP%",
-  FIGHT_PROP_ATTACK: "ATK", FIGHT_PROP_ATTACK_PERCENT: "ATK%",
-  FIGHT_PROP_DEFENSE: "DEF", FIGHT_PROP_DEFENSE_PERCENT: "DEF%",
-  FIGHT_PROP_CRITICAL: "Крит. шанс", FIGHT_PROP_CRITICAL_HURT: "Крит. урон",
-  FIGHT_PROP_CHARGE_EFFICIENCY: "Восст. энергии", FIGHT_PROP_ELEMENT_MASTERY: "Мастерство стихий",
-  FIGHT_PROP_FIRE_ADD_HURT: "Пиро урон", FIGHT_PROP_ELEC_ADD_HURT: "Электро урон",
-  FIGHT_PROP_WATER_ADD_HURT: "Гидро урон", FIGHT_PROP_GRASS_ADD_HURT: "Дендро урон",
-  FIGHT_PROP_WIND_ADD_HURT: "Анемо урон", FIGHT_PROP_ROCK_ADD_HURT: "Гео урон",
-  FIGHT_PROP_ICE_ADD_HURT: "Крио урон", FIGHT_PROP_PHYSICAL_ADD_HURT: "Физ. урон",
-  FIGHT_PROP_HEAL_ADD: "Бонус лечения"
-};
-
-const APPKEY_TO_GRADING = {
-  FIGHT_PROP_CRITICAL: "critRate", FIGHT_PROP_CRITICAL_HURT: "critDmg",
-  FIGHT_PROP_ATTACK_PERCENT: "atkPercent", FIGHT_PROP_HP_PERCENT: "hpPercent",
-  FIGHT_PROP_DEFENSE_PERCENT: "defPercent", FIGHT_PROP_CHARGE_EFFICIENCY: "energyRecharge",
-  FIGHT_PROP_ELEMENT_MASTERY: "elementalMastery", FIGHT_PROP_ATTACK: "flatAtk",
-  FIGHT_PROP_DEFENSE: "flatDef", FIGHT_PROP_HP: "flatHp"
-};
-
-const PCT_STATS = new Set(["critRate","critDmg","atkPercent","hpPercent","defPercent","energyRecharge"]);
-
-const PREFERRED_MAINSTATS = {
-  mainDps: { sands: ["ATK%","EM"], goblet: ["Elem%","ATK%"], circlet: ["CR","CD"] },
-  subDps: { sands: ["ATK%","ER","EM"], goblet: ["Elem%","ATK%"], circlet: ["CR","CD"] },
-  support: { sands: ["ER","ATK%","HP%"], goblet: ["Elem%","HP%","ATK%"], circlet: ["ER","HP%","ATK%"] },
-  healer: { sands: ["HP%","ER","ATK%"], goblet: ["HP%","ATK%"], circlet: ["HP%","Healing"] },
-  shielder: { sands: ["HP%","DEF%","ER"], goblet: ["HP%","DEF%"], circlet: ["HP%","DEF%"] },
-  emTrigger: { sands: ["EM"], goblet: ["EM"], circlet: ["EM"] },
-  hpScaler: { sands: ["HP%"], goblet: ["HP%","Elem%"], circlet: ["CR","CD","HP%"] },
-  defScaler: { sands: ["DEF%"], goblet: ["DEF%","Elem%"], circlet: ["CR","CD","DEF%"] },
-  stellarDps: { sands: ["ATK%","ER"], goblet: ["Elem%","ATK%"], circlet: ["CR","CD"] },
-  stellarSupport: { sands: ["ER","ATK%"], goblet: ["ATK%","Elem%"], circlet: ["ER","ATK%"] },
-  atkBuffer: { sands: ["ATK%","ER"], goblet: ["ATK%"], circlet: ["ATK%","ER"] }
-};
-
-const $ = (id) => document.getElementById(id);
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const fmt = (n, d=0) => Number(n).toLocaleString('ru-RU', { maximumFractionDigits: d });
-const fmtPct = (n) => (Number(n) * 100).toFixed(1) + "%";
-
-function hasCyrillic(s) {
-  return typeof s === 'string' && /[А-Яа-яЁё]/.test(s);
-}
-
-function displayName(charMeta, fallback) {
-  if (!charMeta) return fallback || "Неизвестный";
-  const en = charMeta.enName || charMeta.name || fallback || "Unknown";
-  if (state.lang === 'ru') {
-    if (RU_NAMES[en]) return RU_NAMES[en];
-    if (charMeta.name && charMeta.name !== en && hasCyrillic(charMeta.name)) return charMeta.name;
-    return en;
-  }
+function dispName(meta, fb) {
+  if (!meta) return fb||'?';
+  const en = meta.enName||meta.name||fb||'?';
+  if (state.lang==='ru') return RU[en] || (hasCyr(meta.name)?meta.name:en);
   return en;
 }
-
-function displayWeaponName(w) {
+function dispWeapon(w) {
   if (!w) return 'Без оружия';
-  const en = w.enName || w.name || 'Weapon';
-  if (state.lang === 'ru') {
-    if (RU_NAMES[en]) return RU_NAMES[en];
-    if (w.name && w.name !== en && hasCyrillic(w.name)) return w.name;
-    return en;
-  }
+  const en = w.enName||w.name||'Weapon';
+  if (state.lang==='ru') return RU[en]||(hasCyr(w.name)?w.name:en);
   return en;
 }
-
-function displaySetName(r) {
-  if (!r) return 'Неизвестный сет';
-  const en = r.setEnName || r.setName || ('Set #' + (r.setId || '?'));
-  if (state.lang === 'ru') {
-    if (r.setName && hasCyrillic(r.setName)) return r.setName;
-    return en;
-  }
+function dispSet(r) {
+  if (!r) return 'Сет ?';
+  const en = r.setEnName||r.setName||('Set #'+(r.setId||'?'));
+  if (state.lang==='ru') return (r.setName&&hasCyr(r.setName))?r.setName:en;
   return en;
 }
-
-function elemClass(el) {
-  const e = String(el || '').toLowerCase();
-  return ['pyro','hydro','anemo','electro','dendro','cryo','geo'].includes(e) ? e : '';
+function status(msg, cls='ok') {
+  const d = $('proxyDot'); if (d) d.className = 'status-dot '+cls;
+  if ($('proxyStatus')) $('proxyStatus').textContent = msg;
+}
+function getMeta(id) {
+  return DB.characters.find(c => Number(c.avatarId)===Number(id)||Number(c.id)===Number(id)) || null;
 }
 
-function showStatus(msg, type='ok') {
-  const dot = $('proxyDot');
-  if (!dot) return;
-  dot.className = 'status-dot ' + type;
-  $('proxyStatus').textContent = msg;
-}
-
-async function loadAllData() {
-  showStatus('Загрузка JSON движка и данных…', 'load');
+async function loadAll() {
+  status('Загрузка JSON…','load');
   try {
-    const urls = [
-      ['engine', BASE_URL + 'engine.json'],
-      ['rules', BASE_URL + 'rules.json'],
-      ['grading', BASE_URL + 'grading.json'],
-      ['characters', BASE_URL + 'characters.json'],
-      ['weapons', BASE_URL + 'weapons.json'],
-      ['artifacts', BASE_URL + 'artifacts.json']
-    ];
-    const results = await Promise.all(urls.map(async ([key, url]) => {
-      const res = await fetch(url + '?v=' + Date.now());
-      if (!res.ok) throw new Error(`${key}.json HTTP ${res.status}`);
-      return [key, await res.json()];
+    const files = ['engine','rules','grading','characters','weapons','artifacts'];
+    const res = await Promise.all(files.map(async k => {
+      const r = await fetch(BASE+k+'.json?v='+Date.now());
+      if (!r.ok) throw new Error(k+' HTTP '+r.status);
+      return [k, await r.json()];
     }));
-    for (const [key, data] of results) {
-      if (key === 'engine' || key === 'rules' || key === 'grading') DB[key] = data;
-      else DB[key] = Array.isArray(data) ? data : [];
-    }
-    showStatus(`Данные загружены: ${DB.characters.length} персонажей, ${DB.weapons.length} оружий, ${DB.artifacts.length} сетов`, 'ok');
-    populateManualCharSelect();
+    res.forEach(([k,v]) => { DB[k] = Array.isArray(v)?v:v; });
+    status(`Загружено: ${DB.characters.length} перс., ${DB.weapons.length} ор., ${DB.artifacts.length} сетов`,'ok');
+    fillAddSelect();
     renderDiag();
-  } catch (err) {
-    showStatus('Ошибка загрузки JSON: ' + err.message, 'err');
-  }
+  } catch(e) { status('Ошибка JSON: '+e.message,'err'); }
 }
 
-async function loadFromEnka(uid) {
-  uid = String(uid || '').trim();
-  if (!/^\d{6,10}$/.test(uid)) { alert('Введи корректный UID (6–10 цифр).'); return; }
-  showStatus('Запрос к Enka через прокси…', 'load');
+async function loadEnka(uid) {
+  uid = String(uid||'').trim();
+  if (!/^\d{6,10}$/.test(uid)) return alert('Введи корректный UID');
+  status('Запрос Enka…','load');
   try {
-    const target = 'https://enka.network/api/uid/' + uid + '/?lang=en';
-    const url = `${DEFAULT_PROXY}?url=${encodeURIComponent(target)}`;
-    const res = await fetch(url);
-    if (!res.ok) throw new Error('Прокси HTTP ' + res.status);
-    const text = await res.text();
-    let data;
-    try { data = JSON.parse(text); } catch (e) { throw new Error('Ответ прокси не JSON'); }
-    if (data.error) throw new Error('Enka: ' + data.error);
+    const url = `${PROXY}?url=${encodeURIComponent('https://enka.network/api/uid/'+uid+'/?lang=en')}`;
+    const r = await fetch(url);
+    const data = await r.json();
+    if (data.error) throw new Error('Enka: '+data.error);
     const list = data.avatarInfoList || [];
-    if (!list.length) { showStatus('Enka вернул 0 персонажей. Проверь витрину профиля.', 'err'); return; }
-
-    const newRoster = [];
-    for (const av of list) {
-      const entry = parseEnkaAvatar(av);
-      if (entry) newRoster.push(entry);
-    }
-    state.roster = mergeRoster(newRoster, state.roster);
-    showStatus(`Enka: загружено ${newRoster.length} персонажей (UID ${uid})`, 'ok');
+    if (!list.length) return status('Enka: 0 персонажей на витрине','err');
+    const parsed = list.map(parseEnka).filter(Boolean);
+    const map = new Map(state.roster.map(c => [c.avatarId, c]));
+    parsed.forEach(c => map.set(c.avatarId, c));
+    state.roster = [...map.values()];
+    status(`Enka: ${parsed.length} персонажей (${uid})`,'ok');
     renderAll();
-  } catch (err) {
-    showStatus('Ошибка Enka/прокси: ' + err.message, 'err');
-  }
+  } catch(e) { status('Ошибка Enka: '+e.message,'err'); }
 }
 
-function getCharMeta(avatarId) {
-  return DB.characters.find(c => Number(c.avatarId) === Number(avatarId) || Number(c.id) === Number(avatarId)) || null;
-}
-
-function parseEnkaAvatar(av) {
-  const meta = getCharMeta(av.avatarId);
+function parseEnka(av) {
+  const meta = getMeta(av.avatarId);
   const fp = av.fightPropMap || {};
-  const level = Number((av.propMap && av.propMap["1001"] && av.propMap["1001"].val) || 90);
-  const equipList = Array.isArray(av.equipList) ? av.equipList : [];
-
-  const equipWeapon = equipList.find(e => e && e.flat && e.flat.itemType === 'ITEM_WEAPON') || null;
-  const weaponObj = av.weapon || equipWeapon || null;
-  const weaponItemId = (weaponObj && (weaponObj.itemId || (equipWeapon && equipWeapon.itemId))) || null;
-  const weaponMeta = DB.weapons.find(w => Number(w.gameId || w.id) === Number(weaponItemId)) || null;
-  const refinement = (() => {
-    const affix = (equipWeapon && equipWeapon.weapon && equipWeapon.weapon.affixMap) || (weaponObj && weaponObj.affixMap);
-    if (!affix) return 1;
-    const keys = Object.keys(affix);
-    if (!keys.length) return 1;
-    return Number(affix[keys[0]]) + 1;
+  const lvl = Number((av.propMap && av.propMap['1001'] && av.propMap['1001'].val) || 90);
+  const eq = Array.isArray(av.equipList) ? av.equipList : [];
+  const wRaw = eq.find(e => e && e.flat && e.flat.itemType==='ITEM_WEAPON') || null;
+  const wObj = av.weapon || wRaw || null;
+  const wid = wObj ? (wObj.itemId || (wRaw && wRaw.itemId)) : null;
+  const wMeta = DB.weapons.find(w => Number(w.gameId||w.id)===Number(wid)) || null;
+  const ref = (() => {
+    const aff = (wRaw && wRaw.weapon && wRaw.weapon.affixMap) || (wObj && wObj.affixMap);
+    if (!aff) return 1;
+    const k = Object.keys(aff); return k.length ? Number(aff[k[0]])+1 : 1;
   })();
+  const relicsRaw = eq.filter(e => e && e.flat && e.flat.itemType==='ITEM_RELIQUARY');
+  const relicSetId = e => {
+    const f = e.flat||{};
+    if (f.setId) return String(f.setId);
+    if (e.setId) return String(e.setId);
+    if (f.icon) { const m = String(f.icon).match(/UI_RelicIcon_(\d+)_/); if (m) return m[1]; }
+    return null;
+  };
+  const relics = relicsRaw.map(e => {
+    const f = e.flat||{}, rel = e.reliquary||{};
+    const sid = relicSetId(e);
+    const art = sid ? DB.artifacts.find(a => String(a.setId??a.id)===sid) : null;
+    const main = f.reliquaryMainstat||{};
+    return {
+      slot: f.equipType||'UNKNOWN', level: rel.level||20, setId: sid,
+      setEnName: art?(art.enName||art.name):null, setName: art?(art.name||art.enName):null, setFound: !!art,
+      mainStat: { propId: main.mainPropId||'', value: Number(main.statValue||0) },
+      substats: (f.reliquarySubstats||[]).map(s => ({ propId: s.appendPropId, value: Number(s.statValue||0) }))
+    };
+  });
 
-  const relicsRaw = equipList.filter(e => e && e.flat && e.flat.itemType === 'ITEM_RELIQUARY');
-
-  const baseHp = Number(fp["1"] || 0);
-  const baseAtk = Number(fp["2"] || 0);
-  const baseDef = Number(fp["3"] || 0);
-  const hpPct = Number(fp["4"] || 0);
-  const atkPct = Number(fp["5"] || 0);
-  const defPct = Number(fp["6"] || 0);
-  const er = Number(fp["7"] || 1.0);
-  const em = Number(fp["8"] || 0);
-  const physBonus = Number(fp["9"] || 0);
-  const cr = Number(fp["20"] || 0.05);
-  const cd = Number(fp["22"] || 0.5);
-
-  const elemMap = { pyro: "23", electro: "24", hydro: "25", dendro: "26", anemo: "27", geo: "28", cryo: "29" };
-  const element = meta ? String(meta.element || 'unknown').toLowerCase() : 'unknown';
-  const elemBonus = Number(fp[elemMap[element] || "23"] || 0);
-
-  const hp = Number(fp["2000"] || (baseHp * (1 + hpPct)));
-  const atk = Number(fp["2001"] || (baseAtk * (1 + atkPct)));
-  const def = Number(fp["2002"] || (baseDef * (1 + defPct)));
+  const elMap = {pyro:'23',electro:'24',hydro:'25',dendro:'26',anemo:'27',geo:'28',cryo:'29'};
+  const element = meta ? String(meta.element||'unknown').toLowerCase() : 'unknown';
+  const baseAtk = Number(fp['2']||0), baseHp = Number(fp['1']||0), baseDef = Number(fp['3']||0);
+  const atk = Number(fp['2001'] || baseAtk*(1+Number(fp['5']||0)));
+  const hp = Number(fp['2000'] || baseHp*(1+Number(fp['4']||0)));
+  const def = Number(fp['2002'] || baseDef*(1+Number(fp['6']||0)));
 
   return {
-    uidKey: String(av.avatarId) + '_' + Date.now() + Math.random().toString(36).slice(2,6),
-    avatarId: av.avatarId,
-    name: meta ? meta.enName : ('Avatar ' + av.avatarId),
-    enName: meta ? meta.enName : ('Avatar ' + av.avatarId),
-    element,
-    rarity: meta ? meta.rarity : 5,
-    weaponType: meta ? meta.weaponType : (weaponMeta ? weaponMeta.type : 'sword'),
-    role: 'unknown',
-    level,
-    stats: { hp, atk, def, em, er, cr, cd, elemBonus, physBonus, baseHp, baseAtk, baseDef },
-    weapon: {
-      gameId: weaponItemId,
-      enName: weaponMeta ? (weaponMeta.enName || weaponMeta.name) : ('Weapon #' + weaponItemId),
-      name: weaponMeta ? (weaponMeta.name || weaponMeta.enName) : ('Оружие #' + weaponItemId),
-      rarity: weaponMeta ? weaponMeta.rarity : ((equipWeapon && equipWeapon.flat && equipWeapon.flat.rankLevel) || 4),
-      refinement,
-      type: weaponMeta ? weaponMeta.type : 'unknown'
-    },
-    relics: relicsRaw.map(parseRelic),
-    constellations: (av.talentIdList || []).length,
-    source: 'enka'
+    uidKey: av.avatarId+'_'+Math.random().toString(36).slice(2,6),
+    avatarId: av.avatarId, name: meta?meta.enName:('Avatar '+av.avatarId), enName: meta?meta.enName:('Avatar '+av.avatarId),
+    element, rarity: meta?meta.rarity:5, weaponType: meta?meta.weaponType:'sword',
+    role: 'unknown', level: lvl,
+    stats: { hp, atk, def, em:Number(fp['8']||0), er:Number(fp['7']||1), cr:Number(fp['20']||0.05), cd:Number(fp['22']||0.5), elemBonus:Number(fp[elMap[element]||'23']||0), physBonus:Number(fp['9']||0), baseHp, baseAtk, baseDef },
+    weapon: { gameId: wid, enName: wMeta?(wMeta.enName||wMeta.name):('Weapon #'+wid), name: wMeta?(wMeta.name||wMeta.enName):('Оружие #'+wid), rarity: wMeta?wMeta.rarity:4, refinement: ref, type: wMeta?wMeta.type:'unknown' },
+    relics, constellations: (av.talentIdList||[]).length, source: 'enka'
   };
 }
 
-function extractSetIdFromRelic(e) {
-  const flat = e.flat || {};
-  if (flat.setId) return String(flat.setId);
-  if (e.setId) return String(e.setId);
-  if (flat.icon) {
-    const m = String(flat.icon).match(/UI_RelicIcon_(\d+)_/);
-    if (m) return m[1];
-  }
-  return null;
+function fillAddSelect() {
+  const s = $('addCharSelect'); if (!s) return;
+  s.innerHTML = '<option value="">+ Добавить вручную…</option>';
+  [...DB.characters].sort((a,b)=>(a.enName||'').localeCompare(b.enName||'')).forEach(c => {
+    const o = document.createElement('option'); o.value = c.avatarId||c.id;
+    o.textContent = `${dispName(c,c.enName)} (${EL_RU[String(c.element||'').toLowerCase()]||'?'} • ${c.rarity||5}★)`;
+    s.appendChild(o);
+  });
 }
 
-function parseRelic(e) {
-  const flat = e.flat || {};
-  const rel = e.reliquary || {};
-  const main = flat.reliquaryMainstat || {};
-  const subs = flat.reliquarySubstats || [];
-  const setId = extractSetIdFromRelic(e);
-  const dbArt = setId ? DB.artifacts.find(a => String(a.setId ?? a.id) === String(setId)) : null;
-
-  return {
-    itemId: e.itemId,
-    slot: flat.equipType || "UNKNOWN",
-    level: rel.level || 20,
-    rarity: flat.rankLevel || 5,
-    setId: setId,
-    setNameHash: flat.setNameTextMapHash || null,
-    setEnName: dbArt ? (dbArt.enName || dbArt.name) : null,
-    setName: dbArt ? (dbArt.name || dbArt.enName) : null,
-    setFound: !!dbArt,
-    setBonus2: dbArt && dbArt.bonuses ? dbArt.bonuses["2"] : null,
-    setBonus4: dbArt && dbArt.bonuses ? dbArt.bonuses["4"] : null,
-    icon: flat.icon || null,
-    mainStat: { propId: main.mainPropId || "", value: Number(main.statValue || 0) },
-    substats: subs.map(s => ({ propId: s.appendPropId, value: Number(s.statValue || 0) }))
-  };
-}
-
-function mergeRoster(newList, oldList) {
-  const map = new Map();
-  for (const c of oldList) map.set(c.avatarId, c);
-  for (const c of newList) map.set(c.avatarId, c);
-  return Array.from(map.values());
-}
-
-function populateManualCharSelect() {
-  const sel = $('addCharSelect');
-  if (!sel) return;
-  sel.innerHTML = '<option value="">+ Добавить персонажа вручную…</option>';
-  const sorted = [...DB.characters].sort((a,b) => (a.enName || '').localeCompare(b.enName || ''));
-  for (const c of sorted) {
-    const opt = document.createElement('option');
-    opt.value = c.avatarId || c.id;
-    opt.textContent = `${displayName(c, c.enName)} (${ELEMENT_RU[String(c.element||'').toLowerCase()] || c.element || '?'} • ${c.rarity || 5}★)`;
-    sel.appendChild(opt);
-  }
-}
-
-function addManualCharacter() {
-  const sel = $('addCharSelect');
-  const id = Number(sel.value);
-  if (!id) return;
-  const meta = getCharMeta(id);
-  if (!meta) return;
-  if (state.roster.some(r => Number(r.avatarId) === Number(id))) { alert('Этот персонаж уже в ростере.'); return; }
-  const baseAtk = meta.rarity === 5 ? 850 : 750;
-  const baseHp = meta.rarity === 5 ? 13000 : 10500;
+function addManual() {
+  const id = Number($('addCharSelect').value); if (!id) return;
+  const meta = getMeta(id); if (!meta) return;
+  if (state.roster.some(c => Number(c.avatarId)===id)) return alert('Уже в ростере');
+  const bs = (meta.baseStatsByLevel && meta.baseStatsByLevel['90']) || { hp:13000, atk:850, def:750 };
   state.roster.push({
-    uidKey: 'manual_' + id + '_' + Date.now(),
-    avatarId: id,
-    name: meta.enName,
-    enName: meta.enName,
-    element: String(meta.element || 'unknown').toLowerCase(),
-    rarity: meta.rarity || 5,
-    weaponType: meta.weaponType || 'sword',
-    role: 'unknown',
-    level: 90,
-    stats: { hp: baseHp, atk: baseAtk, def: 750, em: 0, er: 1.2, cr: 0.25, cd: 1.1, elemBonus: 0.466, physBonus: 0, baseHp, baseAtk, baseDef: 750 },
-    weapon: { gameId: null, enName: 'Базовое оружие 90 ур.', name: 'Базовое оружие 90 ур.', rarity: 4, refinement: 1, type: meta.weaponType || 'sword' },
-    relics: [],
-    constellations: 0,
-    source: 'manual'
+    uidKey: 'manual_'+id+'_'+Date.now(), avatarId: id, name: meta.enName, enName: meta.enName,
+    element: String(meta.element||'unknown').toLowerCase(), rarity: meta.rarity||5, weaponType: meta.weaponType||'sword',
+    role: 'unknown', level: 90,
+    stats: { hp: Math.round(bs.hp*1.2+4780), atk: Math.round(bs.atk*1.8+311), def: Math.round(bs.def*1.1+100), em:100, er:1.3, cr:0.6, cd:1.3, elemBonus:0.466, physBonus:0, baseHp:bs.hp, baseAtk:bs.atk, baseDef:bs.def },
+    weapon: { gameId:null, enName:'Типичное оружие', name:'Типичное оружие', rarity:4, refinement:1, type:meta.weaponType||'sword' },
+    relics: [], constellations:0, source:'manual'
   });
   renderAll();
 }
 
-function levelMultiplier(level) {
-  const curve = (DB.engine && DB.engine.levelCurve && DB.engine.levelCurve.multiplierByLevel) || {};
-  const keys = Object.keys(curve).map(Number).sort((a,b) => a - b);
-  if (!keys.length) return 1446.85;
-  if (level <= keys[0]) return curve[keys[0]];
-  if (level >= keys[keys.length - 1]) return curve[keys[keys.length - 1]];
-  for (let i = 0; i < keys.length - 1; i++) {
-    if (level >= keys[i] && level <= keys[i+1]) {
-      const t = (level - keys[i]) / (keys[i+1] - keys[i]);
-      return curve[keys[i]] + t * (curve[keys[i+1]] - curve[keys[i]]);
-    }
-  }
-  return 1446.85;
-}
-function emAmplifyingBonus(em) { return (2.78 * em) / (em + 1400); }
-function emTransformativeBonus(em) { return (16 * em) / (em + 2000); }
-function defenseMultiplier(charLvl, enemyLvl = 100, defRed = 0, defIgnore = 0) {
-  const lvl = charLvl || 90;
-  return (lvl + 100) / ((lvl + 100) + (enemyLvl + 100) * (1 - defRed) * (1 - defIgnore));
-}
-function resistanceMultiplier(res = 0.1) {
-  if (res > 0.75) return 1 / (4 * res + 1);
-  if (res >= 0) return 1 - res;
-  return 1 - res / 2;
-}
-
-function estimateCharacterDamage(char, team) {
-  const s = char.stats || {};
-  const lvl = char.level || 90;
-  const role = char.role || 'unknown';
-  const scalingStat = (getCharMeta(char.avatarId) && getCharMeta(char.avatarId).scalingStat) || 'atk';
-
-  let baseScaling = s.atk || 1000;
-  if (scalingStat === 'hp') baseScaling = s.hp || 15000;
-  if (scalingStat === 'def') baseScaling = s.def || 1000;
-
-  const roleMV = { unknown: 1800, mainDps: 2600, subDps: 1500, support: 600, healer: 300, shielder: 250, emTrigger: 900, hpScaler: 2400, defScaler: 2400, stellarDps: 2800, stellarSupport: 700, atkBuffer: 500 }[role] || 1800;
-  const dmgBonus = 1 + (s.elemBonus || 0) + (s.physBonus || 0) * 0.1;
-  const critMult = 1 + clamp(s.cr || 0.05, 0, 1) * (s.cd || 0.5);
-
-  const teamElements = new Set((team || []).map(c => c.element));
-  let reactionMult = 1.0, reactionLabel = 'Без реакции';
-  if (char.element === 'pyro' && teamElements.has('hydro')) { reactionMult = 1.5 * (1 + emAmplifyingBonus(s.em || 0)); reactionLabel = 'Пар (Vaporize)'; }
-  else if (char.element === 'pyro' && teamElements.has('cryo')) { reactionMult = 2.0 * (1 + emAmplifyingBonus(s.em || 0)); reactionLabel = 'Таяние (Melt)'; }
-  else if (char.element === 'hydro' && teamElements.has('pyro')) { reactionMult = 2.0 * (1 + emAmplifyingBonus(s.em || 0)); reactionLabel = 'Пар (Vaporize)'; }
-  else if (char.element === 'cryo' && teamElements.has('pyro')) { reactionMult = 1.5 * (1 + emAmplifyingBonus(s.em || 0)); reactionLabel = 'Таяние (Melt)'; }
-  else if (['electro','dendro'].includes(char.element) && teamElements.has('dendro') && teamElements.has('hydro') && role === 'emTrigger') { reactionMult = 1.2; reactionLabel = 'Гипербутон'; }
-  else if (char.element === 'anemo' && teamElements.has('cryo')) { reactionMult = 1.15; reactionLabel = 'Звёздное рассеивание (7.x)'; }
-  else if (char.element === 'electro' && teamElements.has('cryo')) { reactionMult = 1.15; reactionLabel = 'Звёздный сверхпроводник (7.x)'; }
-
-  const defMult = defenseMultiplier(lvl, 100, 0, 0);
-  const resMult = resistanceMultiplier(0.1);
-  let rawDmg;
-  if (role === 'emTrigger') rawDmg = 3.0 * levelMultiplier(lvl) * (1 + emTransformativeBonus(s.em || 0)) * defMult * resMult;
-  else rawDmg = baseScaling * (roleMV / 100) * dmgBonus * critMult * reactionMult * defMult * resMult;
-
-  return { totalRotDmg: rawDmg * getTeamResonanceMultiplier(team || [], char), dps: (rawDmg * getTeamResonanceMultiplier(team || [], char)) / 20, reactionLabel };
-}
-
-function getTeamResonanceMultiplier(team, char) {
-  const counts = {};
-  for (const c of team) counts[c.element] = (counts[c.element] || 0) + 1;
-  let mult = 1.0;
-  if ((counts.pyro || 0) >= 2) mult *= 1.10;
-  if ((counts.hydro || 0) >= 2 && char.role === 'healer') mult *= 1.08;
-  if ((counts.cryo || 0) >= 2) mult *= 1.08;
-  if ((counts.electro || 0) >= 2) mult *= 1.06;
-  if ((counts.dendro || 0) >= 2) mult *= 1.08;
-  if ((counts.anemo || 0) >= 2) mult *= 1.05;
-  if ((counts.geo || 0) >= 2) mult *= 1.10;
-  if (Object.keys(counts).length >= 4) mult *= 1.05;
-  return mult;
-}
-
-function scoreTeam(team) {
-  let totalDps = 0;
-  const breakdown = [];
-  for (const c of team) {
-    const d = estimateCharacterDamage(c, team);
-    totalDps += d.dps;
-    breakdown.push({ char: c, ...d });
-  }
-  const roles = team.map(c => c.role);
-  const knownRoles = roles.filter(r => r !== 'unknown');
-  let roleMult = 1.0;
-  if (knownRoles.length) {
-    if (!knownRoles.some(r => ['mainDps','hpScaler','defScaler','stellarDps'].includes(r))) roleMult *= 0.9;
-    if (!knownRoles.some(r => ['support','healer','shielder','emTrigger','atkBuffer','stellarSupport'].includes(r))) roleMult *= 0.95;
-  }
-  totalDps *= roleMult;
-
-  const counts = {};
-  for (const c of team) counts[c.element] = (counts[c.element] || 0) + 1;
-  const resonances = [];
-  for (const [el, cnt] of Object.entries(counts)) {
-    if (cnt >= 2 && DB.rules && DB.rules.resonances && DB.rules.resonances.effects[el]) resonances.push(DB.rules.resonances.effects[el].name);
-  }
-  if (Object.keys(counts).length >= 4) resonances.push('交织之护 / Protective Canopy');
-
-  let archetype = 'Универсальный';
-  const elems = new Set(team.map(c => c.element));
-  if (elems.has('pyro') && elems.has('hydro')) archetype = 'Vaporize (Пар)';
-  else if (elems.has('pyro') && elems.has('cryo')) archetype = 'Melt (Таяние)';
-  else if (elems.has('cryo') && elems.has('hydro')) archetype = 'Freeze (Заморозка)';
-  else if (elems.has('dendro') && elems.has('hydro') && elems.has('electro')) archetype = 'Hyperbloom';
-  else if (elems.has('anemo') && elems.has('cryo')) archetype = 'Stellar Swirl (7.x)';
-  else if (elems.has('electro') && elems.has('cryo')) archetype = 'Stellar Conduct (7.x)';
-
-  let templateKey = 'standard';
-  if (archetype.startsWith('Stellar')) templateKey = 'stellar';
-  else if (roles.filter(r => r === 'mainDps').length >= 2) templateKey = 'doubleDps';
-  else if (roles.filter(r => ['mainDps','hpScaler','defScaler'].includes(r)).length === 1 && roles.filter(r => ['support','healer','shielder'].includes(r)).length >= 2) templateKey = 'hypercarry';
-  else if (roles.filter(r => r === 'support').length >= 2) templateKey = 'quickswap';
-
-  return { team, totalDps, breakdown, resonances, archetype, templateKey, score: totalDps };
-}
-
-function findOptimalTeams(roster) {
-  if (!roster || !roster.length) return [];
-  const sorted = [...roster].sort((a,b) => estimateCharacterDamage(b, [b]).dps - estimateCharacterDamage(a, [a]).dps);
-  const pool = sorted.slice(0, 12);
-  const n = pool.length;
-  const teams = [];
-  if (n <= 4) teams.push(pool);
-  else {
-    for (let i = 0; i < n; i++)
-      for (let j = i+1; j < n; j++)
-        for (let k = j+1; k < n; k++)
-          for (let l = k+1; l < n; l++)
-            teams.push([pool[i], pool[j], pool[k], pool[l]]);
-  }
-  return teams.map(t => scoreTeam(t)).sort((a,b) => b.totalDps - a.totalDps).slice(0, 5);
-}
-
-function normalizeSubstatValue(propId, rawVal) {
-  const key = APPKEY_TO_GRADING[propId];
-  if (!key) return { key: null, val: 0 };
-  let val = Number(rawVal || 0);
-  if (PCT_STATS.has(key) && val > 0 && val <= 1.0) val = val * 100;
-  if (PCT_STATS.has(key) && val > 0 && val < 0.7 && key !== 'energyRecharge') val = val * 100;
-  return { key, val };
-}
-
-function scoreToGrade(score) {
-  const th = (DB.grading && DB.grading.gradeThresholds && DB.grading.gradeThresholds.thresholds) || { "SS+": 95, "SS": 90, "S": 80, "A": 70, "B": 55, "C": 40, "D": 0 };
-  if (score >= th["SS+"]) return "SS+";
-  if (score >= th["SS"]) return "SS";
-  if (score >= th["S"]) return "S";
-  if (score >= th["A"]) return "A";
-  if (score >= th["B"]) return "B";
-  if (score >= th["C"]) return "C";
-  return "D";
-}
-
-function gradeRelic(relic, role) {
-  const g = DB.grading;
-  if (!g) return { score: 0, grade: 'D', rvSum: 0, details: [] };
-  const maxRolls = g.substatMaxRollValues.values;
-  const effectiveRole = (role && role !== 'unknown') ? role : 'mainDps';
-  const weights = (g.roleWeights.roles[effectiveRole] && g.roleWeights.roles[effectiveRole].weights) || g.roleWeights.roles.mainDps.weights;
-
-  let weightedRV = 0, totalRV = 0;
-  const details = [];
-  for (const sub of relic.substats || []) {
-    const { key, val } = normalizeSubstatValue(sub.propId, sub.value);
-    if (!key) continue;
-    const maxRoll = maxRolls[key] || 1;
-    const rv = val / maxRoll;
-    const w = weights[key] || 0;
-    weightedRV += rv * w;
-    totalRV += rv;
-    details.push({ key, val, rv, weight: w });
-  }
-
-  const pieceScore = clamp((weightedRV / 6.5) * 100, 0, 100);
-  const grade = scoreToGrade(pieceScore);
-  const slotKey = { EQUIP_SHOES: 'sands', EQUIP_RING: 'goblet', EQUIP_DRESS: 'circlet' }[relic.slot];
-  let mainAdvice = null;
-  const pref = PREFERRED_MAINSTATS[effectiveRole] || PREFERRED_MAINSTATS.mainDps;
-  const mainRu = PROP_MAP_RU[relic.mainStat.propId] || relic.mainStat.propId;
-
-  if (slotKey && pref[slotKey]) {
-    const okMain = pref[slotKey].some(p => {
-      if (p === 'CR' && relic.mainStat.propId === 'FIGHT_PROP_CRITICAL') return true;
-      if (p === 'CD' && relic.mainStat.propId === 'FIGHT_PROP_CRITICAL_HURT') return true;
-      if (p === 'Elem%' && /ADD_HURT/.test(relic.mainStat.propId) && !/PHYSICAL/.test(relic.mainStat.propId)) return true;
-      if (p === 'HP%' && relic.mainStat.propId === 'FIGHT_PROP_HP_PERCENT') return true;
-      if (p === 'ATK%' && relic.mainStat.propId === 'FIGHT_PROP_ATTACK_PERCENT') return true;
-      if (p === 'DEF%' && relic.mainStat.propId === 'FIGHT_PROP_DEFENSE_PERCENT') return true;
-      if (p === 'EM' && relic.mainStat.propId === 'FIGHT_PROP_ELEMENT_MASTERY') return true;
-      if (p === 'ER' && relic.mainStat.propId === 'FIGHT_PROP_CHARGE_EFFICIENCY') return true;
-      if (p === 'Healing' && /HEAL_ADD|HEALING/.test(relic.mainStat.propId)) return true;
-      return false;
-    });
-    if (!okMain) mainAdvice = `${SLOT_RU[relic.slot] || relic.slot}: сейчас «${mainRu}» → рекомендуется ${pref[slotKey].join(' / ')} для роли «${ROLE_RU[effectiveRole] || effectiveRole}».`;
-  }
-  return { score: pieceScore, grade, rvSum: totalRV, weightedRV, details, mainAdvice };
-}
-
-function gradeCharacterArtifacts(char) {
-  if (!char.relics || !char.relics.length) return { overall: 0, overallGrade: 'D', pieces: [], advice: ['Артефакты не загружены.'], setSummary: [] };
-  const pieces = char.relics.map(r => ({ relic: r, ...gradeRelic(r, char.role) }));
-  const avg = pieces.reduce((a,b) => a + b.score, 0) / pieces.length;
-  const overallGrade = scoreToGrade(avg);
-
-  const setMap = new Map();
-  for (const r of char.relics) {
-    const key = r.setId || r.setNameHash || 'unknown';
-    if (!setMap.has(key)) {
-      setMap.set(key, { setId: r.setId, name: r.setName, enName: r.setEnName, found: r.setFound, count: 0, bonus2: r.setBonus2, bonus4: r.setBonus4 });
-    }
-    setMap.get(key).count++;
-  }
-  const setSummary = Array.from(setMap.values());
-
-  const advice = [];
-  if (char.role === 'unknown') advice.push('Роль не указана — оценка артефактов идёт по нейтральным весам «Основной ДД». Выбери роль в ростере для точного грейдинга.');
-  for (const p of pieces) if (p.mainAdvice) advice.push(p.mainAdvice);
-
-  const s = char.stats, role = char.role;
-  if (['support','stellarSupport','atkBuffer'].includes(role) && s.er < 1.6) advice.push(`Восстановление энергии ${fmtPct(s.er)} — низковато для роли «${ROLE_RU[role]}». Цель: 170–220% ER.`);
-  if (['mainDps','subDps','stellarDps','hpScaler','defScaler'].includes(role)) {
-    if (s.cr < 0.55) advice.push(`Крит. шанс ${fmtPct(s.cr)} — ниже комфортного (цель 65–85%).`);
-    if ((s.cd || 0) < 1.4) advice.push(`Крит. урон ${fmtPct(s.cd)} — низкий (цель 140–220%).`);
-  }
-  if (!advice.length) advice.push('Основные статы и сабстаты соответствуют роли. Замены не требуются.');
-  return { overall: avg, overallGrade, pieces, advice, setSummary };
-}
-
-function simulateRotation(team, templateKey) {
-  const tpl = (DB.rules && DB.rules.rotationTemplates && DB.rules.rotationTemplates.templates[templateKey]) || { name: 'Standard' };
-  const defaults = (DB.engine && DB.engine.animationDefaults) || { normalAttackFrame: 0.35, skillFrame: 0.6, burstFrame: 1.8, swapFrame: 0.5 };
-  const hitlag = (DB.engine && DB.engine.hitlag) || { defaultHaltTime: 0.05, defaultScale: 1.0 };
-  const dps = team.find(c => ['mainDps','hpScaler','defScaler','stellarDps'].includes(c.role)) || team[0];
-  const supports = team.filter(c => c !== dps);
-  const actions = [];
-  const addAction = (char, type, label, dur, dmgShare, energyDelta) => {
-    const halt = hitlag.defaultHaltTime * hitlag.defaultScale;
-    actions.push({ time: actions.reduce((a,b) => a + b.total, 0), char, type, label, duration: dur, hitlag: halt, total: dur + halt, dmgShare, energyDelta });
-  };
-  const nm = (c) => displayName(getCharMeta(c.avatarId), c.enName);
-
-  if (templateKey === 'quickswap') {
-    for (const c of team) {
-      addAction(c, 'E', `${nm(c)}: E`, defaults.skillFrame, 0.12, 3);
-      addAction(c, 'Q', `${nm(c)}: Q`, defaults.burstFrame, 0.13, -60);
-    }
-  } else if (templateKey === 'hypercarry') {
-    for (const s of supports) {
-      addAction(s, 'E', `${nm(s)}: E`, defaults.skillFrame, 0.05, 3);
-      addAction(s, 'Q', `${nm(s)}: Q`, defaults.burstFrame, 0.08, -60);
-    }
-    addAction(dps, 'E', `${nm(dps)}: E`, defaults.skillFrame, 0.15, 4);
-    addAction(dps, 'Q', `${nm(dps)}: Q`, defaults.burstFrame, 0.25, -60);
-    for (let i = 0; i < 4; i++) addAction(dps, 'N3C', `${nm(dps)}: N3C #${i+1}`, defaults.normalAttackFrame * 3.2, 0.10, 2);
-  } else if (templateKey === 'doubleDps') {
-    const dps2 = team.find(c => c !== dps && ['mainDps','subDps','hpScaler','defScaler','stellarDps'].includes(c.role)) || supports[0] || dps;
-    addAction(dps, 'E', `${nm(dps)}: E`, defaults.skillFrame, 0.12, 3);
-    if (supports[0]) addAction(supports[0], 'E', `${nm(supports[0])}: E`, defaults.skillFrame, 0.06, 3);
-    addAction(dps, 'Q', `${nm(dps)}: Q`, defaults.burstFrame, 0.22, -60);
-    addAction(dps, 'N3C', `${nm(dps)}: N3C`, defaults.normalAttackFrame * 3.2, 0.12, 2);
-    addAction(dps2, 'E', `${nm(dps2)}: E`, defaults.skillFrame, 0.12, 3);
-    addAction(dps2, 'Q', `${nm(dps2)}: Q`, defaults.burstFrame, 0.20, -60);
-    addAction(dps2, 'N3C', `${nm(dps2)}: N3C`, defaults.normalAttackFrame * 3.2, 0.12, 2);
-  } else if (templateKey === 'stellar') {
-    const enabler = supports[0] || team[1] || dps;
-    const trigger = supports[1] || team[2] || dps;
-    addAction(enabler, 'E', `${nm(enabler)}: E (Enabler)`, defaults.skillFrame, 0.10, 3);
-    addAction(trigger, 'E', `${nm(trigger)}: E (Trigger)`, defaults.skillFrame, 0.12, 3);
-    const s3 = supports[2] || supports[0] || dps;
-    addAction(s3, 'Q', `${nm(s3)}: Q`, defaults.burstFrame, 0.10, -60);
-    addAction(dps, 'E', `${nm(dps)}: E`, defaults.skillFrame, 0.16, 4);
-    addAction(dps, 'Q', `${nm(dps)}: Q`, defaults.burstFrame, 0.24, -60);
-    for (let i = 0; i < 3; i++) addAction(dps, 'N3C', `${nm(dps)}: N3C #${i+1}`, defaults.normalAttackFrame * 3.2, 0.09, 2);
-  } else {
-    for (const s of supports) addAction(s, 'E', `${nm(s)}: E`, defaults.skillFrame, 0.05, 3);
-    if (supports[0]) addAction(supports[0], 'Q', `${nm(supports[0])}: Q`, defaults.burstFrame, 0.08, -60);
-    addAction(dps, 'E', `${nm(dps)}: E`, defaults.skillFrame, 0.14, 4);
-    addAction(dps, 'Q', `${nm(dps)}: Q`, defaults.burstFrame, 0.22, -60);
-    for (let i = 0; i < 4; i++) addAction(dps, 'N3C', `${nm(dps)}: N3C #${i+1}`, defaults.normalAttackFrame * 3.2, 0.11, 2);
-    if (supports[1]) addAction(supports[1], 'Q', `${nm(supports[1])}: Q`, defaults.burstFrame, 0.07, -60);
-  }
-
-  const totalTime = actions.reduce((a,b) => a + b.total, 0);
-  const teamScore = scoreTeam(team);
-  const totalDmg = teamScore.totalDps * 20;
-  const rotDps = totalDmg / Math.max(totalTime, 1);
-
-  let energyStart = 100;
-  const energyWarnings = [];
-  for (const a of actions) {
-    energyStart += a.energyDelta;
-    if (energyStart < 0) { energyWarnings.push(`${nm(a.char)}: нехватка энергии на Q`); energyStart = 0; }
-    if (energyStart > 100) energyStart = 100;
-  }
-  return { templateName: tpl.name || templateKey, actions, totalTime, totalDmg, rotDps, energyWarnings };
-}
-
-function renderAll() {
-  populateManualCharSelect();
-  renderRoster();
-  renderTeams();
-  renderSelectors();
-  renderGrading();
-}
+function renderAll() { fillAddSelect(); renderRoster(); renderTeams(); renderSelectors(); renderGrading(); }
 
 function renderRoster() {
   $('rosterCount').textContent = state.roster.length;
   const list = $('rosterList');
-  if (!state.roster.length) { list.innerHTML = '<div class="muted">Ростер пуст. Введи UID выше или добавь персонажей вручную.</div>'; return; }
+  if (!state.roster.length) { list.innerHTML = '<div class="muted">Ростер пуст.</div>'; return; }
   list.innerHTML = '';
-  const roleOptions = Object.keys(ROLE_RU).map(r => `<option value="${r}">${ROLE_RU[r]}</option>`).join('');
-
-  for (const c of state.roster) {
+  const roleOpts = Object.keys(ROLE_RU).map(r => `<option value="${r}">${ROLE_RU[r]}</option>`).join('');
+  state.roster.forEach(c => {
+    const meta = getMeta(c.avatarId);
+    const pres = (meta && meta.fieldPresence) || 'hybrid';
+    const win = (meta && meta.fieldTimeWindow) || {min:0,max:0};
     const div = document.createElement('div');
-    div.className = 'char-card' + (state.selectedCharId === c.uidKey ? ' selected' : '');
-    div.onclick = (ev) => {
-      if (ev.target.closest('select') || ev.target.closest('button')) return;
-      state.selectedCharId = c.uidKey;
-      renderGrading();
-      renderRoster();
-    };
-    const meta = getCharMeta(c.avatarId);
-    const elRu = ELEMENT_RU[c.element] || c.element;
+    div.className = 'char-card' + (state.selectedCharId===c.uidKey?' selected':'');
+    div.onclick = ev => { if (ev.target.closest('select')||ev.target.closest('button')) return; state.selectedCharId = c.uidKey; renderGrading(); renderRoster(); };
     const s = c.stats;
     div.innerHTML = `
       <div class="char-top">
         <div>
-          <div class="char-name">${displayName(meta, c.enName)} <span class="pill ${elemClass(c.element)}">${elRu}</span></div>
-          <div class="muted">Ур. ${c.level} • ${displayWeaponName(c.weapon)} (R${c.weapon.refinement})</div>
-          <div class="muted">Артефактов: ${(c.relics || []).length}</div>
+          <div class="char-name">${dispName(meta,c.enName)} <span class="pill">${EL_RU[c.element]||c.element}</span> <span class="pill pres-${pres}">${PRES_RU[pres]||pres}</span></div>
+          <div class="muted">Ур.${c.level} • ${dispWeapon(c.weapon)} R${c.weapon.refinement} • Поле: ${win.min}–${win.max}с</div>
         </div>
-        <div style="text-align:right">
-          <div class="pill">${c.rarity}★</div>
-          <div class="muted" style="margin-top:2px">C${c.constellations || 0}</div>
-        </div>
+        <div style="text-align:right"><div class="pill">${c.rarity}★</div><div class="muted">C${c.constellations||0}</div></div>
       </div>
       <div class="grid3" style="margin-top:8px">
         <div class="stat-box"><div class="label">ATK</div><div class="val">${fmt(s.atk)}</div></div>
-        <div class="stat-box"><div class="label">CR / CD</div><div class="val">${fmtPct(s.cr)} / ${fmtPct(s.cd)}</div></div>
-        <div class="stat-box"><div class="label">ER / EM</div><div class="val">${fmtPct(s.er)} / ${fmt(s.em)}</div></div>
+        <div class="stat-box"><div class="label">CR/CD</div><div class="val">${pct(s.cr)}/${pct(s.cd)}</div></div>
+        <div class="stat-box"><div class="label">ER/EM</div><div class="val">${pct(s.er)}/${fmt(s.em)}</div></div>
       </div>
       <div class="row" style="margin-top:8px">
-        <select class="role-select">${roleOptions}</select>
+        <select class="role-sel">${roleOpts}</select>
         <button class="btn danger small fixed" style="width:auto">Удалить</button>
-      </div>
-    `;
-    const sel = div.querySelector('.role-select');
-    sel.value = c.role || 'unknown';
-    sel.addEventListener('click', (ev) => ev.stopPropagation());
-    sel.addEventListener('change', (ev) => { c.role = ev.target.value; renderAll(); });
-    const btn = div.querySelector('button');
-    btn.addEventListener('click', (ev) => {
-      ev.stopPropagation();
-      state.roster = state.roster.filter(x => x.uidKey !== c.uidKey);
-      if (state.selectedCharId === c.uidKey) state.selectedCharId = null;
-      renderAll();
-    });
+      </div>`;
+    const sel = div.querySelector('.role-sel'); sel.value = c.role||'unknown';
+    sel.onclick = e => e.stopPropagation();
+    sel.onchange = e => { c.role = e.target.value; renderAll(); };
+    div.querySelector('button').onclick = e => { e.stopPropagation(); state.roster = state.roster.filter(x=>x.uidKey!==c.uidKey); renderAll(); };
     list.appendChild(div);
-  }
+  });
 }
 
 function renderTeams() {
   const cont = $('teamsContainer');
-  if (!state.roster.length) { cont.innerHTML = '<div class="muted">Загрузи UID или добавь персонажей в ростер.</div>'; return; }
-  state.teams = findOptimalTeams(state.roster);
-  if (!state.teams.length) { cont.innerHTML = '<div class="muted">Недостаточно персонажей.</div>'; return; }
+  state.talentLevel = Number($('talentLevelSelect').value||10);
+  if (state.roster.length < 4) { cont.innerHTML = '<div class="muted">Нужно минимум 4 персонажа.</div>'; return; }
+  state.teams = PaimonCore.findOptimalTeams(state.roster, DB, state.talentLevel);
+  if (!state.teams.length) { cont.innerHTML = '<div class="muted">Недостаточно данных.</div>'; return; }
   cont.innerHTML = '';
-  state.teams.forEach((t, idx) => {
+  state.teams.forEach((t, i) => {
     const card = document.createElement('div');
-    card.className = 'card';
-    card.style.background = 'var(--panel2)';
-    const names = t.team.map(c => displayName(getCharMeta(c.avatarId), c.enName)).join(' • ');
+    card.className = 'card'; card.style.background = 'var(--panel2)';
+    const names = t.team.map(c => dispName(getMeta(c.avatarId), c.enName)).join(' • ');
     card.innerHTML = `
-      <div class="char-top">
-        <div class="char-name">#${idx+1} ${names}</div>
-        <div class="pill" style="background:#2c3b28;color:#a6e86f">${fmt(t.totalDps)} DPS</div>
-      </div>
-      <div class="muted" style="margin-top:4px">Архетип: ${t.archetype} • Шаблон: ${t.templateKey} • Резонансы: ${t.resonances.length ? t.resonances.join(', ') : 'нет'}</div>
+      <div class="char-top"><div class="char-name">#${i+1} ${names}</div><div class="pill" style="background:#2c3b28;color:#a6e86f">${fmt(t.totalDps)} DPS</div></div>
+      <div class="muted" style="margin-top:4px">Резонансы: ${t.resonances.length?t.resonances.join(', '):'нет'}</div>
+      ${t.penalties.notes.map(n => `<div class="advice err">⚠ ${n}</div>`).join('')}
       <div class="grid3" style="margin-top:8px">
-        ${t.breakdown.map(b => `
-          <div class="stat-box">
-            <div class="label">${displayName(getCharMeta(b.char.avatarId), b.char.enName)}</div>
-            <div class="val">${fmt(b.dps)} DPS</div>
-            <div class="muted" style="font-size:11px">${b.reactionLabel} • ${ROLE_RU[b.char.role] || b.char.role}</div>
-          </div>
-        `).join('')}
-      </div>
-    `;
+        ${t.breakdown.map(b => `<div class="stat-box"><div class="label">${dispName(getMeta(b.char.avatarId),b.char.enName)}</div><div class="val">${fmt(b.dps)} DPS</div><div class="muted" style="font-size:11px">${b.reactionLabel}</div></div>`).join('')}
+      </div>`;
     cont.appendChild(card);
   });
 }
 
 function renderSelectors() {
-  const simTeam = $('simTeamSelect');
-  simTeam.innerHTML = '';
-  state.teams.forEach((t, i) => {
-    const opt = document.createElement('option');
-    opt.value = i;
-    opt.textContent = `Отряд #${i+1}: ` + t.team.map(c => displayName(getCharMeta(c.avatarId), c.enName)).join(', ');
-    simTeam.appendChild(opt);
-  });
-  const simTpl = $('simTemplateSelect');
-  if (simTpl && DB.rules && DB.rules.rotationTemplates) {
-    simTpl.innerHTML = '';
-    for (const [key, tpl] of Object.entries(DB.rules.rotationTemplates.templates)) {
-      const opt = document.createElement('option');
-      opt.value = key;
-      opt.textContent = tpl.name || key;
-      simTpl.appendChild(opt);
-    }
+  const st = $('simTeamSelect'); st.innerHTML = '';
+  state.teams.forEach((t,i) => { const o = document.createElement('option'); o.value = i; o.textContent = `#${i+1}: `+t.team.map(c=>dispName(getMeta(c.avatarId),c.enName)).join(', '); st.appendChild(o); });
+  const stp = $('simTemplateSelect');
+  if (stp && DB.rules && DB.rules.rotationTemplates) {
+    stp.innerHTML = '';
+    Object.entries(DB.rules.rotationTemplates.templates).forEach(([k,v]) => { const o = document.createElement('option'); o.value = k; o.textContent = v.name||k; stp.appendChild(o); });
   }
-  const gsel = $('gradeCharSelect');
-  gsel.innerHTML = '';
-  for (const c of state.roster) {
-    const opt = document.createElement('option');
-    opt.value = c.uidKey;
-    opt.textContent = `${displayName(getCharMeta(c.avatarId), c.enName)} (${ROLE_RU[c.role] || c.role})`;
-    gsel.appendChild(opt);
-  }
+  const gs = $('gradeCharSelect'); gs.innerHTML = '';
+  state.roster.forEach(c => { const o = document.createElement('option'); o.value = c.uidKey; o.textContent = dispName(getMeta(c.avatarId),c.enName); gs.appendChild(o); });
   if (state.roster.length) {
-    if (!state.selectedCharId || !state.roster.some(c => c.uidKey === state.selectedCharId)) state.selectedCharId = state.roster[0].uidKey;
-    gsel.value = state.selectedCharId;
+    if (!state.selectedCharId || !state.roster.some(c=>c.uidKey===state.selectedCharId)) state.selectedCharId = state.roster[0].uidKey;
+    gs.value = state.selectedCharId;
   }
 }
 
 function renderGrading() {
-  const cont = $('gradeList');
-  const sum = $('gradeSummary');
-  const sel = $('gradeCharSelect');
-  if (!state.roster.length) { sum.innerHTML = '<div class="muted">Добавь персонажа в ростер.</div>'; cont.innerHTML = ''; return; }
-  const c = state.roster.find(x => x.uidKey === (sel.value || state.selectedCharId)) || state.roster[0];
-  const res = gradeCharacterArtifacts(c);
-  const meta = getCharMeta(c.avatarId);
-
-  const setsHtml = res.setSummary.map(st => {
-    const active4 = st.count >= 4, active2 = st.count >= 2;
-    const sName = state.lang === 'ru' ? (st.name || st.enName) : (st.enName || st.name);
-    return `<span class="set-chip ${active4 || active2 ? 'active' : ''}">${sName}${st.setId ? ` [${st.setId}]` : ''} ×${st.count}${active4 ? ' • 4pc' : active2 ? ' • 2pc' : ''}</span>`;
-  }).join('');
-
-  sum.innerHTML = `
-    <div class="char-top">
-      <div>
-        <div class="char-name">${displayName(meta, c.enName)}</div>
-        <div class="muted">Роль: ${ROLE_RU[c.role] || c.role}</div>
-      </div>
-      <div style="text-align:right">
-        <span class="grade-badge g-${res.overallGrade.replace('+','P')}">${res.overallGrade}</span>
-        <div class="muted" style="margin-top:2px">${fmt(res.overall, 1)} / 100</div>
-      </div>
-    </div>
-    <div style="margin-top:8px">${setsHtml || '<span class="muted">Сеты не определены</span>'}</div>
-  `;
-
-  cont.innerHTML = '';
-  if (!res.pieces.length) cont.innerHTML = '<div class="muted">Артефакты отсутствуют.</div>';
-  for (const p of res.pieces) {
-    const r = p.relic;
-    const div = document.createElement('div');
-    div.className = 'relic-row';
-    const mainRu = PROP_MAP_RU[r.mainStat.propId] || r.mainStat.propId;
-    const setLabel = r.setFound ? `${displaySetName(r)} [${r.setId}]` : (r.setId ? `Set #${r.setId} (нет в artifacts.json)` : 'Неизвестный сет');
-    const subsHtml = (p.details || []).map(d => {
-      const nm = PROP_MAP_RU[Object.keys(APPKEY_TO_GRADING).find(k => APPKEY_TO_GRADING[k] === d.key)] || d.key;
-      return `<span class="pill" style="margin:2px 3px 0 0">${nm}: ${fmt(d.val, d.val < 10 ? 1 : 0)}${PCT_STATS.has(d.key) ? '%' : ''} (RV ${fmt(d.rv,2)})</span>`;
-    }).join('');
-
-    div.innerHTML = `
-      <div class="char-top">
-        <div>
-          <div class="char-name">${SLOT_RU[r.slot] || r.slot} • +${r.level}</div>
-          <div class="muted">Сет: ${setLabel}</div>
-          <div class="muted">Главный стат: ${mainRu} ${fmt(r.mainStat.value, 1)}</div>
-        </div>
-        <div style="text-align:right">
-          <span class="grade-badge g-${p.grade.replace('+','P')}">${p.grade}</span>
-          <div class="muted">${fmt(p.score, 1)} / 100</div>
-        </div>
-      </div>
-      <div style="margin-top:6px">${subsHtml || '<span class="muted">Нет сабстатов</span>'}</div>
-      ${p.mainAdvice ? `<div class="advice">⚠ ${p.mainAdvice}</div>` : ''}
-    `;
-    cont.appendChild(div);
-  }
-
-  const advDiv = document.createElement('div');
-  advDiv.style.marginTop = '10px';
-  for (const a of res.advice) {
-    const d = document.createElement('div');
-    d.className = 'advice' + (a.includes('не требуются') ? ' ok' : '');
-    d.textContent = a;
-    advDiv.appendChild(d);
-  }
-  cont.appendChild(advDiv);
+  const sum = $('gradeSummary'), list = $('gradeList'), sel = $('gradeCharSelect');
+  if (!state.roster.length) { sum.innerHTML = '<div class="muted">Нет персонажей.</div>'; list.innerHTML=''; return; }
+  const c = state.roster.find(x=>x.uidKey===(sel.value||state.selectedCharId)) || state.roster[0];
+  const meta = getMeta(c.avatarId);
+  const pieces = (c.relics||[]).map(r => ({ r, ...PaimonCore.gradeRelic(r, c.role, DB) }));
+  const avg = pieces.length ? pieces.reduce((a,b)=>a+b.score,0)/pieces.length : 0;
+  const og = PaimonCore.toGrade(avg, DB);
+  const setMap = new Map();
+  (c.relics||[]).forEach(r => {
+    const k = r.setId||'unknown';
+    if (!setMap.has(k)) setMap.set(k, { name: dispSet(r), id: r.setId, cnt: 0 });
+    setMap.get(k).cnt++;
+  });
+  const setsHtml = [...setMap.values()].map(s => `<span class="set-chip ${s.cnt>=2?'active':''}">${s.name}${s.id?` [${s.id}]`:''} ×${s.cnt}${s.cnt>=4?' • 4pc':s.cnt>=2?' • 2pc':''}</span>`).join('');
+  sum.innerHTML = `<div class="char-top"><div><div class="char-name">${dispName(meta,c.enName)}</div><div class="muted">Роль: ${ROLE_RU[c.role]||c.role}</div></div><div style="text-align:right"><span class="grade-badge g-${og.replace('+','P')}">${og}</span><div class="muted">${fmt(avg,1)}/100</div></div></div><div style="margin-top:8px">${setsHtml||'<span class="muted">Сеты не определены</span>'}</div>`;
+  list.innerHTML = '';
+  pieces.forEach(p => {
+    const r = p.r;
+    const div = document.createElement('div'); div.className = 'relic-row';
+    const mainRu = PROP_RU[r.mainStat.propId]||r.mainStat.propId;
+    const subs = (p.details||[]).map(d => `<span class="pill" style="margin:2px 3px 0 0">${APPKEY_RU[d.key]||d.key}: ${fmt(d.val,d.val<10?1:0)}${PCT.has(d.key)?'%':''} (RV ${fmt(d.rv,2)})</span>`).join('');
+    div.innerHTML = `<div class="char-top"><div><div class="char-name">${SLOT_RU[r.slot]||r.slot} +${r.level}</div><div class="muted">${dispSet(r)}${r.setId?` [${r.setId}]`:''}</div><div class="muted">Главный: ${mainRu} ${fmt(r.mainStat.value,1)}</div></div><div style="text-align:right"><span class="grade-badge g-${p.grade.replace('+','P')}">${p.grade}</span><div class="muted">${fmt(p.score,1)}/100</div></div></div><div style="margin-top:6px">${subs||'<span class="muted">Нет сабстатов</span>'}</div>`;
+    list.appendChild(div);
+  });
 }
 
 function renderDiag() {
-  const diag = $('diagInfo'), f = $('formulaInfo');
-  if (!diag || !f) return;
-  diag.innerHTML = `
-    <div>Версия: <b>${DB.engine?.meta?.version || '7.3'}</b></div>
-    <div>Персонажей: <b>${DB.characters.length}</b> • Оружий: <b>${DB.weapons.length}</b> • Сетов: <b>${DB.artifacts.length}</b></div>
-    <div>Кривая уровня 90/100: <b>${DB.engine?.levelCurve?.multiplierByLevel?.["90"]}</b> / <b>${DB.engine?.levelCurve?.multiplierByLevel?.["100"]}</b></div>
-  `;
-  f.innerHTML = `<div>Общая: ${DB.engine?.damageFormula?.general || ''}</div>`;
+  $('diagInfo').innerHTML = `<div>Версия: <b>${DB.engine?.meta?.version||'7.3'}</b> • Персонажей: <b>${DB.characters.length}</b> • Оружий: <b>${DB.weapons.length}</b> • Сетов: <b>${DB.artifacts.length}</b></div><div style="margin-top:6px">Полевой бюджет: 13с из 20с. Штраф за 2+ полевых ДД: ×0.5 за каждого доп. Полевые профили загружены из characters.json.</div>`;
 }
 
-document.querySelectorAll('nav.bottom button').forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll('nav.bottom button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const tab = btn.dataset.tab;
-    ['optimizer','rotation','grading','settings'].forEach(t => $('tab-' + t).classList.toggle('hidden', t !== tab));
+document.querySelectorAll('nav.bottom button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('nav.bottom button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    ['optimizer','rotation','grading','settings'].forEach(t => $('tab-'+t).classList.toggle('hidden', t!==b.dataset.tab));
   };
 });
-
-$('loadUidBtn').onclick = () => loadFromEnka($('uidInput').value);
-$('addCharBtn').onclick = addManualCharacter;
-$('gradeCharSelect').onchange = (e) => { state.selectedCharId = e.target.value; renderGrading(); };
-
+$('loadUidBtn').onclick = () => loadEnka($('uidInput').value);
+$('addCharBtn').onclick = addManual;
+$('talentLevelSelect').onchange = () => { renderTeams(); renderSelectors(); };
+$('gradeCharSelect').onchange = e => { state.selectedCharId = e.target.value; renderGrading(); };
 $('runSimBtn').onclick = () => {
-  const tIdx = Number($('simTeamSelect').value || 0);
-  const tKey = $('simTemplateSelect').value || 'standard';
-  const t = state.teams[tIdx];
-  if (!t) { $('simSummary').innerHTML = '<div class="muted">Нет отрядов.</div>'; return; }
-  const sim = simulateRotation(t.team, tKey);
-  $('simSummary').innerHTML = `
-    <div class="card" style="background:var(--panel2); margin-bottom:8px">
-      <div class="char-name">${sim.templateName}</div>
-      <div class="muted">Длительность цикла: <b>${fmt(sim.totalTime, 1)} с</b> • Урон/цикл: <b>${fmt(sim.totalDmg)}</b> • DPS: <b>${fmt(sim.rotDps)}</b></div>
-      ${sim.energyWarnings.length ? `<div class="advice">⚠ ${sim.energyWarnings.join('; ')}</div>` : `<div class="advice ok">✓ Энергобаланс в норме</div>`}
-    </div>
-  `;
-  const tl = $('simTimeline');
-  tl.innerHTML = '';
-  for (const a of sim.actions) {
-    const row = document.createElement('div');
-    row.className = 'timeline-row';
-    row.innerHTML = `
-      <div><b>${fmt(a.time, 2)}с</b><div class="muted">${fmt(a.total, 2)}с</div></div>
-      <div>${a.label} <div class="muted">hitlag ${fmt(a.hitlag*1000,0)}мс</div></div>
-      <div class="pill ${elemClass(a.char.element)}">${ELEMENT_RU[a.char.element] || ''}</div>
-    `;
-    tl.appendChild(row);
-  }
+  const t = state.teams[Number($('simTeamSelect').value||0)];
+  if (!t) return;
+  const sim = PaimonCore.simulateRotation(t.team, $('simTemplateSelect').value||'standard', DB, state.talentLevel);
+  $('simSummary').innerHTML = `<div class="card" style="background:var(--panel2)"><div class="char-name">${sim.templateName}</div><div class="muted">Цикл: <b>${fmt(sim.totalTime,1)}с</b> • Урон: <b>${fmt(sim.totalDmg)}</b> • DPS: <b>${fmt(sim.rotDps)}</b></div>${sim.notes.map(n=>`<div class="advice">${n}</div>`).join('')}<div class="advice ok">HP отряда после цикла: ${Math.round(sim.finalHp*100)}%</div></div>`;
+  $('simTimeline').innerHTML = sim.actions.map(a => `<div class="timeline-row"><div><b>${fmt(a.time,2)}с</b><div class="muted">${fmt(a.total,2)}с</div></div><div>${a.label}<div class="muted">hitlag ${fmt(a.hitlag*1000,0)}мс</div></div><div class="pill">${EL_RU[a.char.element]||''}</div></div>`).join('');
 };
-
-$('langBtn').onclick = () => {
-  state.lang = state.lang === 'ru' ? 'en' : 'ru';
-  $('langBtn').textContent = state.lang.toUpperCase();
-  renderAll();
-};
-
-window.addEventListener('DOMContentLoaded', loadAllData);
+$('langBtn').onclick = () => { state.lang = state.lang==='ru'?'en':'ru'; $('langBtn').textContent = state.lang.toUpperCase(); renderAll(); };
+window.addEventListener('DOMContentLoaded', loadAll);
 </script>
 </body>
 </html>
