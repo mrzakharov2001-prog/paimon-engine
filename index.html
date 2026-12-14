@@ -278,7 +278,6 @@ let state = {
   proxyOk: false
 };
 
-// Локализация новых персонажей 7.x и базовых терминов
 const RU_NAMES = {
   "Odette": "Одетта",
   "Anastasya": "Анастасия (Царица)",
@@ -372,7 +371,6 @@ const APPKEY_TO_GRADING = {
 
 const PCT_STATS = new Set(["critRate","critDmg","atkPercent","hpPercent","defPercent","energyRecharge"]);
 
-// Рекомендуемые главные статы по ролям
 const PREFERRED_MAINSTATS = {
   mainDps: { sands: ["ATK%","EM"], goblet: ["Elem%","ATK%"], circlet: ["CR","CD"] },
   subDps: { sands: ["ATK%","ER","EM"], goblet: ["Elem%","ATK%"], circlet: ["CR","CD"] },
@@ -450,7 +448,7 @@ async function loadAllData() {
 }
 
 // ============================================================
-// ENKA PROXY & PARSER
+// ENKA PROXY & PARSER (FIXED)
 // ============================================================
 async function loadFromEnka(uid) {
   uid = String(uid || '').trim();
@@ -500,22 +498,25 @@ function parseEnkaAvatar(av) {
   const fp = av.fightPropMap || {};
   const level = Number((av.propMap && av.propMap["1001"] && av.propMap["1001"].val) || 90);
 
-  // Оружие: сначала avatar.weapon, затем фолбэк equipList (прокси может резать)
-  let weaponObj = av.weapon || null;
-  let equipWeapon = (av.equipList || []).find(e => e.itemType === 'ITEM_WEAPON') || null;
-  if (!weaponObj && equipWeapon) weaponObj = equipWeapon.weapon || equipWeapon;
+  const equipList = Array.isArray(av.equipList) ? av.equipList : [];
+
+  // --- ОРУЖИЕ: flat.itemType === 'ITEM_WEAPON' ---
+  let equipWeapon = equipList.find(e => e && e.flat && e.flat.itemType === 'ITEM_WEAPON') || null;
+  let weaponObj = av.weapon || equipWeapon || null;
+  if (!weaponObj && equipWeapon) weaponObj = equipWeapon;
 
   const weaponItemId = (weaponObj && (weaponObj.itemId || (equipWeapon && equipWeapon.itemId))) || null;
   const weaponMeta = DB.weapons.find(w => Number(w.gameId || w.id) === Number(weaponItemId)) || null;
   const refinement = (() => {
-    const affix = weaponObj && weaponObj.affixMap;
+    const affix = weaponObj && (weaponObj.affixMap || (equipWeapon && equipWeapon.weapon && equipWeapon.weapon.affixMap));
     if (!affix) return 1;
     const keys = Object.keys(affix);
     if (!keys.length) return 1;
     return Number(affix[keys[0]]) + 1;
   })();
 
-  const relics = (av.equipList || []).filter(e => e.itemType === 'ITEM_RELIC');
+  // --- АРТЕФАКТЫ: flat.itemType === 'ITEM_RELIQUARY' ---
+  const relicsRaw = equipList.filter(e => e && e.flat && e.flat.itemType === 'ITEM_RELIQUARY');
 
   const baseHp = Number(fp["1"] || 0);
   const baseAtk = Number(fp["2"] || 0);
@@ -523,7 +524,7 @@ function parseEnkaAvatar(av) {
   const hpPct = Number(fp["4"] || 0);
   const atkPct = Number(fp["5"] || 0);
   const defPct = Number(fp["6"] || 0);
-  const er = Number(fp["7"] || 1.0); // 1.0 = 100%
+  const er = Number(fp["7"] || 1.0);
   const em = Number(fp["8"] || 0);
   const physBonus = Number(fp["9"] || 0);
   const cr = Number(fp["20"] || 0.05);
@@ -555,13 +556,13 @@ function parseEnkaAvatar(av) {
     stats: { hp, atk, def, em, er, cr, cd, elemBonus, physBonus, baseHp, baseAtk, baseDef },
     weapon: {
       gameId: weaponItemId,
-      enName: weaponMeta ? weaponMeta.enName : (weaponObj && weaponObj.flat ? ('Weapon #' + weaponItemId) : 'Без оружия'),
+      enName: weaponMeta ? weaponMeta.enName : (weaponObj && weaponObj.flat && weaponObj.flat.nameTextMapHash ? ('Weapon #' + weaponItemId) : 'Без оружия'),
       name: weaponMeta ? (RU_NAMES[weaponMeta.enName] || weaponMeta.enName) : ('Оружие #' + weaponItemId),
-      rarity: weaponMeta ? weaponMeta.rarity : 4,
+      rarity: weaponMeta ? weaponMeta.rarity : (weaponObj && weaponObj.flat && weaponObj.flat.rankLevel) || 4,
       refinement,
       type: weaponMeta ? weaponMeta.type : 'unknown'
     },
-    relics: relics.map(parseRelic),
+    relics: relicsRaw.map(parseRelic),
     constellations: (av.talentIdList || []).length,
     source: 'enka'
   };
@@ -714,7 +715,6 @@ function estimateCharacterDamage(char, team) {
   if (scalingStat === 'hp') baseScaling = s.hp || 15000;
   if (scalingStat === 'def') baseScaling = s.def || 1000;
 
-  // Оценка суммарного MV за ротацию (в %), т.к. расширенные skills могут быть добавлены позже
   const roleMV = {
     mainDps: 2600,
     subDps: 1500,
@@ -730,13 +730,12 @@ function estimateCharacterDamage(char, team) {
   }[role] || 2000;
 
   const mv = (char.skills && char.skills.totalMV) ? char.skills.totalMV : roleMV;
-  const talentFactor = 1.0; // таланты 10 ур. заложены в базовый MV
+  const talentFactor = 1.0;
   const dmgBonus = 1 + (s.elemBonus || 0) + (s.physBonus || 0) * 0.1;
   const cr = clamp(s.cr || 0.05, 0, 1);
   const cd = s.cd || 0.5;
   const critMult = 1 + cr * cd;
 
-  // Реакции по составу
   const teamElements = new Set((team || []).map(c => c.element));
   let reactionMult = 1.0;
   let reactionLabel = 'Без реакции';
@@ -748,7 +747,6 @@ function estimateCharacterDamage(char, team) {
   const isAnemo = char.element === 'anemo';
   const isDendro = char.element === 'dendro';
 
-  // Амплификативные
   if (isPyro && teamElements.has('hydro')) {
     reactionMult = 1.5 * (1 + emAmplifyingBonus(s.em || 0));
     reactionLabel = 'Пар (Vaporize)';
@@ -762,7 +760,6 @@ function estimateCharacterDamage(char, team) {
     reactionMult = 1.5 * (1 + emAmplifyingBonus(s.em || 0));
     reactionLabel = 'Таяние (Melt)';
   } else if ((isElectro || isDendro) && teamElements.has('dendro') && teamElements.has('hydro') && role === 'emTrigger') {
-    // Гипербутониум
     reactionMult = 1.2;
     reactionLabel = 'Гипербутон (EM-триггер)';
   } else if (isAnemo && teamElements.has('cryo')) {
@@ -785,7 +782,6 @@ function estimateCharacterDamage(char, team) {
     rawDmg = (baseScaling * (mv / 100) * dmgBonus * critMult * reactionMult * defMult * resMult);
   }
 
-  // Резонансы команды
   const resMultTeam = getTeamResonanceMultiplier(team || [], char);
   const totalRotDmg = rawDmg * resMultTeam;
   const duration = 20;
@@ -808,7 +804,7 @@ function getTeamResonanceMultiplier(team, char) {
     counts[el] = (counts[el] || 0) + 1;
   }
   let mult = 1.0;
-  if ((counts.pyro || 0) >= 2) mult *= 1.10; // +25% ATK ~ +10% урона
+  if ((counts.pyro || 0) >= 2) mult *= 1.10;
   if ((counts.hydro || 0) >= 2 && char.role === 'healer') mult *= 1.08;
   if ((counts.cryo || 0) >= 2) mult *= 1.08;
   if ((counts.electro || 0) >= 2) mult *= 1.06;
@@ -829,7 +825,6 @@ function scoreTeam(team) {
     breakdown.push({ char: c, ...d });
   }
 
-  // Проверка ролей
   const roles = team.map(c => c.role);
   const hasDps = roles.some(r => ['mainDps','hpScaler','defScaler','stellarDps'].includes(r));
   const hasSupport = roles.some(r => ['support','healer','shielder','emTrigger','atkBuffer','stellarSupport'].includes(r));
@@ -839,7 +834,6 @@ function scoreTeam(team) {
 
   totalDps *= roleMult;
 
-  // Резонансы
   const counts = {};
   for (const c of team) counts[c.element] = (counts[c.element] || 0) + 1;
   const resonances = [];
@@ -850,7 +844,6 @@ function scoreTeam(team) {
   }
   if (Object.keys(counts).length >= 4) resonances.push('交织之护 / Protective Canopy');
 
-  // Архетип
   let archetype = 'Универсальный';
   const elems = new Set(team.map(c => c.element));
   if (elems.has('pyro') && elems.has('hydro')) archetype = 'Vaporize (Пар)';
@@ -860,7 +853,6 @@ function scoreTeam(team) {
   else if (elems.has('anemo') && elems.has('cryo')) archetype = 'Stellar Swirl (7.x)';
   else if (elems.has('electro') && elems.has('cryo')) archetype = 'Stellar Conduct (7.x)';
 
-  // Шаблон ротации
   let templateKey = 'standard';
   if (archetype.startsWith('Stellar')) templateKey = 'stellar';
   else if (roles.filter(r => r === 'mainDps').length >= 2) templateKey = 'doubleDps';
@@ -880,7 +872,6 @@ function scoreTeam(team) {
 
 function findOptimalTeams(roster) {
   if (!roster || !roster.length) return [];
-  // Отбираем до 12 лучших кандидатов для перебора, если ростер большой
   const sorted = [...roster].sort((a,b) => {
     const da = estimateCharacterDamage(a, [a]).dps;
     const db = estimateCharacterDamage(b, [b]).dps;
@@ -893,7 +884,6 @@ function findOptimalTeams(roster) {
   if (n <= 4) {
     teams.push(pool);
   } else {
-    // Перебор комбинаций по 4 (C(12,4)=495 — быстро)
     for (let i = 0; i < n; i++) {
       for (let j = i+1; j < n; j++) {
         for (let k = j+1; k < n; k++) {
@@ -917,7 +907,6 @@ function normalizeSubstatValue(propId, rawVal) {
   if (!key) return { key: null, val: 0 };
   let val = Number(rawVal || 0);
   if (PCT_STATS.has(key) && val <= 1.0 && val > 0) val = val * 100;
-  // Enka иногда отдаёт крит как 0.0389
   if (PCT_STATS.has(key) && val > 0 && val < 0.7 && key !== 'energyRecharge') val = val * 100;
   return { key, val };
 }
@@ -943,11 +932,9 @@ function gradeRelic(relic, role) {
     details.push({ key, val, rv, weight: w });
   }
 
-  // Калибровка: ~6.5 эффективных роллов = 100 баллов (KQM RV стандарт для 5★ +20)
   const pieceScore = clamp((weightedRV / 6.5) * 100, 0, 100);
   const grade = scoreToGrade(pieceScore);
 
-  // Проверка главного стата
   const slotKey = {
     EQUIP_SHOES: 'sands',
     EQUIP_RING: 'goblet',
@@ -1009,14 +996,12 @@ function gradeCharacterArtifacts(char) {
   for (const p of pieces) {
     if (p.mainAdvice) advice.push(p.mainAdvice);
   }
-  // Глобальные рекомендации по статам
   const s = char.stats;
   const role = char.role;
   if (['support','stellarSupport','atkBuffer'].includes(role) && s.er < 1.6) {
     advice.push(`Восстановление энергии ${fmtPct(s.er)} — низковато для роли «${ROLE_RU[role]}». Цель: 170–220% ER.`);
   }
   if (['mainDps','subDps','stellarDps','hpScaler','defScaler'].includes(role)) {
-    const ratio = (s.cr || 0) / Math.max(0.01, (s.cd || 0.5));
     if (s.cr < 0.55) advice.push(`Крит. шанс ${fmtPct(s.cr)} — ниже комфортного (цель 65–85%).`);
     if ((s.cd || 0) < 1.4) advice.push(`Крит. урон ${fmtPct(s.cd)} — низкий (цель 140–220%).`);
   }
@@ -1036,12 +1021,10 @@ function simulateRotation(team, templateKey) {
   };
   const hitlag = (DB.engine && DB.engine.hitlag) || { defaultHaltTime: 0.05, defaultScale: 1.0 };
 
-  // Распределяем роли в команде
   const dps = team.find(c => ['mainDps','hpScaler','defScaler','stellarDps'].includes(c.role)) || team[0];
   const supports = team.filter(c => c !== dps);
   const actions = [];
 
-  // Строим пошаговый план на основе шаблона
   const addAction = (char, type, label, dur, dmgShare, energyDelta) => {
     const halt = hitlag.defaultHaltTime * hitlag.defaultScale;
     actions.push({
@@ -1092,7 +1075,6 @@ function simulateRotation(team, templateKey) {
     addAction(dps, 'Q', `${displayName(dps)}: Q`, defaults.burstFrame, 0.24, -60);
     for (let i = 0; i < 3; i++) addAction(dps, 'N3C', `${displayName(dps)}: N3C #${i+1}`, defaults.normalAttackFrame * 3.2, 0.09, 2);
   } else {
-    // standard
     for (const s of supports) {
       addAction(s, 'E', `${displayName(s)}: E`, defaults.skillFrame, 0.05, 3);
     }
@@ -1105,10 +1087,9 @@ function simulateRotation(team, templateKey) {
 
   const totalTime = actions.reduce((a,b) => a + b.total, 0);
   const teamScore = scoreTeam(team);
-  const totalDmg = teamScore.totalDps * 20; // оценка за 20с цикл
+  const totalDmg = teamScore.totalDps * 20;
   const rotDps = totalDmg / Math.max(totalTime, 1);
 
-  // Проверка энергии (упрощённо)
   let energyStart = 100;
   let energyWarnings = [];
   for (const a of actions) {
@@ -1160,6 +1141,7 @@ function renderRoster() {
         <div>
           <div class="char-name">${displayName(meta, c.enName)} <span class="pill ${elemClass(c.element)}">${elRu}</span></div>
           <div class="muted">Ур. ${c.level} • ${ROLE_RU[c.role] || c.role} • ${c.weapon.enName} (R${c.weapon.refinement})</div>
+          <div class="muted">Артефактов: ${(c.relics || []).length}</div>
         </div>
         <div style="text-align:right">
           <div class="pill">${c.rarity}★</div>
@@ -1232,7 +1214,6 @@ function renderTeams() {
 }
 
 function renderSelectors() {
-  // Симуляция
   const simTeam = $('simTeamSelect');
   simTeam.innerHTML = '';
   state.teams.forEach((t, i) => {
@@ -1252,7 +1233,6 @@ function renderSelectors() {
     }
   }
 
-  // Grading select
   const gsel = $('gradeCharSelect');
   gsel.innerHTML = '';
   for (const c of state.roster) {
@@ -1407,7 +1387,6 @@ $('langBtn').onclick = () => {
   renderAll();
 };
 
-// Запуск
 window.addEventListener('DOMContentLoaded', () => {
   loadAllData();
 });
