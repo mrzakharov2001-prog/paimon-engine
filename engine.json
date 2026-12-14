@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "game": "Genshin Impact",
+    "version": "7.3",
+    "versionName": "她所眷爱的世界 / The World She Loves",
+    "updated": "2026-12-14",
+    "notes": "Актуально на декабрь 2026. Множители уровней 90–100 и трансформативных реакций сверены с HoYoWiki и датамайном. Амплификативные реакции от уровня не зависят."
+  },
+
+  "levelCurve": {
+    "description": "Множитель уровня персонажа для трансформативных реакций. Значения для 1–90 — стандартная кривая; для 90–100 — обновлённые значения версии 6.0+.",
+    "multiplierByLevel": {
+      "1": 17.2,
+      "20": 80.6,
+      "40": 213.8,
+      "50": 387.7,
+      "60": 617.3,
+      "70": 904.5,
+      "80": 1257.5,
+      "90": 1446.8535,
+      "95": 1561.468,
+      "100": 1674.8092
+    },
+    "interpolation": "linear",
+    "source": "HoYoWiki / datamined level multiplier tables (Lv1-100)[reference:0][reference:1]"
+  },
+
+  "reactionMultipliers": {
+    "transformative": {
+      "description": "Базовые множители трансформативных реакций. Умножаются на levelCurve и на бонусы EM/реакционного урона.",
+      "overload": 2.0,
+      "superconduct": 1.5,
+      "electroCharged": 2.0,
+      "swirl": 0.6,
+      "shatter": 1.5,
+      "bloom": 2.0,
+      "hyperbloom": 3.0,
+      "burgeon": 3.0,
+      "burning": 1.0,
+      "lunarReaction": {
+        "note": "Звёздные реакции (7.x) используют ту же базовую кривую уровня, но могут иметь отдельные множители. Уточняется по мере выхода персонажей."
+      }
+    },
+    "amplifying": {
+      "description": "Амплификативные реакции. Не зависят от уровня персонажа.",
+      "vaporize": {
+        "forward": 2.0,
+        "reverse": 1.5
+      },
+      "melt": {
+        "forward": 2.0,
+        "reverse": 1.5
+      }
+    },
+    "catalyze": {
+      "description": "Катализаторы (стимулирование). Зависят от уровня, но слабее трансформативных.",
+      "spread": {
+        "baseMultiplier": 1.25,
+        "levelScaling": "использует ту же кривую, но с пониженным коэффициентом"
+      },
+      "aggravate": {
+        "baseMultiplier": 1.15,
+        "levelScaling": "аналогично spread"
+      }
+    }
+  },
+
+  "damageFormula": {
+    "general": "Damage = (BaseDamage × BaseDamageBonus) + AdditiveBonus → × EnemyDEFMultiplier × EnemyRESMultiplier × DamageBonusMultiplier × CritMultiplier × AmplifyingMultiplier",
+    "transformative": "Damage = ReactionMultiplier × CharacterLevelMultiplier × (1 + EM_Bonus + ReactionBonus) × EnemyRESMultiplier",
+    "amplifying": "Damage = BaseDamage × AmplifyingMultiplier × (1 + EM_Bonus + ReactionBonus)",
+    "defenseMultiplier": "(CharacterLevel + 100) / ((CharacterLevel + 100) + (EnemyLevel + 100) × (1 - DEFReduction) × (1 - DEFIgnore))",
+    "resistanceMultiplier": "RES > 0.75: 1 / (4 × RES + 1); 0 ≤ RES ≤ 0.75: 1 - RES; RES < 0: 1 - RES / 2",
+    "source": "HoYoWiki Damage Formula[reference:2][reference:3]"
+  },
+
+  "defaultEnemy": {
+    "level": 100,
+    "resistance": 0.1,
+    "defenseReduction": 0,
+    "defenseIgnore": 0,
+    "notes": "Стандартный враг для расчётов. Уровень 100 соответствует максимальному уровню персонажа и актуальным эндгейм-противникам."
+  },
+
+  "hitlag": {
+    "description": "Базовые параметры хитлага. Точные значения по персонажам и анимациям будут в characters.json (source: gcsim).",
+    "defaultHaltTime": 0.05,
+    "defaultScale": 1.0,
+    "defaultDefenseHalt": 0.0
+  },
+
+  "animationDefaults": {
+    "description": "Усреднённые значения для персонажей, у которых ещё нет точных кадровых данных. Позже заменяются на данные gcsim.",
+    "normalAttackFrame": 0.35,
+    "skillFrame": 0.6,
+    "burstFrame": 1.8,
+    "swapFrame": 0.5,
+    "source": "gcsim_approx"
+  }
+}
