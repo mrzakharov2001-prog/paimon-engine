@@ -2,7 +2,7 @@
   {
     "id": 10000005,
     "avatarId": 10000005,
-    "name": "Aether",
+    "name": "Итэр",
     "enName": "Aether",
     "element": "unknown",
     "rarity": 5,
@@ -17,7 +17,7 @@
   {
     "id": 10000121,
     "avatarId": 10000121,
-    "name": "Aino",
+    "name": "Айно",
     "enName": "Aino",
     "element": "unknown",
     "rarity": 4,
@@ -32,7 +32,7 @@
   {
     "id": 10000038,
     "avatarId": 10000038,
-    "name": "Albedo",
+    "name": "Альбедо",
     "enName": "Albedo",
     "element": "unknown",
     "rarity": 5,
@@ -47,7 +47,7 @@
   {
     "id": 10000078,
     "avatarId": 10000078,
-    "name": "Alhaitham",
+    "name": "Аль-Хайтам",
     "enName": "Alhaitham",
     "element": "unknown",
     "rarity": 5,
@@ -62,7 +62,7 @@
   {
     "id": 10000062,
     "avatarId": 10000062,
-    "name": "Aloy",
+    "name": "Элой",
     "enName": "Aloy",
     "element": "unknown",
     "rarity": 5,
@@ -77,7 +77,7 @@
   {
     "id": 10000148,
     "avatarId": 10000148,
-    "name": "Alyosha",
+    "name": "Алёша",
     "enName": "Alyosha",
     "element": "unknown",
     "rarity": 4,
@@ -92,7 +92,7 @@
   {
     "id": 10000021,
     "avatarId": 10000021,
-    "name": "Amber",
+    "name": "Эмбер",
     "enName": "Amber",
     "element": "unknown",
     "rarity": 4,
@@ -107,7 +107,7 @@
   {
     "id": 10000057,
     "avatarId": 10000057,
-    "name": "Arataki Itto",
+    "name": "Итто",
     "enName": "Arataki Itto",
     "element": "unknown",
     "rarity": 5,
@@ -122,7 +122,7 @@
   {
     "id": 10000096,
     "avatarId": 10000096,
-    "name": "Arlecchino",
+    "name": "Арлекино",
     "enName": "Arlecchino",
     "element": "unknown",
     "rarity": 5,
@@ -137,7 +137,7 @@
   {
     "id": 10000082,
     "avatarId": 10000082,
-    "name": "Baizhu",
+    "name": "Бай Чжу",
     "enName": "Baizhu",
     "element": "unknown",
     "rarity": 5,
@@ -152,7 +152,7 @@
   {
     "id": 10000014,
     "avatarId": 10000014,
-    "name": "Barbara",
+    "name": "Барбара",
     "enName": "Barbara",
     "element": "unknown",
     "rarity": 4,
@@ -167,7 +167,7 @@
   {
     "id": 10000024,
     "avatarId": 10000024,
-    "name": "Beidou",
+    "name": "Бэй Доу",
     "enName": "Beidou",
     "element": "unknown",
     "rarity": 4,
@@ -182,7 +182,7 @@
   {
     "id": 10000032,
     "avatarId": 10000032,
-    "name": "Bennett",
+    "name": "Беннет",
     "enName": "Bennett",
     "element": "unknown",
     "rarity": 4,
@@ -197,7 +197,7 @@
   {
     "id": 10000072,
     "avatarId": 10000072,
-    "name": "Candace",
+    "name": "Кандакия",
     "enName": "Candace",
     "element": "unknown",
     "rarity": 4,
@@ -212,7 +212,7 @@
   {
     "id": 10000088,
     "avatarId": 10000088,
-    "name": "Charlotte",
+    "name": "Шарлотта",
     "enName": "Charlotte",
     "element": "unknown",
     "rarity": 4,
@@ -227,7 +227,7 @@
   {
     "id": 10000104,
     "avatarId": 10000104,
-    "name": "Chasca",
+    "name": "Часка",
     "enName": "Chasca",
     "element": "unknown",
     "rarity": 5,
@@ -242,7 +242,7 @@
   {
     "id": 10000090,
     "avatarId": 10000090,
-    "name": "Chevreuse",
+    "name": "Шеврёз",
     "enName": "Chevreuse",
     "element": "unknown",
     "rarity": 4,
@@ -257,7 +257,7 @@
   {
     "id": 10000094,
     "avatarId": 10000094,
-    "name": "Chiori",
+    "name": "Тиори",
     "enName": "Chiori",
     "element": "unknown",
     "rarity": 5,
@@ -272,7 +272,7 @@
   {
     "id": 10000036,
     "avatarId": 10000036,
-    "name": "Chongyun",
+    "name": "Чун Юнь",
     "enName": "Chongyun",
     "element": "unknown",
     "rarity": 4,
@@ -287,7 +287,7 @@
   {
     "id": 10000107,
     "avatarId": 10000107,
-    "name": "Citlali",
+    "name": "Ситлали",
     "enName": "Citlali",
     "element": "unknown",
     "rarity": 5,
@@ -302,7 +302,7 @@
   {
     "id": 10000098,
     "avatarId": 10000098,
-    "name": "Clorinde",
+    "name": "Клоринда",
     "enName": "Clorinde",
     "element": "unknown",
     "rarity": 5,
@@ -317,7 +317,7 @@
   {
     "id": 10000067,
     "avatarId": 10000067,
-    "name": "Collei",
+    "name": "Коллеи",
     "enName": "Collei",
     "element": "unknown",
     "rarity": 4,
@@ -332,7 +332,7 @@
   {
     "id": 10000125,
     "avatarId": 10000125,
-    "name": "Columbina",
+    "name": "Коломбина",
     "enName": "Columbina",
     "element": "unknown",
     "rarity": 5,
@@ -347,7 +347,7 @@
   {
     "id": 10000071,
     "avatarId": 10000071,
-    "name": "Cyno",
+    "name": "Сайно",
     "enName": "Cyno",
     "element": "unknown",
     "rarity": 5,
@@ -362,7 +362,7 @@
   {
     "id": 10000115,
     "avatarId": 10000115,
-    "name": "Dahlia",
+    "name": "Далия",
     "enName": "Dahlia",
     "element": "unknown",
     "rarity": 4,
@@ -377,7 +377,7 @@
   {
     "id": 10000079,
     "avatarId": 10000079,
-    "name": "Dehya",
+    "name": "Дэхья",
     "enName": "Dehya",
     "element": "unknown",
     "rarity": 5,
@@ -392,7 +392,7 @@
   {
     "id": 10000016,
     "avatarId": 10000016,
-    "name": "Diluc",
+    "name": "Дилюк",
     "enName": "Diluc",
     "element": "unknown",
     "rarity": 5,
@@ -407,7 +407,7 @@
   {
     "id": 10000039,
     "avatarId": 10000039,
-    "name": "Diona",
+    "name": "Диона",
     "enName": "Diona",
     "element": "unknown",
     "rarity": 4,
@@ -422,7 +422,7 @@
   {
     "id": 10000068,
     "avatarId": 10000068,
-    "name": "Dori",
+    "name": "Дори",
     "enName": "Dori",
     "element": "unknown",
     "rarity": 4,
@@ -437,7 +437,7 @@
   {
     "id": 10000123,
     "avatarId": 10000123,
-    "name": "Durin",
+    "name": "Дурин",
     "enName": "Durin",
     "element": "unknown",
     "rarity": 5,
@@ -452,7 +452,7 @@
   {
     "id": 10000099,
     "avatarId": 10000099,
-    "name": "Emilie",
+    "name": "Эмилия",
     "enName": "Emilie",
     "element": "unknown",
     "rarity": 5,
@@ -467,7 +467,7 @@
   {
     "id": 10000112,
     "avatarId": 10000112,
-    "name": "Escoffier",
+    "name": "Эскофье",
     "enName": "Escoffier",
     "element": "unknown",
     "rarity": 5,
@@ -482,7 +482,7 @@
   {
     "id": 10000051,
     "avatarId": 10000051,
-    "name": "Eula",
+    "name": "Эола",
     "enName": "Eula",
     "element": "unknown",
     "rarity": 5,
@@ -497,7 +497,7 @@
   {
     "id": 10000076,
     "avatarId": 10000076,
-    "name": "Faruzan",
+    "name": "Фарузан",
     "enName": "Faruzan",
     "element": "unknown",
     "rarity": 4,
@@ -512,7 +512,7 @@
   {
     "id": 10000031,
     "avatarId": 10000031,
-    "name": "Fischl",
+    "name": "Фишль",
     "enName": "Fischl",
     "element": "unknown",
     "rarity": 4,
@@ -527,7 +527,7 @@
   {
     "id": 10000120,
     "avatarId": 10000120,
-    "name": "Flins",
+    "name": "Флинс",
     "enName": "Flins",
     "element": "unknown",
     "rarity": 5,
@@ -542,7 +542,7 @@
   {
     "id": 10000085,
     "avatarId": 10000085,
-    "name": "Freminet",
+    "name": "Фремине",
     "enName": "Freminet",
     "element": "unknown",
     "rarity": 4,
@@ -557,7 +557,7 @@
   {
     "id": 10000089,
     "avatarId": 10000089,
-    "name": "Furina",
+    "name": "Фурина",
     "enName": "Furina",
     "element": "unknown",
     "rarity": 5,
@@ -572,7 +572,7 @@
   {
     "id": 10000092,
     "avatarId": 10000092,
-    "name": "Gaming",
+    "name": "Ка Мин",
     "enName": "Gaming",
     "element": "unknown",
     "rarity": 4,
@@ -587,7 +587,7 @@
   {
     "id": 10000037,
     "avatarId": 10000037,
-    "name": "Ganyu",
+    "name": "Гань Юй",
     "enName": "Ganyu",
     "element": "unknown",
     "rarity": 5,
@@ -602,7 +602,7 @@
   {
     "id": 10000055,
     "avatarId": 10000055,
-    "name": "Gorou",
+    "name": "Горо",
     "enName": "Gorou",
     "element": "unknown",
     "rarity": 4,
@@ -617,7 +617,7 @@
   {
     "id": 10000046,
     "avatarId": 10000046,
-    "name": "Hu Tao",
+    "name": "Ху Тао",
     "enName": "Hu Tao",
     "element": "unknown",
     "rarity": 5,
@@ -632,7 +632,7 @@
   {
     "id": 10000110,
     "avatarId": 10000110,
-    "name": "Iansan",
+    "name": "Иансан",
     "enName": "Iansan",
     "element": "unknown",
     "rarity": 4,
@@ -647,7 +647,7 @@
   {
     "id": 10000113,
     "avatarId": 10000113,
-    "name": "Ifa",
+    "name": "Ифа",
     "enName": "Ifa",
     "element": "unknown",
     "rarity": 4,
@@ -662,7 +662,7 @@
   {
     "id": 10000127,
     "avatarId": 10000127,
-    "name": "Illuga",
+    "name": "Иллуги",
     "enName": "Illuga",
     "element": "unknown",
     "rarity": 4,
@@ -677,7 +677,7 @@
   {
     "id": 10000116,
     "avatarId": 10000116,
-    "name": "Ineffa",
+    "name": "Инеффа",
     "enName": "Ineffa",
     "element": "unknown",
     "rarity": 5,
@@ -692,7 +692,7 @@
   {
     "id": 10000124,
     "avatarId": 10000124,
-    "name": "Jahoda",
+    "name": "Ягода",
     "enName": "Jahoda",
     "element": "unknown",
     "rarity": 4,
@@ -707,7 +707,7 @@
   {
     "id": 10000003,
     "avatarId": 10000003,
-    "name": "Jean",
+    "name": "Джинн",
     "enName": "Jean",
     "element": "unknown",
     "rarity": 5,
@@ -722,7 +722,7 @@
   {
     "id": 10000100,
     "avatarId": 10000100,
-    "name": "Kachina",
+    "name": "Качина",
     "enName": "Kachina",
     "element": "unknown",
     "rarity": 4,
@@ -737,7 +737,7 @@
   {
     "id": 10000047,
     "avatarId": 10000047,
-    "name": "Kaedehara Kazuha",
+    "name": "Кадзуха",
     "enName": "Kaedehara Kazuha",
     "element": "unknown",
     "rarity": 5,
@@ -752,7 +752,7 @@
   {
     "id": 10000015,
     "avatarId": 10000015,
-    "name": "Kaeya",
+    "name": "Кэйа",
     "enName": "Kaeya",
     "element": "unknown",
     "rarity": 4,
@@ -767,7 +767,7 @@
   {
     "id": 10000002,
     "avatarId": 10000002,
-    "name": "Kamisato Ayaka",
+    "name": "Аяка",
     "enName": "Kamisato Ayaka",
     "element": "unknown",
     "rarity": 5,
@@ -782,7 +782,7 @@
   {
     "id": 10000066,
     "avatarId": 10000066,
-    "name": "Kamisato Ayato",
+    "name": "Аято",
     "enName": "Kamisato Ayato",
     "element": "unknown",
     "rarity": 5,
@@ -797,7 +797,7 @@
   {
     "id": 10000081,
     "avatarId": 10000081,
-    "name": "Kaveh",
+    "name": "Кавех",
     "enName": "Kaveh",
     "element": "unknown",
     "rarity": 4,
@@ -812,7 +812,7 @@
   {
     "id": 10000042,
     "avatarId": 10000042,
-    "name": "Keqing",
+    "name": "Кэ Цин",
     "enName": "Keqing",
     "element": "unknown",
     "rarity": 5,
@@ -827,7 +827,7 @@
   {
     "id": 10000101,
     "avatarId": 10000101,
-    "name": "Kinich",
+    "name": "Кинич",
     "enName": "Kinich",
     "element": "unknown",
     "rarity": 5,
@@ -842,7 +842,7 @@
   {
     "id": 10000061,
     "avatarId": 10000061,
-    "name": "Kirara",
+    "name": "Кирара",
     "enName": "Kirara",
     "element": "unknown",
     "rarity": 4,
@@ -857,7 +857,7 @@
   {
     "id": 10000029,
     "avatarId": 10000029,
-    "name": "Klee",
+    "name": "Кли",
     "enName": "Klee",
     "element": "unknown",
     "rarity": 5,
@@ -872,7 +872,7 @@
   {
     "id": 10000056,
     "avatarId": 10000056,
-    "name": "Kujou Sara",
+    "name": "Сара",
     "enName": "Kujou Sara",
     "element": "unknown",
     "rarity": 4,
@@ -887,7 +887,7 @@
   {
     "id": 10000065,
     "avatarId": 10000065,
-    "name": "Kuki Shinobu",
+    "name": "Синобу",
     "enName": "Kuki Shinobu",
     "element": "unknown",
     "rarity": 4,
@@ -902,7 +902,7 @@
   {
     "id": 10000108,
     "avatarId": 10000108,
-    "name": "Lan Yan",
+    "name": "Лань Янь",
     "enName": "Lan Yan",
     "element": "unknown",
     "rarity": 4,
@@ -917,7 +917,7 @@
   {
     "id": 10000119,
     "avatarId": 10000119,
-    "name": "Lauma",
+    "name": "Лаума",
     "enName": "Lauma",
     "element": "unknown",
     "rarity": 5,
@@ -932,7 +932,7 @@
   {
     "id": 10000074,
     "avatarId": 10000074,
-    "name": "Layla",
+    "name": "Лайла",
     "enName": "Layla",
     "element": "unknown",
     "rarity": 4,
@@ -947,7 +947,7 @@
   {
     "id": 10000130,
     "avatarId": 10000130,
-    "name": "Linnea",
+    "name": "Линнея",
     "enName": "Linnea",
     "element": "unknown",
     "rarity": 5,
@@ -962,7 +962,7 @@
   {
     "id": 10000006,
     "avatarId": 10000006,
-    "name": "Lisa",
+    "name": "Лиза",
     "enName": "Lisa",
     "element": "unknown",
     "rarity": 4,
@@ -977,7 +977,7 @@
   {
     "id": 10000129,
     "avatarId": 10000129,
-    "name": "Lohen",
+    "name": "Лоэн",
     "enName": "Lohen",
     "element": "unknown",
     "rarity": 5,
@@ -992,7 +992,7 @@
   {
     "id": 10000007,
     "avatarId": 10000007,
-    "name": "Lumine",
+    "name": "Люмин",
     "enName": "Lumine",
     "element": "unknown",
     "rarity": 5,
@@ -1007,7 +1007,7 @@
   {
     "id": 10000083,
     "avatarId": 10000083,
-    "name": "Lynette",
+    "name": "Линетт",
     "enName": "Lynette",
     "element": "unknown",
     "rarity": 4,
@@ -1022,7 +1022,7 @@
   {
     "id": 10000084,
     "avatarId": 10000084,
-    "name": "Lyney",
+    "name": "Лини",
     "enName": "Lyney",
     "element": "unknown",
     "rarity": 5,
@@ -1037,7 +1037,7 @@
   {
     "id": 10000117,
     "avatarId": 10000117,
-    "name": "Manekin",
+    "name": "Манекен (м)",
     "enName": "Manekin",
     "element": "unknown",
     "rarity": 5,
@@ -1052,7 +1052,7 @@
   {
     "id": 10000118,
     "avatarId": 10000118,
-    "name": "Manekina",
+    "name": "Манекен (ж)",
     "enName": "Manekina",
     "element": "unknown",
     "rarity": 5,
@@ -1067,7 +1067,7 @@
   {
     "id": 10000106,
     "avatarId": 10000106,
-    "name": "Mavuika",
+    "name": "Мавуика",
     "enName": "Mavuika",
     "element": "unknown",
     "rarity": 5,
@@ -1082,7 +1082,7 @@
   {
     "id": 10000080,
     "avatarId": 10000080,
-    "name": "Mika",
+    "name": "Мика",
     "enName": "Mika",
     "element": "unknown",
     "rarity": 4,
@@ -1097,7 +1097,7 @@
   {
     "id": 10000136,
     "avatarId": 10000136,
-    "name": "Mitya",
+    "name": "Митя",
     "enName": "Mitya",
     "element": "unknown",
     "rarity": 5,
@@ -1112,7 +1112,7 @@
   {
     "id": 10000041,
     "avatarId": 10000041,
-    "name": "Mona",
+    "name": "Мона",
     "enName": "Mona",
     "element": "unknown",
     "rarity": 5,
@@ -1127,7 +1127,7 @@
   {
     "id": 10000102,
     "avatarId": 10000102,
-    "name": "Mualani",
+    "name": "Муалани",
     "enName": "Mualani",
     "element": "unknown",
     "rarity": 5,
@@ -1142,7 +1142,7 @@
   {
     "id": 10000073,
     "avatarId": 10000073,
-    "name": "Nahida",
+    "name": "Нахида",
     "enName": "Nahida",
     "element": "unknown",
     "rarity": 5,
@@ -1157,7 +1157,7 @@
   {
     "id": 10000091,
     "avatarId": 10000091,
-    "name": "Navia",
+    "name": "Навия",
     "enName": "Navia",
     "element": "unknown",
     "rarity": 5,
@@ -1172,7 +1172,7 @@
   {
     "id": 10000122,
     "avatarId": 10000122,
-    "name": "Nefer",
+    "name": "Нефер",
     "enName": "Nefer",
     "element": "unknown",
     "rarity": 5,
@@ -1187,7 +1187,7 @@
   {
     "id": 10000087,
     "avatarId": 10000087,
-    "name": "Neuvillette",
+    "name": "Нёвиллет",
     "enName": "Neuvillette",
     "element": "unknown",
     "rarity": 5,
@@ -1202,7 +1202,7 @@
   {
     "id": 10000131,
     "avatarId": 10000131,
-    "name": "Nicole",
+    "name": "Николь",
     "enName": "Nicole",
     "element": "unknown",
     "rarity": 5,
@@ -1217,7 +1217,7 @@
   {
     "id": 10000070,
     "avatarId": 10000070,
-    "name": "Nilou",
+    "name": "Нилу",
     "enName": "Nilou",
     "element": "unknown",
     "rarity": 5,
@@ -1232,7 +1232,7 @@
   {
     "id": 10000027,
     "avatarId": 10000027,
-    "name": "Ningguang",
+    "name": "Нин Гуан",
     "enName": "Ningguang",
     "element": "unknown",
     "rarity": 4,
@@ -1247,7 +1247,7 @@
   {
     "id": 10000034,
     "avatarId": 10000034,
-    "name": "Noelle",
+    "name": "Ноэлль",
     "enName": "Noelle",
     "element": "unknown",
     "rarity": 4,
@@ -1262,7 +1262,7 @@
   {
     "id": 10000105,
     "avatarId": 10000105,
-    "name": "Ororon",
+    "name": "Оророн",
     "enName": "Ororon",
     "element": "unknown",
     "rarity": 4,
@@ -1277,7 +1277,7 @@
   {
     "id": 10000132,
     "avatarId": 10000132,
-    "name": "Prune",
+    "name": "Прюн",
     "enName": "Prune",
     "element": "unknown",
     "rarity": 4,
@@ -1292,7 +1292,7 @@
   {
     "id": 10000035,
     "avatarId": 10000035,
-    "name": "Qiqi",
+    "name": "Ци Ци",
     "enName": "Qiqi",
     "element": "unknown",
     "rarity": 5,
@@ -1307,7 +1307,7 @@
   {
     "id": 10000052,
     "avatarId": 10000052,
-    "name": "Raiden Shogun",
+    "name": "Райдэн",
     "enName": "Raiden Shogun",
     "element": "unknown",
     "rarity": 5,
@@ -1322,7 +1322,7 @@
   {
     "id": 10000020,
     "avatarId": 10000020,
-    "name": "Razor",
+    "name": "Рэйзор",
     "enName": "Razor",
     "element": "unknown",
     "rarity": 4,
@@ -1337,7 +1337,7 @@
   {
     "id": 10000045,
     "avatarId": 10000045,
-    "name": "Rosaria",
+    "name": "Розария",
     "enName": "Rosaria",
     "element": "unknown",
     "rarity": 4,
@@ -1352,7 +1352,7 @@
   {
     "id": 10000133,
     "avatarId": 10000133,
-    "name": "Sandrone",
+    "name": "Сандроне",
     "enName": "Sandrone",
     "element": "unknown",
     "rarity": 5,
@@ -1367,7 +1367,7 @@
   {
     "id": 10000054,
     "avatarId": 10000054,
-    "name": "Sangonomiya Kokomi",
+    "name": "Кокоми",
     "enName": "Sangonomiya Kokomi",
     "element": "unknown",
     "rarity": 5,
@@ -1382,7 +1382,7 @@
   {
     "id": 10000053,
     "avatarId": 10000053,
-    "name": "Sayu",
+    "name": "Саю",
     "enName": "Sayu",
     "element": "unknown",
     "rarity": 4,
@@ -1397,7 +1397,7 @@
   {
     "id": 10000097,
     "avatarId": 10000097,
-    "name": "Sethos",
+    "name": "Сетос",
     "enName": "Sethos",
     "element": "unknown",
     "rarity": 4,
@@ -1412,7 +1412,7 @@
   {
     "id": 10000063,
     "avatarId": 10000063,
-    "name": "Shenhe",
+    "name": "Шэнь Хэ",
     "enName": "Shenhe",
     "element": "unknown",
     "rarity": 5,
@@ -1427,7 +1427,7 @@
   {
     "id": 10000059,
     "avatarId": 10000059,
-    "name": "Shikanoin Heizou",
+    "name": "Хэйдзо",
     "enName": "Shikanoin Heizou",
     "element": "unknown",
     "rarity": 4,
@@ -1442,7 +1442,7 @@
   {
     "id": 10000095,
     "avatarId": 10000095,
-    "name": "Sigewinne",
+    "name": "Сиджвин",
     "enName": "Sigewinne",
     "element": "unknown",
     "rarity": 5,
@@ -1457,7 +1457,7 @@
   {
     "id": 10000114,
     "avatarId": 10000114,
-    "name": "Skirk",
+    "name": "Скирк",
     "enName": "Skirk",
     "element": "unknown",
     "rarity": 5,
@@ -1472,7 +1472,7 @@
   {
     "id": 10000043,
     "avatarId": 10000043,
-    "name": "Sucrose",
+    "name": "Сахароза",
     "enName": "Sucrose",
     "element": "unknown",
     "rarity": 4,
@@ -1487,7 +1487,7 @@
   {
     "id": 10000033,
     "avatarId": 10000033,
-    "name": "Tartaglia",
+    "name": "Тарталья",
     "enName": "Tartaglia",
     "element": "unknown",
     "rarity": 5,
@@ -1502,7 +1502,7 @@
   {
     "id": 10000050,
     "avatarId": 10000050,
-    "name": "Thoma",
+    "name": "Тома",
     "enName": "Thoma",
     "element": "unknown",
     "rarity": 4,
@@ -1517,7 +1517,7 @@
   {
     "id": 10000069,
     "avatarId": 10000069,
-    "name": "Tighnari",
+    "name": "Тигнари",
     "enName": "Tighnari",
     "element": "unknown",
     "rarity": 5,
@@ -1532,7 +1532,7 @@
   {
     "id": 10000137,
     "avatarId": 10000137,
-    "name": "Valeriy",
+    "name": "Валерий",
     "enName": "Valeriy",
     "element": "unknown",
     "rarity": 4,
@@ -1547,7 +1547,7 @@
   {
     "id": 10000111,
     "avatarId": 10000111,
-    "name": "Varesa",
+    "name": "Вареса",
     "enName": "Varesa",
     "element": "unknown",
     "rarity": 5,
@@ -1562,7 +1562,7 @@
   {
     "id": 10000128,
     "avatarId": 10000128,
-    "name": "Varka",
+    "name": "Варка",
     "enName": "Varka",
     "element": "unknown",
     "rarity": 5,
@@ -1577,7 +1577,7 @@
   {
     "id": 10000022,
     "avatarId": 10000022,
-    "name": "Venti",
+    "name": "Венти",
     "enName": "Venti",
     "element": "unknown",
     "rarity": 5,
@@ -1592,7 +1592,7 @@
   {
     "id": 10000143,
     "avatarId": 10000143,
-    "name": "Vesna",
+    "name": "Весна",
     "enName": "Vesna",
     "element": "unknown",
     "rarity": 5,
@@ -1607,7 +1607,7 @@
   {
     "id": 10000140,
     "avatarId": 10000140,
-    "name": "Vodyanitsa",
+    "name": "Водяница",
     "enName": "Vodyanitsa",
     "element": "unknown",
     "rarity": 5,
@@ -1622,7 +1622,7 @@
   {
     "id": 10000075,
     "avatarId": 10000075,
-    "name": "Wanderer",
+    "name": "Странник",
     "enName": "Wanderer",
     "element": "unknown",
     "rarity": 5,
@@ -1637,7 +1637,7 @@
   {
     "id": 10000086,
     "avatarId": 10000086,
-    "name": "Wriothesley",
+    "name": "Ризли",
     "enName": "Wriothesley",
     "element": "unknown",
     "rarity": 5,
@@ -1652,7 +1652,7 @@
   {
     "id": 10000023,
     "avatarId": 10000023,
-    "name": "Xiangling",
+    "name": "Сян Лин",
     "enName": "Xiangling",
     "element": "unknown",
     "rarity": 4,
@@ -1667,7 +1667,7 @@
   {
     "id": 10000093,
     "avatarId": 10000093,
-    "name": "Xianyun",
+    "name": "Сянь Юнь",
     "enName": "Xianyun",
     "element": "unknown",
     "rarity": 5,
@@ -1682,7 +1682,7 @@
   {
     "id": 10000026,
     "avatarId": 10000026,
-    "name": "Xiao",
+    "name": "Сяо",
     "enName": "Xiao",
     "element": "unknown",
     "rarity": 5,
@@ -1697,7 +1697,7 @@
   {
     "id": 10000103,
     "avatarId": 10000103,
-    "name": "Xilonen",
+    "name": "Шилонен",
     "enName": "Xilonen",
     "element": "unknown",
     "rarity": 5,
@@ -1712,7 +1712,7 @@
   {
     "id": 10000025,
     "avatarId": 10000025,
-    "name": "Xingqiu",
+    "name": "Син Цю",
     "enName": "Xingqiu",
     "element": "unknown",
     "rarity": 4,
@@ -1727,7 +1727,7 @@
   {
     "id": 10000044,
     "avatarId": 10000044,
-    "name": "Xinyan",
+    "name": "Синь Янь",
     "enName": "Xinyan",
     "element": "unknown",
     "rarity": 4,
@@ -1742,7 +1742,7 @@
   {
     "id": 10000058,
     "avatarId": 10000058,
-    "name": "Yae Miko",
+    "name": "Яэ Мико",
     "enName": "Yae Miko",
     "element": "unknown",
     "rarity": 5,
@@ -1757,7 +1757,7 @@
   {
     "id": 10000048,
     "avatarId": 10000048,
-    "name": "Yanfei",
+    "name": "Янь Фэй",
     "enName": "Yanfei",
     "element": "unknown",
     "rarity": 4,
@@ -1772,7 +1772,7 @@
   {
     "id": 10000077,
     "avatarId": 10000077,
-    "name": "Yaoyao",
+    "name": "Яо Яо",
     "enName": "Yaoyao",
     "element": "unknown",
     "rarity": 4,
@@ -1787,7 +1787,7 @@
   {
     "id": 10000060,
     "avatarId": 10000060,
-    "name": "Yelan",
+    "name": "Е Лань",
     "enName": "Yelan",
     "element": "unknown",
     "rarity": 5,
@@ -1802,7 +1802,7 @@
   {
     "id": 10000049,
     "avatarId": 10000049,
-    "name": "Yoimiya",
+    "name": "Ёимия",
     "enName": "Yoimiya",
     "element": "unknown",
     "rarity": 5,
@@ -1817,7 +1817,7 @@
   {
     "id": 10000109,
     "avatarId": 10000109,
-    "name": "Yumemizuki Mizuki",
+    "name": "Мидзуки",
     "enName": "Yumemizuki Mizuki",
     "element": "unknown",
     "rarity": 5,
@@ -1832,7 +1832,7 @@
   {
     "id": 10000064,
     "avatarId": 10000064,
-    "name": "Yun Jin",
+    "name": "Юнь Цзинь",
     "enName": "Yun Jin",
     "element": "unknown",
     "rarity": 4,
@@ -1847,7 +1847,7 @@
   {
     "id": 10000030,
     "avatarId": 10000030,
-    "name": "Zhongli",
+    "name": "Чжун Ли",
     "enName": "Zhongli",
     "element": "unknown",
     "rarity": 5,
@@ -1862,7 +1862,7 @@
   {
     "id": 10000126,
     "avatarId": 10000126,
-    "name": "Zibai",
+    "name": "Цзы Бай",
     "enName": "Zibai",
     "element": "unknown",
     "rarity": 5,
@@ -1877,46 +1877,46 @@
   {
     "id": 10000150,
     "avatarId": 10000150,
-    "name": "奥黛塔",
+    "name": "Одетта",
     "enName": "Odette",
     "element": "cryo",
     "rarity": 5,
     "weaponType": "sword",
-    "role": "mainDps",
+    "role": "unknown",
     "scalingStat": "atk",
     "fieldTime": 10,
     "energyCost": 60,
     "energyNeed": 1.2,
-    "source": "7.0 (12.08.2026)"
+    "source": "7.0"
   },
   {
     "id": 10000151,
     "avatarId": 10000151,
-    "name": "安娜丝塔夏",
+    "name": "Анастасия",
     "enName": "Anastasya",
     "element": "cryo",
     "rarity": 5,
     "weaponType": "bow",
-    "role": "stellarDps",
+    "role": "unknown",
     "scalingStat": "atk",
     "fieldTime": 8,
     "energyCost": 70,
     "energyNeed": 1.4,
-    "source": "7.3 (16.12.2026)"
+    "source": "7.3"
   },
   {
     "id": 10000152,
     "avatarId": 10000152,
-    "name": "达妮卡",
+    "name": "Даника",
     "enName": "Danica",
     "element": "electro",
     "rarity": 5,
     "weaponType": "claymore",
-    "role": "atkBuffer",
+    "role": "unknown",
     "scalingStat": "atk",
     "fieldTime": 5,
     "energyCost": 60,
     "energyNeed": 1.3,
-    "source": "7.3 (16.12.2026)"
+    "source": "7.3"
   }
 ]
