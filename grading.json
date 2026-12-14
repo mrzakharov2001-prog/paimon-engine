@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "game": "Genshin Impact",
+    "version": "7.3",
+    "updated": "2026-12-14",
+    "scoringSystem": "KQM Roll Value (RV) Standard",
+    "source": "KQM Compendium (Rev 3.0.0, Nov 2026) + community RV standard + 7.x character build guides"
+  },
+
+  "substatMaxRollValues": {
+    "description": "Максимальное значение одного ролла (100% RV) для 5★ субстатов. RV = (значение субстата) / (это значение).",
+    "source": "KQM Compendium / community RV tables",
+    "values": {
+      "critRate": 3.89,
+      "critDmg": 7.77,
+      "atkPercent": 5.83,
+      "hpPercent": 5.83,
+      "defPercent": 7.29,
+      "energyRecharge": 6.48,
+      "elementalMastery": 23.31,
+      "flatAtk": 19.45,
+      "flatDef": 23.15,
+      "flatHp": 298.75
+    }
+  },
+
+  "scoreFormula": {
+    "description": "Итоговый балл = (сумма по всем субстатам (RV × вес)) / (сумма весов × maxRollsPerSubstat) × 100. Нормализуется к 100.",
+    "maxRollsPerSubstat": 6,
+    "totalRollsReference": 40,
+    "notes": "maxRollsPerSubstat = 6 — практический максимум роллов на один субстат (по одному на артефакт). Нормализация даёт процент от «идеального» распределения роллов с учётом выбранных весов."
+  },
+
+  "roleWeights": {
+    "description": "Веса субстатов по ролям. 1.0 = максимальный приоритет; 0 = не учитывается. Для персонажей 7.x (Анастасия, Даника) см. отдельные роли stellarDps / stellarSupport / atkBuffer.",
+    "roles": {
+      "mainDps": {
+        "name": "Основной ДД (классический)",
+        "enName": "Main DPS (Classic)",
+        "description": "Персонаж, проводящий основное время на поле и наносящий основной урон. ATK-скейлер с реакциями.",
+        "weights": {
+          "critRate": 1.0,
+          "critDmg": 1.0,
+          "atkPercent": 0.75,
+          "elementalMastery": 0.5,
+          "energyRecharge": 0.25,
+          "hpPercent": 0.0,
+          "defPercent": 0.0,
+          "flatAtk": 0.1,
+          "flatHp": 0.0,
+          "flatDef": 0.0
+        }
+      },
+      "subDps": {
+        "name": "Саб-ДД / Под-ДД",
+        "enName": "Sub-DPS",
+        "description": "Наносит урон из кармана, часто с реакциями. Энергия важнее, чем у основного ДД.",
+        "weights": {
+          "critRate": 1.0,
+          "critDmg": 1.0,
+          "atkPercent": 0.6,
+          "elementalMastery": 0.7,
+          "energyRecharge": 0.5,
+          "hpPercent": 0.0,
+          "defPercent": 0.0,
+          "flatAtk": 0.05,
+          "flatHp": 0.0,
+          "flatDef": 0.0
+        }
+      },
+      "support": {
+        "name": "Поддержка (баффы / аппликация)",
+        "enName": "Support (Buff / Application)",
+        "description": "Баффер или аппликатор. ER и HP%/ATK% для выживания и баффов. Crit почти не важен.",
+        "weights": {
+          "critRate": 0.2,
+          "critDmg": 0.2,
+          "atkPercent": 0.6,
+          "hpPercent": 0.7,
+          "defPercent": 0.3,
+          "energyRecharge": 1.0,
+          "elementalMastery": 0.4,
+          "flatAtk": 0.0,
+          "flatHp": 0.0,
+          "flatDef": 0.0
+        }
+      },
+      "healer": {
+        "name": "Целитель",
+        "enName": "Healer",
+        "description": "Лечение зависит от HP% (или ATK% у некоторых). ER важен для взрыва.",
+        "weights": {
+          "critRate": 0.1,
+          "critDmg": 0.1,
+          "atkPercent": 0.3,
+          "hpPercent": 1.0,
+          "defPercent": 0.0,
+          "energyRecharge": 0.8,
+          "elementalMastery": 0.1,
+          "flatAtk": 0.0,
+          "flatHp": 0.05,
+          "flatDef": 0.0
+        }
+      },
+      "shielder": {
+        "name": "Щитовик",
+        "enName": "Shielder",
+        "description": "Прочность щита зависит от HP% или DEF%. ER для взрыва.",
+        "weights": {
+          "critRate": 0.1,
+          "critDmg": 0.1,
+          "atkPercent": 0.1,
+          "hpPercent": 1.0,
+          "defPercent": 1.0,
+          "energyRecharge": 0.7,
+          "elementalMastery": 0.1,
+          "flatAtk": 0.0,
+          "flatHp": 0.05,
+          "flatDef": 0.05
+        }
+      },
+      "emTrigger": {
+        "name": "EM-триггер (гипербллум / буреон / катализатор)",
+        "enName": "EM Trigger (Hyperbloom / Burgeon / Catalyze)",
+        "description": "Урон реакций масштабируется только от EM и уровня. Crit и ATK% почти бесполезны.",
+        "weights": {
+          "elementalMastery": 1.0,
+          "energyRecharge": 0.6,
+          "critRate": 0.1,
+          "critDmg": 0.1,
+          "atkPercent": 0.1,
+          "hpPercent": 0.1,
+          "defPercent": 0.1,
+          "flatAtk": 0.0,
+          "flatHp": 0.0,
+          "flatDef": 0.0
+        }
+      },
+      "hpScaler": {
+        "name": "HP-скейлер (основной ДД / саб-ДД)",
+        "enName": "HP Scaler (Main / Sub-DPS)",
+        "description": "Урон зависит от HP%. Crit и ER также важны.",
+        "weights": {
+          "hpPercent": 1.0,
+          "critRate": 0.9,
+          "critDmg": 0.9,
+          "energyRecharge": 0.4,
+          "atkPercent": 0.2,
+          "elementalMastery": 0.3,
+          "defPercent": 0.0,
+          "flatAtk": 0.0,
+          "flatHp": 0.05,
+          "flatDef": 0.0
+        }
+      },
+      "defScaler": {
+        "name": "DEF-скейлер (основной ДД / саб-ДД)",
+        "enName": "DEF Scaler (Main / Sub-DPS)",
+        "description": "Урон зависит от DEF%. Crit и ER также важны.",
+        "weights": {
+          "defPercent": 1.0,
+          "critRate": 0.9,
+          "critDmg": 0.9,
+          "energyRecharge": 0.4,
+          "atkPercent": 0.2,
+          "elementalMastery": 0.3,
+          "hpPercent": 0.0,
+          "flatAtk": 0.0,
+          "flatHp": 0.0,
+          "flatDef": 0.05
+        }
+      },
+      "stellarDps": {
+        "name": "Звёздный ДД (7.x, например Анастасия в режиме Honor)",
+        "enName": "Stellar DPS (7.x, e.g. Anastasya Honor mode)",
+        "description": "Урон звёздных реакций. ER критически важен (до 140–180%), Crit и ATK% — основные. EM опционален.",
+        "weights": {
+          "energyRecharge": 0.9,
+          "critRate": 1.0,
+          "critDmg": 1.0,
+          "atkPercent": 0.8,
+          "elementalMastery": 0.5,
+          "hpPercent": 0.0,
+          "defPercent": 0.0,
+          "flatAtk": 0.05,
+          "flatHp": 0.0,
+          "flatDef": 0.0
+        }
+      },
+      "stellarSupport": {
+        "name": "Звёздная поддержка (7.x, например Анастасия в режиме Love)",
+        "enName": "Stellar Support (7.x, e.g. Anastasya Love mode)",
+        "description": "Баффы звёздных реакций. ER — главный приоритет, затем ATK% и EM.",
+        "weights": {
+          "energyRecharge": 1.0,
+          "atkPercent": 0.7,
+          "elementalMastery": 0.6,
+          "critRate": 0.3,
+          "critDmg": 0.3,
+          "hpPercent": 0.1,
+          "defPercent": 0.1,
+          "flatAtk": 0.0,
+          "flatHp": 0.0,
+          "flatDef": 0.0
+        }
+      },
+      "atkBuffer": {
+        "name": "ATK-баффер (например Даника)",
+        "enName": "ATK Buffer (e.g. Danica)",
+        "description": "Бафф зависит от собственного ATK (до 4000). Crit менее полезен, ER и ATK% — ключевые.",
+        "weights": {
+          "atkPercent": 1.0,
+          "energyRecharge": 0.8,
+          "critRate": 0.2,
+          "critDmg": 0.2,
+          "hpPercent": 0.1,
+          "defPercent": 0.1,
+          "elementalMastery": 0.2,
+          "flatAtk": 0.05,
+          "flatHp": 0.0,
+          "flatDef": 0.0
+        }
+      }
+    }
+  },
+
+  "gradeThresholds": {
+    "description": "Пороги оценок по 100-балльной шкале. Основаны на KQM Roll Value percentile standard.",
+    "source": "genshintactics.com Artifact Rater (KQM RV) + community consensus",
+    "thresholds": {
+      "SS+": 95,
+      "SS": 90,
+      "S": 80,
+      "A": 70,
+      "B": 55,
+      "C": 40,
+      "D": 0
+    },
+    "notes": {
+      "SS+": "Топ-1% артефактов. Немедленно +20.",
+      "SS": "Топ-5%. Долгосрочное вложение.",
+      "S_A": "Сильные артефакты, стоят сохранения.",
+      "B_C": "Переходные варианты, пока не выпадет лучше.",
+      "D": "Корм для EXP, если нет лучшей альтернативы для другой роли."
+    }
+  },
+
+  "notes": {
+    "7xCharacters": "Для Анастасии (Царица) и Даники используйте роли stellarDps / stellarSupport / atkBuffer. Для Даники Crit имеет низкий вес, так как её бафф зависит от ATK, а не от урона.",
+    "flexibility": "Веса можно переопределять в characters.json (поле weights) для конкретных персонажей. grading.json задаёт базовые шаблоны.",
+    "futureProofing": "При выходе новых персонажей 7.x достаточно добавить новую роль или скорректировать веса в characters.json, не меняя этот файл."
+  }
+}
