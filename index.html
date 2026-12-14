@@ -156,6 +156,11 @@
   .status-dot.ok { background: var(--green); }
   .status-dot.err { background: var(--red); }
   .status-dot.load { background: var(--accent); }
+  .set-chip {
+    display: inline-block; background: #263248; border: 1px solid #3e5073;
+    border-radius: 8px; padding: 4px 8px; font-size: 12px; margin: 2px 4px 2px 0;
+  }
+  .set-chip.active { border-color: var(--green); color: #a7f3c7; }
   @media (min-width: 600px) {
     .grid3 { grid-template-columns: repeat(5, 1fr); }
   }
@@ -176,7 +181,6 @@
 </header>
 
 <main>
-  <!-- UID / PROXY CARD -->
   <div class="card" id="uidCard">
     <h2>🔍 Загрузка из Enka.network</h2>
     <div class="row">
@@ -188,11 +192,10 @@
       <span id="proxyStatus">Прокси: готов • данные движка загружаются…</span>
     </div>
     <div class="muted" style="margin-top:4px">
-      Примечание: Enka возвращает персонажей из «Витрины профиля». Остальных можно добавить вручную ниже.
+      Enka отдаёт персонажей из витрины профиля. Роли по умолчанию не назначены — выбирай вручную.
     </div>
   </div>
 
-  <!-- TAB: OPTIMIZER -->
   <section id="tab-optimizer">
     <div class="card">
       <h2>🏆 Оптимальные отряды</h2>
@@ -208,7 +211,6 @@
     </div>
   </section>
 
-  <!-- TAB: ROTATION -->
   <section id="tab-rotation" class="hidden">
     <div class="card">
       <h2>⏱ Симуляция ротации</h2>
@@ -222,7 +224,6 @@
     </div>
   </section>
 
-  <!-- TAB: GRADING -->
   <section id="tab-grading" class="hidden">
     <div class="card">
       <h2>💎 Оценка артефактов (KQM RV)</h2>
@@ -234,7 +235,6 @@
     </div>
   </section>
 
-  <!-- TAB: STATS / SETTINGS -->
   <section id="tab-settings" class="hidden">
     <div class="card">
       <h2>⚙️ Настройки и диагностика</h2>
@@ -247,16 +247,13 @@
 </main>
 
 <nav class="bottom">
-  <button data-tab="optimizer" class="active"><span class="ico">🏆</span><span id="navOpt">Отряды</span></button>
-  <button data-tab="rotation"><span class="ico">⏱</span><span id="navRot">Ротация</span></button>
-  <button data-tab="grading"><span class="ico">💎</span><span id="navGrade">Артефакты</span></button>
-  <button data-tab="settings"><span class="ico">⚙️</span><span id="navSet">Движок</span></button>
+  <button data-tab="optimizer" class="active"><span class="ico">🏆</span><span>Отряды</span></button>
+  <button data-tab="rotation"><span class="ico">⏱</span><span>Ротация</span></button>
+  <button data-tab="grading"><span class="ico">💎</span><span>Артефакты</span></button>
+  <button data-tab="settings"><span class="ico">⚙️</span><span>Движок</span></button>
 </nav>
 
 <script>
-// ============================================================
-// PAIMON'S CHOICE 7.3 — CORE ENGINE & DATA LOADER
-// ============================================================
 const BASE_URL = 'https://mrzakharov2001-prog.github.io/paimon-engine/';
 const DEFAULT_PROXY = 'https://script.google.com/macros/s/AKfycbwJGhnaDSCVqqKQOD_rydQaRHRMusixGqh610-HlYV__NBhgeghHapgyng4xNEgGg6Nlw/exec';
 
@@ -274,7 +271,6 @@ let state = {
   roster: [],
   selectedCharId: null,
   teams: [],
-  selectedTeamIdx: 0,
   proxyOk: false
 };
 
@@ -313,6 +309,7 @@ const ELEMENT_RU = {
 };
 
 const ROLE_RU = {
+  unknown: "Роль не указана",
   mainDps: "Основной ДД",
   subDps: "Саб-ДД",
   support: "Поддержка",
@@ -323,8 +320,7 @@ const ROLE_RU = {
   defScaler: "DEF-скейлер",
   stellarDps: "Звёздный ДД (7.x)",
   stellarSupport: "Звёздная поддержка (7.x)",
-  atkBuffer: "ATK-баффер",
-  unknown: "Основной ДД (авто)"
+  atkBuffer: "ATK-баффер"
 };
 
 const SLOT_RU = {
@@ -353,7 +349,8 @@ const PROP_MAP_RU = {
   FIGHT_PROP_WIND_ADD_HURT: "Анемо урон",
   FIGHT_PROP_ROCK_ADD_HURT: "Гео урон",
   FIGHT_PROP_ICE_ADD_HURT: "Крио урон",
-  FIGHT_PROP_PHYSICAL_ADD_HURT: "Физ. урон"
+  FIGHT_PROP_PHYSICAL_ADD_HURT: "Физ. урон",
+  FIGHT_PROP_HEAL_ADD: "Бонус лечения"
 };
 
 const APPKEY_TO_GRADING = {
@@ -385,13 +382,10 @@ const PREFERRED_MAINSTATS = {
   atkBuffer: { sands: ["ATK%","ER"], goblet: ["ATK%"], circlet: ["ATK%","ER"] }
 };
 
-// ============================================================
-// UTILS
-// ============================================================
 const $ = (id) => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const fmt = (n, d=0) => Number(n).toLocaleString('ru-RU', { maximumFractionDigits: d });
-const fmtPct = (n) => (n * 100).toFixed(1) + "%";
+const fmtPct = (n) => (Number(n) * 100).toFixed(1) + "%";
 
 function displayName(charMeta, fallback) {
   if (!charMeta) return fallback || "Неизвестный";
@@ -414,9 +408,6 @@ function showStatus(msg, type='ok') {
   $('proxyStatus').textContent = msg;
 }
 
-// ============================================================
-// LOAD JSON DATA
-// ============================================================
 async function loadAllData() {
   showStatus('Загрузка JSON движка и данных…', 'load');
   try {
@@ -447,9 +438,6 @@ async function loadAllData() {
   }
 }
 
-// ============================================================
-// ENKA PROXY & PARSER (FIXED)
-// ============================================================
 async function loadFromEnka(uid) {
   uid = String(uid || '').trim();
   if (!/^\d{6,10}$/.test(uid)) {
@@ -465,12 +453,12 @@ async function loadFromEnka(uid) {
     const text = await res.text();
     let data;
     try { data = JSON.parse(text); }
-    catch (e) { throw new Error('Ответ прокси не JSON (возможно, Cloudflare/ошибка)'); }
+    catch (e) { throw new Error('Ответ прокси не JSON'); }
 
     if (data.error) throw new Error('Enka: ' + data.error);
     const list = data.avatarInfoList || [];
     if (!list.length) {
-      showStatus('Enka вернул 0 персонажей. Проверь витрину профиля в игре.', 'err');
+      showStatus('Enka вернул 0 персонажей. Проверь витрину профиля.', 'err');
       return;
     }
 
@@ -497,25 +485,22 @@ function parseEnkaAvatar(av) {
   const meta = getCharMeta(av.avatarId);
   const fp = av.fightPropMap || {};
   const level = Number((av.propMap && av.propMap["1001"] && av.propMap["1001"].val) || 90);
-
   const equipList = Array.isArray(av.equipList) ? av.equipList : [];
 
-  // --- ОРУЖИЕ: flat.itemType === 'ITEM_WEAPON' ---
-  let equipWeapon = equipList.find(e => e && e.flat && e.flat.itemType === 'ITEM_WEAPON') || null;
+  // Оружие
+  const equipWeapon = equipList.find(e => e && e.flat && e.flat.itemType === 'ITEM_WEAPON') || null;
   let weaponObj = av.weapon || equipWeapon || null;
-  if (!weaponObj && equipWeapon) weaponObj = equipWeapon;
-
   const weaponItemId = (weaponObj && (weaponObj.itemId || (equipWeapon && equipWeapon.itemId))) || null;
   const weaponMeta = DB.weapons.find(w => Number(w.gameId || w.id) === Number(weaponItemId)) || null;
   const refinement = (() => {
-    const affix = weaponObj && (weaponObj.affixMap || (equipWeapon && equipWeapon.weapon && equipWeapon.weapon.affixMap));
+    const affix = (equipWeapon && equipWeapon.weapon && equipWeapon.weapon.affixMap) || (weaponObj && weaponObj.affixMap);
     if (!affix) return 1;
     const keys = Object.keys(affix);
     if (!keys.length) return 1;
     return Number(affix[keys[0]]) + 1;
   })();
 
-  // --- АРТЕФАКТЫ: flat.itemType === 'ITEM_RELIQUARY' ---
+  // Артефакты
   const relicsRaw = equipList.filter(e => e && e.flat && e.flat.itemType === 'ITEM_RELIQUARY');
 
   const baseHp = Number(fp["1"] || 0);
@@ -541,7 +526,8 @@ function parseEnkaAvatar(av) {
   const atk = Number(fp["2001"] || (baseAtk * (1 + atkPct)));
   const def = Number(fp["2002"] || (baseDef * (1 + defPct)));
 
-  const role = (meta && meta.role && meta.role !== 'unknown') ? meta.role : inferRole(meta, weaponMeta, av);
+  // Роль НЕ угадываем — по умолчанию пусто/unknown
+  const role = 'unknown';
 
   return {
     uidKey: String(av.avatarId) + '_' + Date.now() + Math.random().toString(36).slice(2,6),
@@ -556,9 +542,9 @@ function parseEnkaAvatar(av) {
     stats: { hp, atk, def, em, er, cr, cd, elemBonus, physBonus, baseHp, baseAtk, baseDef },
     weapon: {
       gameId: weaponItemId,
-      enName: weaponMeta ? weaponMeta.enName : (weaponObj && weaponObj.flat && weaponObj.flat.nameTextMapHash ? ('Weapon #' + weaponItemId) : 'Без оружия'),
+      enName: weaponMeta ? weaponMeta.enName : ('Weapon #' + weaponItemId),
       name: weaponMeta ? (RU_NAMES[weaponMeta.enName] || weaponMeta.enName) : ('Оружие #' + weaponItemId),
-      rarity: weaponMeta ? weaponMeta.rarity : (weaponObj && weaponObj.flat && weaponObj.flat.rankLevel) || 4,
+      rarity: weaponMeta ? weaponMeta.rarity : ((equipWeapon && equipWeapon.flat && equipWeapon.flat.rankLevel) || 4),
       refinement,
       type: weaponMeta ? weaponMeta.type : 'unknown'
     },
@@ -568,19 +554,40 @@ function parseEnkaAvatar(av) {
   };
 }
 
+function extractSetIdFromRelic(e) {
+  const flat = e.flat || {};
+  if (flat.setId) return String(flat.setId);
+  if (e.setId) return String(e.setId);
+  if (flat.icon) {
+    const m = String(flat.icon).match(/UI_RelicIcon_(\d+)_/);
+    if (m) return m[1];
+  }
+  return null;
+}
+
 function parseRelic(e) {
   const flat = e.flat || {};
   const rel = e.reliquary || {};
   const main = flat.reliquaryMainstat || {};
   const subs = flat.reliquarySubstats || [];
+  const setId = extractSetIdFromRelic(e);
+  const dbArt = setId ? DB.artifacts.find(a => String(a.setId ?? a.id) === String(setId)) : null;
+
   return {
     itemId: e.itemId,
     slot: flat.equipType || "UNKNOWN",
     level: rel.level || 20,
     rarity: flat.rankLevel || 5,
+    setId: setId,
     setNameHash: flat.setNameTextMapHash || null,
+    setEnName: dbArt ? (dbArt.enName || dbArt.name) : null,
+    setName: dbArt ? (dbArt.name || dbArt.enName) : null,
+    setFound: !!dbArt,
+    setBonus2: dbArt && dbArt.bonuses ? dbArt.bonuses["2"] : null,
+    setBonus4: dbArt && dbArt.bonuses ? dbArt.bonuses["4"] : null,
+    icon: flat.icon || null,
     mainStat: {
-      propId: main.mainPropId || rel.mainPropId || "",
+      propId: main.mainPropId || "",
       value: Number(main.statValue || 0)
     },
     substats: subs.map(s => ({
@@ -590,17 +597,6 @@ function parseRelic(e) {
   };
 }
 
-function inferRole(meta, weaponMeta, av) {
-  if (meta && meta.role && meta.role !== 'unknown') return meta.role;
-  const el = meta ? String(meta.element || '').toLowerCase() : '';
-  const wt = meta ? String(meta.weaponType || '').toLowerCase() : '';
-  if (wt === 'catalyst' && el === 'electro') return 'emTrigger';
-  if (meta && meta.enName && /Kuki|Raiden|Nahida|Thoma|Kazuha|Sucrose/.test(meta.enName)) return 'emTrigger';
-  if (meta && meta.enName && /Bennett|Xiangling|Xingqiu|Yelan|Furina|Kokomi|Zhongli|Diona|Layla/.test(meta.enName)) return 'support';
-  if (wt === 'bow' || wt === 'catalyst') return 'mainDps';
-  return 'mainDps';
-}
-
 function mergeRoster(newList, oldList) {
   const map = new Map();
   for (const c of oldList) map.set(c.avatarId, c);
@@ -608,9 +604,6 @@ function mergeRoster(newList, oldList) {
   return Array.from(map.values());
 }
 
-// ============================================================
-// MANUAL ROSTER ADD
-// ============================================================
 function populateManualCharSelect() {
   const sel = $('addCharSelect');
   if (!sel) return;
@@ -634,11 +627,10 @@ function addManualCharacter() {
     alert('Этот персонаж уже в ростере.');
     return;
   }
-  const level = 90;
   const baseAtk = meta.rarity === 5 ? 850 : 750;
   const baseHp = meta.rarity === 5 ? 13000 : 10500;
   const baseDef = 750;
-  const entry = {
+  state.roster.push({
     uidKey: 'manual_' + id + '_' + Date.now(),
     avatarId: id,
     name: meta.enName,
@@ -646,8 +638,8 @@ function addManualCharacter() {
     element: String(meta.element || 'unknown').toLowerCase(),
     rarity: meta.rarity || 5,
     weaponType: meta.weaponType || 'sword',
-    role: (meta.role && meta.role !== 'unknown') ? meta.role : 'mainDps',
-    level,
+    role: 'unknown',
+    level: 90,
     stats: {
       hp: baseHp, atk: baseAtk, def: baseDef,
       em: 0, er: 1.2, cr: 0.25, cd: 1.1,
@@ -658,21 +650,15 @@ function addManualCharacter() {
       gameId: null,
       enName: 'Базовое оружие 90 ур.',
       name: 'Базовое оружие 90 ур.',
-      rarity: 4,
-      refinement: 1,
-      type: meta.weaponType || 'sword'
+      rarity: 4, refinement: 1, type: meta.weaponType || 'sword'
     },
     relics: [],
     constellations: 0,
     source: 'manual'
-  };
-  state.roster.push(entry);
+  });
   renderAll();
 }
 
-// ============================================================
-// DAMAGE FORMULAS & TEAM SCORING
-// ============================================================
 function levelMultiplier(level) {
   const curve = (DB.engine && DB.engine.levelCurve && DB.engine.levelCurve.multiplierByLevel) || {};
   const keys = Object.keys(curve).map(Number).sort((a,b) => a - b);
@@ -688,12 +674,8 @@ function levelMultiplier(level) {
   return 1446.85;
 }
 
-function emAmplifyingBonus(em) {
-  return (2.78 * em) / (em + 1400);
-}
-function emTransformativeBonus(em) {
-  return (16 * em) / (em + 2000);
-}
+function emAmplifyingBonus(em) { return (2.78 * em) / (em + 1400); }
+function emTransformativeBonus(em) { return (16 * em) / (em + 2000); }
 function defenseMultiplier(charLvl, enemyLvl = 100, defRed = 0, defIgnore = 0) {
   const lvl = charLvl || 90;
   return (lvl + 100) / ((lvl + 100) + (enemyLvl + 100) * (1 - defRed) * (1 - defIgnore));
@@ -707,8 +689,7 @@ function resistanceMultiplier(res = 0.1) {
 function estimateCharacterDamage(char, team) {
   const s = char.stats || {};
   const lvl = char.level || 90;
-  const role = char.role || 'mainDps';
-  const weaponType = char.weaponType || 'sword';
+  const role = char.role || 'unknown';
   const scalingStat = (getCharMeta(char.avatarId) && getCharMeta(char.avatarId).scalingStat) || 'atk';
 
   let baseScaling = s.atk || 1000;
@@ -716,6 +697,7 @@ function estimateCharacterDamage(char, team) {
   if (scalingStat === 'def') baseScaling = s.def || 1000;
 
   const roleMV = {
+    unknown: 1800,
     mainDps: 2600,
     subDps: 1500,
     support: 600,
@@ -727,10 +709,9 @@ function estimateCharacterDamage(char, team) {
     stellarDps: 2800,
     stellarSupport: 700,
     atkBuffer: 500
-  }[role] || 2000;
+  }[role] || 1800;
 
-  const mv = (char.skills && char.skills.totalMV) ? char.skills.totalMV : roleMV;
-  const talentFactor = 1.0;
+  const mv = roleMV;
   const dmgBonus = 1 + (s.elemBonus || 0) + (s.physBonus || 0) * 0.1;
   const cr = clamp(s.cr || 0.05, 0, 1);
   const cd = s.cd || 0.5;
@@ -740,69 +721,45 @@ function estimateCharacterDamage(char, team) {
   let reactionMult = 1.0;
   let reactionLabel = 'Без реакции';
 
-  const isPyro = char.element === 'pyro';
-  const isHydro = char.element === 'hydro';
-  const isCryo = char.element === 'cryo';
-  const isElectro = char.element === 'electro';
-  const isAnemo = char.element === 'anemo';
-  const isDendro = char.element === 'dendro';
-
-  if (isPyro && teamElements.has('hydro')) {
-    reactionMult = 1.5 * (1 + emAmplifyingBonus(s.em || 0));
-    reactionLabel = 'Пар (Vaporize)';
-  } else if (isPyro && teamElements.has('cryo')) {
-    reactionMult = 2.0 * (1 + emAmplifyingBonus(s.em || 0));
-    reactionLabel = 'Таяние (Melt)';
-  } else if (isHydro && teamElements.has('pyro')) {
-    reactionMult = 2.0 * (1 + emAmplifyingBonus(s.em || 0));
-    reactionLabel = 'Пар (Vaporize)';
-  } else if (isCryo && teamElements.has('pyro')) {
-    reactionMult = 1.5 * (1 + emAmplifyingBonus(s.em || 0));
-    reactionLabel = 'Таяние (Melt)';
-  } else if ((isElectro || isDendro) && teamElements.has('dendro') && teamElements.has('hydro') && role === 'emTrigger') {
-    reactionMult = 1.2;
-    reactionLabel = 'Гипербутон (EM-триггер)';
-  } else if (isAnemo && teamElements.has('cryo')) {
-    reactionMult = 1.15;
-    reactionLabel = 'Звёздное рассеивание (7.x)';
-  } else if (isElectro && teamElements.has('cryo')) {
-    reactionMult = 1.15;
-    reactionLabel = 'Звёздный сверхпроводник (7.x)';
+  if (char.element === 'pyro' && teamElements.has('hydro')) {
+    reactionMult = 1.5 * (1 + emAmplifyingBonus(s.em || 0)); reactionLabel = 'Пар (Vaporize)';
+  } else if (char.element === 'pyro' && teamElements.has('cryo')) {
+    reactionMult = 2.0 * (1 + emAmplifyingBonus(s.em || 0)); reactionLabel = 'Таяние (Melt)';
+  } else if (char.element === 'hydro' && teamElements.has('pyro')) {
+    reactionMult = 2.0 * (1 + emAmplifyingBonus(s.em || 0)); reactionLabel = 'Пар (Vaporize)';
+  } else if (char.element === 'cryo' && teamElements.has('pyro')) {
+    reactionMult = 1.5 * (1 + emAmplifyingBonus(s.em || 0)); reactionLabel = 'Таяние (Melt)';
+  } else if (['electro','dendro'].includes(char.element) && teamElements.has('dendro') && teamElements.has('hydro') && role === 'emTrigger') {
+    reactionMult = 1.2; reactionLabel = 'Гипербутон (EM-триггер)';
+  } else if (char.element === 'anemo' && teamElements.has('cryo')) {
+    reactionMult = 1.15; reactionLabel = 'Звёздное рассеивание (7.x)';
+  } else if (char.element === 'electro' && teamElements.has('cryo')) {
+    reactionMult = 1.15; reactionLabel = 'Звёздный сверхпроводник (7.x)';
   }
 
   const defMult = defenseMultiplier(lvl, 100, 0, 0);
   const resMult = resistanceMultiplier(0.1);
-
   let rawDmg;
+
   if (role === 'emTrigger') {
     const lvlMult = levelMultiplier(lvl);
-    const transBase = 3.0 * lvlMult * (1 + emTransformativeBonus(s.em || 0));
-    rawDmg = transBase * defMult * resMult;
+    rawDmg = 3.0 * lvlMult * (1 + emTransformativeBonus(s.em || 0)) * defMult * resMult;
   } else {
-    rawDmg = (baseScaling * (mv / 100) * dmgBonus * critMult * reactionMult * defMult * resMult);
+    rawDmg = baseScaling * (mv / 100) * dmgBonus * critMult * reactionMult * defMult * resMult;
   }
 
-  const resMultTeam = getTeamResonanceMultiplier(team || [], char);
-  const totalRotDmg = rawDmg * resMultTeam;
-  const duration = 20;
+  const totalRotDmg = rawDmg * getTeamResonanceMultiplier(team || [], char);
   return {
     totalRotDmg,
-    dps: totalRotDmg / duration,
+    dps: totalRotDmg / 20,
     reactionLabel,
-    mv,
-    defMult,
-    resMult,
-    critMult,
-    dmgBonus
+    mv
   };
 }
 
 function getTeamResonanceMultiplier(team, char) {
   const counts = {};
-  for (const c of team) {
-    const el = c.element;
-    counts[el] = (counts[el] || 0) + 1;
-  }
+  for (const c of team) counts[c.element] = (counts[c.element] || 0) + 1;
   let mult = 1.0;
   if ((counts.pyro || 0) >= 2) mult *= 1.10;
   if ((counts.hydro || 0) >= 2 && char.role === 'healer') mult *= 1.08;
@@ -811,8 +768,7 @@ function getTeamResonanceMultiplier(team, char) {
   if ((counts.dendro || 0) >= 2) mult *= 1.08;
   if ((counts.anemo || 0) >= 2) mult *= 1.05;
   if ((counts.geo || 0) >= 2) mult *= 1.10;
-  const distinct = Object.keys(counts).length;
-  if (distinct >= 4) mult *= 1.05;
+  if (Object.keys(counts).length >= 4) mult *= 1.05;
   return mult;
 }
 
@@ -826,12 +782,14 @@ function scoreTeam(team) {
   }
 
   const roles = team.map(c => c.role);
-  const hasDps = roles.some(r => ['mainDps','hpScaler','defScaler','stellarDps'].includes(r));
-  const hasSupport = roles.some(r => ['support','healer','shielder','emTrigger','atkBuffer','stellarSupport'].includes(r));
+  const knownRoles = roles.filter(r => r !== 'unknown');
   let roleMult = 1.0;
-  if (!hasDps) roleMult *= 0.85;
-  if (!hasSupport) roleMult *= 0.92;
-
+  if (knownRoles.length) {
+    const hasDps = knownRoles.some(r => ['mainDps','hpScaler','defScaler','stellarDps'].includes(r));
+    const hasSupport = knownRoles.some(r => ['support','healer','shielder','emTrigger','atkBuffer','stellarSupport'].includes(r));
+    if (!hasDps) roleMult *= 0.9;
+    if (!hasSupport) roleMult *= 0.95;
+  }
   totalDps *= roleMult;
 
   const counts = {};
@@ -849,7 +807,7 @@ function scoreTeam(team) {
   if (elems.has('pyro') && elems.has('hydro')) archetype = 'Vaporize (Пар)';
   else if (elems.has('pyro') && elems.has('cryo')) archetype = 'Melt (Таяние)';
   else if (elems.has('cryo') && elems.has('hydro')) archetype = 'Freeze (Заморозка)';
-  else if (elems.has('dendro') && elems.has('hydro') && elems.has('electro')) archetype = 'Hyperbloom (Гипербутон)';
+  else if (elems.has('dendro') && elems.has('hydro') && elems.has('electro')) archetype = 'Hyperbloom';
   else if (elems.has('anemo') && elems.has('cryo')) archetype = 'Stellar Swirl (7.x)';
   else if (elems.has('electro') && elems.has('cryo')) archetype = 'Stellar Conduct (7.x)';
 
@@ -857,26 +815,14 @@ function scoreTeam(team) {
   if (archetype.startsWith('Stellar')) templateKey = 'stellar';
   else if (roles.filter(r => r === 'mainDps').length >= 2) templateKey = 'doubleDps';
   else if (roles.filter(r => ['mainDps','hpScaler','defScaler'].includes(r)).length === 1 && roles.filter(r => ['support','healer','shielder'].includes(r)).length >= 2) templateKey = 'hypercarry';
-  else if (team.length === 4 && roles.filter(r => r === 'support').length >= 2) templateKey = 'quickswap';
+  else if (roles.filter(r => r === 'support').length >= 2) templateKey = 'quickswap';
 
-  return {
-    team,
-    totalDps,
-    breakdown,
-    resonances,
-    archetype,
-    templateKey,
-    score: totalDps
-  };
+  return { team, totalDps, breakdown, resonances, archetype, templateKey, score: totalDps };
 }
 
 function findOptimalTeams(roster) {
   if (!roster || !roster.length) return [];
-  const sorted = [...roster].sort((a,b) => {
-    const da = estimateCharacterDamage(a, [a]).dps;
-    const db = estimateCharacterDamage(b, [b]).dps;
-    return db - da;
-  });
+  const sorted = [...roster].sort((a,b) => estimateCharacterDamage(b, [b]).dps - estimateCharacterDamage(a, [a]).dps);
   const pool = sorted.slice(0, 12);
   const n = pool.length;
   const teams = [];
@@ -884,41 +830,45 @@ function findOptimalTeams(roster) {
   if (n <= 4) {
     teams.push(pool);
   } else {
-    for (let i = 0; i < n; i++) {
-      for (let j = i+1; j < n; j++) {
-        for (let k = j+1; k < n; k++) {
-          for (let l = k+1; l < n; l++) {
+    for (let i = 0; i < n; i++)
+      for (let j = i+1; j < n; j++)
+        for (let k = j+1; k < n; k++)
+          for (let l = k+1; l < n; l++)
             teams.push([pool[i], pool[j], pool[k], pool[l]]);
-          }
-        }
-      }
-    }
   }
-
-  const scored = teams.map(t => scoreTeam(t)).sort((a,b) => b.totalDps - a.totalDps);
-  return scored.slice(0, 5);
+  return teams.map(t => scoreTeam(t)).sort((a,b) => b.totalDps - a.totalDps).slice(0, 5);
 }
 
-// ============================================================
-// ARTIFACT GRADING (KQM RV)
-// ============================================================
 function normalizeSubstatValue(propId, rawVal) {
   const key = APPKEY_TO_GRADING[propId];
   if (!key) return { key: null, val: 0 };
   let val = Number(rawVal || 0);
-  if (PCT_STATS.has(key) && val <= 1.0 && val > 0) val = val * 100;
+  if (PCT_STATS.has(key) && val > 0 && val <= 1.0) val = val * 100;
   if (PCT_STATS.has(key) && val > 0 && val < 0.7 && key !== 'energyRecharge') val = val * 100;
   return { key, val };
+}
+
+function scoreToGrade(score) {
+  const th = (DB.grading && DB.grading.gradeThresholds && DB.grading.gradeThresholds.thresholds) || {
+    "SS+": 95, "SS": 90, "S": 80, "A": 70, "B": 55, "C": 40, "D": 0
+  };
+  if (score >= th["SS+"]) return "SS+";
+  if (score >= th["SS"]) return "SS";
+  if (score >= th["S"]) return "S";
+  if (score >= th["A"]) return "A";
+  if (score >= th["B"]) return "B";
+  if (score >= th["C"]) return "C";
+  return "D";
 }
 
 function gradeRelic(relic, role) {
   const g = DB.grading;
   if (!g) return { score: 0, grade: 'D', rvSum: 0, details: [] };
   const maxRolls = g.substatMaxRollValues.values;
-  const weights = (g.roleWeights.roles[role] && g.roleWeights.roles[role].weights) || g.roleWeights.roles.mainDps.weights;
+  const effectiveRole = (role && role !== 'unknown') ? role : 'mainDps';
+  const weights = (g.roleWeights.roles[effectiveRole] && g.roleWeights.roles[effectiveRole].weights) || g.roleWeights.roles.mainDps.weights;
 
-  let weightedRV = 0;
-  let totalRV = 0;
+  let weightedRV = 0, totalRV = 0;
   const details = [];
 
   for (const sub of relic.substats || []) {
@@ -935,13 +885,9 @@ function gradeRelic(relic, role) {
   const pieceScore = clamp((weightedRV / 6.5) * 100, 0, 100);
   const grade = scoreToGrade(pieceScore);
 
-  const slotKey = {
-    EQUIP_SHOES: 'sands',
-    EQUIP_RING: 'goblet',
-    EQUIP_DRESS: 'circlet'
-  }[relic.slot];
+  const slotKey = { EQUIP_SHOES: 'sands', EQUIP_RING: 'goblet', EQUIP_DRESS: 'circlet' }[relic.slot];
   let mainAdvice = null;
-  const pref = PREFERRED_MAINSTATS[role] || PREFERRED_MAINSTATS.mainDps;
+  const pref = PREFERRED_MAINSTATS[effectiveRole] || PREFERRED_MAINSTATS.mainDps;
   const mainRu = PROP_MAP_RU[relic.mainStat.propId] || relic.mainStat.propId;
 
   if (slotKey && pref[slotKey]) {
@@ -954,48 +900,50 @@ function gradeRelic(relic, role) {
       if (p === 'DEF%' && relic.mainStat.propId === 'FIGHT_PROP_DEFENSE_PERCENT') return true;
       if (p === 'EM' && relic.mainStat.propId === 'FIGHT_PROP_ELEMENT_MASTERY') return true;
       if (p === 'ER' && relic.mainStat.propId === 'FIGHT_PROP_CHARGE_EFFICIENCY') return true;
-      if (p === 'Healing' && /HEALING/.test(relic.mainStat.propId)) return true;
+      if (p === 'Healing' && /HEAL_ADD|HEALING/.test(relic.mainStat.propId)) return true;
       return false;
     });
     if (!okMain) {
-      mainAdvice = `${SLOT_RU[relic.slot] || relic.slot}: сейчас «${mainRu}» → рекомендуется ${pref[slotKey].join(' / ')} для роли «${ROLE_RU[role] || role}».`;
+      mainAdvice = `${SLOT_RU[relic.slot] || relic.slot}: сейчас «${mainRu}» → рекомендуется ${pref[slotKey].join(' / ')} для роли «${ROLE_RU[effectiveRole] || effectiveRole}».`;
     }
   }
 
-  return {
-    score: pieceScore,
-    grade,
-    rvSum: totalRV,
-    weightedRV,
-    details,
-    mainAdvice
-  };
-}
-
-function scoreToGrade(score) {
-  const th = (DB.grading && DB.grading.gradeThresholds && DB.grading.gradeThresholds.thresholds) || {
-    "SS+": 95, "SS": 90, "S": 80, "A": 70, "B": 55, "C": 40, "D": 0
-  };
-  if (score >= th["SS+"]) return "SS+";
-  if (score >= th["SS"]) return "SS";
-  if (score >= th["S"]) return "S";
-  if (score >= th["A"]) return "A";
-  if (score >= th["B"]) return "B";
-  if (score >= th["C"]) return "C";
-  return "D";
+  return { score: pieceScore, grade, rvSum: totalRV, weightedRV, details, mainAdvice };
 }
 
 function gradeCharacterArtifacts(char) {
   if (!char.relics || !char.relics.length) {
-    return { overall: 0, overallGrade: 'D', pieces: [], advice: ['Артефакты не загружены (добавь через Enka или вручную).'] };
+    return { overall: 0, overallGrade: 'D', pieces: [], advice: ['Артефакты не загружены.'], setSummary: [] };
   }
+  const effectiveRole = (char.role && char.role !== 'unknown') ? char.role : 'mainDps';
   const pieces = char.relics.map(r => ({ relic: r, ...gradeRelic(r, char.role) }));
   const avg = pieces.reduce((a,b) => a + b.score, 0) / pieces.length;
   const overallGrade = scoreToGrade(avg);
-  const advice = [];
-  for (const p of pieces) {
-    if (p.mainAdvice) advice.push(p.mainAdvice);
+
+  // Сводка по сетам
+  const setMap = new Map();
+  for (const r of char.relics) {
+    const key = r.setId || r.setNameHash || 'unknown';
+    if (!setMap.has(key)) {
+      setMap.set(key, {
+        setId: r.setId,
+        name: r.setEnName || r.setName || (r.setId ? ('Set #' + r.setId) : 'Неизвестный сет'),
+        found: r.setFound,
+        count: 0,
+        bonus2: r.setBonus2,
+        bonus4: r.setBonus4
+      });
+    }
+    setMap.get(key).count++;
   }
+  const setSummary = Array.from(setMap.values());
+
+  const advice = [];
+  if (char.role === 'unknown') {
+    advice.push('Роль не указана — оценка артефактов идёт по нейтральным весам «Основной ДД». Выбери роль в ростере для точного грейдинга.');
+  }
+  for (const p of pieces) if (p.mainAdvice) advice.push(p.mainAdvice);
+
   const s = char.stats;
   const role = char.role;
   if (['support','stellarSupport','atkBuffer'].includes(role) && s.er < 1.6) {
@@ -1005,17 +953,13 @@ function gradeCharacterArtifacts(char) {
     if (s.cr < 0.55) advice.push(`Крит. шанс ${fmtPct(s.cr)} — ниже комфортного (цель 65–85%).`);
     if ((s.cd || 0) < 1.4) advice.push(`Крит. урон ${fmtPct(s.cd)} — низкий (цель 140–220%).`);
   }
-  if (advice.length === 0) advice.push('Основные статы и сабстаты соответствуют роли. Замены не требуются.');
-  return { overall: avg, overallGrade, pieces, advice };
+  if (!advice.length) advice.push('Основные статы и сабстаты соответствуют роли. Замены не требуются.');
+  return { overall: avg, overallGrade, pieces, advice, setSummary };
 }
 
-// ============================================================
-// ROTATION SIMULATOR
-// ============================================================
 function simulateRotation(team, templateKey) {
   const tpl = (DB.rules && DB.rules.rotationTemplates && DB.rules.rotationTemplates.templates[templateKey]) ||
-              { name: 'Standard', sequence: 'Support1 E > Support2 E > Support3 Q > DPS E > DPS Q > DPS N3C x4' };
-
+              { name: 'Standard' };
   const defaults = (DB.engine && DB.engine.animationDefaults) || {
     normalAttackFrame: 0.35, skillFrame: 0.6, burstFrame: 1.8, swapFrame: 0.5
   };
@@ -1024,65 +968,52 @@ function simulateRotation(team, templateKey) {
   const dps = team.find(c => ['mainDps','hpScaler','defScaler','stellarDps'].includes(c.role)) || team[0];
   const supports = team.filter(c => c !== dps);
   const actions = [];
-
   const addAction = (char, type, label, dur, dmgShare, energyDelta) => {
     const halt = hitlag.defaultHaltTime * hitlag.defaultScale;
     actions.push({
       time: actions.reduce((a,b) => a + b.total, 0),
-      char,
-      type,
-      label,
-      duration: dur,
-      hitlag: halt,
-      total: dur + halt,
-      dmgShare,
-      energyDelta,
-      cooldownEnd: {}
+      char, type, label, duration: dur, hitlag: halt, total: dur + halt, dmgShare, energyDelta
     });
   };
 
   if (templateKey === 'quickswap') {
     for (const c of team) {
-      addAction(c, 'E', `${displayName(c)}: E`, defaults.skillFrame, 0.12, 3);
-      addAction(c, 'Q', `${displayName(c)}: Q`, defaults.burstFrame, 0.13, -60);
+      addAction(c, 'E', `${displayName(getCharMeta(c.avatarId), c.enName)}: E`, defaults.skillFrame, 0.12, 3);
+      addAction(c, 'Q', `${displayName(getCharMeta(c.avatarId), c.enName)}: Q`, defaults.burstFrame, 0.13, -60);
     }
   } else if (templateKey === 'hypercarry') {
     for (const s of supports) {
-      addAction(s, 'E', `${displayName(s)}: E`, defaults.skillFrame, 0.05, 3);
-      addAction(s, 'Q', `${displayName(s)}: Q`, defaults.burstFrame, 0.08, -60);
+      addAction(s, 'E', `${displayName(getCharMeta(s.avatarId), s.enName)}: E`, defaults.skillFrame, 0.05, 3);
+      addAction(s, 'Q', `${displayName(getCharMeta(s.avatarId), s.enName)}: Q`, defaults.burstFrame, 0.08, -60);
     }
-    addAction(dps, 'E', `${displayName(dps)}: E`, defaults.skillFrame, 0.15, 4);
-    addAction(dps, 'Q', `${displayName(dps)}: Q`, defaults.burstFrame, 0.25, -60);
-    for (let i = 0; i < 4; i++) {
-      addAction(dps, 'N3C', `${displayName(dps)}: N3C #${i+1}`, defaults.normalAttackFrame * 3.2, 0.10, 2);
-    }
+    addAction(dps, 'E', `${displayName(getCharMeta(dps.avatarId), dps.enName)}: E`, defaults.skillFrame, 0.15, 4);
+    addAction(dps, 'Q', `${displayName(getCharMeta(dps.avatarId), dps.enName)}: Q`, defaults.burstFrame, 0.25, -60);
+    for (let i = 0; i < 4; i++) addAction(dps, 'N3C', `${displayName(getCharMeta(dps.avatarId), dps.enName)}: N3C #${i+1}`, defaults.normalAttackFrame * 3.2, 0.10, 2);
   } else if (templateKey === 'doubleDps') {
     const dps2 = team.find(c => c !== dps && ['mainDps','subDps','hpScaler','defScaler','stellarDps'].includes(c.role)) || supports[0] || dps;
-    addAction(dps, 'E', `${displayName(dps)}: E`, defaults.skillFrame, 0.12, 3);
-    addAction(supports[0] || dps, 'E', `${displayName(supports[0] || dps)}: E`, defaults.skillFrame, 0.06, 3);
-    addAction(dps, 'Q', `${displayName(dps)}: Q`, defaults.burstFrame, 0.22, -60);
-    addAction(dps, 'N3C', `${displayName(dps)}: N3C`, defaults.normalAttackFrame * 3.2, 0.12, 2);
-    addAction(dps2, 'E', `${displayName(dps2)}: E`, defaults.skillFrame, 0.12, 3);
-    addAction(dps2, 'Q', `${displayName(dps2)}: Q`, defaults.burstFrame, 0.20, -60);
-    addAction(dps2, 'N3C', `${displayName(dps2)}: N3C`, defaults.normalAttackFrame * 3.2, 0.12, 2);
+    addAction(dps, 'E', `${displayName(getCharMeta(dps.avatarId), dps.enName)}: E`, defaults.skillFrame, 0.12, 3);
+    if (supports[0]) addAction(supports[0], 'E', `${displayName(getCharMeta(supports[0].avatarId), supports[0].enName)}: E`, defaults.skillFrame, 0.06, 3);
+    addAction(dps, 'Q', `${displayName(getCharMeta(dps.avatarId), dps.enName)}: Q`, defaults.burstFrame, 0.22, -60);
+    addAction(dps, 'N3C', `${displayName(getCharMeta(dps.avatarId), dps.enName)}: N3C`, defaults.normalAttackFrame * 3.2, 0.12, 2);
+    addAction(dps2, 'E', `${displayName(getCharMeta(dps2.avatarId), dps2.enName)}: E`, defaults.skillFrame, 0.12, 3);
+    addAction(dps2, 'Q', `${displayName(getCharMeta(dps2.avatarId), dps2.enName)}: Q`, defaults.burstFrame, 0.20, -60);
+    addAction(dps2, 'N3C', `${displayName(getCharMeta(dps2.avatarId), dps2.enName)}: N3C`, defaults.normalAttackFrame * 3.2, 0.12, 2);
   } else if (templateKey === 'stellar') {
     const enabler = supports[0] || team[1] || dps;
     const trigger = supports[1] || team[2] || dps;
-    addAction(enabler, 'E', `${displayName(enabler)}: E (Stellar Enabler)`, defaults.skillFrame, 0.10, 3);
-    addAction(trigger, 'E', `${displayName(trigger)}: E (Stellar Trigger)`, defaults.skillFrame, 0.12, 3);
-    addAction(supports[2] || supports[0] || dps, 'Q', `${displayName(supports[2] || supports[0] || dps)}: Q`, defaults.burstFrame, 0.10, -60);
-    addAction(dps, 'E', `${displayName(dps)}: E`, defaults.skillFrame, 0.16, 4);
-    addAction(dps, 'Q', `${displayName(dps)}: Q`, defaults.burstFrame, 0.24, -60);
-    for (let i = 0; i < 3; i++) addAction(dps, 'N3C', `${displayName(dps)}: N3C #${i+1}`, defaults.normalAttackFrame * 3.2, 0.09, 2);
+    addAction(enabler, 'E', `${displayName(getCharMeta(enabler.avatarId), enabler.enName)}: E (Enabler)`, defaults.skillFrame, 0.10, 3);
+    addAction(trigger, 'E', `${displayName(getCharMeta(trigger.avatarId), trigger.enName)}: E (Trigger)`, defaults.skillFrame, 0.12, 3);
+    addAction(supports[2] || supports[0] || dps, 'Q', `${displayName(getCharMeta((supports[2] || supports[0] || dps).avatarId))}: Q`, defaults.burstFrame, 0.10, -60);
+    addAction(dps, 'E', `${displayName(getCharMeta(dps.avatarId), dps.enName)}: E`, defaults.skillFrame, 0.16, 4);
+    addAction(dps, 'Q', `${displayName(getCharMeta(dps.avatarId), dps.enName)}: Q`, defaults.burstFrame, 0.24, -60);
+    for (let i = 0; i < 3; i++) addAction(dps, 'N3C', `${displayName(getCharMeta(dps.avatarId), dps.enName)}: N3C #${i+1}`, defaults.normalAttackFrame * 3.2, 0.09, 2);
   } else {
-    for (const s of supports) {
-      addAction(s, 'E', `${displayName(s)}: E`, defaults.skillFrame, 0.05, 3);
-    }
-    if (supports[0]) addAction(supports[0], 'Q', `${displayName(supports[0])}: Q`, defaults.burstFrame, 0.08, -60);
-    addAction(dps, 'E', `${displayName(dps)}: E`, defaults.skillFrame, 0.14, 4);
-    addAction(dps, 'Q', `${displayName(dps)}: Q`, defaults.burstFrame, 0.22, -60);
-    for (let i = 0; i < 4; i++) addAction(dps, 'N3C', `${displayName(dps)}: N3C #${i+1}`, defaults.normalAttackFrame * 3.2, 0.11, 2);
-    if (supports[1]) addAction(supports[1], 'Q', `${displayName(supports[1])}: Q`, defaults.burstFrame, 0.07, -60);
+    for (const s of supports) addAction(s, 'E', `${displayName(getCharMeta(s.avatarId), s.enName)}: E`, defaults.skillFrame, 0.05, 3);
+    if (supports[0]) addAction(supports[0], 'Q', `${displayName(getCharMeta(supports[0].avatarId), supports[0].enName)}: Q`, defaults.burstFrame, 0.08, -60);
+    addAction(dps, 'E', `${displayName(getCharMeta(dps.avatarId), dps.enName)}: E`, defaults.skillFrame, 0.14, 4);
+    addAction(dps, 'Q', `${displayName(getCharMeta(dps.avatarId), dps.enName)}: Q`, defaults.burstFrame, 0.22, -60);
+    for (let i = 0; i < 4; i++) addAction(dps, 'N3C', `${displayName(getCharMeta(dps.avatarId), dps.enName)}: N3C #${i+1}`, defaults.normalAttackFrame * 3.2, 0.11, 2);
+    if (supports[1]) addAction(supports[1], 'Q', `${displayName(getCharMeta(supports[1].avatarId), supports[1].enName)}: Q`, defaults.burstFrame, 0.07, -60);
   }
 
   const totalTime = actions.reduce((a,b) => a + b.total, 0);
@@ -1091,29 +1022,19 @@ function simulateRotation(team, templateKey) {
   const rotDps = totalDmg / Math.max(totalTime, 1);
 
   let energyStart = 100;
-  let energyWarnings = [];
+  const energyWarnings = [];
   for (const a of actions) {
     energyStart += a.energyDelta;
     if (energyStart < 0) {
-      energyWarnings.push(`${displayName(a.char)}: нехватка энергии на Q (${Math.round(energyStart)})`);
+      energyWarnings.push(`${displayName(getCharMeta(a.char.avatarId), a.char.enName)}: нехватка энергии на Q`);
       energyStart = 0;
     }
     if (energyStart > 100) energyStart = 100;
   }
 
-  return {
-    templateName: tpl.name || templateKey,
-    actions,
-    totalTime,
-    totalDmg,
-    rotDps,
-    energyWarnings
-  };
+  return { templateName: tpl.name || templateKey, actions, totalTime, totalDmg, rotDps, energyWarnings };
 }
 
-// ============================================================
-// RENDER UI
-// ============================================================
 function renderAll() {
   renderRoster();
   renderTeams();
@@ -1129,18 +1050,30 @@ function renderRoster() {
     return;
   }
   list.innerHTML = '';
+
+  const roleOptions = Object.keys(ROLE_RU).map(r =>
+    `<option value="${r}">${ROLE_RU[r]}</option>`
+  ).join('');
+
   for (const c of state.roster) {
     const div = document.createElement('div');
     div.className = 'char-card' + (state.selectedCharId === c.uidKey ? ' selected' : '');
-    div.onclick = () => { state.selectedCharId = c.uidKey; renderGrading(); renderRoster(); };
+    div.onclick = (ev) => {
+      if (ev.target.closest('select') || ev.target.closest('button')) return;
+      state.selectedCharId = c.uidKey;
+      renderGrading();
+      renderRoster();
+    };
+
     const meta = getCharMeta(c.avatarId);
     const elRu = ELEMENT_RU[c.element] || c.element;
     const s = c.stats;
+
     div.innerHTML = `
       <div class="char-top">
         <div>
           <div class="char-name">${displayName(meta, c.enName)} <span class="pill ${elemClass(c.element)}">${elRu}</span></div>
-          <div class="muted">Ур. ${c.level} • ${ROLE_RU[c.role] || c.role} • ${c.weapon.enName} (R${c.weapon.refinement})</div>
+          <div class="muted">Ур. ${c.level} • ${c.weapon.enName} (R${c.weapon.refinement})</div>
           <div class="muted">Артефактов: ${(c.relics || []).length}</div>
         </div>
         <div style="text-align:right">
@@ -1154,27 +1087,30 @@ function renderRoster() {
         <div class="stat-box"><div class="label">ER / EM</div><div class="val">${fmtPct(s.er)} / ${fmt(s.em)}</div></div>
       </div>
       <div class="row" style="margin-top:8px">
-        <select onchange="changeRole('${c.uidKey}', this.value)" style="padding:8px;font-size:13px">
-          ${Object.keys(ROLE_RU).filter(k => k !== 'unknown').map(r => `<option value="${r}" ${c.role===r?'selected':''}>${ROLE_RU[r]}</option>`).join('')}
-        </select>
-        <button class="btn danger small fixed" onclick="removeChar(event, '${c.uidKey}')" style="width:auto">Удалить</button>
+        <select class="role-select">${roleOptions}</select>
+        <button class="btn danger small fixed" style="width:auto">Удалить</button>
       </div>
     `;
+
+    const sel = div.querySelector('.role-select');
+    sel.value = c.role || 'unknown';
+    sel.addEventListener('click', (ev) => ev.stopPropagation());
+    sel.addEventListener('change', (ev) => {
+      c.role = ev.target.value;
+      renderAll();
+    });
+
+    const btn = div.querySelector('button');
+    btn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      state.roster = state.roster.filter(x => x.uidKey !== c.uidKey);
+      if (state.selectedCharId === c.uidKey) state.selectedCharId = null;
+      renderAll();
+    });
+
     list.appendChild(div);
   }
 }
-
-window.changeRole = function(uidKey, newRole) {
-  const c = state.roster.find(x => x.uidKey === uidKey);
-  if (c) { c.role = newRole; renderAll(); }
-};
-
-window.removeChar = function(ev, uidKey) {
-  ev.stopPropagation();
-  state.roster = state.roster.filter(x => x.uidKey !== uidKey);
-  if (state.selectedCharId === uidKey) state.selectedCharId = null;
-  renderAll();
-};
 
 function renderTeams() {
   const cont = $('teamsContainer');
@@ -1184,7 +1120,7 @@ function renderTeams() {
   }
   state.teams = findOptimalTeams(state.roster);
   if (!state.teams.length) {
-    cont.innerHTML = '<div class="muted">Недостаточно персонажей для формирования отряда.</div>';
+    cont.innerHTML = '<div class="muted">Недостаточно персонажей.</div>';
     return;
   }
   cont.innerHTML = '';
@@ -1204,7 +1140,7 @@ function renderTeams() {
           <div class="stat-box">
             <div class="label">${displayName(getCharMeta(b.char.avatarId), b.char.enName)}</div>
             <div class="val">${fmt(b.dps)} DPS</div>
-            <div class="muted" style="font-size:11px">${b.reactionLabel}</div>
+            <div class="muted" style="font-size:11px">${b.reactionLabel} • ${ROLE_RU[b.char.role] || b.char.role}</div>
           </div>
         `).join('')}
       </div>
@@ -1222,6 +1158,7 @@ function renderSelectors() {
     opt.textContent = `Отряд #${i+1}: ` + t.team.map(c => displayName(getCharMeta(c.avatarId), c.enName)).join(', ');
     simTeam.appendChild(opt);
   });
+
   const simTpl = $('simTemplateSelect');
   if (simTpl && DB.rules && DB.rules.rotationTemplates) {
     simTpl.innerHTML = '';
@@ -1262,6 +1199,15 @@ function renderGrading() {
   const res = gradeCharacterArtifacts(c);
   const meta = getCharMeta(c.avatarId);
 
+  const setsHtml = res.setSummary.map(st => {
+    const active4 = st.count >= 4;
+    const active2 = st.count >= 2;
+    return `<span class="set-chip ${active4 || active2 ? 'active' : ''}">
+      ${st.name}${st.setId ? ` [${st.setId}]` : ''} ×${st.count}
+      ${active4 ? ' • 4pc' : active2 ? ' • 2pc' : ''}
+    </span>`;
+  }).join('');
+
   sum.innerHTML = `
     <div class="char-top">
       <div>
@@ -1273,17 +1219,21 @@ function renderGrading() {
         <div class="muted" style="margin-top:2px">${fmt(res.overall, 1)} / 100</div>
       </div>
     </div>
+    <div style="margin-top:8px">${setsHtml || '<span class="muted">Сеты не определены</span>'}</div>
   `;
 
   cont.innerHTML = '';
   if (!res.pieces.length) {
-    cont.innerHTML = '<div class="muted">Артефакты отсутствуют (персонаж добавлен вручную).</div>';
+    cont.innerHTML = '<div class="muted">Артефакты отсутствуют.</div>';
   }
   for (const p of res.pieces) {
     const r = p.relic;
     const div = document.createElement('div');
     div.className = 'relic-row';
     const mainRu = PROP_MAP_RU[r.mainStat.propId] || r.mainStat.propId;
+    const setLabel = r.setFound
+      ? `${r.setEnName} [${r.setId}]`
+      : (r.setId ? `Set #${r.setId} (нет в artifacts.json)` : `Неизвестный сет (hash ${r.setNameHash || '—'})`);
     const subsHtml = (p.details || []).map(d => {
       const nm = PROP_MAP_RU[Object.keys(APPKEY_TO_GRADING).find(k => APPKEY_TO_GRADING[k] === d.key)] || d.key;
       return `<span class="pill" style="margin:2px 3px 0 0">${nm}: ${fmt(d.val, d.val < 10 ? 1 : 0)}${PCT_STATS.has(d.key) ? '%' : ''} (RV ${fmt(d.rv,2)})</span>`;
@@ -1293,6 +1243,7 @@ function renderGrading() {
       <div class="char-top">
         <div>
           <div class="char-name">${SLOT_RU[r.slot] || r.slot} • +${r.level}</div>
+          <div class="muted">Сет: ${setLabel}</div>
           <div class="muted">Главный стат: ${mainRu} ${fmt(r.mainStat.value, 1)}</div>
         </div>
         <div style="text-align:right">
@@ -1324,21 +1275,16 @@ function renderDiag() {
   diag.innerHTML = `
     <div>Версия: <b>${DB.engine?.meta?.version || '7.3'}</b> (${DB.engine?.meta?.versionName || ''})</div>
     <div>Персонажей в базе: <b>${DB.characters.length}</b></div>
-    <div>Оружий: <b>${DB.weapons.length}</b> • Артефактных сетов: <b>${DB.artifacts.length}</b></div>
-    <div>Прокси: <code>${DEFAULT_PROXY.slice(0, 45)}…</code></div>
+    <div>Оружий: <b>${DB.weapons.length}</b> • Сетов: <b>${DB.artifacts.length}</b></div>
     <div>Кривая уровня 90/100: <b>${DB.engine?.levelCurve?.multiplierByLevel?.["90"]}</b> / <b>${DB.engine?.levelCurve?.multiplierByLevel?.["100"]}</b></div>
   `;
   f.innerHTML = `
     <div>Общая: ${DB.engine?.damageFormula?.general || ''}</div>
     <div>Трансформативная: ${DB.engine?.damageFormula?.transformative || ''}</div>
     <div>Амплификативная: ${DB.engine?.damageFormula?.amplifying || ''}</div>
-    <div>Враг по умолчанию: Ур. ${DB.engine?.defaultEnemy?.level}, RES ${(DB.engine?.defaultEnemy?.resistance || 0)*100}%</div>
   `;
 }
 
-// ============================================================
-// EVENTS & INIT
-// ============================================================
 document.querySelectorAll('nav.bottom button').forEach(btn => {
   btn.onclick = () => {
     document.querySelectorAll('nav.bottom button').forEach(b => b.classList.remove('active'));
