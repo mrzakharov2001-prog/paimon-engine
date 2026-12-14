@@ -1,0 +1,305 @@
+{
+  "meta": {
+    "game": "Genshin Impact",
+    "version": "7.3",
+    "updated": "2026-12-14",
+    "notes": "Резонансы сверены с HoYoWiki. Бюджет энергии и шаблоны ротаций основаны на стандартах KQM и данных gcsim. Для звёздных реакций (7.x) предусмотрены отдельные поля."
+  },
+
+  "resonances": {
+    "description": "Элементальные резонансы. Активируются при наличии 2+ персонажей одной стихии (кроме «交织之护» — 4 разных стихии). Максимум 2 резонанса в отряде.",
+    "source": "HoYoWiki / Elemental Resonance",
+    "effects": {
+      "pyro": {
+        "name": "热诚之火 / Fervent Flames",
+        "condition": "2 Pyro",
+        "bonuses": [
+          { "type": "atk_percent", "value": 25 },
+          { "type": "cryo_aura_duration_reduction", "value": 0.4 }
+        ]
+      },
+      "hydro": {
+        "name": "愈疗之水 / Soothing Water",
+        "condition": "2 Hydro",
+        "bonuses": [
+          { "type": "hp_percent", "value": 25 },
+          { "type": "pyro_aura_duration_reduction", "value": 0.4 }
+        ]
+      },
+      "anemo": {
+        "name": "迅捷之风 / Impetuous Winds",
+        "condition": "2 Anemo",
+        "bonuses": [
+          { "type": "stamina_cost_reduction", "value": 0.15 },
+          { "type": "movement_speed_percent", "value": 10 },
+          { "type": "skill_cd_reduction", "value": 0.05 }
+        ]
+      },
+      "electro": {
+        "name": "强能之雷 / High Voltage",
+        "condition": "2 Electro",
+        "bonuses": [
+          { "type": "hydro_aura_duration_reduction", "value": 0.4 },
+          {
+            "type": "particle_generation_on_reaction",
+            "value": 1,
+            "trigger": [
+              "superconduct",
+              "overload",
+              "electro_charged",
+              "quicken",
+              "aggravate",
+              "hyperbloom"
+            ],
+            "cooldown": 5,
+            "particle_element": "electro"
+          }
+        ]
+      },
+      "dendro": {
+        "name": "蔓生之草 / Sprawling Greenery",
+        "condition": "2 Dendro",
+        "bonuses": [
+          { "type": "elemental_mastery_flat", "value": 50 },
+          {
+            "type": "elemental_mastery_team_buff",
+            "value": 30,
+            "duration": 6,
+            "trigger": ["burning", "quicken", "bloom"]
+          },
+          {
+            "type": "elemental_mastery_team_buff",
+            "value": 20,
+            "duration": 6,
+            "trigger": ["aggravate", "spread", "hyperbloom", "burgeon"]
+          }
+        ]
+      },
+      "cryo": {
+        "name": "粉碎之冰 / Shattering Ice",
+        "condition": "2 Cryo",
+        "bonuses": [
+          { "type": "electro_aura_duration_reduction", "value": 0.4 },
+          {
+            "type": "crit_rate_against_frozen_or_cryo_affected",
+            "value": 15
+          }
+        ]
+      },
+      "geo": {
+        "name": "坚定之岩 / Enduring Rock",
+        "condition": "2 Geo",
+        "bonuses": [
+          { "type": "shield_strength_percent", "value": 15 },
+          {
+            "type": "damage_bonus_while_shielded",
+            "value": 15
+          },
+          {
+            "type": "geo_resistance_shred_on_hit",
+            "value": 20,
+            "duration": 15
+          }
+        ]
+      },
+      "intertwined": {
+        "name": "交织之护 / Protective Canopy",
+        "condition": "4 different elements",
+        "bonuses": [
+          { "type": "all_elemental_resistance_percent", "value": 15 },
+          { "type": "physical_resistance_percent", "value": 15 }
+        ]
+      }
+    },
+    "notes": {
+      "maxResonancesPerTeam": 2,
+      "minimumPartySize": 4,
+      "stellarReactions": "Резонансы не меняются при звёздных реакциях (7.x). Бонусы к звёздным реакциям идут через персонажей, оружие и артефакты."
+    }
+  },
+
+  "energyBudget": {
+    "description": "Базовые правила расчёта энергии для ротаций. Точные требования по каждому персонажу — в characters.json (energyCost, energyNeed, particleType).",
+    "source": "KQM Energy Recharge standards + gcsim",
+    "defaultParticleRNG": {
+      "sameElementChance": 0.5,
+      "notes": "Стандартное предположение: частицы того же элемента выпадают с шансом 50%."
+    },
+    "defaultEnemyParticles": {
+      "hpThresholds": [0.7, 0.4, 0.1],
+      "particlesPerThreshold": 1,
+      "notes": "Стандартный враг выдаёт по 1 частице при пересечении порогов HP (70%, 40%, 10%)."
+    },
+    "rotationMinimumDuration": 90,
+    "rotationIterations": 1000,
+    "randomDelayRecommended": true,
+    "randomDelayRange": {
+      "min": 0.0,
+      "max": 0.2,
+      "notes": "Рекомендуемая задержка для чувствительных к таймингам команд."
+    },
+    "burstDelayWarning": {
+      "threshold": 1.0,
+      "notes": "Если средняя задержка элементального взрыва превышает 1.0 с, ротация считается энергодефицитной."
+    }
+  },
+
+  "rotationTemplates": {
+    "description": "Шаблоны ротаций для гибридного поиска. Движок комбинирует шаблоны с эвристиками и отсечением, чтобы не перебирать миллионы вариантов.",
+    "source": "KQM rotation notation + gcsim",
+    "notation": {
+      "N": "Normal Attack",
+      "C": "Charged Attack",
+      "A": "Aimed Shot",
+      "P": "Plunging Attack",
+      "E": "Elemental Skill",
+      "tE": "Tap Skill",
+      "hE": "Hold Skill",
+      "Q": "Elemental Burst",
+      "D": "Dash cancel",
+      "J": "Jump cancel",
+      "W": "Walk cancel",
+      ">": "Switch character",
+      "()": "Optional actions"
+    },
+    "templates": {
+      "standard": {
+        "name": "Standard 20s Rotation",
+        "description": "Базовый шаблон для команд с 20-секундным циклом.",
+        "sequence": "Support1 E > Support2 E > Support3 Q > DPS E > DPS Q > DPS N3C x4 > Support1 Q > ...",
+        "fieldTimeBudget": {
+          "dps": 10,
+          "supports": 10
+        },
+        "energyBudget": {
+          "dpsBurstEveryRotation": true,
+          "supportBurstEveryOther": false
+        }
+      },
+      "quickswap": {
+        "name": "Quickswap Rotation",
+        "description": "Для команд с частыми переключениями и короткими окнами.",
+        "sequence": "Char1 E > Char2 E > Char1 Q > Char3 E > Char4 Q > Char2 Q > ...",
+        "fieldTimeBudget": {
+          "perCharacter": 3
+        },
+        "energyBudget": {
+          "burstEveryOther": true
+        }
+      },
+      "hypercarry": {
+        "name": "Hypercarry Rotation",
+        "description": "Один основной ДД, остальные — бафферы/саппорты.",
+        "sequence": "Support1 E > Support2 Q > Support3 E > DPS E > DPS Q > DPS N3C x5 > ...",
+        "fieldTimeBudget": {
+          "dps": 15,
+          "supports": 5
+        },
+        "energyBudget": {
+          "dpsBurstEveryRotation": true,
+          "supportsBurstEveryOther": true
+        }
+      },
+      "doubleDps": {
+        "name": "Double DPS Rotation",
+        "description": "Два основных ДД, делят поле.",
+        "sequence": "DPS1 E > Support1 E > DPS1 Q > DPS1 N3C x3 > DPS2 E > Support2 Q > DPS2 Q > DPS2 N3C x3 > ...",
+        "fieldTimeBudget": {
+          "dps1": 8,
+          "dps2": 8,
+          "supports": 4
+        },
+        "energyBudget": {
+          "bothBurstEveryRotation": true
+        }
+      },
+      "stellar": {
+        "name": "Stellar Reaction Rotation (7.x)",
+        "description": "Шаблон для команд со звёздными реакциями (звёздное рассеивание / звёздный сверхпроводник).",
+        "sequence": "StellarEnabler E > StellarTrigger E > Support Q > DPS E > DPS Q > DPS N3C x4 > ...",
+        "fieldTimeBudget": {
+          "enabler": 5,
+          "trigger": 5,
+          "dps": 8,
+          "support": 2
+        },
+        "energyBudget": {
+          "stellarReactionUptime": 0.8
+        }
+      }
+    }
+  },
+
+  "synergies": {
+    "description": "Правила синергий между персонажами и стихиями. Используются для эвристик и отсечения при поиске оптимальных отрядов.",
+    "source": "KQM team archetypes + gcsim",
+    "archetypes": {
+      "vaporize": {
+        "name": "Vaporize",
+        "elements": ["pyro", "hydro"],
+        "coreCharacters": ["Hu Tao", "Xingqiu", "Yelan", "Xiangling", "Bennett"],
+        "notes": "Требует стабильного Hydro-аппликатора. Pyro DPS получает множитель 1.5 (reverse) или 2.0 (forward)."
+      },
+      "melt": {
+        "name": "Melt",
+        "elements": ["pyro", "cryo"],
+        "coreCharacters": ["Ganyu", "Xiangling", "Bennett", "Kaeya", "Rosaria"],
+        "notes": "Cryo DPS получает множитель 2.0 (forward) или 1.5 (reverse)."
+      },
+      "freeze": {
+        "name": "Freeze",
+        "elements": ["cryo", "hydro"],
+        "coreCharacters": ["Ayaka", "Kokomi", "Shenhe", "Kazuha"],
+        "notes": "Контроль + крит. шанс от Cryo-резонанса."
+      },
+      "electro_charged": {
+        "name": "Electro-Charged",
+        "elements": ["electro", "hydro"],
+        "coreCharacters": ["Raiden", "Yelan", "Xingqiu", "Beidou", "Fischl"],
+        "notes": "Трансформативная реакция, масштабируется от EM и уровня."
+      },
+      "hyperbloom": {
+        "name": "Hyperbloom",
+        "elements": ["dendro", "hydro", "electro"],
+        "coreCharacters": ["Nahida", "Raiden", "Kuki Shinobu", "Yelan"],
+        "notes": "Трансформативная реакция, множитель 3.0."
+      },
+      "stellar_swirl": {
+        "name": "Stellar Swirl (7.x)",
+        "elements": ["anemo", "cryo"],
+        "coreCharacters": ["Vesna", "Odette"],
+        "notes": "Новая реакция 7.0. Требует Anemo + Cryo. Множители уточняются."
+      },
+      "stellar_conduct": {
+        "name": "Stellar Conduct (7.x)",
+        "elements": ["electro", "cryo"],
+        "coreCharacters": ["Mitya", "Danica"],
+        "notes": "Новая реакция 7.2. Требует Electro + Cryo. Множители уточняются."
+      }
+    },
+    "antiSynergies": [
+      {
+        "pair": ["pyro", "cryo"],
+        "reason": "Melt может быть нестабилен без достаточного Cryo-аппликатора.",
+        "condition": "low_cryo_application"
+      },
+      {
+        "pair": ["electro", "pyro"],
+        "reason": "Overload разбрасывает врагов, что снижает эффективность AoE-команд.",
+        "condition": "melee_dps_without_shielder"
+      }
+    ]
+  },
+
+  "teamBuilding": {
+    "description": "Эвристики для поиска оптимальных отрядов.",
+    "maxTeamsToReturn": 5,
+    "minTeamDpsThreshold": 30000,
+    "requiredRoles": {
+      "dps": 1,
+      "supportOrSubDps": 2,
+      "flex": 1
+    },
+    "rolePriority": ["dps", "support", "subDps", "healer", "shielder"]
+  }
+}
