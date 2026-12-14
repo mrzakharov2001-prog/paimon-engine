@@ -1,0 +1,1010 @@
+[
+  {
+    "id": 15044,
+    "setId": 15044,
+    "enName": "A Day Carved From Rising Winds",
+    "name": "A Day Carved From Rising Winds",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 10010,
+    "setId": 10010,
+    "enName": "Adventurer",
+    "name": "Adventurer",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15014,
+    "setId": 15014,
+    "enName": "Archaic Petra",
+    "name": "Archaic Petra",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15043,
+    "setId": 15043,
+    "enName": "Aubade of Morningstar and Moon",
+    "name": "Aubade of Morningstar and Moon",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 10005,
+    "setId": 10005,
+    "enName": "Berserker",
+    "name": "Berserker",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 14001,
+    "setId": 14001,
+    "enName": "Blizzard Strayer",
+    "name": "Blizzard Strayer",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15008,
+    "setId": 15008,
+    "enName": "Bloodstained Chivalry",
+    "name": "Bloodstained Chivalry",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 10002,
+    "setId": 10002,
+    "enName": "Brave Heart",
+    "name": "Brave Heart",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15045,
+    "setId": 15045,
+    "enName": "Celestial Gift",
+    "name": "Celestial Gift",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15006,
+    "setId": 15006,
+    "enName": "Crimson Witch of Flames",
+    "name": "Crimson Witch of Flames",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15025,
+    "setId": 15025,
+    "enName": "Deepwood Memories",
+    "name": "Deepwood Memories",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 10003,
+    "setId": 10003,
+    "enName": "Defender's Will",
+    "name": "Defender's Will",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15027,
+    "setId": 15027,
+    "enName": "Desert Pavilion Chronicle",
+    "name": "Desert Pavilion Chronicle",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15046,
+    "setId": 15046,
+    "enName": "Disenchantment in Deep Shadow",
+    "name": "Disenchantment in Deep Shadow",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15024,
+    "setId": 15024,
+    "enName": "Echoes of an Offering",
+    "name": "Echoes of an Offering",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15020,
+    "setId": 15020,
+    "enName": "Emblem of Severed Fate",
+    "name": "Emblem of Severed Fate",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15040,
+    "setId": 15040,
+    "enName": "Finale of the Deep Galleries",
+    "name": "Finale of the Deep Galleries",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15028,
+    "setId": 15028,
+    "enName": "Flower of Paradise Lost",
+    "name": "Flower of Paradise Lost",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15035,
+    "setId": 15035,
+    "enName": "Fragment of Harmonic Whimsy",
+    "name": "Fragment of Harmonic Whimsy",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 10008,
+    "setId": 10008,
+    "enName": "Gambler",
+    "name": "Gambler",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15026,
+    "setId": 15026,
+    "enName": "Gilded Dreams",
+    "name": "Gilded Dreams",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15001,
+    "setId": 15001,
+    "enName": "Gladiator's Finale",
+    "name": "Gladiator's Finale",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15032,
+    "setId": 15032,
+    "enName": "Golden Troupe",
+    "name": "Golden Troupe",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15016,
+    "setId": 15016,
+    "enName": "Heart of Depth",
+    "name": "Heart of Depth",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15048,
+    "setId": 15048,
+    "enName": "Heart of the Furnace",
+    "name": "Heart of the Furnace",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15021,
+    "setId": 15021,
+    "enName": "Husk of Opulent Dreams",
+    "name": "Husk of Opulent Dreams",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 10007,
+    "setId": 10007,
+    "enName": "Instructor",
+    "name": "Instructor",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 14003,
+    "setId": 14003,
+    "enName": "Lavawalker",
+    "name": "Lavawalker",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15039,
+    "setId": 15039,
+    "enName": "Long Night's Oath",
+    "name": "Long Night's Oath",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 10011,
+    "setId": 10011,
+    "enName": "Lucky Dog",
+    "name": "Lucky Dog",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 14004,
+    "setId": 14004,
+    "enName": "Maiden Beloved",
+    "name": "Maiden Beloved",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15031,
+    "setId": 15031,
+    "enName": "Marechaussee Hunter",
+    "name": "Marechaussee Hunter",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 10006,
+    "setId": 10006,
+    "enName": "Martial Artist",
+    "name": "Martial Artist",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15041,
+    "setId": 15041,
+    "enName": "Night of the Sky's Unveiling",
+    "name": "Night of the Sky's Unveiling",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15034,
+    "setId": 15034,
+    "enName": "Nighttime Whispers in the Echoing Woods",
+    "name": "Nighttime Whispers in the Echoing Woods",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15007,
+    "setId": 15007,
+    "enName": "Noblesse Oblige",
+    "name": "Noblesse Oblige",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15029,
+    "setId": 15029,
+    "enName": "Nymph's Dream",
+    "name": "Nymph's Dream",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15038,
+    "setId": 15038,
+    "enName": "Obsidian Codex",
+    "name": "Obsidian Codex",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15022,
+    "setId": 15022,
+    "enName": "Ocean-Hued Clam",
+    "name": "Ocean-Hued Clam",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15018,
+    "setId": 15018,
+    "enName": "Pale Flame",
+    "name": "Pale Flame",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15010,
+    "setId": 15010,
+    "enName": "Prayers for Destiny",
+    "name": "Prayers for Destiny",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15009,
+    "setId": 15009,
+    "enName": "Prayers for Illumination",
+    "name": "Prayers for Illumination",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15011,
+    "setId": 15011,
+    "enName": "Prayers for Wisdom",
+    "name": "Prayers for Wisdom",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15013,
+    "setId": 15013,
+    "enName": "Prayers to Springtime",
+    "name": "Prayers to Springtime",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 10001,
+    "setId": 10001,
+    "enName": "Resolution of Sojourner",
+    "name": "Resolution of Sojourner",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15015,
+    "setId": 15015,
+    "enName": "Retracing Bolide",
+    "name": "Retracing Bolide",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15047,
+    "setId": 15047,
+    "enName": "Scarlet Proof",
+    "name": "Scarlet Proof",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 10012,
+    "setId": 10012,
+    "enName": "Scholar",
+    "name": "Scholar",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15037,
+    "setId": 15037,
+    "enName": "Scroll of the Hero of Cinder City",
+    "name": "Scroll of the Hero of Cinder City",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15019,
+    "setId": 15019,
+    "enName": "Shimenawa's Reminiscence",
+    "name": "Shimenawa's Reminiscence",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15042,
+    "setId": 15042,
+    "enName": "Silken Moon's Serenade",
+    "name": "Silken Moon's Serenade",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15033,
+    "setId": 15033,
+    "enName": "Song of Days Past",
+    "name": "Song of Days Past",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15017,
+    "setId": 15017,
+    "enName": "Tenacity of the Millelith",
+    "name": "Tenacity of the Millelith",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 10009,
+    "setId": 10009,
+    "enName": "The Exile",
+    "name": "The Exile",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15005,
+    "setId": 15005,
+    "enName": "Thundering Fury",
+    "name": "Thundering Fury",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 14002,
+    "setId": 14002,
+    "enName": "Thundersoother",
+    "name": "Thundersoother",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 10004,
+    "setId": 10004,
+    "enName": "Tiny Miracle",
+    "name": "Tiny Miracle",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 10013,
+    "setId": 10013,
+    "enName": "Traveling Doctor",
+    "name": "Traveling Doctor",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15036,
+    "setId": 15036,
+    "enName": "Unfinished Reverie",
+    "name": "Unfinished Reverie",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15023,
+    "setId": 15023,
+    "enName": "Vermillion Hereafter",
+    "name": "Vermillion Hereafter",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15002,
+    "setId": 15002,
+    "enName": "Viridescent Venerer",
+    "name": "Viridescent Venerer",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15030,
+    "setId": 15030,
+    "enName": "Vourukasha's Glow",
+    "name": "Vourukasha's Glow",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  },
+  {
+    "id": 15003,
+    "setId": 15003,
+    "enName": "Wanderer's Troupe",
+    "name": "Wanderer's Troupe",
+    "rarity": 5,
+    "bonuses": {
+      "2": null,
+      "4": null
+    },
+    "calc": {
+      "2pc": {},
+      "4pc": {}
+    },
+    "source": "genshin-db"
+  }
+]
