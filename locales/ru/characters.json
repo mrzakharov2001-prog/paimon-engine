@@ -1,0 +1,631 @@
+{
+  "dahlia": {
+    "name": "Далия",
+    "element": "Гидро",
+    "weaponType": "Одноручное",
+    "raw": {
+      "id": 10000115,
+      "name": "Далия",
+      "title": "Хвала и подношение",
+      "description": "Дьякон церкви Фавония и представитель Анемо Архонта.",
+      "weaponType": "WEAPON_SWORD_ONE_HAND",
+      "weaponText": "Одноручное",
+      "bodyType": "BODY_BOY",
+      "gender": "Мужской",
+      "qualityType": "QUALITY_PURPLE",
+      "rarity": 4,
+      "birthdaymmdd": "5/25",
+      "birthday": "25 мая",
+      "elementType": "ELEMENT_HYDRO",
+      "elementText": "Гидро",
+      "affiliation": "Церковь Фавония",
+      "associationType": "ASSOC_MONDSTADT",
+      "region": "Мондштадт",
+      "substatType": "FIGHT_PROP_HP_PERCENT",
+      "substatText": "HP",
+      "constellation": "Песнь Прославления",
+      "cv": {
+        "english": "Aileen Mythen",
+        "chinese": "风袖",
+        "japanese": "山本和臣",
+        "korean": "Seok Seung-hoon"
+      },
+      "costs": {
+        "ascend1": [
+          {
+            "id": 202,
+            "name": "Мора",
+            "count": 20000
+          },
+          {
+            "id": 104121,
+            "name": "Осколок лазурита Варунада",
+            "count": 1
+          },
+          {
+            "id": 100056,
+            "name": "Лилия калла",
+            "count": 3
+          },
+          {
+            "id": 112011,
+            "name": "Прочный наконечник стрелы",
+            "count": 3
+          }
+        ],
+        "ascend2": [
+          {
+            "id": 202,
+            "name": "Мора",
+            "count": 40000
+          },
+          {
+            "id": 104122,
+            "name": "Фрагмент лазурита Варунада",
+            "count": 3
+          },
+          {
+            "id": 113076,
+            "name": "Аккумулятор воздушного потока таинственного источника",
+            "count": 2
+          },
+          {
+            "id": 100056,
+            "name": "Лилия калла",
+            "count": 10
+          },
+          {
+            "id": 112011,
+            "name": "Прочный наконечник стрелы",
+            "count": 15
+          }
+        ],
+        "ascend3": [
+          {
+            "id": 202,
+            "name": "Мора",
+            "count": 60000
+          },
+          {
+            "id": 104122,
+            "name": "Фрагмент лазурита Варунада",
+            "count": 6
+          },
+          {
+            "id": 113076,
+            "name": "Аккумулятор воздушного потока таинственного источника",
+            "count": 4
+          },
+          {
+            "id": 100056,
+            "name": "Лилия калла",
+            "count": 20
+          },
+          {
+            "id": 112012,
+            "name": "Острый наконечник стрелы",
+            "count": 12
+          }
+        ],
+        "ascend4": [
+          {
+            "id": 202,
+            "name": "Мора",
+            "count": 80000
+          },
+          {
+            "id": 104123,
+            "name": "Кусок лазурита Варунада",
+            "count": 3
+          },
+          {
+            "id": 113076,
+            "name": "Аккумулятор воздушного потока таинственного источника",
+            "count": 8
+          },
+          {
+            "id": 100056,
+            "name": "Лилия калла",
+            "count": 30
+          },
+          {
+            "id": 112012,
+            "name": "Острый наконечник стрелы",
+            "count": 18
+          }
+        ],
+        "ascend5": [
+          {
+            "id": 202,
+            "name": "Мора",
+            "count": 100000
+          },
+          {
+            "id": 104123,
+            "name": "Кусок лазурита Варунада",
+            "count": 6
+          },
+          {
+            "id": 113076,
+            "name": "Аккумулятор воздушного потока таинственного источника",
+            "count": 12
+          },
+          {
+            "id": 100056,
+            "name": "Лилия калла",
+            "count": 45
+          },
+          {
+            "id": 112013,
+            "name": "Старый наконечник стрелы",
+            "count": 12
+          }
+        ],
+        "ascend6": [
+          {
+            "id": 202,
+            "name": "Мора",
+            "count": 120000
+          },
+          {
+            "id": 104124,
+            "name": "Драгоценный лазурит Варунада",
+            "count": 6
+          },
+          {
+            "id": 113076,
+            "name": "Аккумулятор воздушного потока таинственного источника",
+            "count": 20
+          },
+          {
+            "id": 100056,
+            "name": "Лилия калла",
+            "count": 60
+          },
+          {
+            "id": 112013,
+            "name": "Старый наконечник стрелы",
+            "count": 24
+          }
+        ]
+      },
+      "images": {
+        "filename_icon": "UI_AvatarIcon_Dahlia",
+        "filename_iconCard": "UI_AvatarIcon_Dahlia_Card",
+        "filename_sideIcon": "UI_AvatarIcon_Side_Dahlia",
+        "filename_gachaSplash": "UI_Gacha_AvatarImg_Dahlia",
+        "filename_gachaSlice": "UI_Gacha_AvatarIcon_Dahlia",
+        "mihoyo_icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Dahlia.png",
+        "mihoyo_sideIcon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_side_icon/UI_AvatarIcon_Side_Dahlia.png",
+        "hoyowiki_icon": "https://act-webstatic.hoyoverse.com/event-static-hoyowiki-admin/2025/06/16/255dedc5048565aec2c5af510c6f74a5_7726536808309970424.png"
+      },
+      "url": null,
+      "version": "5.7"
+    },
+    "yattaRaw": null
+  },
+  "diona": {
+    "name": "Диона",
+    "element": "Крио",
+    "weaponType": "Стрелковое",
+    "raw": {
+      "id": 10000039,
+      "name": "Диона",
+      "title": "Кошкин коктейль",
+      "description": "Молодая девушка, унаследовавшая остаточную долю нечеловеческой крови. Она невероятно популярный бармен таверны «Кошкин хвост».",
+      "weaponType": "WEAPON_BOW",
+      "weaponText": "Стрелковое",
+      "bodyType": "BODY_LOLI",
+      "gender": "Женский",
+      "qualityType": "QUALITY_PURPLE",
+      "rarity": 4,
+      "birthdaymmdd": "1/18",
+      "birthday": "18 января",
+      "elementType": "ELEMENT_CRYO",
+      "elementText": "Крио",
+      "affiliation": "Таверна «Кошкин хвост»",
+      "associationType": "ASSOC_MONDSTADT",
+      "region": "Мондштадт",
+      "substatType": "FIGHT_PROP_ICE_ADD_HURT",
+      "substatText": "Бонус Крио урона",
+      "constellation": "Милый Котёнок",
+      "cv": {
+        "english": "Dina Sherman",
+        "chinese": "诺亚",
+        "japanese": "井澤詩織",
+        "korean": "Woo Jeong-shin"
+      },
+      "costs": {
+        "ascend1": [
+          {
+            "id": 202,
+            "name": "Мора",
+            "count": 20000
+          },
+          {
+            "id": 104161,
+            "name": "Осколок нефрита Шивада",
+            "count": 1
+          },
+          {
+            "id": 100056,
+            "name": "Лилия калла",
+            "count": 3
+          },
+          {
+            "id": 112011,
+            "name": "Прочный наконечник стрелы",
+            "count": 3
+          }
+        ],
+        "ascend2": [
+          {
+            "id": 202,
+            "name": "Мора",
+            "count": 40000
+          },
+          {
+            "id": 104162,
+            "name": "Фрагмент нефрита Шивада",
+            "count": 3
+          },
+          {
+            "id": 113010,
+            "name": "Инеевое ядро",
+            "count": 2
+          },
+          {
+            "id": 100056,
+            "name": "Лилия калла",
+            "count": 10
+          },
+          {
+            "id": 112011,
+            "name": "Прочный наконечник стрелы",
+            "count": 15
+          }
+        ],
+        "ascend3": [
+          {
+            "id": 202,
+            "name": "Мора",
+            "count": 60000
+          },
+          {
+            "id": 104162,
+            "name": "Фрагмент нефрита Шивада",
+            "count": 6
+          },
+          {
+            "id": 113010,
+            "name": "Инеевое ядро",
+            "count": 4
+          },
+          {
+            "id": 100056,
+            "name": "Лилия калла",
+            "count": 20
+          },
+          {
+            "id": 112012,
+            "name": "Острый наконечник стрелы",
+            "count": 12
+          }
+        ],
+        "ascend4": [
+          {
+            "id": 202,
+            "name": "Мора",
+            "count": 80000
+          },
+          {
+            "id": 104163,
+            "name": "Кусок нефрита Шивада",
+            "count": 3
+          },
+          {
+            "id": 113010,
+            "name": "Инеевое ядро",
+            "count": 8
+          },
+          {
+            "id": 100056,
+            "name": "Лилия калла",
+            "count": 30
+          },
+          {
+            "id": 112012,
+            "name": "Острый наконечник стрелы",
+            "count": 18
+          }
+        ],
+        "ascend5": [
+          {
+            "id": 202,
+            "name": "Мора",
+            "count": 100000
+          },
+          {
+            "id": 104163,
+            "name": "Кусок нефрита Шивада",
+            "count": 6
+          },
+          {
+            "id": 113010,
+            "name": "Инеевое ядро",
+            "count": 12
+          },
+          {
+            "id": 100056,
+            "name": "Лилия калла",
+            "count": 45
+          },
+          {
+            "id": 112013,
+            "name": "Старый наконечник стрелы",
+            "count": 12
+          }
+        ],
+        "ascend6": [
+          {
+            "id": 202,
+            "name": "Мора",
+            "count": 120000
+          },
+          {
+            "id": 104164,
+            "name": "Драгоценный нефрит Шивада",
+            "count": 6
+          },
+          {
+            "id": 113010,
+            "name": "Инеевое ядро",
+            "count": 20
+          },
+          {
+            "id": 100056,
+            "name": "Лилия калла",
+            "count": 60
+          },
+          {
+            "id": 112013,
+            "name": "Старый наконечник стрелы",
+            "count": 24
+          }
+        ]
+      },
+      "images": {
+        "card": "https://static.wikia.nocookie.net/gensin-impact/images/0/08/Character_Diona_Card.png",
+        "portrait": "https://static.wikia.nocookie.net/gensin-impact/images/c/ce/Character_Diona_Portrait.png",
+        "cover1": "https://act-webstatic.hoyoverse.com/upload/contentweb/2022/07/22/fb11c57bf9789d760d70d35ce634ebe1_7535039246777100657.png",
+        "cover2": "https://webstatic.hoyoverse.com/upload/uploadstatic/contentweb/20201106/2020110618595613115.png",
+        "hoyolab-avatar": "https://img-os-static.hoyolab.com/communityWeb/upload/d4e511080346c2ce43636eeb10dd7226.png",
+        "filename_icon": "UI_AvatarIcon_Diona",
+        "filename_iconCard": "UI_AvatarIcon_Diona_Card",
+        "filename_sideIcon": "UI_AvatarIcon_Side_Diona",
+        "filename_gachaSplash": "UI_Gacha_AvatarImg_Diona",
+        "filename_gachaSlice": "UI_Gacha_AvatarIcon_Diona",
+        "mihoyo_icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Diona.png",
+        "mihoyo_sideIcon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_side_icon/UI_AvatarIcon_Side_Diona.png",
+        "hoyowiki_icon": "https://bbs.hoyolab.com/hoyowiki/picture/character/Diona_icon.png"
+      },
+      "url": {
+        "fandom": "https://genshin-impact.fandom.com/wiki/Diona"
+      },
+      "version": "1.1"
+    },
+    "yattaRaw": null
+  },
+  "kaeya": {
+    "name": "Кэйа",
+    "element": "Крио",
+    "weaponType": "Одноручное",
+    "raw": {
+      "id": 10000015,
+      "name": "Кэйа",
+      "title": "Зимний клинок",
+      "description": "Капитан Ордо Фавониус выглядит довольно экзотично. Несмотря на дружелюбие и приветливость, от него веет странным холодком.",
+      "weaponType": "WEAPON_SWORD_ONE_HAND",
+      "weaponText": "Одноручное",
+      "bodyType": "BODY_MALE",
+      "gender": "Мужской",
+      "qualityType": "QUALITY_PURPLE",
+      "rarity": 4,
+      "birthdaymmdd": "11/30",
+      "birthday": "30 ноября",
+      "elementType": "ELEMENT_CRYO",
+      "elementText": "Крио",
+      "affiliation": "Ордо Фавониус",
+      "associationType": "ASSOC_MONDSTADT",
+      "region": "Мондштадт",
+      "substatType": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "substatText": "Восст. энергии",
+      "constellation": "Павлинье Перо",
+      "cv": {
+        "english": "Josey Montana McCoy",
+        "chinese": "孙晔",
+        "japanese": "鳥海浩輔",
+        "korean": "Jung Joo-won"
+      },
+      "costs": {
+        "ascend1": [
+          {
+            "id": 202,
+            "name": "Мора",
+            "count": 20000
+          },
+          {
+            "id": 104161,
+            "name": "Осколок нефрита Шивада",
+            "count": 1
+          },
+          {
+            "id": 100056,
+            "name": "Лилия калла",
+            "count": 3
+          },
+          {
+            "id": 112035,
+            "name": "Печать Похитителей сокровищ",
+            "count": 3
+          }
+        ],
+        "ascend2": [
+          {
+            "id": 202,
+            "name": "Мора",
+            "count": 40000
+          },
+          {
+            "id": 104162,
+            "name": "Фрагмент нефрита Шивада",
+            "count": 3
+          },
+          {
+            "id": 113010,
+            "name": "Инеевое ядро",
+            "count": 2
+          },
+          {
+            "id": 100056,
+            "name": "Лилия калла",
+            "count": 10
+          },
+          {
+            "id": 112035,
+            "name": "Печать Похитителей сокровищ",
+            "count": 15
+          }
+        ],
+        "ascend3": [
+          {
+            "id": 202,
+            "name": "Мора",
+            "count": 60000
+          },
+          {
+            "id": 104162,
+            "name": "Фрагмент нефрита Шивада",
+            "count": 6
+          },
+          {
+            "id": 113010,
+            "name": "Инеевое ядро",
+            "count": 4
+          },
+          {
+            "id": 100056,
+            "name": "Лилия калла",
+            "count": 20
+          },
+          {
+            "id": 112036,
+            "name": "Печать серебряного ворона",
+            "count": 12
+          }
+        ],
+        "ascend4": [
+          {
+            "id": 202,
+            "name": "Мора",
+            "count": 80000
+          },
+          {
+            "id": 104163,
+            "name": "Кусок нефрита Шивада",
+            "count": 3
+          },
+          {
+            "id": 113010,
+            "name": "Инеевое ядро",
+            "count": 8
+          },
+          {
+            "id": 100056,
+            "name": "Лилия калла",
+            "count": 30
+          },
+          {
+            "id": 112036,
+            "name": "Печать серебряного ворона",
+            "count": 18
+          }
+        ],
+        "ascend5": [
+          {
+            "id": 202,
+            "name": "Мора",
+            "count": 100000
+          },
+          {
+            "id": 104163,
+            "name": "Кусок нефрита Шивада",
+            "count": 6
+          },
+          {
+            "id": 113010,
+            "name": "Инеевое ядро",
+            "count": 12
+          },
+          {
+            "id": 100056,
+            "name": "Лилия калла",
+            "count": 45
+          },
+          {
+            "id": 112037,
+            "name": "Печать золотого ворона",
+            "count": 12
+          }
+        ],
+        "ascend6": [
+          {
+            "id": 202,
+            "name": "Мора",
+            "count": 120000
+          },
+          {
+            "id": 104164,
+            "name": "Драгоценный нефрит Шивада",
+            "count": 6
+          },
+          {
+            "id": 113010,
+            "name": "Инеевое ядро",
+            "count": 20
+          },
+          {
+            "id": 100056,
+            "name": "Лилия калла",
+            "count": 60
+          },
+          {
+            "id": 112037,
+            "name": "Печать золотого ворона",
+            "count": 24
+          }
+        ]
+      },
+      "images": {
+        "card": "https://static.wikia.nocookie.net/gensin-impact/images/6/64/Character_Kaeya_Card.jpg",
+        "portrait": "https://static.wikia.nocookie.net/gensin-impact/images/1/1c/Character_Kaeya_Portrait.png",
+        "cover1": "https://act-webstatic.hoyoverse.com/upload/contentweb/2022/07/22/cbce61ef1ee5586c4e77b2070348685f_2003673786618101140.png",
+        "cover2": "https://webstatic.hoyoverse.com/upload/uploadstatic/contentweb/20191009/2019100910351589464.png",
+        "hoyolab-avatar": "https://img-os-static.hoyolab.com/communityWeb/upload/428a3008f1d6fda010ccfcf7d83b08fe.png",
+        "filename_icon": "UI_AvatarIcon_Kaeya",
+        "filename_iconCard": "UI_AvatarIcon_Kaeya_Card",
+        "filename_sideIcon": "UI_AvatarIcon_Side_Kaeya",
+        "filename_gachaSplash": "UI_Gacha_AvatarImg_Kaeya",
+        "filename_gachaSlice": "UI_Gacha_AvatarIcon_Kaeya",
+        "mihoyo_icon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_icon/UI_AvatarIcon_Kaeya.png",
+        "mihoyo_sideIcon": "https://upload-os-bbs.mihoyo.com/game_record/genshin/character_side_icon/UI_AvatarIcon_Side_Kaeya.png",
+        "hoyowiki_icon": "https://bbs.hoyolab.com/hoyowiki/picture/character/Kaeya_icon.png"
+      },
+      "url": {
+        "fandom": "https://genshin-impact.fandom.com/wiki/Kaeya"
+      },
+      "version": "1.0"
+    },
+    "yattaRaw": null
+  }
+}

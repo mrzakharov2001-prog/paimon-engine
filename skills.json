@@ -1,0 +1,3057 @@
+[
+  {
+    "id": "dahlia_combat1",
+    "characterId": "dahlia",
+    "type": "combat1",
+    "name": "Favonius Bladework - Ritual",
+    "description": "Normal Attack\nPerforms up to 4 rapid strikes.\n\nCharged Attack\nConsumes a certain amount of Stamina to unleash 2 rapid sword strikes.\n\nPlunging Attack\nPlunges from mid-air to strike the ground below, damaging opponents along the path and dealing AoE DMG upon impact.",
+    "params": {
+      "labels": [
+        "1-Hit DMG|{param1:F1P}",
+        "2-Hit DMG|{param2:F1P}",
+        "3-Hit DMG|{param3:F1P}+{param4:F1P}",
+        "4-Hit DMG|{param5:F1P}",
+        "Charged Attack DMG|{param6:F1P}+{param7:F1P}",
+        "Charged Attack Stamina Cost|{param8:F1}",
+        "Plunge DMG|{param9:F1P}",
+        "Low/High Plunge DMG|{param10:P}/{param11:P}"
+      ],
+      "parameters": {
+        "param1": [
+          0.43547,
+          0.470915,
+          0.50636,
+          0.556996,
+          0.592441,
+          0.63295,
+          0.68865,
+          0.744349,
+          0.800049,
+          0.860812,
+          0.921575,
+          0.982338,
+          1.043102,
+          1.103865,
+          1.164628
+        ],
+        "param2": [
+          0.401001,
+          0.43364,
+          0.46628,
+          0.512908,
+          0.545548,
+          0.58285,
+          0.634141,
+          0.685432,
+          0.736722,
+          0.792676,
+          0.84863,
+          0.904583,
+          0.960537,
+          1.01649,
+          1.072444
+        ],
+        "param3": [
+          0.237446,
+          0.256773,
+          0.2761,
+          0.30371,
+          0.323037,
+          0.345125,
+          0.375496,
+          0.405867,
+          0.436238,
+          0.46937,
+          0.502502,
+          0.535634,
+          0.568766,
+          0.601898,
+          0.63503
+        ],
+        "param4": [
+          0.290164,
+          0.313782,
+          0.3374,
+          0.37114,
+          0.394758,
+          0.42175,
+          0.458864,
+          0.495978,
+          0.533092,
+          0.57358,
+          0.614068,
+          0.654556,
+          0.695044,
+          0.735532,
+          0.77602
+        ],
+        "param5": [
+          0.656576,
+          0.710018,
+          0.76346,
+          0.839806,
+          0.893248,
+          0.954325,
+          1.038306,
+          1.122286,
+          1.206267,
+          1.297882,
+          1.389497,
+          1.481112,
+          1.572728,
+          1.664343,
+          1.755958
+        ],
+        "param6": [
+          0.398765,
+          0.431222,
+          0.46368,
+          0.510048,
+          0.542506,
+          0.5796,
+          0.630605,
+          0.68161,
+          0.732614,
+          0.788256,
+          0.843898,
+          0.899539,
+          0.955181,
+          1.010822,
+          1.066464
+        ],
+        "param7": [
+          0.550675,
+          0.595498,
+          0.64032,
+          0.704352,
+          0.749174,
+          0.8004,
+          0.870835,
+          0.94127,
+          1.011706,
+          1.088544,
+          1.165382,
+          1.242221,
+          1.319059,
+          1.395898,
+          1.472736
+        ],
+        "param8": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "param9": [
+          0.639324,
+          0.691362,
+          0.7434,
+          0.81774,
+          0.869778,
+          0.92925,
+          1.011024,
+          1.092798,
+          1.174572,
+          1.26378,
+          1.352988,
+          1.442196,
+          1.531404,
+          1.620612,
+          1.70982
+        ],
+        "param10": [
+          1.278377,
+          1.382431,
+          1.486485,
+          1.635134,
+          1.739187,
+          1.858106,
+          2.02162,
+          2.185133,
+          2.348646,
+          2.527025,
+          2.705403,
+          2.883781,
+          3.062159,
+          3.240537,
+          3.418915
+        ],
+        "param11": [
+          1.596762,
+          1.726731,
+          1.8567,
+          2.04237,
+          2.172339,
+          2.320875,
+          2.525112,
+          2.729349,
+          2.933586,
+          3.15639,
+          3.379194,
+          3.601998,
+          3.824802,
+          4.047606,
+          4.27041
+        ]
+      }
+    },
+    "raw": {
+      "name": "Favonius Bladework - Ritual",
+      "descriptionRaw": "<color=#FFD780FF>Normal Attack</color>\nPerforms up to 4 rapid strikes.\n\n<color=#FFD780FF>Charged Attack</color>\nConsumes a certain amount of Stamina to unleash 2 rapid sword strikes.\n\n<color=#FFD780FF>Plunging Attack</color>\nPlunges from mid-air to strike the ground below, damaging opponents along the path and dealing AoE DMG upon impact.",
+      "description": "Normal Attack\nPerforms up to 4 rapid strikes.\n\nCharged Attack\nConsumes a certain amount of Stamina to unleash 2 rapid sword strikes.\n\nPlunging Attack\nPlunges from mid-air to strike the ground below, damaging opponents along the path and dealing AoE DMG upon impact.",
+      "attributes": {
+        "labels": [
+          "1-Hit DMG|{param1:F1P}",
+          "2-Hit DMG|{param2:F1P}",
+          "3-Hit DMG|{param3:F1P}+{param4:F1P}",
+          "4-Hit DMG|{param5:F1P}",
+          "Charged Attack DMG|{param6:F1P}+{param7:F1P}",
+          "Charged Attack Stamina Cost|{param8:F1}",
+          "Plunge DMG|{param9:F1P}",
+          "Low/High Plunge DMG|{param10:P}/{param11:P}"
+        ],
+        "parameters": {
+          "param1": [
+            0.43547,
+            0.470915,
+            0.50636,
+            0.556996,
+            0.592441,
+            0.63295,
+            0.68865,
+            0.744349,
+            0.800049,
+            0.860812,
+            0.921575,
+            0.982338,
+            1.043102,
+            1.103865,
+            1.164628
+          ],
+          "param2": [
+            0.401001,
+            0.43364,
+            0.46628,
+            0.512908,
+            0.545548,
+            0.58285,
+            0.634141,
+            0.685432,
+            0.736722,
+            0.792676,
+            0.84863,
+            0.904583,
+            0.960537,
+            1.01649,
+            1.072444
+          ],
+          "param3": [
+            0.237446,
+            0.256773,
+            0.2761,
+            0.30371,
+            0.323037,
+            0.345125,
+            0.375496,
+            0.405867,
+            0.436238,
+            0.46937,
+            0.502502,
+            0.535634,
+            0.568766,
+            0.601898,
+            0.63503
+          ],
+          "param4": [
+            0.290164,
+            0.313782,
+            0.3374,
+            0.37114,
+            0.394758,
+            0.42175,
+            0.458864,
+            0.495978,
+            0.533092,
+            0.57358,
+            0.614068,
+            0.654556,
+            0.695044,
+            0.735532,
+            0.77602
+          ],
+          "param5": [
+            0.656576,
+            0.710018,
+            0.76346,
+            0.839806,
+            0.893248,
+            0.954325,
+            1.038306,
+            1.122286,
+            1.206267,
+            1.297882,
+            1.389497,
+            1.481112,
+            1.572728,
+            1.664343,
+            1.755958
+          ],
+          "param6": [
+            0.398765,
+            0.431222,
+            0.46368,
+            0.510048,
+            0.542506,
+            0.5796,
+            0.630605,
+            0.68161,
+            0.732614,
+            0.788256,
+            0.843898,
+            0.899539,
+            0.955181,
+            1.010822,
+            1.066464
+          ],
+          "param7": [
+            0.550675,
+            0.595498,
+            0.64032,
+            0.704352,
+            0.749174,
+            0.8004,
+            0.870835,
+            0.94127,
+            1.011706,
+            1.088544,
+            1.165382,
+            1.242221,
+            1.319059,
+            1.395898,
+            1.472736
+          ],
+          "param8": [
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "param9": [
+            0.639324,
+            0.691362,
+            0.7434,
+            0.81774,
+            0.869778,
+            0.92925,
+            1.011024,
+            1.092798,
+            1.174572,
+            1.26378,
+            1.352988,
+            1.442196,
+            1.531404,
+            1.620612,
+            1.70982
+          ],
+          "param10": [
+            1.278377,
+            1.382431,
+            1.486485,
+            1.635134,
+            1.739187,
+            1.858106,
+            2.02162,
+            2.185133,
+            2.348646,
+            2.527025,
+            2.705403,
+            2.883781,
+            3.062159,
+            3.240537,
+            3.418915
+          ],
+          "param11": [
+            1.596762,
+            1.726731,
+            1.8567,
+            2.04237,
+            2.172339,
+            2.320875,
+            2.525112,
+            2.729349,
+            2.933586,
+            3.15639,
+            3.379194,
+            3.601998,
+            3.824802,
+            4.047606,
+            4.27041
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dahlia_combat2",
+    "characterId": "dahlia",
+    "type": "combat2",
+    "name": "Immersive Ordinance",
+    "description": "Time for a fun little trick! Summons the Sacramental Shower in different ways depending on whether you Tap or Hold it.\n\nTap\nAfter a short prayer, summons the Sacramental Shower in front.\n\nHold\nEngages in continuous prayer, and when done, summons forth a Sacramental Shower in the designated position.\n\nSacramental Shower\nWhen opponents or nearby party members touch the Sacramental Shower, different effects will occur depending on the one who touches it:\nIf an opponent touches the Shower, it will explode and deal AoE Hydro DMG to nearby opponents.\nIf a nearby party member touches it, it will bounce the one who touches it high in the air.\n\nOnly 1 Sacramental Shower summoned by Dahlia himself can be on the field at once.",
+    "params": {
+      "labels": [
+        "Skill DMG|{param1:F1P}",
+        "Skill CD|{param2:F1}s"
+      ],
+      "parameters": {
+        "param1": [
+          2.328,
+          2.5026,
+          2.6772,
+          2.91,
+          3.0846,
+          3.2592,
+          3.492,
+          3.7248,
+          3.9576,
+          4.1904,
+          4.4232,
+          4.656,
+          4.947,
+          5.238,
+          5.529
+        ],
+        "param2": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ]
+      }
+    },
+    "raw": {
+      "name": "Immersive Ordinance",
+      "descriptionRaw": "Time for a fun little trick! Summons the Sacramental Shower in different ways depending on whether you Tap or Hold it.\n\n<color=#FFD780FF>Tap</color>\nAfter a short prayer, summons the Sacramental Shower in front.\n\n<color=#FFD780FF>Hold</color>\nEngages in continuous prayer, and when done, summons forth a Sacramental Shower in the designated position.\n\n<color=#FFD780FF>Sacramental Shower</color>\nWhen opponents or nearby party members touch the Sacramental Shower, different effects will occur depending on the one who touches it:\nIf an opponent touches the Shower, it will explode and deal <color=#80C0FFFF>AoE Hydro DMG</color> to nearby opponents.\nIf a nearby party member touches it, it will bounce the one who touches it high in the air.\n\nOnly 1 Sacramental Shower summoned by Dahlia himself can be on the field at once.",
+      "description": "Time for a fun little trick! Summons the Sacramental Shower in different ways depending on whether you Tap or Hold it.\n\nTap\nAfter a short prayer, summons the Sacramental Shower in front.\n\nHold\nEngages in continuous prayer, and when done, summons forth a Sacramental Shower in the designated position.\n\nSacramental Shower\nWhen opponents or nearby party members touch the Sacramental Shower, different effects will occur depending on the one who touches it:\nIf an opponent touches the Shower, it will explode and deal AoE Hydro DMG to nearby opponents.\nIf a nearby party member touches it, it will bounce the one who touches it high in the air.\n\nOnly 1 Sacramental Shower summoned by Dahlia himself can be on the field at once.",
+      "attributes": {
+        "labels": [
+          "Skill DMG|{param1:F1P}",
+          "Skill CD|{param2:F1}s"
+        ],
+        "parameters": {
+          "param1": [
+            2.328,
+            2.5026,
+            2.6772,
+            2.91,
+            3.0846,
+            3.2592,
+            3.492,
+            3.7248,
+            3.9576,
+            4.1904,
+            4.4232,
+            4.656,
+            4.947,
+            5.238,
+            5.529
+          ],
+          "param2": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dahlia_combat3",
+    "characterId": "dahlia",
+    "type": "combat3",
+    "name": "Radiant Psalter",
+    "description": "Appeals to the divine with earnestness and song, dealing AoE Hydro DMG to nearby opponents and granting his party members Favonian Favor, summoning a Shield of Sacred Favor.\nThe Shield of Sacred Favor's DMG absorption is based on Dahlia's Max HP, and it will absorb Hydro DMG with 250% effectiveness.\n\nFavonian Favor\nWhile this effect is active, 1 Benison stack may be consumed to summon a new Shield of Sacred Favor when an existing Shield is broken via DMG.\n\nDahlia can obtain Benison via the following methods:\n· He will gain 1 Benison stack when his own active party member hits opponents 4 times with Normal Attacks while affected by Favonian Favor.\n· After triggering the effect of his Ascension Talent, \"The Wind's Gentle Grace\" (You must first unlock this Ascension Talent.)\nDahlia can gain a maximum of 4 Benison stacks per Favonian Favor duration.",
+    "params": {
+      "labels": [
+        "Skill DMG|{param1:F1P}",
+        "Shield of Sacred Favor DMG Absorption|{param3:F1P} Max HP+{param2:I}",
+        "Favonian Favor Duration|{param4:F1}s",
+        "Energy Cost|{param5:I}",
+        "CD|{param6:F1}s"
+      ],
+      "parameters": {
+        "param1": [
+          4.064,
+          4.3688,
+          4.6736,
+          5.08,
+          5.3848,
+          5.6896,
+          6.096,
+          6.5024,
+          6.9088,
+          7.3152,
+          7.7216,
+          8.128,
+          8.636,
+          9.144,
+          9.652
+        ],
+        "param2": [
+          323.5577,
+          355.91797,
+          390.97495,
+          428.72858,
+          469.17892,
+          512.3259,
+          558.1697,
+          606.7101,
+          657.94714,
+          711.8809,
+          768.5114,
+          827.83856,
+          889.8624,
+          954.58295,
+          1022.0002
+        ],
+        "param3": [
+          0.0336,
+          0.03612,
+          0.03864,
+          0.042,
+          0.04452,
+          0.04704,
+          0.0504,
+          0.05376,
+          0.05712,
+          0.06048,
+          0.06384,
+          0.0672,
+          0.0714,
+          0.0756,
+          0.0798
+        ],
+        "param4": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "param5": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ],
+        "param6": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ]
+      }
+    },
+    "raw": {
+      "name": "Radiant Psalter",
+      "descriptionRaw": "Appeals to the divine with earnestness and song, dealing <color=#80C0FFFF>AoE Hydro DMG</color> to nearby opponents and granting his party members Favonian Favor, summoning a Shield of Sacred Favor.\nThe Shield of Sacred Favor's DMG absorption is based on Dahlia's Max HP, and it will absorb <color=#80C0FFFF>Hydro DMG</color> with 250% effectiveness.\n\n<color=#FFD780FF>Favonian Favor</color>\nWhile this effect is active, 1 Benison stack may be consumed to summon a new Shield of Sacred Favor when an existing Shield is broken via DMG.\n\nDahlia can obtain Benison via the following methods:\n· He will gain 1 Benison stack when his own active party member hits opponents 4 times with Normal Attacks while affected by Favonian Favor.\n· After triggering the effect of his Ascension Talent, \"The Wind's Gentle Grace\" (You must first unlock this Ascension Talent.)\nDahlia can gain a maximum of 4 Benison stacks per Favonian Favor duration.",
+      "description": "Appeals to the divine with earnestness and song, dealing AoE Hydro DMG to nearby opponents and granting his party members Favonian Favor, summoning a Shield of Sacred Favor.\nThe Shield of Sacred Favor's DMG absorption is based on Dahlia's Max HP, and it will absorb Hydro DMG with 250% effectiveness.\n\nFavonian Favor\nWhile this effect is active, 1 Benison stack may be consumed to summon a new Shield of Sacred Favor when an existing Shield is broken via DMG.\n\nDahlia can obtain Benison via the following methods:\n· He will gain 1 Benison stack when his own active party member hits opponents 4 times with Normal Attacks while affected by Favonian Favor.\n· After triggering the effect of his Ascension Talent, \"The Wind's Gentle Grace\" (You must first unlock this Ascension Talent.)\nDahlia can gain a maximum of 4 Benison stacks per Favonian Favor duration.",
+      "attributes": {
+        "labels": [
+          "Skill DMG|{param1:F1P}",
+          "Shield of Sacred Favor DMG Absorption|{param3:F1P} Max HP+{param2:I}",
+          "Favonian Favor Duration|{param4:F1}s",
+          "Energy Cost|{param5:I}",
+          "CD|{param6:F1}s"
+        ],
+        "parameters": {
+          "param1": [
+            4.064,
+            4.3688,
+            4.6736,
+            5.08,
+            5.3848,
+            5.6896,
+            6.096,
+            6.5024,
+            6.9088,
+            7.3152,
+            7.7216,
+            8.128,
+            8.636,
+            9.144,
+            9.652
+          ],
+          "param2": [
+            323.5577,
+            355.91797,
+            390.97495,
+            428.72858,
+            469.17892,
+            512.3259,
+            558.1697,
+            606.7101,
+            657.94714,
+            711.8809,
+            768.5114,
+            827.83856,
+            889.8624,
+            954.58295,
+            1022.0002
+          ],
+          "param3": [
+            0.0336,
+            0.03612,
+            0.03864,
+            0.042,
+            0.04452,
+            0.04704,
+            0.0504,
+            0.05376,
+            0.05712,
+            0.06048,
+            0.06384,
+            0.0672,
+            0.0714,
+            0.0756,
+            0.0798
+          ],
+          "param4": [
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12
+          ],
+          "param5": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ],
+          "param6": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "dahlia_passive1",
+    "characterId": "dahlia",
+    "type": "passive1",
+    "name": "The Wind's Gentle Grace",
+    "description": "When characters affected by the Favonian Favor effect of the Elemental Burst **Radiant Psalter** trigger Frozen reactions on opponents, they will grant Dahlia 2 Benison stacks. This effect can trigger once every 8s.",
+    "params": null,
+    "raw": {
+      "name": "The Wind's Gentle Grace",
+      "descriptionRaw": "When characters affected by the Favonian Favor effect of the Elemental Burst <color=#FFD780FF>{LINK#S11155}Radiant Psalter{/LINK}</color> trigger Frozen reactions on opponents, they will grant Dahlia 2 Benison stacks. This effect can trigger once every 8s.",
+      "description": "When characters affected by the Favonian Favor effect of the Elemental Burst **Radiant Psalter** trigger Frozen reactions on opponents, they will grant Dahlia 2 Benison stacks. This effect can trigger once every 8s."
+    }
+  },
+  {
+    "id": "dahlia_passive2",
+    "characterId": "dahlia",
+    "type": "passive2",
+    "name": "Prayer of Well-Wrought Joy",
+    "description": "When your active party member is affected by the Favonian Favor effect of the Elemental Burst **\"Radiant Psalter,\"** their ATK SPD will increase based on Dahlia's Max HP: Every 1,000 Max HP will cause an increase of 0.5%, up to a maximum of 20%.",
+    "params": null,
+    "raw": {
+      "name": "Prayer of Well-Wrought Joy",
+      "descriptionRaw": "When your active party member is affected by the Favonian Favor effect of the Elemental Burst <color=#FFD780FF>{LINK#S11155}\"Radiant Psalter,\"{/LINK}</color> their ATK SPD will increase based on Dahlia's Max HP: Every 1,000 Max HP will cause an increase of 0.5%, up to a maximum of 20%.",
+      "description": "When your active party member is affected by the Favonian Favor effect of the Elemental Burst **\"Radiant Psalter,\"** their ATK SPD will increase based on Dahlia's Max HP: Every 1,000 Max HP will cause an increase of 0.5%, up to a maximum of 20%."
+    }
+  },
+  {
+    "id": "dahlia_passive3",
+    "characterId": "dahlia",
+    "type": "passive3",
+    "name": "Pilgrimage Upon Returning Winds",
+    "description": "During the day (06:00 – 18:00), your party members gain the Swift Stride effect: Movement SPD increased by 10%.\nDoes not take effect in Domains, Trounce Domains, or the Spiral Abyss. Swift Stride does not stack.",
+    "params": null,
+    "raw": {
+      "name": "Pilgrimage Upon Returning Winds",
+      "descriptionRaw": "During the day (06:00 – 18:00), your party members gain the Swift Stride effect: Movement SPD increased by 10%.\nDoes not take effect in Domains, Trounce Domains, or the Spiral Abyss. Swift Stride does not stack.",
+      "description": "During the day (06:00 – 18:00), your party members gain the Swift Stride effect: Movement SPD increased by 10%.\nDoes not take effect in Domains, Trounce Domains, or the Spiral Abyss. Swift Stride does not stack."
+    }
+  },
+  {
+    "id": "dahlia_costs",
+    "characterId": "dahlia",
+    "type": "costs",
+    "name": "",
+    "description": "",
+    "params": null,
+    "raw": {
+      "lvl2": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 12500
+        },
+        {
+          "id": 104307,
+          "name": "Teachings of Ballad",
+          "count": 3
+        },
+        {
+          "id": 112011,
+          "name": "Firm Arrowhead",
+          "count": 6
+        }
+      ],
+      "lvl3": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 17500
+        },
+        {
+          "id": 104308,
+          "name": "Guide to Ballad",
+          "count": 2
+        },
+        {
+          "id": 112012,
+          "name": "Sharp Arrowhead",
+          "count": 3
+        }
+      ],
+      "lvl4": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 25000
+        },
+        {
+          "id": 104308,
+          "name": "Guide to Ballad",
+          "count": 4
+        },
+        {
+          "id": 112012,
+          "name": "Sharp Arrowhead",
+          "count": 4
+        }
+      ],
+      "lvl5": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 30000
+        },
+        {
+          "id": 104308,
+          "name": "Guide to Ballad",
+          "count": 6
+        },
+        {
+          "id": 112012,
+          "name": "Sharp Arrowhead",
+          "count": 6
+        }
+      ],
+      "lvl6": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 37500
+        },
+        {
+          "id": 104308,
+          "name": "Guide to Ballad",
+          "count": 9
+        },
+        {
+          "id": 112012,
+          "name": "Sharp Arrowhead",
+          "count": 9
+        }
+      ],
+      "lvl7": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 120000
+        },
+        {
+          "id": 104309,
+          "name": "Philosophies of Ballad",
+          "count": 4
+        },
+        {
+          "id": 112013,
+          "name": "Weathered Arrowhead",
+          "count": 4
+        },
+        {
+          "id": 113070,
+          "name": "Eroded Scale-Feather",
+          "count": 1
+        }
+      ],
+      "lvl8": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 260000
+        },
+        {
+          "id": 104309,
+          "name": "Philosophies of Ballad",
+          "count": 6
+        },
+        {
+          "id": 112013,
+          "name": "Weathered Arrowhead",
+          "count": 6
+        },
+        {
+          "id": 113070,
+          "name": "Eroded Scale-Feather",
+          "count": 1
+        }
+      ],
+      "lvl9": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 450000
+        },
+        {
+          "id": 104309,
+          "name": "Philosophies of Ballad",
+          "count": 12
+        },
+        {
+          "id": 112013,
+          "name": "Weathered Arrowhead",
+          "count": 9
+        },
+        {
+          "id": 113070,
+          "name": "Eroded Scale-Feather",
+          "count": 2
+        }
+      ],
+      "lvl10": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 700000
+        },
+        {
+          "id": 104309,
+          "name": "Philosophies of Ballad",
+          "count": 16
+        },
+        {
+          "id": 112013,
+          "name": "Weathered Arrowhead",
+          "count": 12
+        },
+        {
+          "id": 113070,
+          "name": "Eroded Scale-Feather",
+          "count": 2
+        },
+        {
+          "id": 104319,
+          "name": "Crown of Insight",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "dahlia_images",
+    "characterId": "dahlia",
+    "type": "images",
+    "name": "",
+    "description": "",
+    "params": null,
+    "raw": {
+      "filename_combat1": "Skill_A_01",
+      "filename_combat2": "Skill_S_Dahlia_01",
+      "filename_combat3": "Skill_E_Dahlia_01_HD",
+      "filename_passive1": "UI_Talent_S_Dahlia_05",
+      "filename_passive2": "UI_Talent_S_Dahlia_06",
+      "filename_passive3": "UI_Talent_S_Dehya_07"
+    }
+  },
+  {
+    "id": "diona_combat1",
+    "characterId": "diona",
+    "type": "combat1",
+    "name": "Kätzlein Style",
+    "description": "Normal Attack\nPerforms up to 5 consecutive shots with a bow.\n\nCharged Attack\nPerforms a more precise Aimed Shot with increased DMG.\nWhile aiming, biting frost will accumulate on the arrowhead. A fully charged frost arrow will deal Cryo DMG.\n\nPlunging Attack\nFires off a shower of arrows in mid-air before falling and striking the ground, dealing AoE DMG upon impact.",
+    "params": {
+      "labels": [
+        "1-Hit DMG|{param1:F1P}",
+        "2-Hit DMG|{param2:F1P}",
+        "3-Hit DMG|{param3:F1P}",
+        "4-Hit DMG|{param4:F1P}",
+        "5-Hit DMG|{param5:F1P}",
+        "Aimed Shot|{param7:F1P}",
+        "Fully-Charged Aimed Shot|{param8:P}",
+        "Plunge DMG|{param9:F1P}",
+        "Low/High Plunge DMG|{param10:P}/{param11:P}"
+      ],
+      "parameters": {
+        "param1": [
+          0.3612,
+          0.3906,
+          0.42,
+          0.462,
+          0.4914,
+          0.525,
+          0.5712,
+          0.6174,
+          0.6636,
+          0.714,
+          0.77175,
+          0.839664,
+          0.907578,
+          0.975492,
+          1.04958
+        ],
+        "param2": [
+          0.3354,
+          0.3627,
+          0.39,
+          0.429,
+          0.4563,
+          0.4875,
+          0.5304,
+          0.5733,
+          0.6162,
+          0.663,
+          0.716625,
+          0.779688,
+          0.842751,
+          0.905814,
+          0.97461
+        ],
+        "param3": [
+          0.4558,
+          0.4929,
+          0.53,
+          0.583,
+          0.6201,
+          0.6625,
+          0.7208,
+          0.7791,
+          0.8374,
+          0.901,
+          0.973875,
+          1.059576,
+          1.145277,
+          1.230978,
+          1.32447
+        ],
+        "param4": [
+          0.43,
+          0.465,
+          0.5,
+          0.55,
+          0.585,
+          0.625,
+          0.68,
+          0.735,
+          0.79,
+          0.85,
+          0.91875,
+          0.9996,
+          1.08045,
+          1.1613,
+          1.2495
+        ],
+        "param5": [
+          0.5375,
+          0.58125,
+          0.625,
+          0.6875,
+          0.73125,
+          0.78125,
+          0.85,
+          0.91875,
+          0.9875,
+          1.0625,
+          1.148438,
+          1.2495,
+          1.350562,
+          1.451625,
+          1.561875
+        ],
+        "param7": [
+          0.4386,
+          0.4743,
+          0.51,
+          0.561,
+          0.5967,
+          0.6375,
+          0.6936,
+          0.7497,
+          0.8058,
+          0.867,
+          0.937125,
+          1.019592,
+          1.102059,
+          1.184526,
+          1.27449
+        ],
+        "param8": [
+          1.24,
+          1.333,
+          1.426,
+          1.55,
+          1.643,
+          1.736,
+          1.86,
+          1.984,
+          2.108,
+          2.232,
+          2.36096,
+          2.5296,
+          2.69824,
+          2.86688,
+          3.03552
+        ],
+        "param9": [
+          0.568288,
+          0.614544,
+          0.6608,
+          0.72688,
+          0.773136,
+          0.826,
+          0.898688,
+          0.971376,
+          1.044064,
+          1.12336,
+          1.202656,
+          1.281952,
+          1.361248,
+          1.440544,
+          1.51984
+        ],
+        "param10": [
+          1.136335,
+          1.228828,
+          1.32132,
+          1.453452,
+          1.545944,
+          1.65165,
+          1.796995,
+          1.94234,
+          2.087686,
+          2.246244,
+          2.404802,
+          2.563361,
+          2.721919,
+          2.880478,
+          3.039036
+        ],
+        "param11": [
+          1.419344,
+          1.534872,
+          1.6504,
+          1.81544,
+          1.930968,
+          2.063,
+          2.244544,
+          2.426088,
+          2.607632,
+          2.80568,
+          3.003728,
+          3.201776,
+          3.399824,
+          3.597872,
+          3.79592
+        ]
+      }
+    },
+    "raw": {
+      "name": "Kätzlein Style",
+      "descriptionRaw": "<color=#FFD780FF>Normal Attack</color>\nPerforms up to 5 consecutive shots with a bow.\n\n<color=#FFD780FF>Charged Attack</color>\nPerforms a more precise <color=#FFD780FF>Aimed Shot</color> with increased DMG.\nWhile aiming, biting frost will accumulate on the arrowhead. A fully charged frost arrow will deal <color=#99FFFFFF>Cryo DMG</color>.\n\n<color=#FFD780FF>Plunging Attack</color>\nFires off a shower of arrows in mid-air before falling and striking the ground, dealing AoE DMG upon impact.",
+      "description": "Normal Attack\nPerforms up to 5 consecutive shots with a bow.\n\nCharged Attack\nPerforms a more precise Aimed Shot with increased DMG.\nWhile aiming, biting frost will accumulate on the arrowhead. A fully charged frost arrow will deal Cryo DMG.\n\nPlunging Attack\nFires off a shower of arrows in mid-air before falling and striking the ground, dealing AoE DMG upon impact.",
+      "attributes": {
+        "labels": [
+          "1-Hit DMG|{param1:F1P}",
+          "2-Hit DMG|{param2:F1P}",
+          "3-Hit DMG|{param3:F1P}",
+          "4-Hit DMG|{param4:F1P}",
+          "5-Hit DMG|{param5:F1P}",
+          "Aimed Shot|{param7:F1P}",
+          "Fully-Charged Aimed Shot|{param8:P}",
+          "Plunge DMG|{param9:F1P}",
+          "Low/High Plunge DMG|{param10:P}/{param11:P}"
+        ],
+        "parameters": {
+          "param1": [
+            0.3612,
+            0.3906,
+            0.42,
+            0.462,
+            0.4914,
+            0.525,
+            0.5712,
+            0.6174,
+            0.6636,
+            0.714,
+            0.77175,
+            0.839664,
+            0.907578,
+            0.975492,
+            1.04958
+          ],
+          "param2": [
+            0.3354,
+            0.3627,
+            0.39,
+            0.429,
+            0.4563,
+            0.4875,
+            0.5304,
+            0.5733,
+            0.6162,
+            0.663,
+            0.716625,
+            0.779688,
+            0.842751,
+            0.905814,
+            0.97461
+          ],
+          "param3": [
+            0.4558,
+            0.4929,
+            0.53,
+            0.583,
+            0.6201,
+            0.6625,
+            0.7208,
+            0.7791,
+            0.8374,
+            0.901,
+            0.973875,
+            1.059576,
+            1.145277,
+            1.230978,
+            1.32447
+          ],
+          "param4": [
+            0.43,
+            0.465,
+            0.5,
+            0.55,
+            0.585,
+            0.625,
+            0.68,
+            0.735,
+            0.79,
+            0.85,
+            0.91875,
+            0.9996,
+            1.08045,
+            1.1613,
+            1.2495
+          ],
+          "param5": [
+            0.5375,
+            0.58125,
+            0.625,
+            0.6875,
+            0.73125,
+            0.78125,
+            0.85,
+            0.91875,
+            0.9875,
+            1.0625,
+            1.148438,
+            1.2495,
+            1.350562,
+            1.451625,
+            1.561875
+          ],
+          "param7": [
+            0.4386,
+            0.4743,
+            0.51,
+            0.561,
+            0.5967,
+            0.6375,
+            0.6936,
+            0.7497,
+            0.8058,
+            0.867,
+            0.937125,
+            1.019592,
+            1.102059,
+            1.184526,
+            1.27449
+          ],
+          "param8": [
+            1.24,
+            1.333,
+            1.426,
+            1.55,
+            1.643,
+            1.736,
+            1.86,
+            1.984,
+            2.108,
+            2.232,
+            2.36096,
+            2.5296,
+            2.69824,
+            2.86688,
+            3.03552
+          ],
+          "param9": [
+            0.568288,
+            0.614544,
+            0.6608,
+            0.72688,
+            0.773136,
+            0.826,
+            0.898688,
+            0.971376,
+            1.044064,
+            1.12336,
+            1.202656,
+            1.281952,
+            1.361248,
+            1.440544,
+            1.51984
+          ],
+          "param10": [
+            1.136335,
+            1.228828,
+            1.32132,
+            1.453452,
+            1.545944,
+            1.65165,
+            1.796995,
+            1.94234,
+            2.087686,
+            2.246244,
+            2.404802,
+            2.563361,
+            2.721919,
+            2.880478,
+            3.039036
+          ],
+          "param11": [
+            1.419344,
+            1.534872,
+            1.6504,
+            1.81544,
+            1.930968,
+            2.063,
+            2.244544,
+            2.426088,
+            2.607632,
+            2.80568,
+            3.003728,
+            3.201776,
+            3.399824,
+            3.597872,
+            3.79592
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "diona_combat2",
+    "characterId": "diona",
+    "type": "combat2",
+    "name": "Icy Paws",
+    "description": "Fires an Icy Paw that deals Cryo DMG to opponents and forms a shield on hit.\nThe shield's DMG Absorption scales based on Diona's Max HP, and its duration scales off the number of Icy Paws that hit their target.\n\nPress\nRapidly fires off 2 Icy Paws.\n\nHold\nDashes back quickly before firing 5 Icy Paws.\nThe shield created by a Hold attack will gain a 75% DMG Absorption Bonus.\n\nThe shield has a 250% Cryo DMG Absorption Bonus, and will cause your active character to become affected by Cryo at the point of formation for a short duration.",
+    "params": {
+      "labels": [
+        "Icy Paw DMG|{param1:F1P} per Paw",
+        "Base Shield DMG Absorption|{param2:F1P} Max HP+{param3:I}",
+        "Duration|{param6:F1}s per Paw",
+        "Press CD|{param4:F1}s",
+        "Hold CD|{param5:F1}s"
+      ],
+      "parameters": {
+        "param1": [
+          0.4192,
+          0.45064,
+          0.48208,
+          0.524,
+          0.55544,
+          0.58688,
+          0.6288,
+          0.67072,
+          0.71264,
+          0.75456,
+          0.79648,
+          0.8384,
+          0.8908,
+          0.9432,
+          0.9956
+        ],
+        "param2": [
+          0.072,
+          0.0774,
+          0.0828,
+          0.09,
+          0.0954,
+          0.1008,
+          0.108,
+          0.1152,
+          0.1224,
+          0.1296,
+          0.1368,
+          0.144,
+          0.153,
+          0.162,
+          0.171
+        ],
+        "param3": [
+          692.8066,
+          762.09686,
+          837.1613,
+          918,
+          1004.61285,
+          1096.9999,
+          1195.1611,
+          1299.0966,
+          1408.8062,
+          1524.29,
+          1645.548,
+          1772.5802,
+          1905.3866,
+          2043.9672,
+          2188.322
+        ],
+        "param4": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "param5": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "param6": [
+          1.8,
+          1.9,
+          2,
+          2.1,
+          2.2,
+          2.3,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4
+        ]
+      }
+    },
+    "raw": {
+      "name": "Icy Paws",
+      "descriptionRaw": "#Fires an Icy Paw that deals <color=#99FFFFFF>Cryo DMG</color> to opponents and forms a shield on hit.\nThe shield's DMG Absorption scales based on Diona's Max HP, and its duration scales off the number of Icy Paws that hit their target.\n\n<color=#FFD780FF>{LAYOUT_MOBILE#Tap}{LAYOUT_PC#Press}{LAYOUT_PS#Press}</color>\nRapidly fires off 2 Icy Paws.\n\n<color=#FFD780FF>Hold</color>\nDashes back quickly before firing 5 Icy Paws.\nThe shield created by a Hold attack will gain a 75% DMG Absorption Bonus.\n\nThe shield has a 250% <color=#99FFFFFF>Cryo DMG</color> Absorption Bonus, and will cause your active character to become affected by <color=#99FFFFFF>Cryo</color> at the point of formation for a short duration.\n\n<i>When she first started bartending, Diona found that no matter how much ice she put in her cocktails, it would never do a drunkard any harm. That all changed when she received her Vision — now she can form ice cold enough to cause severe brainfreeze. Five out of five stars!</i>",
+      "description": "Fires an Icy Paw that deals Cryo DMG to opponents and forms a shield on hit.\nThe shield's DMG Absorption scales based on Diona's Max HP, and its duration scales off the number of Icy Paws that hit their target.\n\nPress\nRapidly fires off 2 Icy Paws.\n\nHold\nDashes back quickly before firing 5 Icy Paws.\nThe shield created by a Hold attack will gain a 75% DMG Absorption Bonus.\n\nThe shield has a 250% Cryo DMG Absorption Bonus, and will cause your active character to become affected by Cryo at the point of formation for a short duration.",
+      "flavorText": "When she first started bartending, Diona found that no matter how much ice she put in her cocktails, it would never do a drunkard any harm. That all changed when she received her Vision — now she can form ice cold enough to cause severe brainfreeze. Five out of five stars!",
+      "attributes": {
+        "labels": [
+          "Icy Paw DMG|{param1:F1P} per Paw",
+          "Base Shield DMG Absorption|{param2:F1P} Max HP+{param3:I}",
+          "Duration|{param6:F1}s per Paw",
+          "Press CD|{param4:F1}s",
+          "Hold CD|{param5:F1}s"
+        ],
+        "parameters": {
+          "param1": [
+            0.4192,
+            0.45064,
+            0.48208,
+            0.524,
+            0.55544,
+            0.58688,
+            0.6288,
+            0.67072,
+            0.71264,
+            0.75456,
+            0.79648,
+            0.8384,
+            0.8908,
+            0.9432,
+            0.9956
+          ],
+          "param2": [
+            0.072,
+            0.0774,
+            0.0828,
+            0.09,
+            0.0954,
+            0.1008,
+            0.108,
+            0.1152,
+            0.1224,
+            0.1296,
+            0.1368,
+            0.144,
+            0.153,
+            0.162,
+            0.171
+          ],
+          "param3": [
+            692.8066,
+            762.09686,
+            837.1613,
+            918,
+            1004.61285,
+            1096.9999,
+            1195.1611,
+            1299.0966,
+            1408.8062,
+            1524.29,
+            1645.548,
+            1772.5802,
+            1905.3866,
+            2043.9672,
+            2188.322
+          ],
+          "param4": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "param5": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "param6": [
+            1.8,
+            1.9,
+            2,
+            2.1,
+            2.2,
+            2.3,
+            2.4,
+            2.4,
+            2.4,
+            2.4,
+            2.4,
+            2.4,
+            2.4,
+            2.4,
+            2.4
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "diona_combat3",
+    "characterId": "diona",
+    "type": "combat3",
+    "name": "Signature Mix",
+    "description": "Tosses out a special cold brew that deals AoE Cryo DMG and creates a Drunken Mist in an AoE.\n\nDrunken Mist\n·Deals continuous Cryo DMG to opponents within the AoE.\n·Continuously regenerates the HP of characters within the AoE.",
+    "params": {
+      "labels": [
+        "Skill DMG|{param1:P}",
+        "Continuous Field DMG|{param2:F1P}",
+        "HP Regeneration Over Time|{param3:F2P} Max HP+{param4:I}",
+        "Duration|{param7:F1}s",
+        "CD|{param5:F1}s",
+        "Energy Cost|{param6:I}"
+      ],
+      "parameters": {
+        "param1": [
+          0.8,
+          0.86,
+          0.92,
+          1,
+          1.06,
+          1.12,
+          1.2,
+          1.28,
+          1.36,
+          1.44,
+          1.52,
+          1.6,
+          1.7,
+          1.8,
+          1.9
+        ],
+        "param2": [
+          0.5264,
+          0.56588,
+          0.60536,
+          0.658,
+          0.69748,
+          0.73696,
+          0.7896,
+          0.84224,
+          0.89488,
+          0.94752,
+          1.00016,
+          1.0528,
+          1.1186,
+          1.1844,
+          1.2502
+        ],
+        "param3": [
+          0.05336,
+          0.057362,
+          0.061364,
+          0.0667,
+          0.070702,
+          0.074704,
+          0.08004,
+          0.085376,
+          0.090712,
+          0.096048,
+          0.101384,
+          0.10672,
+          0.11339,
+          0.12006,
+          0.12673
+        ],
+        "param4": [
+          513.19006,
+          564.5162,
+          620.1195,
+          680,
+          744.15765,
+          812.5925,
+          885.30457,
+          962.29376,
+          1043.5602,
+          1129.1038,
+          1218.9244,
+          1313.0223,
+          1411.3975,
+          1514.0498,
+          1620.9792
+        ],
+        "param5": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "param6": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80
+        ],
+        "param7": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ]
+      }
+    },
+    "raw": {
+      "name": "Signature Mix",
+      "descriptionRaw": "Tosses out a special cold brew that deals <color=#99FFFFFF>AoE Cryo DMG</color> and creates a Drunken Mist in an AoE.\n\n<color=#FFD780FF>Drunken Mist</color>\n·Deals continuous <color=#99FFFFFF>Cryo DMG</color> to opponents within the AoE.\n·Continuously regenerates the HP of characters within the AoE.\n\n<i>A horrific mix that even Diona considers inhumane. The horrifying foretaste should be left for one's opponents. It has a crisp aftertaste, but unfortunately, one can only feel it on one's nose and skin.</i>",
+      "description": "Tosses out a special cold brew that deals AoE Cryo DMG and creates a Drunken Mist in an AoE.\n\nDrunken Mist\n·Deals continuous Cryo DMG to opponents within the AoE.\n·Continuously regenerates the HP of characters within the AoE.",
+      "flavorText": "A horrific mix that even Diona considers inhumane. The horrifying foretaste should be left for one's opponents. It has a crisp aftertaste, but unfortunately, one can only feel it on one's nose and skin.",
+      "attributes": {
+        "labels": [
+          "Skill DMG|{param1:P}",
+          "Continuous Field DMG|{param2:F1P}",
+          "HP Regeneration Over Time|{param3:F2P} Max HP+{param4:I}",
+          "Duration|{param7:F1}s",
+          "CD|{param5:F1}s",
+          "Energy Cost|{param6:I}"
+        ],
+        "parameters": {
+          "param1": [
+            0.8,
+            0.86,
+            0.92,
+            1,
+            1.06,
+            1.12,
+            1.2,
+            1.28,
+            1.36,
+            1.44,
+            1.52,
+            1.6,
+            1.7,
+            1.8,
+            1.9
+          ],
+          "param2": [
+            0.5264,
+            0.56588,
+            0.60536,
+            0.658,
+            0.69748,
+            0.73696,
+            0.7896,
+            0.84224,
+            0.89488,
+            0.94752,
+            1.00016,
+            1.0528,
+            1.1186,
+            1.1844,
+            1.2502
+          ],
+          "param3": [
+            0.05336,
+            0.057362,
+            0.061364,
+            0.0667,
+            0.070702,
+            0.074704,
+            0.08004,
+            0.085376,
+            0.090712,
+            0.096048,
+            0.101384,
+            0.10672,
+            0.11339,
+            0.12006,
+            0.12673
+          ],
+          "param4": [
+            513.19006,
+            564.5162,
+            620.1195,
+            680,
+            744.15765,
+            812.5925,
+            885.30457,
+            962.29376,
+            1043.5602,
+            1129.1038,
+            1218.9244,
+            1313.0223,
+            1411.3975,
+            1514.0498,
+            1620.9792
+          ],
+          "param5": [
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "param6": [
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80,
+            80
+          ],
+          "param7": [
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "diona_passive1",
+    "characterId": "diona",
+    "type": "passive1",
+    "name": "Cat's Tail Secret Menu",
+    "description": "Characters shielded by Icy Paws have their Movement SPD increased by 10% and their Stamina Consumption decreased by 10%.",
+    "params": null,
+    "raw": {
+      "name": "Cat's Tail Secret Menu",
+      "descriptionRaw": "Characters shielded by <color=#FFD780FF>Icy Paws</color> have their Movement SPD increased by 10% and their Stamina Consumption decreased by 10%.",
+      "description": "Characters shielded by Icy Paws have their Movement SPD increased by 10% and their Stamina Consumption decreased by 10%."
+    }
+  },
+  {
+    "id": "diona_passive2",
+    "characterId": "diona",
+    "type": "passive2",
+    "name": "Drunkards' Farce",
+    "description": "Opponents who enter the AoE of Signature Mix have 10% decreased ATK for 15s.",
+    "params": null,
+    "raw": {
+      "name": "Drunkards' Farce",
+      "descriptionRaw": "Opponents who enter the AoE of <color=#FFD780FF>Signature Mix</color> have 10% decreased ATK for 15s.",
+      "description": "Opponents who enter the AoE of Signature Mix have 10% decreased ATK for 15s."
+    }
+  },
+  {
+    "id": "diona_passive3",
+    "characterId": "diona",
+    "type": "passive3",
+    "name": "Complimentary Bar Food",
+    "description": "When a Perfect Cooking is achieved on a dish with restorative effects, there is a 12% chance to obtain double the product.",
+    "params": null,
+    "raw": {
+      "name": "Complimentary Bar Food",
+      "descriptionRaw": "When a Perfect Cooking is achieved on a dish with restorative effects, there is a 12% chance to obtain double the product.",
+      "description": "When a Perfect Cooking is achieved on a dish with restorative effects, there is a 12% chance to obtain double the product."
+    }
+  },
+  {
+    "id": "diona_costs",
+    "characterId": "diona",
+    "type": "costs",
+    "name": "",
+    "description": "",
+    "params": null,
+    "raw": {
+      "lvl2": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 12500
+        },
+        {
+          "id": 104301,
+          "name": "Teachings of Freedom",
+          "count": 3
+        },
+        {
+          "id": 112011,
+          "name": "Firm Arrowhead",
+          "count": 6
+        }
+      ],
+      "lvl3": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 17500
+        },
+        {
+          "id": 104302,
+          "name": "Guide to Freedom",
+          "count": 2
+        },
+        {
+          "id": 112012,
+          "name": "Sharp Arrowhead",
+          "count": 3
+        }
+      ],
+      "lvl4": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 25000
+        },
+        {
+          "id": 104302,
+          "name": "Guide to Freedom",
+          "count": 4
+        },
+        {
+          "id": 112012,
+          "name": "Sharp Arrowhead",
+          "count": 4
+        }
+      ],
+      "lvl5": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 30000
+        },
+        {
+          "id": 104302,
+          "name": "Guide to Freedom",
+          "count": 6
+        },
+        {
+          "id": 112012,
+          "name": "Sharp Arrowhead",
+          "count": 6
+        }
+      ],
+      "lvl6": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 37500
+        },
+        {
+          "id": 104302,
+          "name": "Guide to Freedom",
+          "count": 9
+        },
+        {
+          "id": 112012,
+          "name": "Sharp Arrowhead",
+          "count": 9
+        }
+      ],
+      "lvl7": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 120000
+        },
+        {
+          "id": 104303,
+          "name": "Philosophies of Freedom",
+          "count": 4
+        },
+        {
+          "id": 112013,
+          "name": "Weathered Arrowhead",
+          "count": 4
+        },
+        {
+          "id": 113014,
+          "name": "Shard of a Foul Legacy",
+          "count": 1
+        }
+      ],
+      "lvl8": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 260000
+        },
+        {
+          "id": 104303,
+          "name": "Philosophies of Freedom",
+          "count": 6
+        },
+        {
+          "id": 112013,
+          "name": "Weathered Arrowhead",
+          "count": 6
+        },
+        {
+          "id": 113014,
+          "name": "Shard of a Foul Legacy",
+          "count": 1
+        }
+      ],
+      "lvl9": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 450000
+        },
+        {
+          "id": 104303,
+          "name": "Philosophies of Freedom",
+          "count": 12
+        },
+        {
+          "id": 112013,
+          "name": "Weathered Arrowhead",
+          "count": 9
+        },
+        {
+          "id": 113014,
+          "name": "Shard of a Foul Legacy",
+          "count": 2
+        }
+      ],
+      "lvl10": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 700000
+        },
+        {
+          "id": 104303,
+          "name": "Philosophies of Freedom",
+          "count": 16
+        },
+        {
+          "id": 112013,
+          "name": "Weathered Arrowhead",
+          "count": 12
+        },
+        {
+          "id": 113014,
+          "name": "Shard of a Foul Legacy",
+          "count": 2
+        },
+        {
+          "id": 104319,
+          "name": "Crown of Insight",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "diona_images",
+    "characterId": "diona",
+    "type": "images",
+    "name": "",
+    "description": "",
+    "params": null,
+    "raw": {
+      "filename_combat1": "Skill_A_02",
+      "filename_combat2": "Skill_S_Diona_01",
+      "filename_combat3": "Skill_E_Diona_01_HD",
+      "filename_passive1": "UI_Talent_S_Diona_05",
+      "filename_passive2": "UI_Talent_S_Diona_06",
+      "filename_passive3": "UI_Talent_Cook_Heal"
+    }
+  },
+  {
+    "id": "kaeya_combat1",
+    "characterId": "kaeya",
+    "type": "combat1",
+    "name": "Ceremonial Bladework",
+    "description": "Normal Attack\nPerforms up to 5 rapid strikes.\n\nCharged Attack\nConsumes a certain amount of Stamina to unleash 2 rapid sword strikes.\n\nPlunging Attack\nPlunges from mid-air to strike the ground below, damaging opponents along the path and dealing AoE DMG upon impact.",
+    "params": {
+      "labels": [
+        "1-Hit DMG|{param1:F1P}",
+        "2-Hit DMG|{param2:F1P}",
+        "3-Hit DMG|{param3:F1P}",
+        "4-Hit DMG|{param4:F1P}",
+        "5-Hit DMG|{param5:F1P}",
+        "Charged Attack DMG|{param6:F1P}+{param7:F1P}",
+        "Charged Attack Stamina Cost|{param8:F1}",
+        "Plunge DMG|{param9:F1P}",
+        "Low/High Plunge DMG|{param10:P}/{param11:P}"
+      ],
+      "parameters": {
+        "param1": [
+          0.5375,
+          0.58125,
+          0.625,
+          0.6875,
+          0.73125,
+          0.78125,
+          0.85,
+          0.91875,
+          0.9875,
+          1.0625,
+          1.148438,
+          1.2495,
+          1.350562,
+          1.451625,
+          1.561875
+        ],
+        "param2": [
+          0.51686,
+          0.55893,
+          0.601,
+          0.6611,
+          0.70317,
+          0.75125,
+          0.81736,
+          0.88347,
+          0.94958,
+          1.0217,
+          1.104337,
+          1.201519,
+          1.298701,
+          1.395883,
+          1.501899
+        ],
+        "param3": [
+          0.65274,
+          0.70587,
+          0.759,
+          0.8349,
+          0.88803,
+          0.94875,
+          1.03224,
+          1.11573,
+          1.19922,
+          1.2903,
+          1.394662,
+          1.517393,
+          1.640123,
+          1.762853,
+          1.896741
+        ],
+        "param4": [
+          0.70864,
+          0.76632,
+          0.824,
+          0.9064,
+          0.96408,
+          1.03,
+          1.12064,
+          1.21128,
+          1.30192,
+          1.4008,
+          1.5141,
+          1.647341,
+          1.780582,
+          1.913822,
+          2.059176
+        ],
+        "param5": [
+          0.88236,
+          0.95418,
+          1.026,
+          1.1286,
+          1.20042,
+          1.2825,
+          1.39536,
+          1.50822,
+          1.62108,
+          1.7442,
+          1.885275,
+          2.051179,
+          2.217083,
+          2.382988,
+          2.563974
+        ],
+        "param6": [
+          0.5504,
+          0.5952,
+          0.64,
+          0.704,
+          0.7488,
+          0.8,
+          0.8704,
+          0.9408,
+          1.0112,
+          1.088,
+          1.176,
+          1.279488,
+          1.382976,
+          1.486464,
+          1.59936
+        ],
+        "param7": [
+          0.731,
+          0.7905,
+          0.85,
+          0.935,
+          0.9945,
+          1.0625,
+          1.156,
+          1.2495,
+          1.343,
+          1.445,
+          1.561875,
+          1.69932,
+          1.836765,
+          1.97421,
+          2.12415
+        ],
+        "param8": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "param9": [
+          0.639324,
+          0.691362,
+          0.7434,
+          0.81774,
+          0.869778,
+          0.92925,
+          1.011024,
+          1.092798,
+          1.174572,
+          1.26378,
+          1.352988,
+          1.442196,
+          1.531404,
+          1.620612,
+          1.70982
+        ],
+        "param10": [
+          1.278377,
+          1.382431,
+          1.486485,
+          1.635134,
+          1.739187,
+          1.858106,
+          2.02162,
+          2.185133,
+          2.348646,
+          2.527025,
+          2.705403,
+          2.883781,
+          3.062159,
+          3.240537,
+          3.418915
+        ],
+        "param11": [
+          1.596762,
+          1.726731,
+          1.8567,
+          2.04237,
+          2.172339,
+          2.320875,
+          2.525112,
+          2.729349,
+          2.933586,
+          3.15639,
+          3.379194,
+          3.601998,
+          3.824802,
+          4.047606,
+          4.27041
+        ]
+      }
+    },
+    "raw": {
+      "name": "Ceremonial Bladework",
+      "descriptionRaw": "<color=#FFD780FF>Normal Attack</color>\nPerforms up to 5 rapid strikes.\n\n<color=#FFD780FF>Charged Attack</color>\nConsumes a certain amount of Stamina to unleash 2 rapid sword strikes.\n\n<color=#FFD780FF>Plunging Attack</color>\nPlunges from mid-air to strike the ground below, damaging opponents along the path and dealing AoE DMG upon impact.",
+      "description": "Normal Attack\nPerforms up to 5 rapid strikes.\n\nCharged Attack\nConsumes a certain amount of Stamina to unleash 2 rapid sword strikes.\n\nPlunging Attack\nPlunges from mid-air to strike the ground below, damaging opponents along the path and dealing AoE DMG upon impact.",
+      "attributes": {
+        "labels": [
+          "1-Hit DMG|{param1:F1P}",
+          "2-Hit DMG|{param2:F1P}",
+          "3-Hit DMG|{param3:F1P}",
+          "4-Hit DMG|{param4:F1P}",
+          "5-Hit DMG|{param5:F1P}",
+          "Charged Attack DMG|{param6:F1P}+{param7:F1P}",
+          "Charged Attack Stamina Cost|{param8:F1}",
+          "Plunge DMG|{param9:F1P}",
+          "Low/High Plunge DMG|{param10:P}/{param11:P}"
+        ],
+        "parameters": {
+          "param1": [
+            0.5375,
+            0.58125,
+            0.625,
+            0.6875,
+            0.73125,
+            0.78125,
+            0.85,
+            0.91875,
+            0.9875,
+            1.0625,
+            1.148438,
+            1.2495,
+            1.350562,
+            1.451625,
+            1.561875
+          ],
+          "param2": [
+            0.51686,
+            0.55893,
+            0.601,
+            0.6611,
+            0.70317,
+            0.75125,
+            0.81736,
+            0.88347,
+            0.94958,
+            1.0217,
+            1.104337,
+            1.201519,
+            1.298701,
+            1.395883,
+            1.501899
+          ],
+          "param3": [
+            0.65274,
+            0.70587,
+            0.759,
+            0.8349,
+            0.88803,
+            0.94875,
+            1.03224,
+            1.11573,
+            1.19922,
+            1.2903,
+            1.394662,
+            1.517393,
+            1.640123,
+            1.762853,
+            1.896741
+          ],
+          "param4": [
+            0.70864,
+            0.76632,
+            0.824,
+            0.9064,
+            0.96408,
+            1.03,
+            1.12064,
+            1.21128,
+            1.30192,
+            1.4008,
+            1.5141,
+            1.647341,
+            1.780582,
+            1.913822,
+            2.059176
+          ],
+          "param5": [
+            0.88236,
+            0.95418,
+            1.026,
+            1.1286,
+            1.20042,
+            1.2825,
+            1.39536,
+            1.50822,
+            1.62108,
+            1.7442,
+            1.885275,
+            2.051179,
+            2.217083,
+            2.382988,
+            2.563974
+          ],
+          "param6": [
+            0.5504,
+            0.5952,
+            0.64,
+            0.704,
+            0.7488,
+            0.8,
+            0.8704,
+            0.9408,
+            1.0112,
+            1.088,
+            1.176,
+            1.279488,
+            1.382976,
+            1.486464,
+            1.59936
+          ],
+          "param7": [
+            0.731,
+            0.7905,
+            0.85,
+            0.935,
+            0.9945,
+            1.0625,
+            1.156,
+            1.2495,
+            1.343,
+            1.445,
+            1.561875,
+            1.69932,
+            1.836765,
+            1.97421,
+            2.12415
+          ],
+          "param8": [
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "param9": [
+            0.639324,
+            0.691362,
+            0.7434,
+            0.81774,
+            0.869778,
+            0.92925,
+            1.011024,
+            1.092798,
+            1.174572,
+            1.26378,
+            1.352988,
+            1.442196,
+            1.531404,
+            1.620612,
+            1.70982
+          ],
+          "param10": [
+            1.278377,
+            1.382431,
+            1.486485,
+            1.635134,
+            1.739187,
+            1.858106,
+            2.02162,
+            2.185133,
+            2.348646,
+            2.527025,
+            2.705403,
+            2.883781,
+            3.062159,
+            3.240537,
+            3.418915
+          ],
+          "param11": [
+            1.596762,
+            1.726731,
+            1.8567,
+            2.04237,
+            2.172339,
+            2.320875,
+            2.525112,
+            2.729349,
+            2.933586,
+            3.15639,
+            3.379194,
+            3.601998,
+            3.824802,
+            4.047606,
+            4.27041
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "kaeya_combat2",
+    "characterId": "kaeya",
+    "type": "combat2",
+    "name": "Frostgnaw",
+    "description": "Unleashes a frigid blast, dealing Cryo DMG to opponents in front of Kaeya.",
+    "params": {
+      "labels": [
+        "Skill DMG|{param1:P}",
+        "CD|{param2:F1}s"
+      ],
+      "parameters": {
+        "param1": [
+          1.912,
+          2.0554,
+          2.1988,
+          2.39,
+          2.5334,
+          2.6768,
+          2.868,
+          3.0592,
+          3.2504,
+          3.4416,
+          3.6328,
+          3.824,
+          4.063,
+          4.302,
+          4.541
+        ],
+        "param2": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      }
+    },
+    "raw": {
+      "name": "Frostgnaw",
+      "descriptionRaw": "Unleashes a frigid blast, dealing <color=#99FFFFFF>Cryo DMG</color> to opponents in front of Kaeya.\n\n<i>Kaeya seems affable, but his nature is that of unyielding ice.</i>",
+      "description": "Unleashes a frigid blast, dealing Cryo DMG to opponents in front of Kaeya.",
+      "flavorText": "Kaeya seems affable, but his nature is that of unyielding ice.",
+      "attributes": {
+        "labels": [
+          "Skill DMG|{param1:P}",
+          "CD|{param2:F1}s"
+        ],
+        "parameters": {
+          "param1": [
+            1.912,
+            2.0554,
+            2.1988,
+            2.39,
+            2.5334,
+            2.6768,
+            2.868,
+            3.0592,
+            3.2504,
+            3.4416,
+            3.6328,
+            3.824,
+            4.063,
+            4.302,
+            4.541
+          ],
+          "param2": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "kaeya_combat3",
+    "characterId": "kaeya",
+    "type": "combat3",
+    "name": "Glacial Waltz",
+    "description": "Coalescing the frost in the air, Kaeya summons 3 icicles that revolve around him.\nThese icicles will follow the character around and deal Cryo DMG to opponents in their path for the ability's duration.",
+    "params": {
+      "labels": [
+        "Skill DMG|{param1:F1P}",
+        "CD|{param2:F1}s",
+        "Duration|{param3:F1}s",
+        "Energy Cost|{param4:I}"
+      ],
+      "parameters": {
+        "param1": [
+          0.776,
+          0.8342,
+          0.8924,
+          0.97,
+          1.0282,
+          1.0864,
+          1.164,
+          1.2416,
+          1.3192,
+          1.3968,
+          1.4744,
+          1.552,
+          1.649,
+          1.746,
+          1.843
+        ],
+        "param2": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "param3": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "param4": [
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60,
+          60
+        ]
+      }
+    },
+    "raw": {
+      "name": "Glacial Waltz",
+      "descriptionRaw": "Coalescing the frost in the air, Kaeya summons 3 icicles that revolve around him.\nThese icicles will follow the character around and deal <color=#99FFFFFF>Cryo DMG</color> to opponents in their path for the ability's duration.\n\n<i>A winsome smile, genial words, and the merciless hoarfrost that lies beneath... These are all Kaeya's weapons.</i>",
+      "description": "Coalescing the frost in the air, Kaeya summons 3 icicles that revolve around him.\nThese icicles will follow the character around and deal Cryo DMG to opponents in their path for the ability's duration.",
+      "flavorText": "A winsome smile, genial words, and the merciless hoarfrost that lies beneath... These are all Kaeya's weapons.",
+      "attributes": {
+        "labels": [
+          "Skill DMG|{param1:F1P}",
+          "CD|{param2:F1}s",
+          "Duration|{param3:F1}s",
+          "Energy Cost|{param4:I}"
+        ],
+        "parameters": {
+          "param1": [
+            0.776,
+            0.8342,
+            0.8924,
+            0.97,
+            1.0282,
+            1.0864,
+            1.164,
+            1.2416,
+            1.3192,
+            1.3968,
+            1.4744,
+            1.552,
+            1.649,
+            1.746,
+            1.843
+          ],
+          "param2": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "param3": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "param4": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "kaeya_passive1",
+    "characterId": "kaeya",
+    "type": "passive1",
+    "name": "Cold-Blooded Strike",
+    "description": "Every hit with Frostgnaw regenerates HP for Kaeya equal to 15% of his ATK.",
+    "params": null,
+    "raw": {
+      "name": "Cold-Blooded Strike",
+      "descriptionRaw": "Every hit with <color=#FFD780FF>Frostgnaw</color> regenerates HP for Kaeya equal to 15% of his ATK.",
+      "description": "Every hit with Frostgnaw regenerates HP for Kaeya equal to 15% of his ATK."
+    }
+  },
+  {
+    "id": "kaeya_passive2",
+    "characterId": "kaeya",
+    "type": "passive2",
+    "name": "Glacial Heart",
+    "description": "Opponents Frozen by Frostgnaw will drop additional Elemental Particles.\nFrostgnaw may only produce a maximum of 2 additional Elemental Particles per use.",
+    "params": null,
+    "raw": {
+      "name": "Glacial Heart",
+      "descriptionRaw": "Opponents <color=#99FFFFFF>Frozen</color> by <color=#FFD780FF>Frostgnaw</color> will drop additional Elemental Particles.\nFrostgnaw may only produce a maximum of 2 additional Elemental Particles per use.",
+      "description": "Opponents Frozen by Frostgnaw will drop additional Elemental Particles.\nFrostgnaw may only produce a maximum of 2 additional Elemental Particles per use."
+    }
+  },
+  {
+    "id": "kaeya_passive3",
+    "characterId": "kaeya",
+    "type": "passive3",
+    "name": "Hidden Strength",
+    "description": "Decreases sprinting Stamina consumption for your own party members by 20%.\nNot stackable with Passive Talents that provide the exact same effects.",
+    "params": null,
+    "raw": {
+      "name": "Hidden Strength",
+      "descriptionRaw": "Decreases sprinting Stamina consumption for your own party members by 20%.\nNot stackable with Passive Talents that provide the exact same effects.",
+      "description": "Decreases sprinting Stamina consumption for your own party members by 20%.\nNot stackable with Passive Talents that provide the exact same effects."
+    }
+  },
+  {
+    "id": "kaeya_costs",
+    "characterId": "kaeya",
+    "type": "costs",
+    "name": "",
+    "description": "",
+    "params": null,
+    "raw": {
+      "lvl2": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 12500
+        },
+        {
+          "id": 104307,
+          "name": "Teachings of Ballad",
+          "count": 3
+        },
+        {
+          "id": 112035,
+          "name": "Treasure Hoarder Insignia",
+          "count": 6
+        }
+      ],
+      "lvl3": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 17500
+        },
+        {
+          "id": 104308,
+          "name": "Guide to Ballad",
+          "count": 2
+        },
+        {
+          "id": 112036,
+          "name": "Silver Raven Insignia",
+          "count": 3
+        }
+      ],
+      "lvl4": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 25000
+        },
+        {
+          "id": 104308,
+          "name": "Guide to Ballad",
+          "count": 4
+        },
+        {
+          "id": 112036,
+          "name": "Silver Raven Insignia",
+          "count": 4
+        }
+      ],
+      "lvl5": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 30000
+        },
+        {
+          "id": 104308,
+          "name": "Guide to Ballad",
+          "count": 6
+        },
+        {
+          "id": 112036,
+          "name": "Silver Raven Insignia",
+          "count": 6
+        }
+      ],
+      "lvl6": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 37500
+        },
+        {
+          "id": 104308,
+          "name": "Guide to Ballad",
+          "count": 9
+        },
+        {
+          "id": 112036,
+          "name": "Silver Raven Insignia",
+          "count": 9
+        }
+      ],
+      "lvl7": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 120000
+        },
+        {
+          "id": 104309,
+          "name": "Philosophies of Ballad",
+          "count": 4
+        },
+        {
+          "id": 112037,
+          "name": "Golden Raven Insignia",
+          "count": 4
+        },
+        {
+          "id": 113008,
+          "name": "Spirit Locket of Boreas",
+          "count": 1
+        }
+      ],
+      "lvl8": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 260000
+        },
+        {
+          "id": 104309,
+          "name": "Philosophies of Ballad",
+          "count": 6
+        },
+        {
+          "id": 112037,
+          "name": "Golden Raven Insignia",
+          "count": 6
+        },
+        {
+          "id": 113008,
+          "name": "Spirit Locket of Boreas",
+          "count": 1
+        }
+      ],
+      "lvl9": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 450000
+        },
+        {
+          "id": 104309,
+          "name": "Philosophies of Ballad",
+          "count": 12
+        },
+        {
+          "id": 112037,
+          "name": "Golden Raven Insignia",
+          "count": 9
+        },
+        {
+          "id": 113008,
+          "name": "Spirit Locket of Boreas",
+          "count": 2
+        }
+      ],
+      "lvl10": [
+        {
+          "id": 202,
+          "name": "Mora",
+          "count": 700000
+        },
+        {
+          "id": 104309,
+          "name": "Philosophies of Ballad",
+          "count": 16
+        },
+        {
+          "id": 112037,
+          "name": "Golden Raven Insignia",
+          "count": 12
+        },
+        {
+          "id": 113008,
+          "name": "Spirit Locket of Boreas",
+          "count": 2
+        },
+        {
+          "id": 104319,
+          "name": "Crown of Insight",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "kaeya_images",
+    "characterId": "kaeya",
+    "type": "images",
+    "name": "",
+    "description": "",
+    "params": null,
+    "raw": {
+      "filename_combat1": "Skill_A_01",
+      "filename_combat2": "Skill_S_Kaeya_01",
+      "filename_combat3": "Skill_E_Kaeya_01_HD",
+      "filename_passive1": "UI_Talent_S_Kaeya_05",
+      "filename_passive2": "UI_Talent_S_Kaeya_06",
+      "filename_passive3": "UI_Talent_Explosion_Sprint"
+    }
+  }
+]

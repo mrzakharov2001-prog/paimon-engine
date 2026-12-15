@@ -1,0 +1,77 @@
+[
+  {
+    "id": "dahlia",
+    "gameId": 10000115,
+    "name": "Dahlia",
+    "element": "hydro",
+    "weaponType": "sword",
+    "roles": [
+      "dps"
+    ],
+    "energyCost": null,
+    "cooldowns": null,
+    "durations": null,
+    "particles": null,
+    "icd": null,
+    "frames": null,
+    "hitmarks": null,
+    "provenance": {
+      "roles": "heuristic"
+    },
+    "raw": {
+      "yatta": null,
+      "gcsim": null,
+      "override": null
+    }
+  },
+  {
+    "id": "diona",
+    "gameId": 10000039,
+    "name": "Diona",
+    "element": "cryo",
+    "weaponType": "bow",
+    "roles": [
+      "dps"
+    ],
+    "energyCost": null,
+    "cooldowns": null,
+    "durations": null,
+    "particles": null,
+    "icd": null,
+    "frames": null,
+    "hitmarks": null,
+    "provenance": {
+      "roles": "heuristic"
+    },
+    "raw": {
+      "yatta": null,
+      "gcsim": null,
+      "override": null
+    }
+  },
+  {
+    "id": "kaeya",
+    "gameId": 10000015,
+    "name": "Kaeya",
+    "element": "cryo",
+    "weaponType": "sword",
+    "roles": [
+      "dps"
+    ],
+    "energyCost": null,
+    "cooldowns": null,
+    "durations": null,
+    "particles": null,
+    "icd": null,
+    "frames": null,
+    "hitmarks": null,
+    "provenance": {
+      "roles": "heuristic"
+    },
+    "raw": {
+      "yatta": null,
+      "gcsim": null,
+      "override": null
+    }
+  }
+]
