@@ -1,17 +1,26 @@
 {
   "meta": {
+    "schemaVersion": "2.0.0",
     "game": "Genshin Impact",
-    "version": "7.3",
-    "updated": "2026-12-14",
-    "notes": "Резонансы сверены с HoYoWiki. Бюджет энергии и шаблоны ротаций основаны на стандартах KQM и данных gcsim. Для звёздных реакций (7.x) предусмотрены отдельные поля."
+    "gameVersionRef": "manifest.json#gameVersion",
+    "updated": "2026-12-15",
+    "sources": ["HoYoWiki", "KQM", "gcsim", "AnimeGameData"],
+    "refs": {
+      "engine": "engine.json",
+      "grading": "grading.json",
+      "curves": "curves.json",
+      "characters": "characters.json",
+      "characterCombat": "character_combat.json"
+    },
+    "notes": "rules.json contains search/team-building rules and configuration. Formulas live in engine.json; numeric curves live in curves.json."
   },
-
   "resonances": {
-    "description": "Элементальные резонансы. Активируются при наличии 2+ персонажей одной стихии (кроме «交织之护» — 4 разных стихии). Максимум 2 резонанса в отряде.",
-    "source": "HoYoWiki / Elemental Resonance",
+    "description": "Elemental resonances. Activate with 2+ characters of the same element (except Intertwined: 4 different elements). Max 2 resonances per team.",
+    "maxResonancesPerTeam": 2,
+    "minimumPartySize": 4,
     "effects": {
       "pyro": {
-        "name": "热诚之火 / Fervent Flames",
+        "name": "Fervent Flames",
         "condition": "2 Pyro",
         "bonuses": [
           { "type": "atk_percent", "value": 25 },
@@ -19,7 +28,7 @@
         ]
       },
       "hydro": {
-        "name": "愈疗之水 / Soothing Water",
+        "name": "Soothing Water",
         "condition": "2 Hydro",
         "bonuses": [
           { "type": "hp_percent", "value": 25 },
@@ -27,7 +36,7 @@
         ]
       },
       "anemo": {
-        "name": "迅捷之风 / Impetuous Winds",
+        "name": "Impetuous Winds",
         "condition": "2 Anemo",
         "bonuses": [
           { "type": "stamina_cost_reduction", "value": 0.15 },
@@ -36,28 +45,21 @@
         ]
       },
       "electro": {
-        "name": "强能之雷 / High Voltage",
+        "name": "High Voltage",
         "condition": "2 Electro",
         "bonuses": [
           { "type": "hydro_aura_duration_reduction", "value": 0.4 },
           {
             "type": "particle_generation_on_reaction",
             "value": 1,
-            "trigger": [
-              "superconduct",
-              "overload",
-              "electro_charged",
-              "quicken",
-              "aggravate",
-              "hyperbloom"
-            ],
+            "trigger": ["superconduct", "overload", "electro_charged", "quicken", "aggravate", "hyperbloom"],
             "cooldown": 5,
             "particle_element": "electro"
           }
         ]
       },
       "dendro": {
-        "name": "蔓生之草 / Sprawling Greenery",
+        "name": "Sprawling Greenery",
         "condition": "2 Dendro",
         "bonuses": [
           { "type": "elemental_mastery_flat", "value": 50 },
@@ -76,34 +78,24 @@
         ]
       },
       "cryo": {
-        "name": "粉碎之冰 / Shattering Ice",
+        "name": "Shattering Ice",
         "condition": "2 Cryo",
         "bonuses": [
           { "type": "electro_aura_duration_reduction", "value": 0.4 },
-          {
-            "type": "crit_rate_against_frozen_or_cryo_affected",
-            "value": 15
-          }
+          { "type": "crit_rate_against_frozen_or_cryo_affected", "value": 15 }
         ]
       },
       "geo": {
-        "name": "坚定之岩 / Enduring Rock",
+        "name": "Enduring Rock",
         "condition": "2 Geo",
         "bonuses": [
           { "type": "shield_strength_percent", "value": 15 },
-          {
-            "type": "damage_bonus_while_shielded",
-            "value": 15
-          },
-          {
-            "type": "geo_resistance_shred_on_hit",
-            "value": 20,
-            "duration": 15
-          }
+          { "type": "damage_bonus_while_shielded", "value": 15 },
+          { "type": "geo_resistance_shred_on_hit", "value": 20, "duration": 15 }
         ]
       },
       "intertwined": {
-        "name": "交织之护 / Protective Canopy",
+        "name": "Protective Canopy",
         "condition": "4 different elements",
         "bonuses": [
           { "type": "all_elemental_resistance_percent", "value": 15 },
@@ -112,194 +104,263 @@
       }
     },
     "notes": {
-      "maxResonancesPerTeam": 2,
-      "minimumPartySize": 4,
-      "stellarReactions": "Резонансы не меняются при звёздных реакциях (7.x). Бонусы к звёздным реакциям идут через персонажей, оружие и артефакты."
+      "stellarReactions": "Resonances do not change with 7.x stellar reactions; stellar bonuses come from characters/weapons/artifacts."
     }
   },
-
-  "energyBudget": {
-    "description": "Базовые правила расчёта энергии для ротаций. Точные требования по каждому персонажу — в characters.json (energyCost, energyNeed, particleType).",
-    "source": "KQM Energy Recharge standards + gcsim",
-    "defaultParticleRNG": {
-      "sameElementChance": 0.5,
-      "notes": "Стандартное предположение: частицы того же элемента выпадают с шансом 50%."
-    },
-    "defaultEnemyParticles": {
+  "energy": {
+    "description": "Energy budget rules for rotations. Exact per-character energy costs are in character_combat.json.",
+    "particleValues": { "sameElement": 3, "differentElement": 1, "clear": 2 },
+    "onFieldMultiplier": 1.0,
+    "offFieldMultiplier": 0.6,
+    "erScalesParticles": true,
+    "erScalesFlatEnergy": false,
+    "enemyParticles": {
       "hpThresholds": [0.7, 0.4, 0.1],
       "particlesPerThreshold": 1,
-      "notes": "Стандартный враг выдаёт по 1 частице при пересечении порогов HP (70%, 40%, 10%)."
+      "notes": "Standard enemy gives 1 particle at HP thresholds 70%, 40%, 10%."
     },
-    "rotationMinimumDuration": 90,
-    "rotationIterations": 1000,
-    "randomDelayRecommended": true,
-    "randomDelayRange": {
-      "min": 0.0,
-      "max": 0.2,
-      "notes": "Рекомендуемая задержка для чувствительных к таймингам команд."
+    "rotation": {
+      "minimumDuration": 90,
+      "iterations": 1000,
+      "randomDelayRange": { "min": 0.0, "max": 0.2 },
+      "burstDelayWarningThreshold": 1.0,
+      "notes": "Do not assume a fixed 50% same-element particle RNG; particle element is determined by the source."
     },
-    "burstDelayWarning": {
-      "threshold": 1.0,
-      "notes": "Если средняя задержка элементального взрыва превышает 1.0 с, ротация считается энергодефицитной."
-    }
+    "burstEveryOther": { "allowed": true, "notes": "Supported in rotation templates; sim.js must check energy feasibility." }
   },
-
-  "rotationTemplates": {
-    "description": "Шаблоны ротаций для гибридного поиска. Движок комбинирует шаблоны с эвристиками и отсечением, чтобы не перебирать миллионы вариантов.",
-    "source": "KQM rotation notation + gcsim",
+  "application": {
+    "icdDefault": { "hits": 3, "time": 2.5, "resetOn": "newTarget" },
+    "gaugeUnits": { "weak": 1, "medium": 2, "strong": 4 },
+    "auraDurationPerUnit": {
+      "pyro": null, "hydro": null, "anemo": null, "electro": null, "dendro": null, "cryo": null, "geo": null
+    },
+    "reactionGaugeCost": {
+      "vaporize": { "pyroOnHydro": null, "hydroOnPyro": null },
+      "melt": { "pyroOnCryo": null, "cryoOnPyro": null },
+      "overloaded": null, "swirl": null, "superconduct": null, "electroCharged": null,
+      "bloom": null, "hyperbloom": null, "burgeon": null, "burning": null, "quicken": null,
+      "aggravate": null, "spread": null
+    },
+    "notes": "Aura durations and gauge costs are not in genshin-db; calibrate from curves.json/reactionDataRaw when available. Default ICD is 3 hits / 2.5s."
+  },
+  "reactions": {
+    "ownership": "Reaction is owned by the triggering character and uses their level, EM, reaction bonus, and artifacts.",
+    "emShareSources": {
+      "dendroResonance": { "value": 30, "duration": 6, "trigger": ["burning", "quicken", "bloom"] },
+      "dendroResonanceSecondary": { "value": 20, "duration": 6, "trigger": ["aggravate", "spread", "hyperbloom", "burgeon"] },
+      "characterSources": [],
+      "weaponSources": [],
+      "artifactSources": [],
+      "notes": "Character-specific EM share (Kazuha, Sucrose, etc.) must be populated from character_passives.json/weapon_passives.json/overrides."
+    },
+    "reactionBonusSources": {
+      "characterPassives": [],
+      "weaponPassives": [],
+      "artifactSets": [],
+      "constellations": [],
+      "notes": "Populate from simulation fields in generated JSONs."
+    },
+    "amplifying": { "emBonusFormulaRef": "engine.json#formulas.reactions.amplifying.emBonusFormula", "reactionBonusAdditive": true },
+    "transformative": { "emBonusFormulaRef": "engine.json#formulas.reactions.transformative.formula", "affectedByResistance": true, "affectedByDefense": false, "affectedByDmgBonus": false },
+    "catalyze": { "emBonusFormulaRef": "engine.json#formulas.reactions.catalyze.additiveFormula", "appliedBeforeCrit": true, "appliedBeforeDmgBonus": true },
+    "crystallize": { "emBonusFormulaRef": "engine.json#formulas.reactions.crystallize.formula", "sameElementAbsorption": 2.5 },
+    "swirl": { "absorptionEnabled": true, "absorbedMultiplier": null },
+    "lunar": { "enabled": true, "types": ["lunarCharged", "lunarCrystallize"], "notes": "Multipliers to be calibrated in engine.json/curves.json." },
+    "stellar": { "enabled": true, "types": ["stellarSwirl", "stellarConduct"], "requiredElements": { "stellarSwirl": ["anemo", "cryo"], "stellarConduct": ["electro", "cryo"] }, "notes": "7.x reactions; multipliers to be calibrated." }
+  },
+  "rotation": {
+    "description": "Machine-readable rotation templates for hybrid search. Engine combines templates with heuristics and pruning.",
     "notation": {
-      "N": "Normal Attack",
-      "C": "Charged Attack",
-      "A": "Aimed Shot",
-      "P": "Plunging Attack",
-      "E": "Elemental Skill",
-      "tE": "Tap Skill",
-      "hE": "Hold Skill",
-      "Q": "Elemental Burst",
-      "D": "Dash cancel",
-      "J": "Jump cancel",
-      "W": "Walk cancel",
-      ">": "Switch character",
-      "()": "Optional actions"
+      "N": "Normal Attack", "C": "Charged Attack", "A": "Aimed Shot", "P": "Plunging Attack",
+      "E": "Elemental Skill", "tE": "Tap Skill", "hE": "Hold Skill", "Q": "Elemental Burst",
+      "D": "Dash cancel", "J": "Jump cancel", "W": "Walk cancel", ">": "Switch character", "()": "Optional actions"
+    },
+    "actionSchema": {
+      "actor": "symbolic role (support1, support2, dps, flex, etc.)",
+      "action": "N, C, A, P, E, Q, N3C, etc.",
+      "repeat": "integer repeat count",
+      "cancel": "none|dash|jump|walk",
+      "optional": "boolean",
+      "notes": "string"
     },
     "templates": {
       "standard": {
         "name": "Standard 20s Rotation",
-        "description": "Базовый шаблон для команд с 20-секундным циклом.",
-        "sequence": "Support1 E > Support2 E > Support3 Q > DPS E > DPS Q > DPS N3C x4 > Support1 Q > ...",
-        "fieldTimeBudget": {
-          "dps": 10,
-          "supports": 10
-        },
-        "energyBudget": {
-          "dpsBurstEveryRotation": true,
-          "supportBurstEveryOther": false
-        }
+        "sequenceString": "Support1 E > Support2 E > Support3 Q > DPS E > DPS Q > DPS N3C x4 > Support1 Q",
+        "actions": [
+          { "actor": "support1", "action": "E" },
+          { "actor": "support2", "action": "E" },
+          { "actor": "support3", "action": "Q" },
+          { "actor": "dps", "action": "E" },
+          { "actor": "dps", "action": "Q" },
+          { "actor": "dps", "action": "N3C", "repeat": 4 },
+          { "actor": "support1", "action": "Q" }
+        ],
+        "fieldTimeBudget": { "dps": 10, "supports": 10 },
+        "energyBudget": { "dpsBurstEveryRotation": true, "supportBurstEveryOther": false }
       },
       "quickswap": {
         "name": "Quickswap Rotation",
-        "description": "Для команд с частыми переключениями и короткими окнами.",
-        "sequence": "Char1 E > Char2 E > Char1 Q > Char3 E > Char4 Q > Char2 Q > ...",
-        "fieldTimeBudget": {
-          "perCharacter": 3
-        },
-        "energyBudget": {
-          "burstEveryOther": true
-        }
+        "sequenceString": "Char1 E > Char2 E > Char1 Q > Char3 E > Char4 Q > Char2 Q",
+        "actions": [
+          { "actor": "char1", "action": "E" }, { "actor": "char2", "action": "E" },
+          { "actor": "char1", "action": "Q" }, { "actor": "char3", "action": "E" },
+          { "actor": "char4", "action": "Q" }, { "actor": "char2", "action": "Q" }
+        ],
+        "fieldTimeBudget": { "perCharacter": 3 },
+        "energyBudget": { "burstEveryOther": true }
       },
       "hypercarry": {
         "name": "Hypercarry Rotation",
-        "description": "Один основной ДД, остальные — бафферы/саппорты.",
-        "sequence": "Support1 E > Support2 Q > Support3 E > DPS E > DPS Q > DPS N3C x5 > ...",
-        "fieldTimeBudget": {
-          "dps": 15,
-          "supports": 5
-        },
-        "energyBudget": {
-          "dpsBurstEveryRotation": true,
-          "supportsBurstEveryOther": true
-        }
+        "sequenceString": "Support1 E > Support2 Q > Support3 E > DPS E > DPS Q > DPS N3C x5",
+        "actions": [
+          { "actor": "support1", "action": "E" }, { "actor": "support2", "action": "Q" },
+          { "actor": "support3", "action": "E" }, { "actor": "dps", "action": "E" },
+          { "actor": "dps", "action": "Q" }, { "actor": "dps", "action": "N3C", "repeat": 5 }
+        ],
+        "fieldTimeBudget": { "dps": 15, "supports": 5 },
+        "energyBudget": { "dpsBurstEveryRotation": true, "supportsBurstEveryOther": true }
       },
       "doubleDps": {
         "name": "Double DPS Rotation",
-        "description": "Два основных ДД, делят поле.",
-        "sequence": "DPS1 E > Support1 E > DPS1 Q > DPS1 N3C x3 > DPS2 E > Support2 Q > DPS2 Q > DPS2 N3C x3 > ...",
-        "fieldTimeBudget": {
-          "dps1": 8,
-          "dps2": 8,
-          "supports": 4
-        },
-        "energyBudget": {
-          "bothBurstEveryRotation": true
-        }
+        "sequenceString": "DPS1 E > Support1 E > DPS1 Q > DPS1 N3C x3 > DPS2 E > Support2 Q > DPS2 Q > DPS2 N3C x3",
+        "actions": [
+          { "actor": "dps1", "action": "E" }, { "actor": "support1", "action": "E" },
+          { "actor": "dps1", "action": "Q" }, { "actor": "dps1", "action": "N3C", "repeat": 3 },
+          { "actor": "dps2", "action": "E" }, { "actor": "support2", "action": "Q" },
+          { "actor": "dps2", "action": "Q" }, { "actor": "dps2", "action": "N3C", "repeat": 3 }
+        ],
+        "fieldTimeBudget": { "dps1": 8, "dps2": 8, "supports": 4 },
+        "energyBudget": { "bothBurstEveryRotation": true }
       },
       "stellar": {
         "name": "Stellar Reaction Rotation (7.x)",
-        "description": "Шаблон для команд со звёздными реакциями (звёздное рассеивание / звёздный сверхпроводник).",
-        "sequence": "StellarEnabler E > StellarTrigger E > Support Q > DPS E > DPS Q > DPS N3C x4 > ...",
-        "fieldTimeBudget": {
-          "enabler": 5,
-          "trigger": 5,
-          "dps": 8,
-          "support": 2
-        },
-        "energyBudget": {
-          "stellarReactionUptime": 0.8
-        }
+        "sequenceString": "StellarEnabler E > StellarTrigger E > Support Q > DPS E > DPS Q > DPS N3C x4",
+        "actions": [
+          { "actor": "stellarEnabler", "action": "E" }, { "actor": "stellarTrigger", "action": "E" },
+          { "actor": "support", "action": "Q" }, { "actor": "dps", "action": "E" },
+          { "actor": "dps", "action": "Q" }, { "actor": "dps", "action": "N3C", "repeat": 4 }
+        ],
+        "fieldTimeBudget": { "enabler": 5, "trigger": 5, "dps": 8, "support": 2 },
+        "energyBudget": { "stellarReactionUptime": 0.8 }
       }
+    },
+    "searchPolicy": {
+      "maxIterations": 1000,
+      "branchAndBound": true,
+      "heuristicOrder": ["energy", "fieldTime", "buffs"],
+      "pruneThreshold": 0.05
     }
   },
-
   "synergies": {
-    "description": "Правила синергий между персонажами и стихиями. Используются для эвристик и отсечения при поиске оптимальных отрядов.",
-    "source": "KQM team archetypes + gcsim",
+    "description": "Synergy rules for heuristics and pruning during team search.",
     "archetypes": {
-      "vaporize": {
-        "name": "Vaporize",
-        "elements": ["pyro", "hydro"],
-        "coreCharacters": ["Hu Tao", "Xingqiu", "Yelan", "Xiangling", "Bennett"],
-        "notes": "Требует стабильного Hydro-аппликатора. Pyro DPS получает множитель 1.5 (reverse) или 2.0 (forward)."
-      },
-      "melt": {
-        "name": "Melt",
-        "elements": ["pyro", "cryo"],
-        "coreCharacters": ["Ganyu", "Xiangling", "Bennett", "Kaeya", "Rosaria"],
-        "notes": "Cryo DPS получает множитель 2.0 (forward) или 1.5 (reverse)."
-      },
-      "freeze": {
-        "name": "Freeze",
-        "elements": ["cryo", "hydro"],
-        "coreCharacters": ["Ayaka", "Kokomi", "Shenhe", "Kazuha"],
-        "notes": "Контроль + крит. шанс от Cryo-резонанса."
-      },
-      "electro_charged": {
-        "name": "Electro-Charged",
-        "elements": ["electro", "hydro"],
-        "coreCharacters": ["Raiden", "Yelan", "Xingqiu", "Beidou", "Fischl"],
-        "notes": "Трансформативная реакция, масштабируется от EM и уровня."
-      },
-      "hyperbloom": {
-        "name": "Hyperbloom",
-        "elements": ["dendro", "hydro", "electro"],
-        "coreCharacters": ["Nahida", "Raiden", "Kuki Shinobu", "Yelan"],
-        "notes": "Трансформативная реакция, множитель 3.0."
-      },
-      "stellar_swirl": {
-        "name": "Stellar Swirl (7.x)",
-        "elements": ["anemo", "cryo"],
-        "coreCharacters": ["Vesna", "Odette"],
-        "notes": "Новая реакция 7.0. Требует Anemo + Cryo. Множители уточняются."
-      },
-      "stellar_conduct": {
-        "name": "Stellar Conduct (7.x)",
-        "elements": ["electro", "cryo"],
-        "coreCharacters": ["Mitya", "Danica"],
-        "notes": "Новая реакция 7.2. Требует Electro + Cryo. Множители уточняются."
-      }
+      "vaporize": { "name": "Vaporize", "elements": ["pyro", "hydro"], "coreCharacterNames": ["Hu Tao", "Xingqiu", "Yelan", "Xiangling", "Bennett"], "coreCharacterIds": ["hu_tao", "xingqiu", "yelan", "xiangling", "bennett"], "notes": "Requires stable Hydro applier. Pyro DPS gets 1.5x reverse or 2.0x forward." },
+      "melt": { "name": "Melt", "elements": ["pyro", "cryo"], "coreCharacterNames": ["Ganyu", "Xiangling", "Bennett", "Kaeya", "Rosaria"], "coreCharacterIds": ["ganyu", "xiangling", "bennett", "kaeya", "rosaria"], "notes": "Cryo DPS gets 2.0x forward or 1.5x reverse." },
+      "freeze": { "name": "Freeze", "elements": ["cryo", "hydro"], "coreCharacterNames": ["Kamisato Ayaka", "Sangonomiya Kokomi", "Shenhe", "Kaedehara Kazuha"], "coreCharacterIds": ["kamisato_ayaka", "sangonomiya_kokomi", "shenhe", "kaedehara_kazuha"], "notes": "Control + crit rate from Cryo resonance." },
+      "electro_charged": { "name": "Electro-Charged", "elements": ["electro", "hydro"], "coreCharacterNames": ["Raiden Shogun", "Yelan", "Xingqiu", "Beidou", "Fischl"], "coreCharacterIds": ["raiden_shogun", "yelan", "xingqiu", "beidou", "fischl"], "notes": "Transformative reaction, scales with EM and level." },
+      "hyperbloom": { "name": "Hyperbloom", "elements": ["dendro", "hydro", "electro"], "coreCharacterNames": ["Nahida", "Raiden Shogun", "Kuki Shinobu", "Yelan"], "coreCharacterIds": ["nahida", "raiden_shogun", "kuki_shinobu", "yelan"], "notes": "Transformative reaction, multiplier 3.0." },
+      "burgeon": { "name": "Burgeon", "elements": ["dendro", "hydro", "pyro"], "coreCharacterNames": ["Nahida", "Xingqiu", "Thoma", "Kaedehara Kazuha"], "coreCharacterIds": ["nahida", "xingqiu", "thoma", "kaedehara_kazuha"], "notes": "Transformative reaction, multiplier 3.0." },
+      "bloom": { "name": "Bloom", "elements": ["dendro", "hydro"], "coreCharacterNames": ["Nahida", "Nilou", "Xingqiu", "Sangonomiya Kokomi"], "coreCharacterIds": ["nahida", "nilou", "xingqiu", "sangonomiya_kokomi"], "notes": "Bloom cores; multiplier 2.0." },
+      "aggravate": { "name": "Aggravate", "elements": ["dendro", "electro"], "coreCharacterNames": ["Nahida", "Fischl", "Keqing", "Yae Miko"], "coreCharacterIds": ["nahida", "fischl", "keqing", "yae_miko"], "notes": "Catalyze reaction; additive damage before crit and DMG bonus." },
+      "spread": { "name": "Spread", "elements": ["dendro", "electro"], "coreCharacterNames": ["Nahida", "Tighnari", "Yae Miko", "Fischl"], "coreCharacterIds": ["nahida", "tighnari", "yae_miko", "fischl"], "notes": "Catalyze reaction; additive damage before crit and DMG bonus." },
+      "burning": { "name": "Burning", "elements": ["dendro", "pyro"], "coreCharacterNames": ["Nahida", "Xiangling", "Bennett", "Kaedehara Kazuha"], "coreCharacterIds": ["nahida", "xiangling", "bennett", "kaedehara_kazuha"], "notes": "Transformative reaction, multiplier 0.25." },
+      "swirl": { "name": "Swirl", "elements": ["anemo"], "coreCharacterNames": ["Kaedehara Kazuha", "Venti", "Sucrose", "Jean"], "coreCharacterIds": ["kaedehara_kazuha", "venti", "sucrose", "jean"], "notes": "Anemo triggers Swirl; absorption enabled." },
+      "crystallize": { "name": "Crystallize", "elements": ["geo"], "coreCharacterNames": ["Zhongli", "Albedo", "Gorou", "Arataki Itto"], "coreCharacterIds": ["zhongli", "albedo", "gorou", "arataki_itto"], "notes": "Geo creates shields; shield strength and absorption apply." },
+      "mono_pyro": { "name": "Mono Pyro", "elements": ["pyro"], "coreCharacterNames": [], "coreCharacterIds": [], "notes": "All-Pyro team; resonance Pyro." },
+      "mono_hydro": { "name": "Mono Hydro", "elements": ["hydro"], "coreCharacterNames": [], "coreCharacterIds": [], "notes": "All-Hydro team; resonance Hydro." },
+      "mono_anemo": { "name": "Mono Anemo", "elements": ["anemo"], "coreCharacterNames": [], "coreCharacterIds": [], "notes": "All-Anemo team; resonance Anemo." },
+      "mono_electro": { "name": "Mono Electro", "elements": ["electro"], "coreCharacterNames": [], "coreCharacterIds": [], "notes": "All-Electro team; resonance Electro." },
+      "mono_cryo": { "name": "Mono Cryo", "elements": ["cryo"], "coreCharacterNames": [], "coreCharacterIds": [], "notes": "All-Cryo team; resonance Cryo." },
+      "mono_geo": { "name": "Mono Geo", "elements": ["geo"], "coreCharacterNames": [], "coreCharacterIds": [], "notes": "All-Geo team; resonance Geo." },
+      "mono_dendro": { "name": "Mono Dendro", "elements": ["dendro"], "coreCharacterNames": [], "coreCharacterIds": [], "notes": "All-Dendro team; resonance Dendro." },
+      "stellar_swirl": { "name": "Stellar Swirl (7.x)", "elements": ["anemo", "cryo"], "coreCharacterNames": ["Vesna", "Odette"], "coreCharacterIds": ["vesna", "odette"], "notes": "New 7.0 reaction; requires Anemo + Cryo. Multipliers to be calibrated." },
+      "stellar_conduct": { "name": "Stellar Conduct (7.x)", "elements": ["electro", "cryo"], "coreCharacterNames": ["Mitya", "Danica"], "coreCharacterIds": ["mitya", "danica"], "notes": "New 7.2 reaction; requires Electro + Cryo. Multipliers to be calibrated." },
+      "lunar_charged": { "name": "Lunar Charged", "elements": ["electro", "hydro"], "coreCharacterNames": [], "coreCharacterIds": [], "notes": "Lunar reaction foundation; multipliers to be calibrated." },
+      "lunar_crystallize": { "name": "Lunar Crystallize", "elements": ["geo", "hydro"], "coreCharacterNames": [], "coreCharacterIds": [], "notes": "Lunar reaction foundation; multipliers to be calibrated." }
     },
     "antiSynergies": [
-      {
-        "pair": ["pyro", "cryo"],
-        "reason": "Melt может быть нестабилен без достаточного Cryo-аппликатора.",
-        "condition": "low_cryo_application"
-      },
-      {
-        "pair": ["electro", "pyro"],
-        "reason": "Overload разбрасывает врагов, что снижает эффективность AoE-команд.",
-        "condition": "melee_dps_without_shielder"
-      }
+      { "pair": ["pyro", "cryo"], "condition": { "type": "low_cryo_application" }, "reason": "Melt may be unstable without enough Cryo application." },
+      { "pair": ["electro", "pyro"], "condition": { "type": "melee_dps_without_shielder" }, "reason": "Overload knockback reduces AoE efficiency for melee DPS without a shielder." }
     ]
   },
-
   "teamBuilding": {
-    "description": "Эвристики для поиска оптимальных отрядов.",
+    "description": "Team search heuristics and objective function.",
     "maxTeamsToReturn": 5,
     "minTeamDpsThreshold": 30000,
-    "requiredRoles": {
-      "dps": 1,
-      "supportOrSubDps": 2,
-      "flex": 1
+    "requiredRoles": { "dps": 1, "supportOrSubDps": 2, "flex": 1 },
+    "rolePriority": ["dps", "support", "subDps", "healer", "shielder"],
+    "objective": {
+      "primary": "teamDps",
+      "secondary": "comfort",
+      "weights": { "dps": 0.7, "comfort": 0.3 }
     },
-    "rolePriority": ["dps", "support", "subDps", "healer", "shielder"]
+    "comfortMetrics": {
+      "buttonCount": { "weight": -0.2 },
+      "rotationStability": { "weight": 0.3 },
+      "hasArcher": { "bonus": 0.05 },
+      "hasShielder": { "bonus": 0.05 },
+      "hasHealer": { "bonus": 0.05 },
+      "elementalCoverage": { "weight": 0.1 },
+      "energyStability": { "weight": 0.2 },
+      "onFieldTime": { "weight": -0.1 }
+    },
+    "constraints": {
+      "minPartySize": 4,
+      "maxPartySize": 4,
+      "allowDuplicateCharacters": false,
+      "maxResonances": 2,
+      "accountConstraintsRef": "userAccount"
+    },
+    "assignment": {
+      "weapon": { "algorithm": "greedy+refine", "weightsRef": "grading.json" },
+      "artifacts": { "algorithm": "setBonus+substat", "weightsRef": "grading.json" },
+      "substats": { "algorithm": "optimizeTargetStats", "weightsRef": "grading.json" }
+    }
+  },
+  "characterRoles": {
+    "definitions": {
+      "mainDPS": "Deals most damage on-field; consumes field time.",
+      "subDPS": "Deals damage off-field or during short windows.",
+      "support": "Provides buffs, debuffs, or utility.",
+      "healer": "Restores HP.",
+      "shielder": "Provides shields.",
+      "driver": "On-field enabler for off-field damage.",
+      "enabler": "Applies aura/element for reactions.",
+      "trigger": "Triggers reactions (e.g., Hyperbloom trigger)."
+    }
+  },
+  "weaponRules": {
+    "fields": ["teamBuff", "offField", "onFieldOnly", "trigger", "conditions", "stacks", "durationSeconds", "cooldownSeconds", "icdSeconds", "particleGeneration"],
+    "sourceRef": "weapon_passives.json#simulation",
+    "notes": "sim.js must read weapon_passives.json simulation fields; manual/override fields take precedence."
+  },
+  "artifactRules": {
+    "fields": ["stats", "trigger", "conditions", "teamBuff", "offField", "durationSeconds", "cooldownSeconds", "shred", "reactionBonus", "scaling"],
+    "sourceRef": "artifact_effects.json#simulation",
+    "notes": "sim.js must read artifact_effects.json simulation fields; manual/override fields take precedence."
+  },
+  "enemyScenarios": {
+    "singleTarget": { "enemyLevel": 90, "resistance": 0.1, "notes": "Default single target." },
+    "aoe": { "enemyLevel": 90, "resistance": 0.1, "notes": "Multiple targets; anti-synergy Overload knockback matters." },
+    "boss": { "enemyLevel": 90, "resistance": 0.1, "notes": "Boss resistances may differ; override in scenarios." },
+    "shielded": { "enemyLevel": 90, "resistance": 0.1, "notes": "Shielded enemy; shield break and poise matter." }
+  },
+  "stellarLunar": {
+    "enabled": true,
+    "stellar": {
+      "stellarSwirl": { "elements": ["anemo", "cryo"], "baseMultiplier": null, "emBonusFormula": null, "notes": "7.x reaction; calibrate from game data." },
+      "stellarConduct": { "elements": ["electro", "cryo"], "baseMultiplier": null, "emBonusFormula": null, "notes": "7.x reaction; calibrate from game data." }
+    },
+    "lunar": {
+      "lunarCharged": { "elements": ["electro", "hydro"], "baseMultiplier": null, "emBonusFormula": null, "notes": "Lunar reaction foundation; calibrate from game data." },
+      "lunarCrystallize": { "elements": ["geo", "hydro"], "baseMultiplier": null, "emBonusFormula": null, "notes": "Lunar reaction foundation; calibrate from game data." }
+    }
+  },
+  "validation": {
+    "requireCurves": false,
+    "onMissingReactionMultiplier": "warn",
+    "onMissingSkillParams": "warn",
+    "onUnknownCharacterIdInSynergy": "warn"
   }
 }
