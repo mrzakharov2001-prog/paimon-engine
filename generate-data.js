@@ -102,6 +102,15 @@ function mapStatType(raw) {
   return s.toLowerCase() || 'unknown';
 }
 
+function parsePercentText(text) {
+  if (text === undefined || text === null) return null;
+  const str = String(text).trim();
+  if (!str) return null;
+  const cleaned = str.replace('%', '').replace(',', '.');
+  const num = Number(cleaned);
+  return Number.isNaN(num) ? null : num;
+}
+
 function fetchAllWeapons() {
   let raw = [];
   try {
@@ -157,10 +166,17 @@ function extractPassiveRanks(w) {
   const rawValues = ranks.map(r => {
     if (!r || typeof r !== 'object') return null;
     const vals = safeGet(r, ['values', 'value']);
-    if (Array.isArray(vals)) return vals.map(v => Number(v)).filter(v => !Number.isNaN(v));
+    if (Array.isArray(vals)) {
+      const parsed = vals.map(v => {
+        if (typeof v === 'number') return v;
+        const n = parsePercentText(v);
+        return n !== null ? n : null;
+      }).filter(v => v !== null);
+      return parsed.length ? parsed : null;
+    }
     if (vals !== undefined && vals !== null && vals !== '') {
-      const n = Number(vals);
-      return Number.isNaN(n) ? null : [n];
+      const n = parsePercentText(vals);
+      return n !== null ? [n] : null;
     }
     return null;
   });
@@ -204,23 +220,46 @@ function generateWeapons() {
         ['images', 'icon'],
         'iconName', 'filename'
       ]) || '';
-      const baseAtk = Number(safeGet(w, ['baseatk', 'baseAtk', 'base_atk', 'atk', 'baseAttack'])) || 0;
 
-      const substatRaw = safeGet(w, ['substat', 'subStat', 'sub_stat', 'secondaryStat', 'mainStat']);
-      const subvalueRaw = safeGet(w, ['subvalue', 'subValue', 'sub_value', 'statValue']);
+      // baseAtk: сначала пробуем stats(90), затем baseAtkValue, затем fallback-поля
+      let baseAtk = 0;
+      if (typeof w.stats === 'function') {
+        try {
+          const stats90 = w.stats(90);
+          if (stats90 && typeof stats90 === 'object') {
+            baseAtk = Number(safeGet(stats90, ['baseAtk', 'atk', 'baseatk'])) || 0;
+          }
+        } catch (e) {}
+      }
+      if (!baseAtk) {
+        baseAtk = Number(safeGet(w, ['baseAtkValue', 'baseatk', 'baseAtk', 'base_atk', 'atk', 'baseAttack'])) || 0;
+      }
+
+      // subStat: mainStatType + baseStatText
       let subStat = null;
-      if (substatRaw && typeof substatRaw === 'object') {
-        const st = safeGet(substatRaw, ['type', 'name', 'statType', 'key']) || 'unknown';
-        const sv = Number(safeGet(substatRaw, ['value', 'statValue']) || subvalueRaw) || 0;
-        subStat = { type: mapStatType(st), value: sv };
-      } else if (typeof substatRaw === 'string' && substatRaw) {
-        subStat = { type: mapStatType(substatRaw), value: Number(subvalueRaw) || 0 };
+      const mainStatType = safeGet(w, ['mainStatType', 'substat', 'subStat', 'sub_stat']);
+      const baseStatText = safeGet(w, ['baseStatText', 'subvalue', 'subValue', 'sub_value']);
+      if (mainStatType) {
+        let statValue = parsePercentText(baseStatText);
+        if (statValue === null) {
+          const num = Number(baseStatText);
+          statValue = Number.isNaN(num) ? 0 : num;
+        }
+        subStat = {
+          type: mapStatType(mainStatType),
+          value: statValue
+        };
+      } else if (baseStatText !== undefined && baseStatText !== null) {
+        const num = parsePercentText(baseStatText);
+        if (num !== null) {
+          subStat = { type: 'unknown', value: num };
+        }
       }
 
       let baseAtkCurve = deepGet(w, [['baseAtkCurve'], ['curve'], ['stats']]);
       if (!baseAtkCurve || typeof baseAtkCurve !== 'object') {
         baseAtkCurve = { '90': baseAtk };
-      } else if (Array.isArray(baseAtkCurve) || typeof baseAtkCurve !== 'object') {
+      } else if (Array.isArray(baseAtkCurve)) {
         baseAtkCurve = { '90': baseAtk };
       }
 
