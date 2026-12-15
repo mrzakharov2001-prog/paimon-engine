@@ -1,0 +1,12 @@
+{
+  "meta": {
+    "schemaVersion": 1,
+    "generatedAt": "2026-12-15T00:00:00.000Z",
+    "patch": null,
+    "generatorVersion": "1.0.0"
+  },
+  "files": {},
+  "dependencies": [
+    "genshin-db"
+  ]
+}
