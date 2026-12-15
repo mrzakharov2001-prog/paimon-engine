@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-15T20:43:14.543Z",
-  "version": "1.6.0",
+  "generatedAt": "2026-12-15T20:49:14.152Z",
+  "version": "1.7.0",
   "gameVersion": {
     "version": null,
     "source": "none",
-    "fetchedAt": "2026-12-15T20:42:56.182Z",
+    "fetchedAt": "2026-12-15T20:49:10.593Z",
     "allCandidates": []
   },
   "sourcesStatus": {
-    "yatta_weapon_ru": 279,
-    "yatta_character_ru": 138,
+    "yatta_weapon_ru": 282,
+    "yatta_character_ru": 140,
     "yatta_reliquary_ru": 65,
     "yatta_weapon_en": 279,
     "yatta_character_en": 138,
@@ -19,21 +19,22 @@
     "enka_weapons": 0
   },
   "gcsimStatus": {
-    "tried": 9,
-    "foundUrl": "https://raw.githubusercontent.com/genshinsim/gcsim/main/ui/packages/db/src/Data/character.dm.json",
-    "count": 1,
+    "tried": 1,
+    "foundUrl": "https://raw.githubusercontent.com/genshinsim/gcsim/main/ui/packages/docs/src/components/AoE/character.dm.json",
+    "count": 128,
     "error": null
   },
   "curvesStatus": {
-    "fetched": {},
+    "fetched": {
+      "avatarCurve": "https://gitlab.com/Dimbreath/AnimeGameData/-/raw/master/ExcelBinOutput/AvatarCurveExcelConfigData.json",
+      "weaponCurve": "https://gitlab.com/Dimbreath/AnimeGameData/-/raw/master/ExcelBinOutput/WeaponCurveExcelConfigData.json",
+      "reliquaryLevel": "https://gitlab.com/Dimbreath/AnimeGameData/-/raw/master/ExcelBinOutput/ReliquaryLevelExcelConfigData.json",
+      "reliquaryAffix": "https://gitlab.com/Dimbreath/AnimeGameData/-/raw/master/ExcelBinOutput/ReliquaryAffixExcelConfigData.json",
+      "avatarPromote": "https://gitlab.com/Dimbreath/AnimeGameData/-/raw/master/ExcelBinOutput/AvatarPromoteExcelConfigData.json",
+      "weaponExcel": "https://gitlab.com/Dimbreath/AnimeGameData/-/raw/master/ExcelBinOutput/WeaponExcelConfigData.json"
+    },
     "failed": {
-      "avatarCurve": true,
-      "weaponCurve": true,
-      "reliquaryLevel": true,
-      "reliquaryAffix": true,
       "avatarExcel": true,
-      "avatarPromote": true,
-      "weaponExcel": true,
       "reaction": true
     }
   },
@@ -48,8 +49,8 @@
   },
   "files": {
     "curves.json": {
-      "sha256": "bc95415ffd7aa9e97dae4f90eca3f4b06aa26d3ee8e96808daa3190d7ec96bd1",
-      "size": 2449
+      "sha256": "00acf4cd787f88657c98870e2f97d58c1ad1060e9998404e97cdc1d97424d4b4",
+      "size": 181175
     },
     "weapons.json": {
       "sha256": "4e5253ffc8c4c2de5b03777adb68478eab3145f9d815eaafd114f703f16c5de3",
@@ -76,8 +77,8 @@
       "size": 749381
     },
     "character_combat.json": {
-      "sha256": "f6c74ee91e9f0db13aa58fd054c8c3d4962af9925b9b29527282095ee60409cc",
-      "size": 3227181
+      "sha256": "a125a73631dcc067f3dcaba2adeae6fb11df594642fb432262a0d8679d1fcd77",
+      "size": 3515541
     },
     "artifacts.json": {
       "sha256": "1863849cefb6c6fe6f9673cae525a14382cf772bef29b550bb7e6515cdb1b9d7",
