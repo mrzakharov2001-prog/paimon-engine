@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-15T20:51:51.749Z",
+  "generatedAt": "2026-12-15T21:14:15.677Z",
   "version": "1.7.0",
   "gameVersion": {
     "version": null,
     "source": "none",
-    "fetchedAt": "2026-12-15T20:51:49.459Z",
+    "fetchedAt": "2026-12-15T21:14:11.379Z",
     "allCandidates": []
   },
   "sourcesStatus": {
@@ -19,10 +19,10 @@
     "enka_weapons": 0
   },
   "gcsimStatus": {
-    "tried": 6,
-    "foundUrl": null,
-    "count": 0,
-    "error": "not-found"
+    "tried": 1,
+    "foundUrl": "https://raw.githubusercontent.com/genshinsim/gcsim/main/ui/packages/docs/src/components/AoE/character.dm.json",
+    "count": 128,
+    "error": null
   },
   "curvesStatus": {
     "fetched": {
@@ -30,11 +30,11 @@
       "weaponCurve": "https://gitlab.com/Dimbreath/AnimeGameData/-/raw/master/ExcelBinOutput/WeaponCurveExcelConfigData.json",
       "reliquaryLevel": "https://gitlab.com/Dimbreath/AnimeGameData/-/raw/master/ExcelBinOutput/ReliquaryLevelExcelConfigData.json",
       "reliquaryAffix": "https://gitlab.com/Dimbreath/AnimeGameData/-/raw/master/ExcelBinOutput/ReliquaryAffixExcelConfigData.json",
+      "avatarExcel": "https://gitlab.com/Dimbreath/AnimeGameData/-/raw/master/ExcelBinOutput/AvatarExcelConfigData.json",
       "avatarPromote": "https://gitlab.com/Dimbreath/AnimeGameData/-/raw/master/ExcelBinOutput/AvatarPromoteExcelConfigData.json",
       "weaponExcel": "https://gitlab.com/Dimbreath/AnimeGameData/-/raw/master/ExcelBinOutput/WeaponExcelConfigData.json"
     },
     "failed": {
-      "avatarExcel": true,
       "reaction": true
     }
   },
@@ -49,8 +49,8 @@
   },
   "files": {
     "curves.json": {
-      "sha256": "b6455fd472d4255581ba005a54a91a013ccc162cd8ae97daa7c35aa1cc86fd60",
-      "size": 181175
+      "sha256": "e758e17fe0175c5a1a7d5a50ba2d0a7c022905df975d7eebef209a22129ed4e5",
+      "size": 917383
     },
     "weapons.json": {
       "sha256": "4e5253ffc8c4c2de5b03777adb68478eab3145f9d815eaafd114f703f16c5de3",
@@ -77,8 +77,8 @@
       "size": 749381
     },
     "character_combat.json": {
-      "sha256": "f6c74ee91e9f0db13aa58fd054c8c3d4962af9925b9b29527282095ee60409cc",
-      "size": 3227181
+      "sha256": "a125a73631dcc067f3dcaba2adeae6fb11df594642fb432262a0d8679d1fcd77",
+      "size": 3515541
     },
     "artifacts.json": {
       "sha256": "1863849cefb6c6fe6f9673cae525a14382cf772bef29b550bb7e6515cdb1b9d7",
