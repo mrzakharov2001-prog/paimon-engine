@@ -40,7 +40,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # Явно добавляем только сгенерированные файлы
+          git add curves.json
           git add weapons.json weapon_passives.json characters.json skills.json character_passives.json constellations.json character_combat.json artifacts.json artifact_effects.json uid_map.json manifest.json
           git add locales/
 
@@ -48,8 +48,6 @@ jobs:
             echo "Нет изменений для коммита"
           else
             git commit -m "chore(data): auto-generate all databases"
-            # Автоматически прячем незакоммиченные изменения (например, из node_modules)
-            # на время rebase и возвращаем их после
             git pull --rebase --autostash origin main
             git push origin main
           fi
