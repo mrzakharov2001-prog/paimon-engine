@@ -1,0 +1,17 @@
+{
+  "name": "paimon-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Веб-калькулятор-оптимизатор отрядов Genshin Impact",
+  "scripts": {
+    "generate": "node generate-data.js",
+    "validate": "node generate-data.js --validate"
+  },
+  "dependencies": {
+    "genshin-db": "^5.2.14"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
