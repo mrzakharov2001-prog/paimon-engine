@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-15T22:04:09.133Z",
+    "generatedAt": "2026-12-15T22:33:29.983Z",
     "source": "Dimbreath/AnimeGameData (GitLab) + mirrors",
     "sourceFiles": {
       "avatarCurve": "AvatarCurveExcelConfigData.json",
@@ -38453,7 +38453,7 @@
       "100": 2030.071808
     },
     "interpolation": "linear",
-    "notes": "Fallback sparse table from previous engine.json. Replace with full game data when available."
+    "notes": "Fallback sparse table. Replace with full game data when available."
   },
   "catalyze": {
     "aggravateMult": 1.15,
