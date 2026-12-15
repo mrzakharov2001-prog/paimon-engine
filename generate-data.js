@@ -1,18 +1,21 @@
 /**
- * paimon-engine/generate-data.js — v1.8
+ * paimon-engine/generate-data.js — v1.9
+ *
+ * v1.9:
+ *  - parseReliquaryAffix: добавлено поле propValue (фактическое имя в файле),
+ *    сохраняем depotId и groupId, сортировка по depotId→value.
+ *  - generateCurves: логируем число prop-типов и общее число записей сабстатов.
  *
  * v1.8:
  *  - gcsim отключён (JSON-экспорта frame data в репе gcsim нет, данные в Go-коде).
  *    Раньше тянулся AoE/character.dm.json → pollution в character_combat.json.
  *  - parseWeaponExcel: defensive (array-or-object, перебор полей, unwrap {value}).
- *  - parseReliquaryAffix: defensive (array-or-object, перебор полей, unwrap {value}).
  *  - getGenshinDbVersion: fallback-скан characters('all') на поле version.
  *
  * v1.7:
  *  - AnimeGameData: GitLab raw (Dimbreath/AnimeGameData, Dimbreath/GenshinData)
  *    + GitHub-зеркала + jsDelivr. Параллельный поиск первого успешного URL.
  *  - gameVersion: API -> genshin-db.getVersion/latest -> Yatta-записи.
- *  - Enka counts корректно считают массивы.
  */
 
 const genshin = require('genshin-db');
@@ -304,7 +307,7 @@ async function fetchJson(url, timeoutMs = 15000, quiet = false) {
     const res = await fetchFn(url, {
       signal: ctrl.signal,
       headers: {
-        'User-Agent': 'paimon-engine-data-builder/1.8',
+        'User-Agent': 'paimon-engine-data-builder/1.9',
         'Accept': 'application/json,text/plain,*/*'
       }
     });
@@ -431,7 +434,8 @@ function parseReliquaryLevel(arr) {
   return byRarityLevel;
 }
 
-// Defensive: array-or-object, перебор полей, unwrap {value}
+// Defensive: array-or-object, перебор полей, unwrap {value}.
+// v1.9: propValue — фактическое имя поля в ReliquaryAffixExcelConfigData.
 function parseReliquaryAffix(arr) {
   const byPropType = {};
   if (!arr) return byPropType;
@@ -443,30 +447,32 @@ function parseReliquaryAffix(arr) {
   for (const entry of entries) {
     if (!entry || typeof entry !== 'object') continue;
     const ptRaw = pickFirst(entry, ['PropType', 'propType', 'Type', 'type', 'Prop', 'prop']);
-    const valRaw = pickFirst(entry, ['Value', 'value', 'Val', 'val', 'Amount', 'amount']);
+    const valRaw = pickFirst(entry, ['propValue', 'PropValue', 'Value', 'value', 'Val', 'val', 'Amount', 'amount']);
     const pt = unwrapValue(ptRaw);
     const val = unwrapValue(valRaw);
     if (pt === undefined || pt === null || val === undefined || val === null) continue;
     const ptStr = String(pt);
     const numVal = typeof val === 'number' ? val : Number(val);
     if (Number.isNaN(numVal)) continue;
-    const rarityRaw = pickFirst(entry, ['Rarity', 'rarity', 'Rank', 'rank']);
-    const rarity = rarityRaw !== undefined && rarityRaw !== null ? Number(unwrapValue(rarityRaw)) : null;
+    const depotRaw = pickFirst(entry, ['depotId', 'DepotId', 'depot']);
+    const depotId = depotRaw !== undefined && depotRaw !== null ? Number(unwrapValue(depotRaw)) : null;
+    const groupRaw = pickFirst(entry, ['groupId', 'GroupId', 'group']);
+    const groupId = groupRaw !== undefined && groupRaw !== null ? Number(unwrapValue(groupRaw)) : null;
     const idRaw = pickFirst(entry, ['Id', 'id']);
     const id = idRaw !== undefined && idRaw !== null ? unwrapValue(idRaw) : null;
     if (!byPropType[ptStr]) byPropType[ptStr] = [];
-    byPropType[ptStr].push({ value: numVal, rarity, id });
+    byPropType[ptStr].push({ value: numVal, depotId, groupId, id });
   }
   for (const pt of Object.keys(byPropType)) {
     const seen = new Set();
     byPropType[pt] = byPropType[pt]
       .filter(x => {
-        const k = `${x.value}|${x.rarity}`;
+        const k = `${x.value}|${x.depotId}|${x.groupId}`;
         if (seen.has(k)) return false;
         seen.add(k);
         return true;
       })
-      .sort((a, b) => (a.rarity ?? 0) - (b.rarity ?? 0) || a.value - b.value);
+      .sort((a, b) => (a.depotId ?? 0) - (b.depotId ?? 0) || a.value - b.value);
   }
   return byPropType;
 }
@@ -532,7 +538,10 @@ function buildAscensionByGameId(avatarExcel, avatarPromote) {
   return out;
 }
 
-// Defensive: array-or-object, перебор полей, unwrap {value}
+// Defensive: array-or-object, перебор полей, unwrap {value}.
+// Примечание: в WeaponExcelConfigData.json curve-поле может быть обфусцировано
+// в текущей версии AnimeGameData → weaponCurveTypeByGameId может остаться пустым.
+// Это ОК: weapons.json использует baseAtkCurve из genshin-db.
 function parseWeaponExcel(arr) {
   const byGameId = {};
   if (!arr) return byGameId;
@@ -646,6 +655,7 @@ async function generateCurves() {
 
   writeIfChanged('curves.json', JSON.stringify(curves, null, 2));
   console.log(`curves.json: avatarCurve levels=${Object.keys(avatarCurve.byLevel).length}, weaponCurve levels=${Object.keys(weaponCurve.byLevel).length}, artifactMain rarities=${Object.keys(artifactMainStats).length}, ascension gameIds=${Object.keys(ascensionByGameId).length}, weaponCurveTypes=${Object.keys(weaponCurveTypeByGameId).length}, artifactSubstats props=${Object.keys(artifactSubstats).length}`);
+  console.log(`artifactSubstats: ${Object.keys(artifactSubstats).length} props, total entries: ${Object.values(artifactSubstats).reduce((s, a) => s + a.length, 0)}`);
   return { status, curves };
 }
 
@@ -874,7 +884,7 @@ function buildExternalIndexes(ext) {
 // gcsim — ОТКЛЮЧЁН
 // =============================================================================
 async function fetchGcsimData() {
-  console.log(' ⚠ gcsim отключён (v1.8): JSON-экспорта frame data в репозитории gcsim не существует.');
+  console.log(' ⚠ gcsim отключён (v1.8+): JSON-экспорта frame data в репозитории gcsim не существует.');
   return { data: null, status: { tried: 0, foundUrl: null, count: 0, error: 'disabled' } };
 }
 
@@ -1684,7 +1694,7 @@ function generateManifest(context) {
   ];
   const manifest = {
     generatedAt: new Date().toISOString(),
-    version: '1.8.0',
+    version: '1.9.0',
     gameVersion: context.gameVersion,
     sourcesStatus: context.sourcesStatus,
     gcsimStatus: context.gcsimStatus,
@@ -1714,7 +1724,7 @@ function generateManifest(context) {
 // main
 // =============================================================================
 async function main() {
-  console.log('=== Генерация данных (v1.8) ===');
+  console.log('=== Генерация данных (v1.9) ===');
 
   console.log('→ Внешние справочники...');
   const ext = await fetchExternalData();
