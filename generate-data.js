@@ -1,13 +1,14 @@
 /**
- * paimon-engine/generate-data.js — v1.4
+ * paimon-engine/generate-data.js — v1.5
  *
- * Фиксы v1.3:
- *  - fetchAllGenshinDB(): если all < minExpected -> fallback на names (лечит 3 персонажа/оружия).
- *  - Парсинг genshin-db talents(): combat1/2/3 -> normal/skill/burst, passive1..N -> character_passives.json.
- *  - Описания талантов берутся из поля 'info' (genshin-db), а не 'description'.
- *  - energyCost / cooldowns / particles / durations парсятся из info навыков.
- *  - gcsim: больше URL + поиск файла через GitHub tree API.
- *  - Yatta best-effort, не критичен.
+ * Новое:
+ *  - generateCurves(): тянет AvatarCurve / WeaponCurve / ReliquaryLevel /
+ *    ReliquaryAffix / AvatarExcel / AvatarPromote / WeaponExcel из
+ *    Dimbreath/AnimeGameData (fallback: Dimbreath/GenshinData) и пишет curves.json.
+ *  - curves.json: avatarCurve, weaponCurve, artifactMainStats, artifactSubstats,
+ *    ascensionByGameId, weaponCurveTypeByGameId, transformativeReactionBase,
+ *    catalyze, reactionDataRaw (если найден).
+ *  - manifest.json v1.5.0: добавлен curves.json и curvesStatus.
  */
 
 const genshin = require('genshin-db');
@@ -30,6 +31,40 @@ const GCSIM_CHAR_URLS = [
   'https://raw.githubusercontent.com/genshinsim/gcsim/main/web/src/Data/char_data.generated.json',
   'https://raw.githubusercontent.com/genshinsim/gcsim/main/web/src/Data/char_data.json'
 ];
+
+const ANIMEGAME_REPOS = ['Dimbreath/AnimeGameData', 'Dimbreath/GenshinData'];
+const ANIMEGAME_BRANCHES = ['master', 'main'];
+const ANIMEGAME_PATHS = ['ExcelBinOutput/', ''];
+const ANIMEGAME_FILES = {
+  avatarCurve: 'AvatarCurveExcelConfigData.json',
+  weaponCurve: 'WeaponCurveExcelConfigData.json',
+  reliquaryLevel: 'ReliquaryLevelExcelConfigData.json',
+  reliquaryAffix: 'ReliquaryAffixExcelConfigData.json',
+  avatarExcel: 'AvatarExcelConfigData.json',
+  avatarPromote: 'AvatarPromoteExcelConfigData.json',
+  weaponExcel: 'WeaponExcelConfigData.json',
+  reactionCandidates: ['ElementalReactionExcelConfigData.json', 'ReactionExcelConfigData.json']
+};
+
+const FALLBACK_TRANSFORMATIVE_BASE = {
+  '1': 17.165606, '10': 34.143342, '20': 80.584775, '30': 136.29291,
+  '40': 207.38205, '50': 323.60175, '60': 492.38005, '70': 765.64005,
+  '80': 1077.44385, '90': 1446.853458, '91': 1503.00881, '92': 1560.20754,
+  '93': 1618.47156, '94': 1677.82305, '95': 1738.28445, '96': 1799.87844,
+  '97': 1862.62803, '98': 1926.55651, '99': 1991.68746, '100': 2030.071808
+};
+
+const FALLBACK_CATALYZE = {
+  aggravateMult: 1.15,
+  spreadMult: 1.25,
+  level90Base: 1446.853458,
+  level100Base: 2030.071808,
+  level90Aggravate: 1663.881477,
+  level90Spread: 1808.566822,
+  level100Aggravate: 2334.582579,
+  level100Spread: 2537.58976,
+  notes: 'Fallback constants; calibrate from curves if available.'
+};
 
 const fetchFn = typeof fetch !== 'undefined' ? fetch : null;
 
@@ -233,7 +268,7 @@ async function fetchJson(url, timeoutMs = 15000) {
     const res = await fetchFn(url, {
       signal: ctrl.signal,
       headers: {
-        'User-Agent': 'paimon-engine-data-builder/1.4',
+        'User-Agent': 'paimon-engine-data-builder/1.5',
         'Accept': 'application/json,text/plain,*/*'
       }
     });
@@ -317,7 +352,255 @@ async function fetchGameVersion() {
 }
 
 // =============================================================================
-// Внешние справочники
+// AnimeGameData → curves.json
+// =============================================================================
+async function fetchAnimeGameDataFile(filename) {
+  for (const repo of ANIMEGAME_REPOS) {
+    for (const branch of ANIMEGAME_BRANCHES) {
+      for (const p of ANIMEGAME_PATHS) {
+        const url = `https://raw.githubusercontent.com/${repo}/${branch}/${p}${filename}`;
+        const data = await fetchJson(url, 90000);
+        if (data) return { url, data };
+      }
+    }
+  }
+  return { url: null, data: null };
+}
+
+function parseCurveArray(arr) {
+  const byLevel = {};
+  const types = new Set();
+  if (!Array.isArray(arr)) return { byLevel, types: [] };
+  for (const entry of arr) {
+    if (!entry || typeof entry !== 'object') continue;
+    const level = entry.Level ?? entry.level;
+    if (level === undefined || level === null) continue;
+    const infos = entry.CurveInfos || entry.CurveInfo || entry.curveInfos || [];
+    const obj = {};
+    if (Array.isArray(infos)) {
+      for (const info of infos) {
+        if (!info) continue;
+        const type = info.Type || info.type;
+        const value = info.Value ?? info.value;
+        if (type !== undefined && value !== undefined) {
+          obj[type] = value;
+          types.add(type);
+        }
+      }
+    }
+    byLevel[String(level)] = obj;
+  }
+  return { byLevel, types: Array.from(types) };
+}
+
+function parseReliquaryLevel(arr) {
+  const byRarityLevel = {};
+  if (!Array.isArray(arr)) return byRarityLevel;
+  for (const entry of arr) {
+    if (!entry || typeof entry !== 'object') continue;
+    const rarity = entry.Rank ?? entry.rank ?? entry.Rarity ?? entry.rarity;
+    const level = entry.Level ?? entry.level;
+    if (rarity === undefined || level === undefined) continue;
+    const props = entry.AddProps || entry.addProps || [];
+    const obj = {};
+    if (Array.isArray(props)) {
+      for (const p of props) {
+        if (!p) continue;
+        const pt = p.PropType || p.propType;
+        const val = p.Value ?? p.value;
+        if (pt !== undefined && val !== undefined) obj[pt] = val;
+      }
+    }
+    const rkey = String(rarity);
+    if (!byRarityLevel[rkey]) byRarityLevel[rkey] = {};
+    byRarityLevel[rkey][String(level)] = obj;
+  }
+  return byRarityLevel;
+}
+
+function parseReliquaryAffix(arr) {
+  const byPropType = {};
+  if (!Array.isArray(arr)) return byPropType;
+  for (const entry of arr) {
+    if (!entry || typeof entry !== 'object') continue;
+    const pt = entry.PropType || entry.propType;
+    const val = entry.Value ?? entry.value;
+    if (pt === undefined || val === undefined) continue;
+    const rarity = entry.Rarity ?? entry.rarity ?? null;
+    const id = entry.Id ?? entry.id ?? null;
+    if (!byPropType[pt]) byPropType[pt] = [];
+    byPropType[pt].push({ value: val, rarity, id });
+  }
+  for (const pt of Object.keys(byPropType)) {
+    const seen = new Set();
+    byPropType[pt] = byPropType[pt]
+      .filter(x => {
+        const k = `${x.value}|${x.rarity}`;
+        if (seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      })
+      .sort((a, b) => (a.rarity ?? 0) - (b.rarity ?? 0) || a.value - b.value);
+  }
+  return byPropType;
+}
+
+function parseAvatarExcel(arr) {
+  const byGameId = {};
+  if (!Array.isArray(arr)) return byGameId;
+  for (const entry of arr) {
+    if (!entry || typeof entry !== 'object') continue;
+    const id = entry.Id ?? entry.id;
+    if (id === undefined) continue;
+    byGameId[String(id)] = {
+      avatarPromoteId: entry.AvatarPromoteId ?? entry.avatarPromoteId ?? null,
+      qualityType: entry.QualityType ?? entry.qualityType ?? null,
+      elementType: entry.ElementType ?? entry.elementType ?? null,
+      weaponType: entry.WeaponType ?? entry.weaponType ?? null,
+      bodyType: entry.BodyType ?? entry.bodyType ?? null,
+      skillDepotId: entry.SkillDepotId ?? entry.skillDepotId ?? null
+    };
+  }
+  return byGameId;
+}
+
+function parseAvatarPromote(arr) {
+  const byPromoteId = {};
+  if (!Array.isArray(arr)) return byPromoteId;
+  for (const entry of arr) {
+    if (!entry || typeof entry !== 'object') continue;
+    const pid = entry.AvatarPromoteId ?? entry.avatarPromoteId;
+    const lvl = entry.PromoteLevel ?? entry.promoteLevel;
+    if (pid === undefined || lvl === undefined) continue;
+    const props = entry.AddProps || entry.addProps || [];
+    const addProps = {};
+    if (Array.isArray(props)) {
+      for (const p of props) {
+        if (!p) continue;
+        const pt = p.PropType || p.propType;
+        const val = p.Value ?? p.value;
+        if (pt !== undefined && val !== undefined) addProps[pt] = val;
+      }
+    }
+    const key = String(pid);
+    if (!byPromoteId[key]) byPromoteId[key] = {};
+    byPromoteId[key][String(lvl)] = {
+      unlockMaxLevel: entry.UnlockMaxLevel ?? entry.unlockMaxLevel ?? null,
+      addProps,
+      scoin: entry.Scoin ?? entry.scoin ?? null,
+      costItems: dumpObject(entry.CostItems || entry.costItems) || null
+    };
+  }
+  return byPromoteId;
+}
+
+function buildAscensionByGameId(avatarExcel, avatarPromote) {
+  const out = {};
+  for (const [gameId, av] of Object.entries(avatarExcel)) {
+    const pid = av.avatarPromoteId;
+    if (pid === null || pid === undefined) continue;
+    const phases = avatarPromote[String(pid)] || null;
+    if (!phases) continue;
+    out[gameId] = { avatarPromoteId: pid, phases };
+  }
+  return out;
+}
+
+function parseWeaponExcel(arr) {
+  const byGameId = {};
+  if (!Array.isArray(arr)) return byGameId;
+  for (const entry of arr) {
+    if (!entry || typeof entry !== 'object') continue;
+    const id = entry.Id ?? entry.id;
+    if (id === undefined) continue;
+    byGameId[String(id)] = {
+      weaponCurve: entry.WeaponCurve ?? entry.weaponCurve ?? null,
+      weaponType: entry.WeaponType ?? entry.weaponType ?? null,
+      rank: entry.Rank ?? entry.rank ?? null,
+      baseAttack: entry.BaseAttack ?? entry.baseAttack ?? null
+    };
+  }
+  return byGameId;
+}
+
+async function generateCurves() {
+  const status = { fetched: {}, failed: {} };
+
+  const [avatarCurveRes, weaponCurveRes, reliquaryLevelRes, reliquaryAffixRes, avatarExcelRes, avatarPromoteRes, weaponExcelRes] = await Promise.all([
+    fetchAnimeGameDataFile(ANIMEGAME_FILES.avatarCurve),
+    fetchAnimeGameDataFile(ANIMEGAME_FILES.weaponCurve),
+    fetchAnimeGameDataFile(ANIMEGAME_FILES.reliquaryLevel),
+    fetchAnimeGameDataFile(ANIMEGAME_FILES.reliquaryAffix),
+    fetchAnimeGameDataFile(ANIMEGAME_FILES.avatarExcel),
+    fetchAnimeGameDataFile(ANIMEGAME_FILES.avatarPromote),
+    fetchAnimeGameDataFile(ANIMEGAME_FILES.weaponExcel)
+  ]);
+
+  let reactionRes = { url: null, data: null };
+  for (const f of ANIMEGAME_FILES.reactionCandidates) {
+    const res = await fetchAnimeGameDataFile(f);
+    if (res.data) { reactionRes = res; break; }
+  }
+
+  const record = (name, res) => {
+    if (res.data) status.fetched[name] = res.url;
+    else status.failed[name] = true;
+  };
+  record('avatarCurve', avatarCurveRes);
+  record('weaponCurve', weaponCurveRes);
+  record('reliquaryLevel', reliquaryLevelRes);
+  record('reliquaryAffix', reliquaryAffixRes);
+  record('avatarExcel', avatarExcelRes);
+  record('avatarPromote', avatarPromoteRes);
+  record('weaponExcel', weaponExcelRes);
+  record('reaction', reactionRes);
+
+  const avatarCurve = avatarCurveRes.data ? parseCurveArray(avatarCurveRes.data) : { byLevel: {}, types: [] };
+  const weaponCurve = weaponCurveRes.data ? parseCurveArray(weaponCurveRes.data) : { byLevel: {}, types: [] };
+  const artifactMainStats = reliquaryLevelRes.data ? parseReliquaryLevel(reliquaryLevelRes.data) : {};
+  const artifactSubstats = reliquaryAffixRes.data ? parseReliquaryAffix(reliquaryAffixRes.data) : {};
+  const avatarExcelParsed = avatarExcelRes.data ? parseAvatarExcel(avatarExcelRes.data) : {};
+  const avatarPromoteParsed = avatarPromoteRes.data ? parseAvatarPromote(avatarPromoteRes.data) : {};
+  const ascensionByGameId = avatarExcelRes.data && avatarPromoteRes.data
+    ? buildAscensionByGameId(avatarExcelParsed, avatarPromoteParsed)
+    : {};
+  const weaponExcelParsed = weaponExcelRes.data ? parseWeaponExcel(weaponExcelRes.data) : {};
+  const weaponCurveTypeByGameId = {};
+  for (const [id, w] of Object.entries(weaponExcelParsed)) {
+    if (w.weaponCurve) weaponCurveTypeByGameId[id] = w.weaponCurve;
+  }
+
+  const curves = {
+    meta: {
+      generatedAt: new Date().toISOString(),
+      source: 'Dimbreath/AnimeGameData',
+      sourceFiles: ANIMEGAME_FILES,
+      status,
+      notes: 'Curves and main stats are generated from AnimeGameData. If a field is null, fallback values from rules.json/engine.json should be used; do not invent numbers.'
+    },
+    avatarCurve,
+    weaponCurve,
+    artifactMainStats,
+    artifactSubstats,
+    ascensionByGameId,
+    weaponCurveTypeByGameId,
+    transformativeReactionBase: {
+      source: 'fallback',
+      byLevel: FALLBACK_TRANSFORMATIVE_BASE,
+      interpolation: 'linear',
+      notes: 'Fallback sparse table from previous engine.json. Replace with full game data when available.'
+    },
+    catalyze: FALLBACK_CATALYZE,
+    reactionDataRaw: reactionRes.data ? dumpObject(reactionRes.data) : null
+  };
+
+  writeIfChanged('curves.json', JSON.stringify(curves, null, 2));
+  console.log(`curves.json: avatarCurve levels=${Object.keys(avatarCurve.byLevel).length}, weaponCurve levels=${Object.keys(weaponCurve.byLevel).length}, artifactMain rarities=${Object.keys(artifactMainStats).length}, ascension gameIds=${Object.keys(ascensionByGameId).length}`);
+  return { status, curves };
+}
+
+// =============================================================================
+// Внешние справочники (Yatta / Enka)
 // =============================================================================
 async function fetchExternalData() {
   const result = {
@@ -438,860 +721,4 @@ function parseGcsimCharacterProfile(entry) {
   out.frames = deepGet(entry, [['frames'], ['charData', 'frames'], ['data', 'frames']]) || null;
   out.hitmarks = deepGet(entry, [['hitmarks'], ['charData', 'hitmarks'], ['data', 'hitmarks']]) || null;
   out.icd = deepGet(entry, [['icd'], ['charData', 'icd'], ['data', 'icd']]) || null;
-  out.particles = deepGet(entry, [['particles'], ['charData', 'particles'], ['data', 'particles']]) || null;
-  out.durations = deepGet(entry, [['durations'], ['charData', 'durations'], ['data', 'durations']]) || null;
-  out.energyCost = deepGet(entry, [['energyCost'], ['energy', 'cost'], ['charData', 'energyCost'], ['data', 'energyCost']]) || null;
-  out.available = !!(out.frames || out.hitmarks || out.icd || out.particles);
-  return out;
-}
-
-// =============================================================================
-// Overrides
-// =============================================================================
-function loadOverrides(currentVersion) {
-  const result = { characters: {}, weapons: {}, artifacts: {}, warnings: [], loaded: false };
-  if (!fs.existsSync(OVERRIDES_PATH)) return result;
-  let raw;
-  try { raw = JSON.parse(fs.readFileSync(OVERRIDES_PATH, 'utf8')); }
-  catch (e) { result.warnings.push(`overrides/combat.json: невалидный JSON (${e.message})`); return result; }
-  result.loaded = true;
-  const now = Date.now();
-  const checkMeta = (meta, entityDesc) => {
-    if (!meta || typeof meta !== 'object') { result.warnings.push(`${entityDesc}: отсутствует meta`); return; }
-    if (meta.source !== 'manual') result.warnings.push(`${entityDesc}: meta.source="${meta.source}", ожидается "manual"`);
-    if (meta.verifiedAt) {
-      const t = Date.parse(meta.verifiedAt);
-      if (!Number.isNaN(t)) {
-        const ageDays = (now - t) / (1000 * 60 * 60 * 24);
-        if (ageDays > OVERRIDE_MAX_AGE_DAYS) result.warnings.push(`${entityDesc}: verifiedAt старше ${OVERRIDE_MAX_AGE_DAYS} дн.`);
-      }
-    } else result.warnings.push(`${entityDesc}: отсутствует verifiedAt`);
-    if (meta.gameVersion && currentVersion && meta.gameVersion !== currentVersion)
-      result.warnings.push(`${entityDesc}: gameVersion="${meta.gameVersion}" ≠ текущей "${currentVersion}"`);
-  };
-  for (const [id, entry] of Object.entries(raw.characters || {})) { checkMeta(entry.meta, `character:${id}`); result.characters[id] = entry; }
-  for (const [id, entry] of Object.entries(raw.weapons || {})) { checkMeta(entry.meta, `weapon:${id}`); result.weapons[id] = entry; }
-  for (const [id, entry] of Object.entries(raw.artifacts || {})) { checkMeta(entry.meta, `artifact:${id}`); result.artifacts[id] = entry; }
-  return result;
-}
-
-// =============================================================================
-// Парсеры текстов
-// =============================================================================
-function parseSimulationFromTexts(texts, values) {
-  const text = (texts || []).filter(Boolean).join(' \n ');
-  const lower = text.toLowerCase();
-  const hints = {
-    textRaw: text || null,
-    teamBuff: /(party|all nearby|all characters|team|nearby characters)/i.test(lower),
-    offField: /(off[- ]?field|not on the field|while the character is not active)/i.test(lower),
-    onFieldOnly: /(active character|on the field|while on the field|when the character is on the field)/i.test(lower),
-    hpCondition: /(max hp|hp above|hp below|hp less|hp greater|% of hp|increase this effect based on hp)/i.test(lower),
-    energyCondition: /(energy|elemental burst)/i.test(lower),
-    critCondition: /(crit)/i.test(lower),
-    reactionCondition: /(elemental reaction|vaporize|melt|overload|electro[- ]?charged|swirl|superconduct|bloom|hyperbloom|burgeon|crystallize|burning|quicken|aggravate|spread|lunar)/i.test(lower),
-    shieldCondition: /(shield)/i.test(lower),
-    healingCondition: /(healing|healed)/i.test(lower),
-    normalAttackTrigger: /(normal attack)/i.test(lower),
-    chargedAttackTrigger: /(charged attack)/i.test(lower),
-    plungingAttackTrigger: /(plunging attack)/i.test(lower),
-    skillTrigger: /(elemental skill|skill)/i.test(lower),
-    burstTrigger: /(elemental burst|burst)/i.test(lower),
-    switchTrigger: /(switch|when the character leaves the field)/i.test(lower),
-    nightsoul: /(nightsoul)/i.test(lower),
-    bondOfLife: /(bond of life)/i.test(lower),
-    durationSeconds: null, cooldownSeconds: null, icdSeconds: null, maxStacks: null, stackDurationSeconds: null,
-    particleGeneration: /(elemental particle|particle)/i.test(lower),
-    triggerKeywords: [],
-    conditions: {
-      hpCondition: false, energyCondition: false, critCondition: false, reactionCondition: false,
-      shieldCondition: false, healingCondition: false, nightsoul: false, bondOfLife: false
-    }
-  };
-  hints.conditions = {
-    hpCondition: hints.hpCondition, energyCondition: hints.energyCondition, critCondition: hints.critCondition,
-    reactionCondition: hints.reactionCondition, shieldCondition: hints.shieldCondition,
-    healingCondition: hints.healingCondition, nightsoul: hints.nightsoul, bondOfLife: hints.bondOfLife
-  };
-  const triggers = [
-    ['normal attack', 'normalAttack'], ['charged attack', 'chargedAttack'], ['plunging attack', 'plungingAttack'],
-    ['elemental skill', 'elementalSkill'], ['elemental burst', 'elementalBurst'], ['elemental reaction', 'elementalReaction'],
-    ['taking damage', 'takingDamage'], ['healing', 'healing'], ['shield', 'shield'], ['crit', 'crit'], ['hp', 'hpCondition'], ['switch', 'switch']
-  ];
-  for (const [kw, key] of triggers) if (lower.includes(kw)) hints.triggerKeywords.push(key);
-  const durMatch = lower.match(/(?:for|lasts?|duration of)\s*(\d+(?:\.\d+)?)\s*s\b/) || lower.match(/(\d+(?:\.\d+)?)\s*seconds?/);
-  if (durMatch) hints.durationSeconds = Number(durMatch[1]);
-  const cdMatch = lower.match(/once every\s*(\d+(?:\.\d+)?)\s*s\b/) || lower.match(/cooldown[^.]{0,20}?(\d+(?:\.\d+)?)\s*s/);
-  if (cdMatch) hints.cooldownSeconds = Number(cdMatch[1]);
-  const icdMatch = lower.match(/(?:once every|every)\s*(\d+(?:\.\d+)?)\s*s/) || lower.match(/(\d+(?:\.\d+)?)\s*s\s*cooldown/);
-  if (icdMatch) hints.icdSeconds = Number(icdMatch[1]);
-  const stackMatch = lower.match(/max(?:imum)?\s*(\d+)\s*stack/) || lower.match(/(\d+)\s*stack/);
-  if (stackMatch) hints.maxStacks = Number(stackMatch[1]);
-  const stackDurMatch = lower.match(/stack[^.]{0,30}?for\s*(\d+(?:\.\d+)?)\s*s/);
-  if (stackDurMatch) hints.stackDurationSeconds = Number(stackDurMatch[1]);
-  const valuesByRefine = [];
-  for (let i = 0; i < 5; i++) valuesByRefine.push(extractNumbers(Array.isArray(values) ? values[i] : null));
-  hints.firstNumericValues = valuesByRefine[0] || [];
-  hints.numericValuesByRefine = valuesByRefine;
-  return hints;
-}
-
-function parseStatsFromText(text) {
-  const out = {};
-  if (!text) return out;
-  const patterns = [
-    [/atk(?: is| will| increased| boosted)? (?:by )?(\d+(?:\.\d+)?)%/i, 'atkPercent'],
-    [/hp(?: is| will| increased| boosted)? (?:by )?(\d+(?:\.\d+)?)%/i, 'hpPercent'],
-    [/def(?: is| will| increased| boosted)? (?:by )?(\d+(?:\.\d+)?)%/i, 'defPercent'],
-    [/elemental mastery(?: is| increased| boosted)? (?:by )?(\d+(?:\.\d+)?)/i, 'elementalMastery'],
-    [/energy recharge(?: is| increased| boosted)? (?:by )?(\d+(?:\.\d+)?)%/i, 'energyRecharge'],
-    [/crit rate(?: is| increased| boosted)? (?:by )?(\d+(?:\.\d+)?)%/i, 'critRate'],
-    [/crit dmg|critical damage(?: is| increased| boosted)? (?:by )?(\d+(?:\.\d+)?)%/i, 'critDMG'],
-    [/(?:normal attack dmg|normal attack damage)(?: is| increased| boosted)? (?:by )?(\d+(?:\.\d+)?)%/i, 'normalAttackDMG'],
-    [/(?:charged attack dmg|charged attack damage)(?: is| increased| boosted)? (?:by )?(\d+(?:\.\d+)?)%/i, 'chargedAttackDMG'],
-    [/(?:plunging attack dmg|plunging attack damage)(?: is| increased| boosted)? (?:by )?(\d+(?:\.\d+)?)%/i, 'plungingAttackDMG'],
-    [/(?:elemental skill dmg|elemental skill damage)(?: is| increased| boosted)? (?:by )?(\d+(?:\.\d+)?)%/i, 'elementalSkillDMG'],
-    [/(?:elemental burst dmg|elemental burst damage)(?: is| increased| boosted)? (?:by )?(\d+(?:\.\d+)?)%/i, 'elementalBurstDMG'],
-    [/(?:physical dmg|physical damage)(?: is| increased| boosted)? (?:by )?(\d+(?:\.\d+)?)%/i, 'physicalDMG'],
-    [/(?:healing bonus)(?: is| increased| boosted)? (?:by )?(\d+(?:\.\d+)?)%/i, 'healingBonus'],
-    [/(?:shield strength)(?: is| increased| boosted)? (?:by )?(\d+(?:\.\d+)?)%/i, 'shieldStrength'],
-    [/(?:all elemental dmg|all elemental damage)(?: is| increased| boosted)? (?:by )?(\d+(?:\.\d+)?)%/i, 'elementalDMG'],
-    [/dmg dealt(?: is| increased| boosted)? (?:by )?(\d+(?:\.\d+)?)%/i, 'dmgBonus']
-  ];
-  for (const [re, key] of patterns) {
-    const m = text.match(re);
-    if (m) out[key] = Number(m[1]);
-  }
-  return out;
-}
-
-// =============================================================================
-// Ручные карты
-// =============================================================================
-const MANUAL_WEAPON_SIM = {
-  favonius_sword: { role: 'support', teamBuff: false, offField: true, onField: false, particleGeneration: true, trigger: ['crit'], icd: 12, cooldownSeconds: 12 },
-  favonius_lance: { role: 'support', teamBuff: false, offField: true, onField: false, particleGeneration: true, trigger: ['crit'], icd: 12, cooldownSeconds: 12 },
-  favonius_warbow: { role: 'support', teamBuff: false, offField: true, onField: false, particleGeneration: true, trigger: ['crit'], icd: 12, cooldownSeconds: 12 },
-  favonius_codex: { role: 'support', teamBuff: false, offField: true, onField: false, particleGeneration: true, trigger: ['crit'], icd: 12, cooldownSeconds: 12 },
-  favonius_greatsword: { role: 'support', teamBuff: false, offField: true, onField: false, particleGeneration: true, trigger: ['crit'], icd: 12, cooldownSeconds: 12 },
-  thrilling_tales_of_dragon_slayers: { role: 'support', teamBuff: true, offField: true, onField: false, trigger: ['switch'], durationSeconds: 10, cooldownSeconds: 20, buff: { stat: 'atkPercent', valueByRefine: [24, 30, 36, 42, 48] } },
-  sacrificial_sword: { role: 'support', teamBuff: false, offField: true, onField: false, trigger: ['elementalSkill'], cooldownSeconds: 30, resetChanceByRefine: [40, 50, 60, 70, 80] },
-  sacrificial_greatsword: { role: 'support', teamBuff: false, offField: true, onField: false, trigger: ['elementalSkill'], cooldownSeconds: 30, resetChanceByRefine: [40, 50, 60, 70, 80] },
-  sacrificial_fragments: { role: 'support', teamBuff: false, offField: true, onField: false, trigger: ['elementalSkill'], cooldownSeconds: 30, resetChanceByRefine: [40, 50, 60, 70, 80] },
-  sacrificial_bow: { role: 'support', teamBuff: false, offField: true, onField: false, trigger: ['elementalSkill'], cooldownSeconds: 30, resetChanceByRefine: [40, 50, 60, 70, 80] },
-  sacrificial_jade_cutter: { role: 'support', teamBuff: false, offField: true, onField: false, trigger: ['elementalSkill'], cooldownSeconds: 30, resetChanceByRefine: [40, 50, 60, 70, 80] },
-  elegy_for_the_end: { role: 'support', teamBuff: true, offField: true, onField: false, trigger: ['elementalSkill', 'elementalBurst'], maxStacks: 4, durationSeconds: 12, cooldownSeconds: 20, buff: { stat: 'elementalMastery', valueByRefine: [100, 125, 150, 175, 200], atkPercentByRefine: [20, 25, 30, 35, 40] } },
-  freedom_sworn: { role: 'support', teamBuff: true, offField: true, onField: false, trigger: ['elementalReaction', 'normalAttack', 'chargedAttack', 'plungingAttack'], maxStacks: 2, durationSeconds: 12, cooldownSeconds: 20, buff: { stat: 'normalAttackDMG', valueByRefine: [16, 20, 24, 28, 32], atkPercentByRefine: [20, 25, 30, 35, 40] } },
-  staff_of_homa: { role: 'dps', teamBuff: false, offField: false, onField: true, trigger: [], passiveStat: { hpPercentByRefine: [20, 25, 30, 35, 40], atkBonusFromHpPercentByRefine: [0.8, 1.0, 1.2, 1.4, 1.6], below50HpAdditionalAtkPercentByRefine: [20, 25, 30, 35, 40] } },
-  engulfing_lightning: { role: 'dps', teamBuff: false, offField: false, onField: true, trigger: ['elementalBurst'], durationSeconds: 12, cooldownSeconds: 20, buff: { energyRechargeToAtkPercentByRefine: [28, 35, 42, 49, 56], maxAtkPercentFromER: 80, energyRechargeByRefine: [30, 35, 40, 45, 50] } },
-  key_of_khaj_nisut: { role: 'support', teamBuff: true, offField: true, onField: true, trigger: ['elementalSkill'], maxStacks: 3, durationSeconds: 20, buff: { hpPercentByRefine: [20, 25, 30, 35, 40], emPerStackByRefine: [0.12, 0.15, 0.18, 0.21, 0.24], teamEmByRefine: [0.2, 0.25, 0.3, 0.35, 0.4] } },
-  xiphos_moonlight: { role: 'support', teamBuff: true, offField: true, onField: false, trigger: [], passiveStat: { emPerERPercentByRefine: [0.036, 0.045, 0.054, 0.063, 0.072] } },
-  wandering_evenstar: { role: 'support', teamBuff: true, offField: true, onField: false, trigger: [], passiveStat: { emToAtkPercentByRefine: [24, 30, 36, 42, 48] } },
-  sapwood_blade: { role: 'support', teamBuff: true, offField: true, onField: false, trigger: ['elementalReaction'], durationSeconds: 12, cooldownSeconds: 20, buff: { stat: 'elementalMastery', valueByRefine: [60, 75, 90, 105, 120] } },
-  aquila_favonia: { role: 'dps', teamBuff: false, offField: false, onField: true, trigger: ['takingDamage'], durationSeconds: 15, cooldownSeconds: 15 },
-  wolfs_gravestone: { role: 'dps', teamBuff: true, offField: true, onField: false, trigger: ['hpBelow30'], durationSeconds: 12, cooldownSeconds: 30, buff: { stat: 'atkPercent', valueByRefine: [40, 50, 60, 70, 80] } },
-  skyward_harp: { role: 'dps', teamBuff: false, offField: false, onField: true, trigger: ['normalAttack', 'chargedAttack'], durationSeconds: 10, cooldownSeconds: 30 },
-  primordial_jade_cutter: { role: 'dps', teamBuff: false, offField: false, onField: true, maxStacks: 20, durationSeconds: 6, buff: { stat: 'atkPercent', valueByRefine: [3.2, 4.0, 4.8, 5.6, 6.4], hpPercentByRefine: [1.2, 1.5, 1.8, 2.1, 2.4] } },
-  primordial_jade_winged_spear: { role: 'dps', teamBuff: false, offField: false, onField: true, maxStacks: 7, durationSeconds: 6, buff: { stat: 'atkPercent', valueByRefine: [3.2, 4.0, 4.8, 5.6, 6.4] } },
-  aqua_simulacra: { role: 'dps', teamBuff: true, offField: true, onField: false, hpCondition: true, buff: { stat: 'dmgBonus', valueByRefine: [20, 25, 30, 35, 40] } },
-  polar_star: { role: 'dps', teamBuff: false, offField: false, onField: true, maxStacks: 4, durationSeconds: 12, trigger: ['normalAttack', 'chargedAttack', 'elementalSkill', 'elementalBurst'] },
-  mistsplitter_reforged: { role: 'dps', teamBuff: false, offField: false, onField: true, maxStacks: 3, durationSeconds: 5, trigger: ['normalAttack', 'elementalBurst'] },
-  redhorn_stonethresher: { role: 'dps', teamBuff: false, offField: false, onField: true },
-  beacon_of_the_reed_sea: { role: 'dps', teamBuff: false, offField: false, onField: true, trigger: ['elementalSkill'], durationSeconds: 20, cooldownSeconds: 20 },
-  tome_of_the_eternal_flow: { role: 'dps', teamBuff: false, offField: false, onField: true, maxStacks: 3, durationSeconds: 4, trigger: ['normalAttack', 'elementalSkill', 'chargedAttack'] },
-  cashflow_supervision: { role: 'dps', teamBuff: false, offField: false, onField: true, buff: { stat: 'critRate', valueByRefine: [16, 20, 24, 28, 32] } },
-  uraku_misugiri: { role: 'dps', teamBuff: false, offField: false, onField: true }
-};
-
-const MANUAL_ARTIFACT_SIM = {
-  viridescent_venerer: { '2': { stats: { anemoDMG: 15 } }, '4': { stats: {}, trigger: ['swirl'], durationSeconds: 10, teamBuff: true, offField: true, shred: { element: 'swirled', value: 40, durationSeconds: 10 } } },
-  noblesse_oblige: { '2': { stats: { elementalBurstDMG: 20 } }, '4': { stats: { atkPercent: 20 }, trigger: ['elementalBurst'], durationSeconds: 12, teamBuff: true, offField: true } },
-  tenacity_of_the_millelith: { '2': { stats: { hpPercent: 20 } }, '4': { stats: { atkPercent: 20, shieldStrength: 30 }, trigger: ['elementalSkill'], durationSeconds: 3, cooldownSeconds: 0.5, teamBuff: true, offField: true } },
-  emblem_of_severed_fate: { '2': { stats: { energyRecharge: 20 } }, '4': { stats: {}, scaling: { burstDMGFromER: 25, maxBurstDMG: 75 } } },
-  crimson_witch_of_flames: { '2': { stats: { pyroDMG: 15 } }, '4': { stats: {}, trigger: ['elementalSkill'], maxStacks: 3, durationSeconds: 10, reactionBonus: { vaporize: 15, melt: 15, overload: 40, burning: 40, burgeon: 40 } } },
-  blizzard_strayer: { '2': { stats: { cryoDMG: 15 } }, '4': { stats: {}, conditions: { cryoAffected: 20, frozen: 20 } } },
-  gilded_dreams: { '2': { stats: { elementalMastery: 80 } }, '4': { stats: {}, teamBuff: true, offField: true, durationSeconds: 8, conditions: { sameElement: 14, diffElement: 50 }, maxStacks: 3 } },
-  deepwood_memories: { '2': { stats: { dendroDMG: 15 } }, '4': { stats: {}, trigger: ['elementalSkill', 'elementalBurst'], durationSeconds: 8, cooldownSeconds: 8, teamBuff: true, offField: true, shred: { element: 'dendro', value: 30, durationSeconds: 8 } } },
-  golden_troupe: { '2': { stats: { elementalSkillDMG: 20 } }, '4': { stats: { elementalSkillDMG: 25 }, offField: true, durationSeconds: 2, conditions: { offField: 25, onField: 15 } } },
-  marechaussee_hunter: { '2': { stats: { normalAttackDMG: 15, chargedAttackDMG: 15 } }, '4': { stats: {}, trigger: ['hpChange'], maxStacks: 3, durationSeconds: 5, buff: { critRateByStack: 12 } } },
-  scroll_of_the_hero_of_cinder_city: { '2': { stats: { energyRecharge: 20 } }, '4': { stats: {}, trigger: ['elementalReaction'], durationSeconds: 20, teamBuff: true, offField: true, buff: { elementalDMGByTrigger: 12, elementalDMGOther: 28 } } },
-  obsidian_codex: { '2': { stats: { nightsoul: 20 } }, '4': { stats: {}, trigger: ['nightsoul'], durationSeconds: 6, buff: { dmgBonusByConsumption: 40 } } }
-};
-
-// =============================================================================
-// genshin-db helpers
-// =============================================================================
-function fetchAllGenshinDB(category, minExpected = 10) {
-  const fn = genshin[category];
-  if (typeof fn !== 'function') return [];
-  const tryAll = (opts) => {
-    try { const r = fn('all', opts); return Array.isArray(r) ? r : []; } catch (e) { return []; }
-  };
-  let raw = tryAll({ resultLanguage: 'English' });
-  if (raw.length < minExpected) {
-    const raw2 = tryAll({ resultLanguage: 'English', matchCategories: true });
-    if (raw2.length > raw.length) raw = raw2;
-  }
-  if (raw.length < minExpected) {
-    let names = [];
-    try { names = fn('names', { matchCategories: true, resultLanguage: 'English' }) || []; } catch (e) {}
-    if (Array.isArray(names) && names.length) {
-      const mapped = names.map(n => { try { return fn(n, { resultLanguage: 'English' }); } catch (e) { return null; } }).filter(Boolean);
-      if (mapped.length > raw.length) raw = mapped;
-    }
-  }
-  return Array.isArray(raw) ? raw : [];
-}
-
-function extractPassiveRanks(w) {
-  const ranks = [1, 2, 3, 4, 5].map(i => w[`r${i}`] || w[`r_${i}`] || null);
-  const refines = ranks.map(r => {
-    if (!r) return null;
-    if (typeof r === 'string') return r;
-    return pickText(r) || null;
-  });
-  const rawValues = ranks.map(r => {
-    if (!r || typeof r !== 'object') return null;
-    const vals = safeGet(r, ['values', 'value']);
-    const parsed = extractNumbers(vals);
-    return parsed.length ? parsed : null;
-  });
-  return { refines, effects: rawValues };
-}
-
-function inferWeaponRoles(type, subStat) {
-  const roles = [];
-  const st = subStat && subStat.type;
-  if (type === 'catalyst' || type === 'sword' || type === 'polearm') roles.push('dps');
-  if (st === 'energyRecharge' || st === 'hpPercent' || st === 'defPercent') roles.push('support');
-  if (st === 'critRate' || st === 'critDMG' || st === 'atkPercent' || st === 'elementalMastery') roles.push('dps');
-  return roles.length ? Array.from(new Set(roles)) : ['dps'];
-}
-
-// =============================================================================
-// Оружие
-// =============================================================================
-function generateWeaponsAndPassives(extIdx, overrides) {
-  const rawWeapons = fetchAllGenshinDB('weapons', 100);
-  const weaponsMap = new Map();
-  const passivesMap = new Map();
-  const locales = { ru: {}, en: {}, zh: {} };
-  const sourcesCount = { genshin_db: 0, yatta: 0, enka: 0, overrides: 0 };
-  const addLocale = (lang, id, data) => { if (!locales[lang]) locales[lang] = {}; locales[lang][id] = data; };
-
-  for (const w of rawWeapons) {
-    try {
-      const englishName = safeGet(w, ['name', 'englishName']) || '';
-      const internalName = safeGet(w, ['internalName', 'internalname']) || '';
-      const id = slugify(englishName || internalName);
-      if (weaponsMap.has(id)) continue;
-
-      let yatta = null;
-      const wIdGuess = safeGet(w, ['id', 'gameId']);
-      if (wIdGuess && extIdx.yattaWeaponsById[String(wIdGuess)]) yatta = extIdx.yattaWeaponsById[String(wIdGuess)];
-      if (!yatta) yatta = extIdx.yattaWeaponsByName[normKey(englishName)] || null;
-      if (!yatta && internalName) yatta = extIdx.yattaWeaponsByRoute[normKey(internalName)] || null;
-      let enkaWeapon = null;
-      if (wIdGuess && extIdx.enkaWeaponById[String(wIdGuess)]) enkaWeapon = extIdx.enkaWeaponById[String(wIdGuess)];
-
-      sourcesCount.genshin_db++;
-      if (yatta) sourcesCount.yatta++;
-      if (enkaWeapon) sourcesCount.enka++;
-
-      const gameId = yatta && yatta.id ? yatta.id : (wIdGuess !== undefined ? wIdGuess : null);
-      const type = normWeaponType(safeGet(w, ['weaponType', 'type', 'weapon_type']) || (yatta && yatta.type));
-      const rarity = Number(safeGet(w, ['rarity', 'stars', 'quality']) || (yatta && yatta.rank) || 0);
-      const iconName = safeGet(w, ['filename_icon', 'icon', 'iconName', 'filename']) || (yatta && yatta.icon) || (enkaWeapon && enkaWeapon.icon) || '';
-      const baseAtk = Number(safeGet(w, ['baseAtkValue', 'baseAtk', 'baseAttack'])) || Number(yatta && yatta.base && yatta.base.attack) || 0;
-
-      let subStat = null;
-      const mainStatType = safeGet(w, ['mainStatType', 'substat', 'subStat', 'sub_stat']) || (yatta && yatta.specialize && yatta.specialize.prop);
-      const baseStatText = safeGet(w, ['mainStatText', 'baseStatText', 'subvalue', 'subValue', 'sub_value']) || (yatta && yatta.specialize && yatta.specialize.value);
-      if (mainStatType) {
-        let statValue = parsePercentText(baseStatText);
-        if (statValue === null) { const num = Number(baseStatText); statValue = Number.isNaN(num) ? 0 : num; }
-        subStat = { type: mapStatType(mainStatType), value: statValue };
-      } else if (baseStatText !== undefined && baseStatText !== null) {
-        const num = parsePercentText(baseStatText);
-        if (num !== null) subStat = { type: 'unknown', value: num };
-      }
-
-      let baseAtkCurve = deepGet(w, [['baseAtkCurve'], ['curve'], ['stats']]);
-      if (!baseAtkCurve || typeof baseAtkCurve !== 'object' || Array.isArray(baseAtkCurve))
-        baseAtkCurve = (yatta && yatta.upgrade) ? yatta.upgrade : { '90': baseAtk };
-
-      const costs = dumpObject(safeGet(w, ['costs', 'ascendCosts', 'ascension']));
-      const ascendMaterials = dumpObject(safeGet(w, ['ascendMaterials', 'ascensionMaterials', 'ascend']));
-      const source = safeGet(w, ['source', 'sources', 'obtain']) || (yatta && yatta.story && yatta.story.obtain) || null;
-      const releaseDate = safeGet(w, ['releaseDate', 'release', 'version']);
-
-      const passiveId = `${id}_passive`;
-      const passiveNameEn = safeGet(w, ['effectName', 'passiveName', 'passive']) || '';
-      const { refines, effects } = extractPassiveRanks(w);
-
-      let yattaAffix = null;
-      let yattaRefines = [null, null, null, null, null];
-      if (yatta && yatta.affix) {
-        const affixKeys = Object.keys(yatta.affix);
-        if (affixKeys.length) {
-          const affixObj = yatta.affix[affixKeys[0]];
-          yattaAffix = affixObj;
-          if (affixObj && affixObj.upgrade) {
-            for (let r = 1; r <= 5; r++) {
-              const up = affixObj.upgrade[String(r)];
-              if (up && up.description) yattaRefines[r - 1] = up.description;
-            }
-          }
-        }
-      }
-
-      const finalRefines = refines.map((r, i) => r || yattaRefines[i] || null);
-      const simHints = parseSimulationFromTexts(finalRefines, effects);
-      const manual = MANUAL_WEAPON_SIM[id] || null;
-      const override = overrides.weapons[id] || null;
-      if (override) sourcesCount.overrides++;
-      const statsByRefine = finalRefines.map(txt => parseStatsFromText(txt));
-
-      const weaponObj = {
-        id, gameId: gameId !== undefined ? gameId : null, enkaId: gameId !== undefined ? String(gameId) : null,
-        name: englishName || (yatta && yatta.name) || id, internalName: internalName || null,
-        route: yatta && yatta.route ? yatta.route : null, type, rarity, iconName, baseAtk, baseAtkCurve, subStat,
-        passiveId, affixId: yattaAffix ? (Object.keys(yatta.affix)[0] || null) : null,
-        costs: costs || null, ascendMaterials: ascendMaterials || null, source: source || null, releaseDate: releaseDate || null,
-        roles: (override && override.roles) || (manual && manual.role ? [manual.role] : inferWeaponRoles(type, subStat)),
-        sources: ['genshin-db', yatta ? 'yatta' : null, enkaWeapon ? 'enka' : null, override ? 'override' : null].filter(Boolean),
-        raw: dumpObject(w), externalRaw: yatta ? dumpObject(yatta) : null
-      };
-      if (override && override.weapon) Object.assign(weaponObj, override.weapon);
-      weaponsMap.set(id, weaponObj);
-
-      const passiveObj = {
-        passiveId, weaponId: id, gameId: gameId !== undefined ? gameId : null,
-        name: passiveNameEn || (yattaAffix && yattaAffix.name) || '',
-        refines: finalRefines, effects, refineDescriptions: finalRefines,
-        simulation: {
-          ...simHints, statsByRefine, manual: manual || null,
-          yattaAffix: yattaAffix ? dumpObject(yattaAffix) : null,
-          override: override && override.simulation ? override.simulation : null,
-          sources: ['genshin-db', yattaAffix ? 'yatta' : null, manual ? 'manual' : null, override ? 'override' : null, 'heuristic-parser'].filter(Boolean)
-        },
-        rawPassiveRanks: dumpObject({ effectName: w.effectName, r1: w.r1, r2: w.r2, r3: w.r3, r4: w.r4, r5: w.r5 })
-      };
-      if (override && override.simulation) Object.assign(passiveObj.simulation, override.simulation);
-      passivesMap.set(passiveId, passiveObj);
-
-      for (const lang of LANGUAGES) {
-        let locObj = null;
-        try { locObj = genshin.weapons(englishName || internalName || id, { resultLanguage: LANG_MAP[lang] }); } catch (e) {}
-        let yLoc = null;
-        if (gameId && extIdx.externalWeapons[lang] && extIdx.externalWeapons[lang][String(gameId)])
-          yLoc = extIdx.externalWeapons[lang][String(gameId)];
-        const locName = (locObj && safeGet(locObj, ['name', 'englishName'])) || (yLoc && yLoc.name) || englishName || id;
-        const locPassiveName = (locObj && safeGet(locObj, ['effectName', 'passiveName', 'passive'])) || (yLoc && yLoc.affix && Object.values(yLoc.affix)[0] && Object.values(yLoc.affix)[0].name) || passiveNameEn || '';
-        const locRanks = locObj ? extractPassiveRanks(locObj) : { refines: [null, null, null, null, null] };
-        let finalLocRefines = locRanks.refines.length === 5 ? locRanks.refines : [null, null, null, null, null];
-        if (yLoc && yLoc.affix) {
-          const yAffixObj = Object.values(yLoc.affix)[0];
-          if (yAffixObj && yAffixObj.upgrade) {
-            for (let r = 1; r <= 5; r++) {
-              if (!finalLocRefines[r - 1] && yAffixObj.upgrade[String(r)] && yAffixObj.upgrade[String(r)].description)
-                finalLocRefines[r - 1] = yAffixObj.upgrade[String(r)].description;
-            }
-          }
-        }
-        addLocale(lang, id, {
-          name: locName,
-          passive: { name: typeof locPassiveName === 'string' ? locPassiveName : '', refines: finalLocRefines },
-          raw: dumpObject(locObj), yattaRaw: yLoc ? dumpObject(yLoc) : null
-        });
-      }
-    } catch (e) { console.warn(` пропущено оружие: ${e.message}`); }
-  }
-
-  const weapons = Array.from(weaponsMap.values());
-  const passives = Array.from(passivesMap.values());
-  writeIfChanged('weapons.json', JSON.stringify(weapons, null, 2));
-  writeIfChanged('weapon_passives.json', JSON.stringify(passives, null, 2));
-  for (const lang of LANGUAGES) writeIfChanged(`locales/${lang}/weapons.json`, JSON.stringify(locales[lang], null, 2));
-  console.log(`Оружие: ${weapons.length}, пассивок: ${passives.length}, источники: ${JSON.stringify(sourcesCount)}`);
-  return { weapons, passives };
-}
-
-// =============================================================================
-// Артефакты
-// =============================================================================
-function generateArtifacts(extIdx, overrides) {
-  const rawArtifacts = fetchAllGenshinDB('artifacts', 20);
-  const setsMap = new Map();
-  const effects = [];
-  const locales = { ru: {}, en: {}, zh: {} };
-
-  for (const a of rawArtifacts) {
-    try {
-      const englishName = safeGet(a, ['name', 'englishName']) || '';
-      const internalName = safeGet(a, ['internalName', 'internalname']) || '';
-      const setId = slugify(englishName || internalName);
-      if (setsMap.has(setId)) continue;
-
-      let yatta = null;
-      const aIdGuess = safeGet(a, ['id', 'gameId']);
-      if (aIdGuess && extIdx.yattaArtifactsById[String(aIdGuess)]) yatta = extIdx.yattaArtifactsById[String(aIdGuess)];
-      if (!yatta) yatta = extIdx.yattaArtifactsByName[normKey(englishName)] || null;
-
-      const rarity = Number(safeGet(a, ['rarity', 'maxRarity', 'stars']) || (yatta && yatta.rank) || 0);
-      const images = safeGet(a, ['images', 'icons']) || {};
-      const getIcon = (keys) => { for (const k of keys) if (images[k]) return images[k]; return ''; };
-      const slots = {
-        flower: getIcon(['filename_flower', 'flower', 'flowerIcon']),
-        plume: getIcon(['filename_plume', 'plume', 'feather', 'filename_plume_icon']),
-        sands: getIcon(['filename_sands', 'sands', 'time', 'filename_sands_icon']),
-        goblet: getIcon(['filename_goblet', 'goblet', 'cup', 'filename_goblet_icon']),
-        circlet: getIcon(['filename_circlet', 'circlet', 'crown', 'filename_circlet_icon'])
-      };
-      const iconName = slots.flower || getIcon(['filename_icon', 'icon']) || (yatta && yatta.icon) || '';
-      const effect2 = `${setId}_2pc`, effect4 = `${setId}_4pc`;
-      const bonus2 = safeGet(a, ['2pc', 'twoPiece', 'pc2']) || '';
-      const bonus4 = safeGet(a, ['4pc', 'fourPiece', 'pc4']) || '';
-      const manual = MANUAL_ARTIFACT_SIM[setId] || null;
-      const override = overrides.artifacts[setId] || null;
-
-      const sim2 = { ...parseSimulationFromTexts([bonus2], []), stats: parseStatsFromText(bonus2), manual: manual && manual['2'] ? manual['2'] : null, override: override && override.simulation && override.simulation['2'] ? override.simulation['2'] : null };
-      const sim4 = { ...parseSimulationFromTexts([bonus4], []), stats: parseStatsFromText(bonus4), manual: manual && manual['4'] ? manual['4'] : null, override: override && override.simulation && override.simulation['4'] ? override.simulation['4'] : null };
-
-      setsMap.set(setId, {
-        setId, gameId: aIdGuess !== undefined ? aIdGuess : (yatta && yatta.id ? yatta.id : null),
-        name: englishName || setId, internalName: internalName || null, rarity, iconName, slots,
-        effectIds: { '2': effect2, '4': effect4 }, bonuses: { '2': bonus2, '4': bonus4 },
-        simulation: { '2': sim2, '4': sim4 },
-        sources: ['genshin-db', yatta ? 'yatta' : null, manual ? 'manual' : null, override ? 'override' : null, 'heuristic-parser'].filter(Boolean),
-        raw: dumpObject(a), externalRaw: yatta ? dumpObject(yatta) : null
-      });
-      effects.push({ effectId: effect2, setId, pc: '2', calc: null, simulation: sim2 });
-      effects.push({ effectId: effect4, setId, pc: '4', calc: null, simulation: sim4 });
-
-      for (const lang of LANGUAGES) {
-        let locObj = null;
-        try { locObj = genshin.artifacts(englishName, { resultLanguage: LANG_MAP[lang] }); } catch (e) {}
-        let yLoc = null;
-        if (yatta && extIdx.externalReliquaries[lang] && extIdx.externalReliquaries[lang][String(yatta.id)])
-          yLoc = extIdx.externalReliquaries[lang][String(yatta.id)];
-        const locName = (locObj && safeGet(locObj, ['name', 'englishName'])) || (yLoc && yLoc.name) || englishName;
-        const locB2 = (locObj && safeGet(locObj, ['2pc', 'twoPiece', 'pc2'])) || bonus2;
-        const locB4 = (locObj && safeGet(locObj, ['4pc', 'fourPiece', 'pc4'])) || bonus4;
-        locales[lang][setId] = { name: locName, bonuses: { '2': locB2, '4': locB4 }, raw: dumpObject(locObj), yattaRaw: yLoc ? dumpObject(yLoc) : null };
-      }
-    } catch (e) { console.warn(` пропущен артефакт: ${e.message}`); }
-  }
-
-  const artifacts = Array.from(setsMap.values());
-  writeIfChanged('artifacts.json', JSON.stringify(artifacts, null, 2));
-  writeIfChanged('artifact_effects.json', JSON.stringify(effects, null, 2));
-  for (const lang of LANGUAGES) writeIfChanged(`locales/${lang}/artifacts.json`, JSON.stringify(locales[lang], null, 2));
-  console.log(`Артефакты: ${artifacts.length}, эффектов: ${effects.length}`);
-  return { artifacts, effects };
-}
-
-// =============================================================================
-// Персонажи + talents/passives/combat
-// =============================================================================
-function normalizeTalentKey(key) {
-  const k = String(key || '').toLowerCase();
-  if (k === 'combat1' || k.includes('normal')) return 'normal';
-  if (k === 'combat2' || k.includes('skill')) return 'skill';
-  if (k === 'combat3' || k.includes('burst')) return 'burst';
-  if (k.startsWith('passive') || k.includes('passive')) return 'passive';
-  return 'other';
-}
-
-function generateCharactersAndTalents(extIdx, gcsimData, overrides) {
-  const rawCharacters = fetchAllGenshinDB('characters', 50);
-  const characters = [];
-  const skills = [];
-  const passives = [];
-  const constellations = [];
-  const combatProfiles = [];
-  const locales = { ru: {}, en: {}, zh: {} };
-  const sourcesCount = { genshin_db: 0, talents: 0, constellations: 0, enka: 0, gcsim: 0, overrides: 0 };
-
-  for (const c of rawCharacters) {
-    try {
-      const englishName = safeGet(c, ['name', 'englishName']) || '';
-      const internalName = safeGet(c, ['internalName', 'internalname']) || '';
-      const id = slugify(englishName || internalName);
-      if (characters.some(ch => ch.id === id)) continue;
-
-      let enkaChar = null;
-      const cIdGuess = safeGet(c, ['id', 'gameId']);
-      if (cIdGuess && extIdx.enkaCharById[String(cIdGuess)]) enkaChar = extIdx.enkaCharById[String(cIdGuess)];
-
-      sourcesCount.genshin_db++;
-      if (enkaChar) sourcesCount.enka++;
-
-      const gameId = cIdGuess !== undefined ? cIdGuess : null;
-      const element = normElement(safeGet(c, ['element', 'elementType', 'elementText']));
-      const weaponType = normWeaponType(safeGet(c, ['weaponType', 'weapon_type', 'weapon']));
-      const rarity = Number(safeGet(c, ['rarity', 'stars', 'quality']) || 0);
-      const iconName = safeGet(c, ['filename_icon', 'icon', 'iconName', 'filename']) || (enkaChar && enkaChar.Icon) || '';
-
-      const baseStats = {
-        hp: safeGet(c, ['baseHp', 'hp', 'baseHP']),
-        atk: safeGet(c, ['baseAtk', 'atk', 'baseATK']),
-        def: safeGet(c, ['baseDef', 'def', 'baseDEF']),
-        ascensionStat: safeGet(c, ['ascensionStat', 'ascensionBonus', 'specialized'])
-      };
-      const ascensionStats = dumpObject(safeGet(c, ['ascensionStats', 'statsByLevel', 'levelStats']));
-      const costs = dumpObject(safeGet(c, ['costs', 'ascendCosts', 'ascension']));
-      const ascendMaterials = dumpObject(safeGet(c, ['ascendMaterials', 'ascensionMaterials', 'ascend']));
-      const skillOrder = safeGet(c, ['skillOrder', 'talentOrder', 'skillPriority']);
-
-      // talents
-      let talentsObj = null;
-      try { if (typeof genshin.talents === 'function') talentsObj = genshin.talents(englishName, { resultLanguage: 'English' }); } catch (e) {}
-      const talentsRaw = dumpObject(talentsObj);
-      if (talentsObj) sourcesCount.talents++;
-
-      let constellationsObj = null;
-      try { if (typeof genshin.constellations === 'function') constellationsObj = genshin.constellations(englishName, { resultLanguage: 'English' }); } catch (e) {}
-      const constellationsRaw = dumpObject(constellationsObj);
-      if (constellationsObj) sourcesCount.constellations++;
-
-      const skillIds = [];
-      const passiveIds = [];
-      const constellationIds = [];
-      const talentMap = { normal: null, skill: null, burst: null };
-      let passiveIdx = 0;
-
-      if (talentsObj && typeof talentsObj === 'object') {
-        for (const [key, t] of Object.entries(talentsObj)) {
-          if (!t || typeof t !== 'object') continue;
-          const cls = normalizeTalentKey(key);
-          const name = safeGet(t, ['name', 'englishName']) || '';
-          const desc = pickText(t);
-          const params = dumpObject(safeGet(t, ['attributes', 'params', 'parameters', 'values'])) || null;
-          if (cls === 'normal' || cls === 'skill' || cls === 'burst') {
-            const skillId = `${id}_${cls}`;
-            if (!skills.some(s => s.id === skillId)) {
-              skillIds.push(skillId);
-              const skillObj = { id: skillId, characterId: id, type: cls, name, description: desc, params, raw: dumpObject(t) };
-              skills.push(skillObj);
-              if (!talentMap[cls]) talentMap[cls] = skillObj;
-            }
-          } else if (cls === 'passive') {
-            const pid = `${id}_passive_${passiveIdx++}`;
-            passiveIds.push(pid);
-            passives.push({
-              id: pid, characterId: id, key, name, description: desc,
-              unlock: safeGet(t, ['unlock', 'unlockLevel', 'ascension', 'level']) || null,
-              raw: dumpObject(t)
-            });
-          }
-        }
-      }
-
-      // fallback skills from character object
-      if (skillIds.length === 0) {
-        const talentsSources = [safeGet(c, ['talents', 'skills', 'combatSkills']), talentsRaw].filter(Boolean);
-        for (const talents of talentsSources) {
-          if (!talents || typeof talents !== 'object') continue;
-          for (const [key, t] of Object.entries(talents)) {
-            if (!t || typeof t !== 'object') continue;
-            const cls = normalizeTalentKey(key);
-            if (cls === 'normal' || cls === 'skill' || cls === 'burst') {
-              const skillId = `${id}_${cls}`;
-              if (!skills.some(s => s.id === skillId)) {
-                skillIds.push(skillId);
-                const skillObj = { id: skillId, characterId: id, type: cls, name: safeGet(t, ['name', 'englishName']) || '', description: pickText(t), params: dumpObject(safeGet(t, ['attributes', 'params', 'parameters', 'values'])) || null, raw: dumpObject(t) };
-                skills.push(skillObj);
-                if (!talentMap[cls]) talentMap[cls] = skillObj;
-              }
-            } else if (cls === 'passive') {
-              const pid = `${id}_passive_${passiveIdx++}`;
-              passiveIds.push(pid);
-              passives.push({ id: pid, characterId: id, key, name: safeGet(t, ['name', 'englishName']) || '', description: pickText(t), unlock: safeGet(t, ['unlock', 'unlockLevel', 'ascension']) || null, raw: dumpObject(t) });
-            }
-          }
-          break;
-        }
-      }
-
-      // fallback passives from character object
-      if (passiveIds.length === 0) {
-        const passiveList = safeGet(c, ['passives', 'passiveTalents', 'talentsPassive']) || [];
-        if (Array.isArray(passiveList)) {
-          passiveList.forEach((p, idx) => {
-            if (!p || typeof p !== 'object') return;
-            const pid = `${id}_passive_${passiveIdx++}`;
-            passiveIds.push(pid);
-            passives.push({ id: pid, characterId: id, name: safeGet(p, ['name', 'englishName']) || '', description: pickText(p), unlock: safeGet(p, ['unlock', 'unlockLevel', 'ascension']) || null, raw: dumpObject(p) });
-          });
-        }
-      }
-
-      // constellations parse
-      if (constellationsObj && typeof constellationsObj === 'object') {
-        const entries = Array.isArray(constellationsObj) ? constellationsObj.map((v, i) => [`c${i + 1}`, v]) : Object.entries(constellationsObj);
-        entries.forEach(([key, co], idx) => {
-          if (!co || typeof co !== 'object') return;
-          const level = Number(String(key).replace(/[^0-9]/g, '')) || idx + 1;
-          const cid = `${id}_constellation_${level}`;
-          if (constellations.some(x => x.id === cid)) return;
-          constellationIds.push(cid);
-          constellations.push({ id: cid, characterId: id, name: safeGet(co, ['name', 'englishName']) || '', level, description: pickText(co), effects: dumpObject(safeGet(co, ['effects', 'values', 'params'])) || null, raw: dumpObject(co) });
-        });
-      } else {
-        const constellationSources = [safeGet(c, ['constellations', 'constellation'])].filter(Boolean);
-        for (const constellationList of constellationSources) {
-          if (!Array.isArray(constellationList)) continue;
-          constellationList.forEach((co, idx) => {
-            if (!co || typeof co !== 'object') return;
-            const cid = `${id}_constellation_${idx + 1}`;
-            if (constellations.some(x => x.id === cid)) return;
-            constellationIds.push(cid);
-            constellations.push({ id: cid, characterId: id, name: safeGet(co, ['name', 'englishName']) || '', level: idx + 1, description: pickText(co), effects: dumpObject(safeGet(co, ['effects', 'values', 'params'])) || null, raw: dumpObject(co) });
-          });
-          break;
-        }
-      }
-
-      characters.push({
-        id, gameId, enkaId: gameId !== undefined ? String(gameId) : null,
-        name: englishName || id, internalName: internalName || null,
-        element, weaponType, rarity, iconName,
-        baseStats, ascensionStats: ascensionStats || null, costs: costs || null, ascendMaterials: ascendMaterials || null,
-        skillOrder: skillOrder || null, skillIds, passiveIds, constellationIds,
-        sources: ['genshin-db', enkaChar ? 'enka' : null, talentsObj ? 'genshin-db-talents' : null, constellationsObj ? 'genshin-db-constellations' : null].filter(Boolean),
-        raw: dumpObject(c),
-        talentsRaw: talentsRaw || null,
-        constellationsRaw: constellationsRaw || null,
-        externalRaw: null
-      });
-
-      // combat
-      const override = overrides.characters[id] || null;
-      if (override) sourcesCount.overrides++;
-
-      const gcsimEntry = gcsimData.data ? (gcsimData.data[englishName] || gcsimData.data[id] || gcsimData.data[slugify(englishName)] || null) : null;
-      const gcsimProfile = parseGcsimCharacterProfile(gcsimEntry);
-      if (gcsimProfile.available) sourcesCount.gcsim++;
-
-      const normalDesc = (talentMap.normal && talentMap.normal.description) || '';
-      const skillDesc = (talentMap.skill && talentMap.skill.description) || '';
-      const burstDesc = (talentMap.burst && talentMap.burst.description) || '';
-      const allDesc = [normalDesc, skillDesc, burstDesc].join('\n');
-      const heuristicParticles = extractParticleHints(allDesc);
-
-      const provenance = {};
-      const combat = {
-        id, gameId, name: englishName || id, element, weaponType,
-        roles: null, energyCost: null, cooldowns: null, durations: null, particles: null, icd: null, frames: null, hitmarks: null,
-        provenance,
-        raw: { genshinDbTalents: talentsRaw || null, genshinDbConstellations: constellationsRaw || null, gcsim: gcsimProfile.raw, override: override ? override.combat || override : null }
-      };
-
-      const energyCostMatch = burstDesc.match(/energy cost[:\s]*(\d+)/i) || burstDesc.match(/(\d+)\s*energy/i);
-      if (energyCostMatch) { combat.energyCost = { burst: Number(energyCostMatch[1]) }; provenance.energyCost = 'genshin-db-talents'; }
-
-      const cdSkillMatch = skillDesc.match(/cooldown[:\s]*(\d+(?:\.\d+)?)\s*s/i);
-      const cdBurstMatch = burstDesc.match(/cooldown[:\s]*(\d+(?:\.\d+)?)\s*s/i);
-      if (cdSkillMatch || cdBurstMatch) {
-        combat.cooldowns = {};
-        if (cdSkillMatch) combat.cooldowns.skill = Number(cdSkillMatch[1]);
-        if (cdBurstMatch) combat.cooldowns.burst = Number(cdBurstMatch[1]);
-        provenance.cooldowns = 'genshin-db-talents';
-      }
-
-      const durSkillMatch = skillDesc.match(/(?:lasts?|duration of)\s*(\d+(?:\.\d+)?)\s*s/i);
-      const durBurstMatch = burstDesc.match(/(?:lasts?|duration of)\s*(\d+(?:\.\d+)?)\s*s/i);
-      if (durSkillMatch || durBurstMatch) {
-        combat.durations = {};
-        if (durSkillMatch) combat.durations.skill = Number(durSkillMatch[1]);
-        if (durBurstMatch) combat.durations.burst = Number(durBurstMatch[1]);
-        provenance.durations = 'genshin-db-talents';
-      }
-
-      if (gcsimProfile.frames) { combat.frames = gcsimProfile.frames; provenance.frames = 'gcsim'; }
-      if (gcsimProfile.hitmarks) { combat.hitmarks = gcsimProfile.hitmarks; provenance.hitmarks = 'gcsim'; }
-      if (gcsimProfile.icd) { combat.icd = gcsimProfile.icd; provenance.icd = 'gcsim'; }
-      if (gcsimProfile.particles) { combat.particles = gcsimProfile.particles; provenance.particles = 'gcsim'; }
-      else if (heuristicParticles && heuristicParticles.skill) { combat.particles = heuristicParticles; provenance.particles = 'genshin-db-talents-heuristic'; }
-      if (gcsimProfile.durations && !combat.durations) { combat.durations = gcsimProfile.durations; provenance.durations = 'gcsim'; }
-      if (gcsimProfile.energyCost && !combat.energyCost) { combat.energyCost = gcsimProfile.energyCost; provenance.energyCost = 'gcsim'; }
-
-      combat.roles = override && override.roles ? override.roles : inferCharacterRoles(characterHeuristicInput(englishName, element, weaponType, normalDesc, skillDesc, burstDesc));
-      provenance.roles = override && override.roles ? 'override' : 'heuristic';
-
-      if (override && override.combat) {
-        for (const [k, v] of Object.entries(override.combat)) { combat[k] = v; provenance[k] = 'override'; }
-      }
-      combatProfiles.push(combat);
-
-      // locales
-      for (const lang of LANGUAGES) {
-        let locObj = null;
-        try { locObj = genshin.characters(englishName, { resultLanguage: LANG_MAP[lang] }); } catch (e) {}
-        locales[lang][id] = {
-          name: (locObj && safeGet(locObj, ['name', 'englishName'])) || englishName,
-          element: (locObj && safeGet(locObj, ['elementText', 'element'])) || element,
-          weaponType: (locObj && safeGet(locObj, ['weaponText', 'weaponType'])) || weaponType,
-          raw: dumpObject(locObj)
-        };
-      }
-    } catch (e) { console.warn(` пропущен персонаж: ${e.message}`); }
-  }
-
-  writeIfChanged('characters.json', JSON.stringify(characters, null, 2));
-  writeIfChanged('skills.json', JSON.stringify(skills, null, 2));
-  writeIfChanged('character_passives.json', JSON.stringify(passives, null, 2));
-  writeIfChanged('constellations.json', JSON.stringify(constellations, null, 2));
-  writeIfChanged('character_combat.json', JSON.stringify(combatProfiles, null, 2));
-  for (const lang of LANGUAGES) writeIfChanged(`locales/${lang}/characters.json`, JSON.stringify(locales[lang], null, 2));
-  console.log(`Персонажи: ${characters.length}, навыки: ${skills.length}, пассивки: ${passives.length}, созвездия: ${constellations.length}, бой: ${combatProfiles.length}`);
-  console.log(`Источники: ${JSON.stringify(sourcesCount)}`);
-  return { characters, skills, passives, constellations, combatProfiles };
-}
-
-function characterHeuristicInput(name, element, weaponType, normalDesc, skillDesc, burstDesc) {
-  const all = [normalDesc, skillDesc, burstDesc].join(' ').toLowerCase();
-  return {
-    name, element, weaponType, all,
-    isHealer: /(heal|healing|restore[sd]?.*hp|regenerate[sd]?.*hp)/i.test(all),
-    isShielder: /(shield)/i.test(all),
-    isBuffer: /(increase[sd]?.*(attack|atk|dmg|damage|crit|elemental mastery|em)|buff|bonus)/i.test(all),
-    isOffField: /(off[- ]?field|turret|summon|remains on the field|stays on the field|coordinated)/i.test(all),
-    isMainDPS: /(infusion|convert.*damage|normal attack dmg|charged attack dmg|plunging attack dmg)/i.test(all),
-    isSubDPS: /(elemental skill dmg|elemental burst dmg|off[- ]?field|turret|summon)/i.test(all)
-  };
-}
-
-function inferCharacterRoles(info) {
-  const roles = [];
-  if (info.isMainDPS) roles.push('mainDPS');
-  if (info.isSubDPS || info.isOffField) roles.push('subDPS');
-  if (info.isBuffer) roles.push('support');
-  if (info.isHealer) roles.push('healer');
-  if (info.isShielder) roles.push('shielder');
-  if (!roles.length) roles.push('dps');
-  return Array.from(new Set(roles));
-}
-
-function extractParticleHints(text) {
-  if (!text) return null;
-  const results = {};
-  const re = /(?:generates?|produce[sd]?|create[sd]?)\s*(\d+(?:[-–]\d+)?)\s*(?:elemental\s*)?particles?/gi;
-  let m;
-  while ((m = re.exec(text)) !== null) {
-    const raw = m[1];
-    const nums = raw.split(/[-–]/).map(Number);
-    if (!results.skill) results.skill = [];
-    results.skill.push(nums.length === 2 ? { min: nums[0], max: nums[1] } : { value: nums[0] });
-  }
-  return Object.keys(results).length ? results : null;
-}
-
-// =============================================================================
-// uid_map
-// =============================================================================
-function generateUidMap(weapons, characters, artifacts) {
-  const map = {
-    characters: { byGameId: {}, byIcon: {}, byName: {} },
-    weapons: { byGameId: {}, byIcon: {}, byName: {} },
-    artifacts: { byGameId: {}, byIcon: {}, bySetId: {} }
-  };
-  for (const c of characters) {
-    if (c.gameId !== null && c.gameId !== undefined) map.characters.byGameId[String(c.gameId)] = c.id;
-    if (c.iconName) map.characters.byIcon[c.iconName] = c.id;
-    if (c.name) map.characters.byName[normKey(c.name)] = c.id;
-  }
-  for (const w of weapons) {
-    if (w.gameId !== null && w.gameId !== undefined) map.weapons.byGameId[String(w.gameId)] = w.id;
-    if (w.iconName) map.weapons.byIcon[w.iconName] = w.id;
-    if (w.name) map.weapons.byName[normKey(w.name)] = w.id;
-  }
-  for (const a of artifacts) {
-    if (a.gameId !== null && a.gameId !== undefined) map.artifacts.byGameId[String(a.gameId)] = a.setId;
-    if (a.iconName) map.artifacts.byIcon[a.iconName] = a.setId;
-    map.artifacts.bySetId[a.setId] = a.setId;
-  }
-  writeIfChanged('uid_map.json', JSON.stringify(map, null, 2));
-  console.log('uid_map.json обновлён');
-}
-
-// =============================================================================
-// manifest
-// =============================================================================
-function generateManifest(context) {
-  const files = [
-    'weapons.json', 'weapon_passives.json', 'characters.json', 'skills.json',
-    'character_passives.json', 'constellations.json', 'character_combat.json',
-    'artifacts.json', 'artifact_effects.json', 'uid_map.json'
-  ];
-  const manifest = {
-    generatedAt: new Date().toISOString(),
-    version: '1.4.0',
-    gameVersion: context.gameVersion,
-    sourcesStatus: context.sourcesStatus,
-    gcsimStatus: context.gcsimStatus,
-    overridesStatus: {
-      loaded: context.overrides.loaded,
-      warnings: context.overrides.warnings,
-      counts: {
-        characters: Object.keys(context.overrides.characters).length,
-        weapons: Object.keys(context.overrides.weapons).length,
-        artifacts: Object.keys(context.overrides.artifacts).length
-      }
-    },
-    files: {}
-  };
-  for (const file of files) {
-    if (fs.existsSync(file)) {
-      const content = fs.readFileSync(file, 'utf8');
-      manifest.files[file] = { sha256: sha256(content), size: content.length };
-    }
-  }
-  writeIfChanged('manifest.json', JSON.stringify(manifest, null, 2));
-  console.log('Манифест обновлён');
-}
-
-// =============================================================================
-// main
-// =============================================================================
-async function main() {
-  console.log('=== Генерация данных (v1.4) ===');
-  const gameVersion = await fetchGameVersion();
-  console.log(`   version=${gameVersion.version} (${gameVersion.source})`);
-
-  const overrides = loadOverrides(gameVersion.version);
-  if (overrides.loaded) {
-    console.log(`   overrides: chars=${Object.keys(overrides.characters).length}, weap=${Object.keys(overrides.weapons).length}, art=${Object.keys(overrides.artifacts).length}`);
-    for (const w of overrides.warnings) console.warn(`   ⚠ ${w}`);
-  } else console.log('   overrides/combat.json отсутствует');
-
-  console.log('→ Внешние справочники...');
-  const ext = await fetchExternalData();
-  console.log('   статус:', ext.sourcesStatus);
-  const extIdx = buildExternalIndexes(ext);
-
-  console.log('→ gcsim...');
-  const gcsim = await fetchGcsimData();
-  console.log('   статус:', gcsim.status);
-
-  console.log('→ Оружие...');
-  const { weapons } = generateWeaponsAndPassives(extIdx, overrides);
-
-  console.log('→ Артефакты...');
-  const { artifacts } = generateArtifacts(extIdx, overrides);
-
-  console.log('→ Персонажи...');
-  const { characters } = generateCharactersAndTalents(extIdx, gcsim, overrides);
-
-  generateUidMap(weapons, characters, artifacts);
-  generateManifest({
-    gameVersion,
-    sourcesStatus: ext.sourcesStatus,
-    gcsimStatus: gcsim.status,
-    overrides
-  });
-  console.log('=== Готово ===');
-}
-
-main().catch(err => { console.error('Критическая ошибка:', err); process.exit(1); });
+  out.particles = deepGet(entry, [['particles'], ['charData', 'particles'], ['data', 'particles']]) || null
