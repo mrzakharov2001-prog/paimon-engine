@@ -1,0 +1,1780 @@
+{
+  "11101": {
+    "name": "Dull Blade",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11201": {
+    "name": "Silver Sword",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11301": {
+    "name": "Cool Steel",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11302": {
+    "name": "Harbinger of Dawn",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11303": {
+    "name": "Traveler's Handy Sword",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11304": {
+    "name": "Dark Iron Sword",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11305": {
+    "name": "Fillet Blade",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11306": {
+    "name": "Skyrider Sword",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11401": {
+    "name": "Favonius Sword",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11402": {
+    "name": "The Flute",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11403": {
+    "name": "Sacrificial Sword",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11404": {
+    "name": "Royal Longsword",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11405": {
+    "name": "Lion's Roar",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11406": {
+    "name": "Prototype Rancour",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11407": {
+    "name": "Iron Sting",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11408": {
+    "name": "Blackcliff Longsword",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11409": {
+    "name": "The Black Sword",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11410": {
+    "name": "The Alley Flash",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11412": {
+    "name": "Sword of Descension",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11413": {
+    "name": "Festering Desire",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11414": {
+    "name": "Amenoma Kageuchi",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11415": {
+    "name": "Cinnabar Spindle",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11416": {
+    "name": "Kagotsurube Isshin",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11417": {
+    "name": "Sapwood Blade",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11418": {
+    "name": "Xiphos' Moonlight",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11419": {
+    "name": "Prized Isshin Blade",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11422": {
+    "name": "Toukabou Shigure",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11424": {
+    "name": "Wolf-Fang",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11425": {
+    "name": "Finale of the Deep",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11426": {
+    "name": "Fleuve Cendre Ferryman",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11427": {
+    "name": "The Dockhand's Assistant",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11428": {
+    "name": "Sword of Narzissenkreuz",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11430": {
+    "name": "Sturdy Bone",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11431": {
+    "name": "Flute of Ezpitzal",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11432": {
+    "name": "Calamity of Eshu",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11433": {
+    "name": "Serenity's Call",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11434": {
+    "name": "Moonweaver's Dawn",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11435": {
+    "name": "Heretic's Molten Blade",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11436": {
+    "name": "Emberwell",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11437": {
+    "name": "New Bough",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11438": {
+    "name": "Silver Light",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11501": {
+    "name": "Aquila Favonia",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11502": {
+    "name": "Skyward Blade",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11503": {
+    "name": "Freedom-Sworn",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11504": {
+    "name": "Summit Shaper",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11505": {
+    "name": "Primordial Jade Cutter",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11509": {
+    "name": "Mistsplitter Reforged",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11510": {
+    "name": "Haran Geppaku Futsu",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11511": {
+    "name": "Key of Khaj-Nisut",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11512": {
+    "name": "Light of Foliar Incision",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11513": {
+    "name": "Splendor of Tranquil Waters",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11514": {
+    "name": "Uraku Misugiri",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11515": {
+    "name": "Absolution",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11516": {
+    "name": "Peak Patrol Song",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11517": {
+    "name": "Azurelight",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11518": {
+    "name": "Athame Artis",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11519": {
+    "name": "Lightbearing Moonshard",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11520": {
+    "name": "Whitelake Frostfeather",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11521": {
+    "name": "Exaiphanes Blade",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "11522": {
+    "name": "Beyond the Chrysalis",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12101": {
+    "name": "Waster Greatsword",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12201": {
+    "name": "Old Merc's Pal",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12301": {
+    "name": "Ferrous Shadow",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12302": {
+    "name": "Bloodtainted Greatsword",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12303": {
+    "name": "White Iron Greatsword",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12305": {
+    "name": "Debate Club",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12306": {
+    "name": "Skyrider Greatsword",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12401": {
+    "name": "Favonius Greatsword",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12402": {
+    "name": "The Bell",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12403": {
+    "name": "Sacrificial Greatsword",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12404": {
+    "name": "Royal Greatsword",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12405": {
+    "name": "Rainslasher",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12406": {
+    "name": "Prototype Archaic",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12407": {
+    "name": "Whiteblind",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12408": {
+    "name": "Blackcliff Slasher",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12409": {
+    "name": "Serpent Spine",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12410": {
+    "name": "Lithic Blade",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12411": {
+    "name": "Snow-Tombed Starsilver",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12412": {
+    "name": "Luxurious Sea-Lord",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12414": {
+    "name": "Katsuragikiri Nagamasa",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12415": {
+    "name": "Makhaira Aquamarine",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12416": {
+    "name": "Akuoumaru",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12417": {
+    "name": "Forest Regalia",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12418": {
+    "name": "Mailed Flower",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12424": {
+    "name": "Talking Stick",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12425": {
+    "name": "Tidal Shadow",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12426": {
+    "name": "\"Ultimate Overlord's Mega Magic Sword\"",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12427": {
+    "name": "Portable Power Saw",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12430": {
+    "name": "Fruitful Hook",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12431": {
+    "name": "Earth Shaker",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12432": {
+    "name": "Flame-Forged Insight",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12433": {
+    "name": "Master Key",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12435": {
+    "name": "Forged by the Golden Melody",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12436": {
+    "name": "Blade of Atonement",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12501": {
+    "name": "Skyward Pride",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12502": {
+    "name": "Wolf's Gravestone",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12503": {
+    "name": "Song of Broken Pines",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12504": {
+    "name": "The Unforged",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12510": {
+    "name": "Redhorn Stonethresher",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12511": {
+    "name": "Beacon of the Reed Sea",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12512": {
+    "name": "Verdict",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12513": {
+    "name": "Fang of the Mountain King",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12514": {
+    "name": "A Thousand Blazing Suns",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12515": {
+    "name": "Gest of the Mighty Wolf",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "12516": {
+    "name": "A Teaspoon of Transcendence",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13101": {
+    "name": "Beginner's Protector",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13201": {
+    "name": "Iron Point",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13301": {
+    "name": "White Tassel",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13302": {
+    "name": "Halberd",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13303": {
+    "name": "Black Tassel",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13401": {
+    "name": "Dragon's Bane",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13402": {
+    "name": "Prototype Starglitter",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13403": {
+    "name": "Crescent Pike",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13404": {
+    "name": "Blackcliff Pole",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13405": {
+    "name": "Deathmatch",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13406": {
+    "name": "Lithic Spear",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13407": {
+    "name": "Favonius Lance",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13408": {
+    "name": "Royal Spear",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13409": {
+    "name": "Dragonspine Spear",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13414": {
+    "name": "Kitain Cross Spear",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13415": {
+    "name": "\"The Catch\"",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13416": {
+    "name": "Wavebreaker's Fin",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13417": {
+    "name": "Moonpiercer",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13419": {
+    "name": "Missive Windspear",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13424": {
+    "name": "Ballad of the Fjords",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13425": {
+    "name": "Rightful Reward",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13426": {
+    "name": "Dialogues of the Desert Sages",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13427": {
+    "name": "Prospector's Drill",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13430": {
+    "name": "Mountain-Bracing Bolt",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13431": {
+    "name": "Footprint of the Rainbow",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13432": {
+    "name": "Tamayuratei no Ohanashi",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13433": {
+    "name": "Prospector's Shovel",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13434": {
+    "name": "Sacrificer's Staff",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13435": {
+    "name": "Frostbreath",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13436": {
+    "name": "Song of the Vigil",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13501": {
+    "name": "Staff of Homa",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13502": {
+    "name": "Skyward Spine",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13504": {
+    "name": "Vortex Vanquisher",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13505": {
+    "name": "Primordial Jade Winged-Spear",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13507": {
+    "name": "Calamity Queller",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13509": {
+    "name": "Engulfing Lightning",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13511": {
+    "name": "Staff of the Scarlet Sands",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13512": {
+    "name": "Crimson Moon's Semblance",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13513": {
+    "name": "Lumidouce Elegy",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13514": {
+    "name": "Symphonist of Scents",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13515": {
+    "name": "Fractured Halo",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13516": {
+    "name": "Bloodsoaked Ruins",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "13517": {
+    "name": "Disaster and Remorse",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14101": {
+    "name": "Apprentice's Notes",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14201": {
+    "name": "Pocket Grimoire",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14301": {
+    "name": "Magic Guide",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14302": {
+    "name": "Thrilling Tales of Dragon Slayers",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14303": {
+    "name": "Otherworldly Story",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14304": {
+    "name": "Emerald Orb",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14305": {
+    "name": "Twin Nephrite",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14401": {
+    "name": "Favonius Codex",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14402": {
+    "name": "The Widsith",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14403": {
+    "name": "Sacrificial Fragments",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14404": {
+    "name": "Royal Grimoire",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14405": {
+    "name": "Solar Pearl",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14406": {
+    "name": "Prototype Amber",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14407": {
+    "name": "Mappa Mare",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14408": {
+    "name": "Blackcliff Agate",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14409": {
+    "name": "Eye of Perception",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14410": {
+    "name": "Wine and Song",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14412": {
+    "name": "Frostbearer",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14413": {
+    "name": "Dodoco Tales",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14414": {
+    "name": "Hakushin Ring",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14415": {
+    "name": "Oathsworn Eye",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14416": {
+    "name": "Wandering Evenstar",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14417": {
+    "name": "Fruit of Fulfillment",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14424": {
+    "name": "Sacrificial Jade",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14425": {
+    "name": "Flowing Purity",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14426": {
+    "name": "Ballad of the Boundless Blue",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14427": {
+    "name": "Ash-Graven Drinking Horn",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14430": {
+    "name": "Waveriding Whirl",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14431": {
+    "name": "Ring of Yaxche",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14432": {
+    "name": "Etherlight Spindlelute",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14433": {
+    "name": "Blackmarrow Lantern",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14434": {
+    "name": "Dawning Frost",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14435": {
+    "name": "Clash of Kings",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14436": {
+    "name": "Echoes of the Heart",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14437": {
+    "name": "Winter's Heavy Heart",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14501": {
+    "name": "Skyward Atlas",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14502": {
+    "name": "Lost Prayer to the Sacred Winds",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14504": {
+    "name": "Memory of Dust",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14505": {
+    "name": "Jadefall's Splendor",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14506": {
+    "name": "Everlasting Moonglow",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14509": {
+    "name": "Kagura's Verity",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14511": {
+    "name": "A Thousand Floating Dreams",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14512": {
+    "name": "Tulaytullah's Remembrance",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14513": {
+    "name": "Cashflow Supervision",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14514": {
+    "name": "Tome of the Eternal Flow",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14515": {
+    "name": "Crane's Echoing Call",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14516": {
+    "name": "Surf's Up",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14517": {
+    "name": "Starcaller's Watch",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14518": {
+    "name": "Sunny Morning Sleep-In",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14519": {
+    "name": "Vivid Notions",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14520": {
+    "name": "Nightweaver's Looking Glass",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14521": {
+    "name": "Reliquary of Truth",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14522": {
+    "name": "Nocturne's Curtain Call",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14523": {
+    "name": "Angelos' Heptades",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14524": {
+    "name": "Hymn of the Maelstrom",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "14525": {
+    "name": "Starsealed Edict",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15101": {
+    "name": "Hunter's Bow",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15201": {
+    "name": "Seasoned Hunter's Bow",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15301": {
+    "name": "Raven Bow",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15302": {
+    "name": "Sharpshooter's Oath",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15303": {
+    "name": "Recurve Bow",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15304": {
+    "name": "Slingshot",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15305": {
+    "name": "Messenger",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15401": {
+    "name": "Favonius Warbow",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15402": {
+    "name": "The Stringless",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15403": {
+    "name": "Sacrificial Bow",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15404": {
+    "name": "Royal Bow",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15405": {
+    "name": "Rust",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15406": {
+    "name": "Prototype Crescent",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15407": {
+    "name": "Compound Bow",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15408": {
+    "name": "Blackcliff Warbow",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15409": {
+    "name": "The Viridescent Hunt",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15410": {
+    "name": "Alley Hunter",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15411": {
+    "name": "Fading Twilight",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15412": {
+    "name": "Mitternachts Waltz",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15413": {
+    "name": "Windblume Ode",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15414": {
+    "name": "Hamayumi",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15415": {
+    "name": "Predator",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15416": {
+    "name": "Mouun's Moon",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15417": {
+    "name": "King's Squire",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15418": {
+    "name": "End of the Line",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15419": {
+    "name": "Ibis Piercer",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15424": {
+    "name": "Scion of the Blazing Sun",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15425": {
+    "name": "Song of Stillness",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15426": {
+    "name": "Cloudforged",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15427": {
+    "name": "Range Gauge",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15430": {
+    "name": "Flower-Wreathed Feathers",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15431": {
+    "name": "Chain Breaker",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15432": {
+    "name": "Sequence of Solitude",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15433": {
+    "name": "Snare Hook",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15434": {
+    "name": "Rainbow Serpent's Rain Bow",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15435": {
+    "name": "Jade Vista",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15436": {
+    "name": "Covenant of Frost and Snow",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15437": {
+    "name": "Breezeborne Refrain",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15501": {
+    "name": "Skyward Harp",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15502": {
+    "name": "Amos' Bow",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15503": {
+    "name": "Elegy for the End",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15507": {
+    "name": "Polar Star",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15508": {
+    "name": "Aqua Simulacra",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15509": {
+    "name": "Thundering Pulse",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15511": {
+    "name": "Hunter's Path",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15512": {
+    "name": "The First Great Magic",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15513": {
+    "name": "Silvershower Heartstrings",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15514": {
+    "name": "Astral Vulture's Crimson Plumage",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15515": {
+    "name": "The Daybreak Chronicles",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  },
+  "15516": {
+    "name": "Golden Frostbound Oath",
+    "passive": {
+      "name": "",
+      "refines": []
+    }
+  }
+}
