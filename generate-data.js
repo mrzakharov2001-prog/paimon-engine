@@ -1,21 +1,31 @@
 /**
- * paimon-engine/generate-data.js — v1.9
+ * paimon-engine/generate-data.js — v2.0
+ *
+ * v2.0 (финальный компилятор данных):
+ *  - character_combat v2 schema:
+ *    roles как map с fit (6 канонических ролей: mainDps, subDps, support, healer, shielder, driver),
+ *    functional (healer/shielder/buffer/battery/enabler/onFieldDps/offFieldDps),
+ *    abilities (normal/charged/plunge/skill/burst с cooldown/duration/cost/energy/icd/gauge/hitlag/snapshot/hits),
+ *    scaling (main/alt/perAbility/scores по HP/ATK/DEF/EM),
+ *    playstyle (onFieldDuration/offFieldDuration/rotationIntensity/fieldTimeNeed),
+ *    constraints (wantsShield/hatesHealer/requiresLowHP/requiresReaction/mustNotBeHealed),
+ *    provenance как объект {source, method, verifiedAt} по каждому блоку.
+ *  - energyCost/cooldowns/durations заполняются из genshin-db.talents (поля cost/cooldown/duration + regex по info).
+ *  - fetchGameVersion: debug HTTP-статусов и тел всех кандидатов → manifest.gameVersion.debug;
+ *    fallback: env GAME_VERSION_FALLBACK + явный warning.
+ *  - Enka weapons: fallback через GitHub tree API (contents/store) + debug-листинг в sourcesStatus.
+ *  - Роли канонизируются: dps→mainDps, mainDPS→mainDps, subDPS→subDps.
+ *  - Hu Tao-подобные (requiresLowHP) не получают роль healer.
  *
  * v1.9:
- *  - parseReliquaryAffix: добавлено поле propValue (фактическое имя в файле),
- *    сохраняем depotId и groupId, сортировка по depotId→value.
- *  - generateCurves: логируем число prop-типов и общее число записей сабстатов.
- *
+ *  - parseReliquaryAffix: propValue, depotId, groupId, id.
  * v1.8:
- *  - gcsim отключён (JSON-экспорта frame data в репе gcsim нет, данные в Go-коде).
- *    Раньше тянулся AoE/character.dm.json → pollution в character_combat.json.
- *  - parseWeaponExcel: defensive (array-or-object, перебор полей, unwrap {value}).
- *  - getGenshinDbVersion: fallback-скан characters('all') на поле version.
- *
+ *  - gcsim отключён (JSON-экспорта frame data нет).
+ *  - parseWeaponExcel defensive.
+ *  - getGenshinDbVersion fallback.
  * v1.7:
- *  - AnimeGameData: GitLab raw (Dimbreath/AnimeGameData, Dimbreath/GenshinData)
- *    + GitHub-зеркала + jsDelivr. Параллельный поиск первого успешного URL.
- *  - gameVersion: API -> genshin-db.getVersion/latest -> Yatta-записи.
+ *  - AnimeGameData зеркала + jsDelivr.
+ *  - gameVersion: API -> genshin-db -> Yatta.
  */
 
 const genshin = require('genshin-db');
@@ -30,14 +40,10 @@ const YATTA_LANG = { ru: 'ru', en: 'en', zh: 'zh-cn' };
 const OVERRIDES_PATH = path.join('overrides', 'combat.json');
 const OVERRIDE_MAX_AGE_DAYS = 90;
 
-const GCSIM_CHAR_URLS = [
-  'https://raw.githubusercontent.com/genshinsim/gcsim/main/ui/src/Data/char_data.generated.json',
-  'https://raw.githubusercontent.com/genshinsim/gcsim/main/ui/src/Data/character_data.generated.json',
-  'https://raw.githubusercontent.com/genshinsim/gcsim/main/ui/src/Data/char_data.json',
-  'https://raw.githubusercontent.com/genshinsim/gcsim/main/ui/src/Data/character_data.json',
-  'https://raw.githubusercontent.com/genshinsim/gcsim/main/web/src/Data/char_data.generated.json',
-  'https://raw.githubusercontent.com/genshinsim/gcsim/main/web/src/Data/char_data.json'
-];
+const BUILD_VERSION = '2.0.0';
+const BUILD_TAG = '2.0';
+
+const CANONICAL_ROLES = ['mainDps', 'subDps', 'support', 'healer', 'shielder', 'driver'];
 
 const ANIMEGAME_FILES = {
   avatarCurve: 'AvatarCurveExcelConfigData.json',
@@ -76,27 +82,21 @@ const repoTreeCache = new Map();
 // =============================================================================
 // Утилиты
 // =============================================================================
-function ensureDir(dir) {
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-}
+function ensureDir(dir) { if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true }); }
 
 function writeIfChanged(file, content) {
   ensureDir(path.dirname(file));
   if (fs.existsSync(file)) {
     const old = fs.readFileSync(file, 'utf8');
-    if (old === content) {
-      console.log(` без изменений: ${file}`);
-      return false;
-    }
+    if (old === content) { console.log(` без изменений: ${file}`); return false; }
   }
   fs.writeFileSync(file, content, 'utf8');
   console.log(` записан: ${file}`);
   return true;
 }
 
-function sha256(content) {
-  return crypto.createHash('sha256').update(content).digest('hex');
-}
+function sha256(content) { return crypto.createHash('sha256').update(content).digest('hex'); }
+function nowIso() { return new Date().toISOString(); }
 
 function safeGet(obj, keys) {
   if (!obj || typeof obj !== 'object') return undefined;
@@ -108,9 +108,7 @@ function safeGet(obj, keys) {
 
 function pickFirst(obj, keys) {
   if (!obj || typeof obj !== 'object') return undefined;
-  for (const k of keys) {
-    if (obj[k] !== undefined && obj[k] !== null) return obj[k];
-  }
+  for (const k of keys) { if (obj[k] !== undefined && obj[k] !== null) return obj[k]; }
   return undefined;
 }
 
@@ -127,9 +125,7 @@ function unwrapValue(v) {
 
 function pickText(obj) {
   if (typeof obj === 'string') return obj;
-  if (obj && typeof obj === 'object') {
-    return safeGet(obj, ['info', 'description', 'desc', 'text', 'value']) || '';
-  }
+  if (obj && typeof obj === 'object') return safeGet(obj, ['info', 'description', 'desc', 'text', 'value']) || '';
   return '';
 }
 
@@ -137,49 +133,22 @@ function deepGet(obj, paths) {
   if (!obj) return undefined;
   for (const p of paths) {
     const parts = Array.isArray(p) ? p : p.split('.');
-    let cur = obj;
-    let ok = true;
+    let cur = obj; let ok = true;
     for (const part of parts) {
-      if (cur && typeof cur === 'object' && cur[part] !== undefined && cur[part] !== null) {
-        cur = cur[part];
-      } else {
-        ok = false;
-        break;
-      }
+      if (cur && typeof cur === 'object' && cur[part] !== undefined && cur[part] !== null) cur = cur[part];
+      else { ok = false; break; }
     }
     if (ok && cur !== undefined && cur !== null && cur !== '') return cur;
   }
   return undefined;
 }
 
-function findKeyDeep(obj, keys, maxDepth = 4) {
-  if (maxDepth <= 0 || !obj || typeof obj !== 'object') return undefined;
-  for (const k of keys) {
-    if (obj[k] !== undefined && obj[k] !== null) return obj[k];
-  }
-  for (const v of Object.values(obj)) {
-    if (v && typeof v === 'object') {
-      const found = findKeyDeep(v, keys, maxDepth - 1);
-      if (found !== undefined) return found;
-    }
-  }
-  return undefined;
-}
-
 function slugify(str) {
-  return String(str || '')
-    .toLowerCase()
-    .replace(/['’]/g, '')
-    .replace(/[^a-z0-9]+/g, '_')
-    .replace(/^_+|_+$/g, '') || 'unknown';
+  return String(str || '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'unknown';
 }
 
 function normKey(str) {
-  return String(str || '')
-    .toLowerCase()
-    .replace(/['’"`]/g, '')
-    .replace(/[^a-z0-9а-яё\u4e00-\u9fff]+/gi, '')
-    .trim();
+  return String(str || '').toLowerCase().replace(/['’"`]/g, '').replace(/[^a-z0-9а-яё\u4e00-\u9fff]+/gi, '').trim();
 }
 
 function normWeaponType(raw) {
@@ -244,13 +213,11 @@ function parsePercentText(text) {
 
 function extractNumbers(vals) {
   if (Array.isArray(vals)) {
-    return vals
-      .map(v => {
-        if (typeof v === 'number') return v;
-        const n = parsePercentText(v);
-        return n !== null ? n : null;
-      })
-      .filter(v => v !== null);
+    return vals.map(v => {
+      if (typeof v === 'number') return v;
+      const n = parsePercentText(v);
+      return n !== null ? n : null;
+    }).filter(v => v !== null);
   }
   if (vals !== undefined && vals !== null) {
     const n = typeof vals === 'number' ? vals : parsePercentText(vals);
@@ -266,11 +233,7 @@ function dumpObject(obj, depth = 0, seen = new WeakSet()) {
   if (typeof obj !== 'object') return obj;
   if (seen.has(obj)) return undefined;
   seen.add(obj);
-
-  if (Array.isArray(obj)) {
-    return obj.map(item => dumpObject(item, depth + 1, seen)).filter(v => v !== undefined);
-  }
-
+  if (Array.isArray(obj)) return obj.map(item => dumpObject(item, depth + 1, seen)).filter(v => v !== undefined);
   const out = {};
   for (const key of Object.keys(obj)) {
     const val = obj[key];
@@ -306,26 +269,35 @@ async function fetchJson(url, timeoutMs = 15000, quiet = false) {
     const timer = setTimeout(() => ctrl.abort(), timeoutMs);
     const res = await fetchFn(url, {
       signal: ctrl.signal,
-      headers: {
-        'User-Agent': 'paimon-engine-data-builder/1.9',
-        'Accept': 'application/json,text/plain,*/*'
-      }
+      headers: { 'User-Agent': `paimon-engine-data-builder/${BUILD_TAG}`, 'Accept': 'application/json,text/plain,*/*' }
     });
     clearTimeout(timer);
-    if (!res.ok) {
-      if (!quiet) console.warn(` HTTP ${res.status}: ${url}`);
-      return null;
-    }
+    if (!res.ok) { if (!quiet) console.warn(` HTTP ${res.status}: ${url}`); return null; }
     const text = await res.text();
-    try {
-      return JSON.parse(text);
-    } catch (e) {
-      if (!quiet) console.warn(` не JSON: ${url} (${text.slice(0, 80)}...)`);
-      return null;
-    }
+    try { return JSON.parse(text); }
+    catch (e) { if (!quiet) console.warn(` не JSON: ${url} (${text.slice(0, 80)}...)`); return null; }
   } catch (e) {
     if (!quiet) console.warn(` fetch failed: ${url} (${e.message})`);
     return null;
+  }
+}
+
+async function fetchWithDebug(url, timeoutMs = 10000) {
+  if (!fetchFn) return { ok: false, error: 'no fetch' };
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    const res = await fetchFn(url, {
+      signal: ctrl.signal,
+      headers: { 'User-Agent': `paimon-engine-data-builder/${BUILD_TAG}`, 'Accept': 'application/json,text/plain,*/*' }
+    });
+    clearTimeout(timer);
+    const text = await res.text();
+    let data = null;
+    try { data = JSON.parse(text); } catch (e) {}
+    return { ok: res.ok, status: res.status, bodyPreview: text.slice(0, 300), data };
+  } catch (e) {
+    return { ok: false, status: 0, error: e.message };
   }
 }
 
@@ -337,9 +309,6 @@ async function fetchFirstJson(urls, timeoutMs = 30000) {
   return results.find(Boolean) || { url: null, data: null };
 }
 
-// =============================================================================
-// GitHub tree cache
-// =============================================================================
 async function getRepoTree(repo) {
   if (repoTreeCache.has(repo)) return repoTreeCache.get(repo);
   try {
@@ -359,7 +328,7 @@ async function getRepoTree(repo) {
 }
 
 // =============================================================================
-// AnimeGameData (GitLab + зеркала)
+// AnimeGameData
 // =============================================================================
 function animeGameUrlsFor(filename) {
   const names = [filename];
@@ -384,8 +353,7 @@ async function fetchAnimeGameDataFile(filename) {
 }
 
 function parseCurveArray(arr) {
-  const byLevel = {};
-  const types = new Set();
+  const byLevel = {}; const types = new Set();
   if (!Array.isArray(arr)) return { byLevel, types: [] };
   for (const entry of arr) {
     if (!entry || typeof entry !== 'object') continue;
@@ -398,10 +366,7 @@ function parseCurveArray(arr) {
         if (!info) continue;
         const type = info.Type || info.type;
         const value = info.Value ?? info.value;
-        if (type !== undefined && value !== undefined) {
-          obj[type] = value;
-          types.add(type);
-        }
+        if (type !== undefined && value !== undefined) { obj[type] = value; types.add(type); }
       }
     }
     byLevel[String(level)] = obj;
@@ -434,8 +399,6 @@ function parseReliquaryLevel(arr) {
   return byRarityLevel;
 }
 
-// Defensive: array-or-object, перебор полей, unwrap {value}.
-// v1.9: propValue — фактическое имя поля в ReliquaryAffixExcelConfigData.
 function parseReliquaryAffix(arr) {
   const byPropType = {};
   if (!arr) return byPropType;
@@ -443,7 +406,6 @@ function parseReliquaryAffix(arr) {
   if (Array.isArray(arr)) entries = arr;
   else if (typeof arr === 'object') entries = Object.values(arr);
   else return byPropType;
-
   for (const entry of entries) {
     if (!entry || typeof entry !== 'object') continue;
     const ptRaw = pickFirst(entry, ['PropType', 'propType', 'Type', 'type', 'Prop', 'prop']);
@@ -465,14 +427,10 @@ function parseReliquaryAffix(arr) {
   }
   for (const pt of Object.keys(byPropType)) {
     const seen = new Set();
-    byPropType[pt] = byPropType[pt]
-      .filter(x => {
-        const k = `${x.value}|${x.depotId}|${x.groupId}`;
-        if (seen.has(k)) return false;
-        seen.add(k);
-        return true;
-      })
-      .sort((a, b) => (a.depotId ?? 0) - (b.depotId ?? 0) || a.value - b.value);
+    byPropType[pt] = byPropType[pt].filter(x => {
+      const k = `${x.value}|${x.depotId}|${x.groupId}`;
+      if (seen.has(k)) return false; seen.add(k); return true;
+    }).sort((a, b) => (a.depotId ?? 0) - (b.depotId ?? 0) || a.value - b.value);
   }
   return byPropType;
 }
@@ -538,40 +496,23 @@ function buildAscensionByGameId(avatarExcel, avatarPromote) {
   return out;
 }
 
-// Defensive: array-or-object, перебор полей, unwrap {value}.
-// Примечание: в WeaponExcelConfigData.json curve-поле может быть обфусцировано
-// в текущей версии AnimeGameData → weaponCurveTypeByGameId может остаться пустым.
-// Это ОК: weapons.json использует baseAtkCurve из genshin-db.
 function parseWeaponExcel(arr) {
   const byGameId = {};
   if (!arr) return byGameId;
   let entries;
-  if (Array.isArray(arr)) {
-    entries = arr.map(e => [null, e]);
-  } else if (typeof arr === 'object') {
-    entries = Object.entries(arr);
-  } else {
-    return byGameId;
-  }
-
+  if (Array.isArray(arr)) entries = arr.map(e => [null, e]);
+  else if (typeof arr === 'object') entries = Object.entries(arr);
+  else return byGameId;
   for (const [key, entry] of entries) {
     if (!entry || typeof entry !== 'object') continue;
     const rawId = pickFirst(entry, ['Id', 'id']) ?? key;
     if (rawId === null || rawId === undefined) continue;
     const id = String(unwrapValue(rawId));
-
-    const curveRaw = pickFirst(entry, [
-      'WeaponCurve', 'weaponCurve',
-      'GrowCurve', 'growCurve',
-      'Curve', 'curve',
-      'CurveType', 'curveType'
-    ]);
+    const curveRaw = pickFirst(entry, ['WeaponCurve', 'weaponCurve', 'GrowCurve', 'growCurve', 'Curve', 'curve', 'CurveType', 'curveType']);
     const curve = unwrapValue(curveRaw);
-
     const typeRaw = pickFirst(entry, ['WeaponType', 'weaponType', 'weaponBaseType', 'WeaponBaseType', 'type']);
     const rankRaw = pickFirst(entry, ['Rank', 'rank', 'Rarity', 'rarity']);
     const baseRaw = pickFirst(entry, ['BaseAttack', 'baseAttack', 'baseAtk', 'attack']);
-
     byGameId[id] = {
       weaponCurve: curve !== undefined && curve !== null ? String(curve) : null,
       weaponType: typeRaw !== undefined && typeRaw !== null ? String(unwrapValue(typeRaw)) : null,
@@ -584,7 +525,6 @@ function parseWeaponExcel(arr) {
 
 async function generateCurves() {
   const status = { fetched: {}, failed: {} };
-
   const [avatarCurveRes, weaponCurveRes, reliquaryLevelRes, reliquaryAffixRes, avatarExcelRes, avatarPromoteRes, weaponExcelRes] = await Promise.all([
     fetchAnimeGameDataFile(ANIMEGAME_FILES.avatarCurve),
     fetchAnimeGameDataFile(ANIMEGAME_FILES.weaponCurve),
@@ -601,10 +541,7 @@ async function generateCurves() {
     if (res.data) { reactionRes = res; break; }
   }
 
-  const record = (name, res) => {
-    if (res.data) status.fetched[name] = res.url;
-    else status.failed[name] = true;
-  };
+  const record = (name, res) => { if (res.data) status.fetched[name] = res.url; else status.failed[name] = true; };
   record('avatarCurve', avatarCurveRes);
   record('weaponCurve', weaponCurveRes);
   record('reliquaryLevel', reliquaryLevelRes);
@@ -620,9 +557,7 @@ async function generateCurves() {
   const artifactSubstats = reliquaryAffixRes.data ? parseReliquaryAffix(reliquaryAffixRes.data) : {};
   const avatarExcelParsed = avatarExcelRes.data ? parseAvatarExcel(avatarExcelRes.data) : {};
   const avatarPromoteParsed = avatarPromoteRes.data ? parseAvatarPromote(avatarPromoteRes.data) : {};
-  const ascensionByGameId = avatarExcelRes.data && avatarPromoteRes.data
-    ? buildAscensionByGameId(avatarExcelParsed, avatarPromoteParsed)
-    : {};
+  const ascensionByGameId = avatarExcelRes.data && avatarPromoteRes.data ? buildAscensionByGameId(avatarExcelParsed, avatarPromoteParsed) : {};
   const weaponExcelParsed = weaponExcelRes.data ? parseWeaponExcel(weaponExcelRes.data) : {};
   const weaponCurveTypeByGameId = {};
   for (const [id, w] of Object.entries(weaponExcelParsed)) {
@@ -631,24 +566,14 @@ async function generateCurves() {
 
   const curves = {
     meta: {
-      generatedAt: new Date().toISOString(),
+      generatedAt: nowIso(),
       source: 'Dimbreath/AnimeGameData (GitLab) + mirrors',
       sourceFiles: ANIMEGAME_FILES,
       status,
       notes: 'Curves and main stats are generated from AnimeGameData. If a field is null, fallback values from rules.json/engine.json should be used; do not invent numbers.'
     },
-    avatarCurve,
-    weaponCurve,
-    artifactMainStats,
-    artifactSubstats,
-    ascensionByGameId,
-    weaponCurveTypeByGameId,
-    transformativeReactionBase: {
-      source: 'fallback',
-      byLevel: FALLBACK_TRANSFORMATIVE_BASE,
-      interpolation: 'linear',
-      notes: 'Fallback sparse table from previous engine.json. Replace with full game data when available.'
-    },
+    avatarCurve, weaponCurve, artifactMainStats, artifactSubstats, ascensionByGameId, weaponCurveTypeByGameId,
+    transformativeReactionBase: { source: 'fallback', byLevel: FALLBACK_TRANSFORMATIVE_BASE, interpolation: 'linear', notes: 'Fallback sparse table. Replace with full game data when available.' },
     catalyze: FALLBACK_CATALYZE,
     reactionDataRaw: reactionRes.data ? dumpObject(reactionRes.data) : null
   };
@@ -660,26 +585,18 @@ async function generateCurves() {
 }
 
 // =============================================================================
-// Версия игры
+// Версия игры (v2.0: debug + env fallback)
 // =============================================================================
 function extractVersionString(data) {
   const strings = [];
   function walk(obj, depth) {
     if (depth > 6 || obj === null || obj === undefined) return;
     if (typeof obj === 'string') { strings.push(obj); return; }
-    if (typeof obj === 'object') {
-      for (const v of Object.values(obj)) walk(v, depth + 1);
-    }
+    if (typeof obj === 'object') for (const v of Object.values(obj)) walk(v, depth + 1);
   }
   walk(data, 0);
-  for (const s of strings) {
-    const m = s.match(/^(\d+\.\d+(?:\.\d+)?)$/);
-    if (m) return m[1];
-  }
-  for (const s of strings) {
-    const m = s.match(/(?:version|ver|game)[^\d]{0,5}(\d+\.\d+(?:\.\d+)?)/i);
-    if (m) return m[1];
-  }
+  for (const s of strings) { const m = s.match(/^(\d+\.\d+(?:\.\d+)?)$/); if (m) return m[1]; }
+  for (const s of strings) { const m = s.match(/(?:version|ver|game)[^\d]{0,5}(\d+\.\d+(?:\.\d+)?)/i); if (m) return m[1]; }
   return null;
 }
 
@@ -687,10 +604,8 @@ function compareVersion(a, b) {
   const pa = String(a).split('.').map(Number);
   const pb = String(b).split('.').map(Number);
   for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-    const va = pa[i] || 0;
-    const vb = pb[i] || 0;
-    if (va > vb) return 1;
-    if (va < vb) return -1;
+    const va = pa[i] || 0; const vb = pb[i] || 0;
+    if (va > vb) return 1; if (va < vb) return -1;
   }
   return 0;
 }
@@ -701,12 +616,8 @@ function getGenshinDbVersion() {
   try { if (typeof genshin.latest === 'function') candidates.push(genshin.latest()); } catch (e) {}
   for (const c of candidates) {
     if (typeof c === 'string' && /\d+\.\d+/.test(c)) return c;
-    if (c && typeof c === 'object') {
-      const v = c.version || c.v;
-      if (typeof v === 'string' && /\d+\.\d+/.test(v)) return v;
-    }
+    if (c && typeof c === 'object') { const v = c.version || c.v; if (typeof v === 'string' && /\d+\.\d+/.test(v)) return v; }
   }
-  // Fallback: scan characters('all') for a version field
   try {
     if (typeof genshin.characters === 'function') {
       const all = genshin.characters('all', { resultLanguage: 'English' });
@@ -717,10 +628,7 @@ function getGenshinDbVersion() {
           const v = ch.version || ch.Version;
           if (typeof v === 'string' && /^\d+\.\d+$/.test(v)) versions.push(v);
         }
-        if (versions.length) {
-          versions.sort(compareVersion);
-          return versions[versions.length - 1];
-        }
+        if (versions.length) { versions.sort(compareVersion); return versions[versions.length - 1]; }
       }
     }
   } catch (e) {}
@@ -731,10 +639,7 @@ function deriveVersionFromYatta(ext) {
   const found = [];
   const scan = (obj, depth = 0) => {
     if (!obj || depth > 5) return;
-    if (typeof obj === 'string') {
-      if (/^\d+\.\d+$/.test(obj)) found.push(obj);
-      return;
-    }
+    if (typeof obj === 'string') { if (/^\d+\.\d+$/.test(obj)) found.push(obj); return; }
     if (Array.isArray(obj)) { for (const v of obj) scan(v, depth + 1); return; }
     if (typeof obj === 'object') {
       for (const [k, v] of Object.entries(obj)) {
@@ -759,22 +664,28 @@ async function fetchGameVersion() {
     { name: 'yatta-alt', url: 'https://gi.yatta.moe/api/v2/en/version?vh=32F6' }
   ];
   const found = [];
+  const debug = [];
   for (const c of candidates) {
-    const data = await fetchJson(c.url, 8000, true);
-    if (!data) continue;
-    const ver = extractVersionString(data);
+    const r = await fetchWithDebug(c.url, 8000);
+    debug.push({ name: c.name, url: c.url, status: r.status, ok: r.ok, error: r.error || null, bodyPreview: r.bodyPreview ? r.bodyPreview.slice(0, 200) : null });
+    if (!r.ok || !r.data) continue;
+    const ver = extractVersionString(r.data);
     if (ver) found.push({ version: ver, source: c.name, url: c.url });
   }
   if (found.length) {
     found.sort((a, b) => compareVersion(b.version, a.version));
-    return { ...found[0], fetchedAt: new Date().toISOString(), allCandidates: found };
+    return { ...found[0], fetchedAt: nowIso(), allCandidates: found, debug };
   }
   const dbVer = getGenshinDbVersion();
   if (dbVer) {
-    return { version: dbVer, source: 'genshin-db', url: null, fetchedAt: new Date().toISOString(), allCandidates: [] };
+    return { version: dbVer, source: 'genshin-db', url: null, fetchedAt: nowIso(), allCandidates: [], debug };
   }
-  console.warn(' ⚠ Не удалось получить версию игры');
-  return { version: null, source: 'none', fetchedAt: new Date().toISOString(), allCandidates: [] };
+  if (process.env.GAME_VERSION_FALLBACK) {
+    console.warn(` ⚠ Все API пусты. Использую GAME_VERSION_FALLBACK=${process.env.GAME_VERSION_FALLBACK}`);
+    return { version: process.env.GAME_VERSION_FALLBACK, source: 'env-fallback', url: null, fetchedAt: nowIso(), allCandidates: [], debug, warning: 'all API candidates empty' };
+  }
+  console.warn(' ⚠ Не удалось получить версию игры. См. gameVersion.debug в manifest.json');
+  return { version: null, source: 'none', fetchedAt: nowIso(), allCandidates: [], debug, warning: 'all API candidates empty; consider setting GAME_VERSION_FALLBACK env' };
 }
 
 // =============================================================================
@@ -789,11 +700,44 @@ function extractYattaItems(x) {
   return null;
 }
 
+async function fetchEnkaWeapons() {
+  const tried = [];
+  for (const u of [
+    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/weapons.json',
+    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/weapon.json',
+    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/Weapons.json'
+  ]) {
+    const r = await fetchWithDebug(u, 15000);
+    tried.push({ url: u, status: r.status, ok: r.ok });
+    if (r.ok && r.data && countJsonEntries(r.data) > 0) return { data: r.data, tried, storeFiles: null, resolvedUrl: u };
+  }
+  // Fallback: tree API — узнаём актуальный листинг store
+  let storeFiles = null;
+  try {
+    const r = await fetchWithDebug('https://api.github.com/repos/EnkaNetwork/API-docs/contents/store', 10000);
+    tried.push({ url: 'https://api.github.com/repos/EnkaNetwork/API-docs/contents/store', status: r.status, ok: r.ok });
+    if (r.ok && Array.isArray(r.data)) {
+      storeFiles = r.data.map(f => f.name);
+      const weaponFile = storeFiles.find(n => /weapon/i.test(n) && n.endsWith('.json'));
+      if (weaponFile) {
+        const url = `https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/${weaponFile}`;
+        const r2 = await fetchWithDebug(url, 15000);
+        tried.push({ url, status: r2.status, ok: r2.ok });
+        if (r2.ok && r2.data && countJsonEntries(r2.data) > 0) {
+          return { data: r2.data, tried, storeFiles, resolvedUrl: url };
+        }
+      }
+    }
+  } catch (e) {}
+  return { data: null, tried, storeFiles, resolvedUrl: null };
+}
+
 async function fetchExternalData() {
   const result = {
     yatta: { weapons: {}, characters: {}, reliquaries: {} },
     enka: { loc: null, characters: null, weapons: null },
-    sourcesStatus: {}
+    sourcesStatus: {},
+    enkaWeaponsDebug: null
   };
 
   for (const lang of LANGUAGES) {
@@ -826,21 +770,22 @@ async function fetchExternalData() {
     fetchJson('https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/loc.json', 15000, true),
     fetchJson('https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/characters.json', 15000, true)
   ]);
-  let weapStore = null;
-  for (const u of [
-    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/weapons.json',
-    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/weapon.json'
-  ]) {
-    const d = await fetchJson(u, 15000, true);
-    if (d && countJsonEntries(d) > 0) { weapStore = d; break; }
-  }
 
+  const enkaWeapons = await fetchEnkaWeapons();
   result.enka.loc = loc || null;
   result.enka.characters = charStore || null;
-  result.enka.weapons = weapStore || null;
+  result.enka.weapons = enkaWeapons.data || null;
   result.sourcesStatus.enka_loc = countJsonEntries(loc);
   result.sourcesStatus.enka_characters = countJsonEntries(charStore);
-  result.sourcesStatus.enka_weapons = countJsonEntries(weapStore);
+  result.sourcesStatus.enka_weapons = countJsonEntries(enkaWeapons.data);
+  result.enkaWeaponsDebug = {
+    tried: enkaWeapons.tried,
+    storeFiles: enkaWeapons.storeFiles,
+    resolvedUrl: enkaWeapons.resolvedUrl
+  };
+  if (enkaWeapons.data === null) {
+    console.warn(` ⚠ Enka weapons пуст. storeFiles=${JSON.stringify(enkaWeapons.storeFiles)}`);
+  }
   return result;
 }
 
@@ -852,7 +797,6 @@ function buildExternalIndexes(ext) {
     enkaCharById: {}, enkaWeaponById: {},
     externalWeapons: {}, externalCharacters: {}, externalReliquaries: {}
   };
-
   const enW = ext.yatta.weapons.en || {};
   for (const [id, item] of Object.entries(enW)) {
     idx.yattaWeaponsById[id] = item;
@@ -881,23 +825,19 @@ function buildExternalIndexes(ext) {
 }
 
 // =============================================================================
-// gcsim — ОТКЛЮЧЁН
+// gcsim — ОТКЛЮЧЁН (v1.8+; вернёмся в v2.1 с Go-парсером)
 // =============================================================================
 async function fetchGcsimData() {
-  console.log(' ⚠ gcsim отключён (v1.8+): JSON-экспорта frame data в репозитории gcsim не существует.');
+  console.log(' ⚠ gcsim отключён (v2.0): JSON-экспорта frame data нет. Go-парсер — v2.1.');
   return { data: null, status: { tried: 0, foundUrl: null, count: 0, error: 'disabled' } };
 }
 
 function findGcsimEntry(data, names) {
   if (!data || typeof data !== 'object') return null;
-  for (const n of names) {
-    if (n && data[n] && typeof data[n] === 'object') return data[n];
-  }
+  for (const n of names) if (n && data[n] && typeof data[n] === 'object') return data[n];
   for (const v of Object.values(data)) {
     if (v && typeof v === 'object' && !Array.isArray(v)) {
-      for (const n of names) {
-        if (n && v[n] && typeof v[n] === 'object') return v[n];
-      }
+      for (const n of names) if (n && v[n] && typeof v[n] === 'object') return v[n];
     }
   }
   return null;
@@ -948,7 +888,7 @@ function loadOverrides(currentVersion) {
 }
 
 // =============================================================================
-// Парсеры текстов
+// Парсеры текстов (оружие/артефакты)
 // =============================================================================
 function parseSimulationFromTexts(texts, values) {
   const text = (texts || []).filter(Boolean).join(' \n ');
@@ -975,10 +915,7 @@ function parseSimulationFromTexts(texts, values) {
     durationSeconds: null, cooldownSeconds: null, icdSeconds: null, maxStacks: null, stackDurationSeconds: null,
     particleGeneration: /(elemental particle|particle)/i.test(lower),
     triggerKeywords: [],
-    conditions: {
-      hpCondition: false, energyCondition: false, critCondition: false, reactionCondition: false,
-      shieldCondition: false, healingCondition: false, nightsoul: false, bondOfLife: false
-    }
+    conditions: {}
   };
   hints.conditions = {
     hpCondition: hints.hpCondition, energyCondition: hints.energyCondition, critCondition: hints.critCondition,
@@ -1030,15 +967,12 @@ function parseStatsFromText(text) {
     [/(?:all elemental dmg|all elemental damage)(?: is| increased| boosted)? (?:by )?(\d+(?:\.\d+)?)%/i, 'elementalDMG'],
     [/dmg dealt(?: is| increased| boosted)? (?:by )?(\d+(?:\.\d+)?)%/i, 'dmgBonus']
   ];
-  for (const [re, key] of patterns) {
-    const m = text.match(re);
-    if (m) out[key] = Number(m[1]);
-  }
+  for (const [re, key] of patterns) { const m = text.match(re); if (m) out[key] = Number(m[1]); }
   return out;
 }
 
 // =============================================================================
-// Ручные карты
+// Ручные карты (оружие/артефакты) — как в v1.9
 // =============================================================================
 const MANUAL_WEAPON_SIM = {
   favonius_sword: { role: 'support', teamBuff: false, offField: true, onField: false, particleGeneration: true, trigger: ['crit'], icd: 12, cooldownSeconds: 12 },
@@ -1364,7 +1298,7 @@ function generateArtifacts(extIdx, overrides) {
 }
 
 // =============================================================================
-// Персонажи + talents/passives/combat
+// Парсеры боевых полей из talents (v2.0 — новый блок)
 // =============================================================================
 function normalizeTalentKey(key) {
   const k = String(key || '').toLowerCase();
@@ -1375,6 +1309,356 @@ function normalizeTalentKey(key) {
   return 'other';
 }
 
+function parseSecText(val) {
+  if (val === undefined || val === null) return null;
+  const s = String(val);
+  const m = s.match(/(\d+(?:\.\d+)?)\s*s/i);
+  if (m) return Number(m[1]);
+  const n = Number(s.replace(/[^0-9.]/g, ''));
+  return Number.isNaN(n) ? null : n;
+}
+
+function parseEnergyText(val) {
+  if (val === undefined || val === null) return null;
+  const m = String(val).match(/(\d+)\s*(?:energy)?/i);
+  return m ? Number(m[1]) : null;
+}
+
+function extractDurationFromInfo(info, kind) {
+  if (!info) return null;
+  const re = kind === 'duration'
+    ? /(?:lasts?|for|duration of|field time)\s*(\d+(?:\.\d+)?)\s*s\b/i
+    : /(?:cooldown|CD)[^.]{0,20}?(\d+(?:\.\d+)?)\s*s\b/i;
+  const m = info.match(re);
+  return m ? Number(m[1]) : null;
+}
+
+function extractCostFromTalent(talentObj) {
+  if (!talentObj || typeof talentObj !== 'object') return null;
+  const c = talentObj.cost ?? talentObj.energyCost ?? talentObj.energy ?? null;
+  if (c !== null) return parseEnergyText(c);
+  const info = talentObj.info || talentObj.description || '';
+  const m = info.match(/energy cost[:\s]*(\d+)/i) || info.match(/(\d+)\s*energy\b/i);
+  return m ? Number(m[1]) : null;
+}
+
+function extractCooldownFromTalent(talentObj) {
+  if (!talentObj || typeof talentObj !== 'object') return null;
+  const c = talentObj.cooldown ?? talentObj.cd ?? null;
+  if (c !== null) {
+    const p = parseSecText(c);
+    if (p !== null) return p;
+  }
+  const info = talentObj.info || talentObj.description || '';
+  return extractDurationFromInfo(info, 'cooldown');
+}
+
+function extractDurationFromTalent(talentObj) {
+  if (!talentObj || typeof talentObj !== 'object') return null;
+  const d = talentObj.duration ?? null;
+  if (d !== null) {
+    const p = parseSecText(d);
+    if (p !== null) return p;
+  }
+  const info = talentObj.info || talentObj.description || '';
+  return extractDurationFromInfo(info, 'duration');
+}
+
+function extractParticlesFromInfo(info) {
+  if (!info) return null;
+  const re = /(?:generates?|produce[sd]?|create[sd]?|restore[sd]?)\s*(\d+(?:[-–]\d+)?)\s*(?:elemental\s*)?(?:particles?|energy)/gi;
+  const results = [];
+  let m;
+  while ((m = re.exec(info)) !== null) {
+    const raw = m[1];
+    const nums = raw.split(/[-–]/).map(Number);
+    results.push(nums.length === 2 ? { min: nums[0], max: nums[1] } : { value: nums[0] });
+  }
+  return results.length ? results : null;
+}
+
+// =============================================================================
+// v2.0 — Capability inference
+// =============================================================================
+function inferFunctionalFromTexts(element, normalDesc, skillDesc, burstDesc, passivesList) {
+  const all = [normalDesc, skillDesc, burstDesc, ...passivesList.map(p => p.description || '')].join(' ').toLowerCase();
+  const healRe = /(?:restore[sd]?\s+(?:[\d.]+%?\s*of\s+)?(?:max\s+)?hp|heal(?:s|ing)?\s+(?:for|by)\s+[\d.]+%|regenerates?\s+[\d.]+%?\s*(?:of\s+)?hp|hp\s+regeneration)/i;
+  const shieldRe = /(?:creates?\s+(?:a\s+)?shield|shield\s+absorbs?|grants?\s+a\s+shield|gains?\s+a\s+shield|forms?\s+a\s+shield)/i;
+  const atkBuffRe = /(?:increase[sd]?|boost[sd]?|grant[sd]?)\s+[^.]{0,40}\b(?:atk|attack)\b/i;
+  const dmgBuffRe = /(?:increase[sd]?|boost[sd]?|grant[sd]?)\s+[^.]{0,40}\b(?:dmg|damage bonus)\b/i;
+  const erBuffRe = /energy recharge/i;
+  const emBuffRe = /elemental mastery/i;
+  const critBuffRe = /crit(?:ical)?\s+(?:rate|damage|dmg)/i;
+  const onFieldDpsRe = /(?:infusion|convert(?:s|ed)?\s+(?:normal|charged|plunging|attack)|normal attack dmg|charged attack dmg)/i;
+  const offFieldDpsRe = /(?:off[- ]?field|turret|summon|coordinated|remains on the field|stays on the field|while (?:the character is )?not on the field)/i;
+  const hasNumbers = /(?:%|\d)/.test(normalDesc);
+
+  return {
+    healer: { has: healRe.test(all), source: healRe.test(all) ? 'skill/burst/passive' : null, potency: null },
+    shielder: { has: shieldRe.test(all), source: shieldRe.test(all) ? 'skill/burst/passive' : null, strength: null, uptime: null },
+    buffer: {
+      has: atkBuffRe.test(all) || dmgBuffRe.test(all) || erBuffRe.test(all) || emBuffRe.test(all) || critBuffRe.test(all),
+      stats: [
+        atkBuffRe.test(all) ? 'atkPercent' : null,
+        dmgBuffRe.test(all) ? 'dmgBonus' : null,
+        erBuffRe.test(all) ? 'energyRecharge' : null,
+        emBuffRe.test(all) ? 'elementalMastery' : null,
+        critBuffRe.test(all) ? 'crit' : null
+      ].filter(Boolean),
+      conditions: [],
+      source: 'skill/burst/passive'
+    },
+    battery: { has: /(?:particle|energy)/i.test(all), element, particlesPerCast: null },
+    enabler: { has: true, elements: [element], application: { skill: null, burst: null } },
+    onFieldDps: onFieldDpsRe.test(all) || hasNumbers,
+    offFieldDps: offFieldDpsRe.test(all),
+    driver: false
+  };
+}
+
+// Роли как map с fit (v2.0). Канонизирует dps/mainDPS → mainDps и т.д.
+function inferCharacterRolesV2(info, functional) {
+  const roles = {};
+  let mainFit = 0;
+  if (info.isMainDPS) mainFit = 0.8;
+  else if (functional.onFieldDps && info.weaponType !== 'catalyst') mainFit = 0.5;
+  else if (functional.onFieldDps) mainFit = 0.6;
+  if (mainFit > 0) roles.mainDps = { fit: Math.min(1, mainFit) };
+
+  let subFit = 0;
+  if (functional.offFieldDps) subFit = 0.75;
+  else if (info.isSubDPS) subFit = 0.4;
+  if (subFit > 0) roles.subDps = { fit: Math.min(1, subFit) };
+
+  let supportFit = 0;
+  if (functional.buffer.has) supportFit = 0.7;
+  else if (info.isBuffer) supportFit = 0.35;
+  if (supportFit > 0) roles.support = { fit: Math.min(1, supportFit) };
+
+  if (functional.healer.has) roles.healer = { fit: 0.9 };
+  if (functional.shielder.has) roles.shielder = { fit: 0.9 };
+
+  // driver — on-field enabler без сильного DPS (пример: Kuki в hyperbloom)
+  if (functional.onFieldDps && !info.isMainDPS && (functional.enabler.has || functional.buffer.has)) {
+    roles.driver = { fit: 0.4 };
+  }
+
+  // Убираем канонически невалидные комбинации: Hu Tao (requiresLowHP) — не healer.
+  // Здесь requiresLowHP ещё не вычислен; проверим отдельно в caller.
+
+  // Канонизация алиасов (страховка)
+  const out = {};
+  for (const [k, v] of Object.entries(roles)) {
+    let canon = k;
+    if (k === 'dps' || k === 'mainDPS' || k === 'main_dps') canon = 'mainDps';
+    if (k === 'subDPS' || k === 'sub_dps') canon = 'subDps';
+    if (!CANONICAL_ROLES.includes(canon)) continue;
+    out[canon] = v;
+  }
+  return out;
+}
+
+function inferScaling(normalDesc, skillDesc, burstDesc) {
+  const all = [normalDesc, skillDesc, burstDesc].join(' ');
+  const hp = (all.match(/max\s*hp/gi) || []).length;
+  const atk = (all.match(/\batk\b/gi) || []).length;
+  const def = (all.match(/\bdef\b/gi) || []).length;
+  const em = (all.match(/elemental mastery/gi) || []).length;
+  const scores = { HP: hp, ATK: atk, DEF: def, EM: em };
+  const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  const main = sorted[0][1] > 0 ? sorted[0][0] : 'ATK';
+  const alt = sorted.slice(1).filter(([k, v]) => v > 0).map(([k]) => k);
+  return { main, alt, scores };
+}
+
+function inferPlaystyle(abilities, functional, scaling) {
+  let onFieldDuration = null;
+  if (abilities.burst && abilities.burst.duration && functional.onFieldDps) onFieldDuration = abilities.burst.duration;
+  else if (abilities.skill && abilities.skill.duration && functional.onFieldDps) onFieldDuration = abilities.skill.duration;
+  let offFieldDuration = null;
+  if (abilities.burst && abilities.burst.duration && functional.offFieldDps) offFieldDuration = abilities.burst.duration;
+  else if (abilities.skill && abilities.skill.duration && functional.offFieldDps) offFieldDuration = abilities.skill.duration;
+  // rotationIntensity — сколько кнопок нажимает за ротацию (грубая эвристика)
+  const hasSkill = abilities.skill && abilities.skill.cooldown !== null;
+  const hasBurst = abilities.burst && abilities.burst.cost !== null;
+  const intensity = hasSkill && hasBurst ? 'high' : (hasSkill || hasBurst ? 'medium' : 'low');
+  return {
+    onFieldDuration, offFieldDuration,
+    rotationIntensity: intensity,
+    fieldTimeNeed: onFieldDuration
+  };
+}
+
+function inferConstraints(skillDesc, burstDesc, passivesList, scaling) {
+  const all = [skillDesc, burstDesc, ...passivesList.map(p => p.description || '')].join(' ').toLowerCase();
+  const requiresLowHP = /(?:hp\s+(?:is\s+)?(?:less than|below|under)|below\s+\d+%\s*hp|when hp is less than)/i.test(all);
+  const requiresReaction = /(?:when (?:a |an )?elemental reaction|after elemental reaction|when vaporize|when melt)/i.test(all) ? 'any' : null;
+  return {
+    wantsShield: false,
+    hatesHealer: false,
+    requiresLowHP,
+    requiresReaction,
+    mustNotBeHealed: false,
+    _note: 'auto: requiresLowHP/requiresReaction — regex; остальное — manual override'
+  };
+}
+
+// =============================================================================
+// v2.0 — build combat profile (собирает всё вместе)
+// =============================================================================
+function buildCombatProfile(id, gameId, name, element, weaponType, talentMap, passivesList, override, gcsimProfile) {
+  const normalDesc = (talentMap.normal && talentMap.normal.description) || '';
+  const skillDesc = (talentMap.skill && talentMap.skill.description) || '';
+  const burstDesc = (talentMap.burst && talentMap.burst.description) || '';
+
+  const functional = inferFunctionalFromTexts(element, normalDesc, skillDesc, burstDesc, passivesList);
+  const heuristicInfo = {
+    name, element, weaponType,
+    isMainDPS: /(?:infusion|convert(?:s|ed)?\s+(?:normal|charged|plunging|attack)|normal attack dmg|charged attack dmg)/i.test([normalDesc, skillDesc, burstDesc].join(' ').toLowerCase()),
+    isSubDPS: /(?:elemental skill dmg|elemental burst dmg|off[- ]?field|turret|summon)/i.test([normalDesc, skillDesc, burstDesc].join(' ').toLowerCase()),
+    isBuffer: functional.buffer.has,
+    isHealer: functional.healer.has,
+    isShielder: functional.shielder.has,
+    isOffField: functional.offFieldDps
+  };
+  let roles = inferCharacterRolesV2(heuristicInfo, functional);
+
+  // constraints — до override, чтобы вычистить невалидные роли (Hu Tao — не healer)
+  const constraints = inferConstraints(skillDesc, burstDesc, passivesList, inferScaling(normalDesc, skillDesc, burstDesc));
+  if (constraints.requiresLowHP && roles.healer) {
+    delete roles.healer;
+  }
+
+  // abilities — v2.0 schema
+  const makeAbility = (cls) => {
+    const t = talentMap[cls];
+    const obj = { cooldown: null, duration: null, cost: null, energy: null, icd: null, gauge: null, hitlag: null, snapshot: null, hits: null };
+    if (t && t.raw) {
+      obj.cooldown = extractCooldownFromTalent(t.raw);
+      obj.duration = extractDurationFromTalent(t.raw);
+      if (cls === 'burst') obj.cost = extractCostFromTalent(t.raw);
+      const info = t.description || '';
+      const parts = extractParticlesFromInfo(info);
+      if (parts && parts.length) obj.energy = parts;
+    }
+    return obj;
+  };
+  const abilities = {
+    normal: makeAbility('normal'),
+    charged: { cooldown: null, duration: null, cost: null, energy: null, icd: null, gauge: null, hitlag: null, snapshot: null, hits: null },
+    plunge: { cooldown: null, duration: null, cost: null, energy: null, icd: null, gauge: null, hitlag: null, snapshot: null, hits: null },
+    skill: makeAbility('skill'),
+    burst: makeAbility('burst')
+  };
+
+  // gcsim merge (сейчас всегда null, но структура готова под v2.1)
+  if (gcsimProfile && gcsimProfile.available) {
+    if (gcsimProfile.frames) abilities.normal.hitlag = gcsimProfile.frames;
+  }
+
+  const scaling = inferScaling(normalDesc, skillDesc, burstDesc);
+  const playstyle = inferPlaystyle(abilities, functional, scaling);
+
+  // Совместимость с v1.9-структурой
+  const energyCost = abilities.burst.cost !== null ? { burst: abilities.burst.cost } : null;
+  const cooldowns = (abilities.skill.cooldown !== null || abilities.burst.cooldown !== null) ? {
+    skill: abilities.skill.cooldown, burst: abilities.burst.cooldown
+  } : null;
+  const durations = (abilities.skill.duration !== null || abilities.burst.duration !== null) ? {
+    skill: abilities.skill.duration, burst: abilities.burst.duration
+  } : null;
+
+  const particles = {};
+  if (abilities.skill.energy) particles.skill = abilities.skill.energy;
+  if (abilities.burst.energy) particles.burst = abilities.burst.energy;
+  const particlesOut = Object.keys(particles).length ? particles : null;
+
+  const now = nowIso();
+  const provenance = {
+    roles: { source: override && override.roles ? 'override' : 'heuristic', method: 'regex+functional', verifiedAt: now },
+    functional: { source: 'heuristic', method: 'regex', verifiedAt: now },
+    abilities: { source: 'genshin-db.talents', method: 'field+regex', verifiedAt: now },
+    energy: { source: 'genshin-db.talents', method: 'field+regex', verifiedAt: now },
+    cooldowns: { source: 'genshin-db.talents', method: 'field+regex', verifiedAt: now },
+    durations: { source: 'genshin-db.talents', method: 'field+regex', verifiedAt: now },
+    scaling: { source: 'heuristic', method: 'regex', verifiedAt: now },
+    playstyle: { source: 'heuristic', method: 'regex', verifiedAt: now },
+    constraints: { source: 'heuristic', method: 'regex', verifiedAt: now },
+    icd: { source: gcsimProfile && gcsimProfile.icd ? 'gcsim' : null, method: 'null', verifiedAt: gcsimProfile && gcsimProfile.icd ? now : null }
+  };
+
+  const profile = {
+    id, gameId: gameId !== undefined ? gameId : null, name, element, weaponType,
+
+    roles,
+    functional,
+    abilities,
+    scaling,
+    playstyle,
+    constraints,
+
+    // Совместимость с v1.9
+    energyCost, cooldowns, durations, particles: particlesOut,
+
+    // gcsim-поля (пока null)
+    icd: gcsimProfile && gcsimProfile.icd ? gcsimProfile.icd : null,
+    frames: gcsimProfile && gcsimProfile.frames ? gcsimProfile.frames : null,
+    hitmarks: gcsimProfile && gcsimProfile.hitmarks ? gcsimProfile.hitmarks : null,
+
+    provenance,
+    raw: {
+      genshinDbTalents: null,
+      genshinDbConstellations: null,
+      gcsim: gcsimProfile && gcsimProfile.raw ? gcsimProfile.raw : null,
+      override: override ? (override.combat || override) : null
+    }
+  };
+
+  // Ручные override поверх всего
+  if (override) {
+    if (override.roles) {
+      const out = {};
+      for (const [k, v] of Object.entries(override.roles)) {
+        let canon = k;
+        if (k === 'dps' || k === 'mainDPS') canon = 'mainDps';
+        if (k === 'subDPS') canon = 'subDps';
+        if (CANONICAL_ROLES.includes(canon)) out[canon] = typeof v === 'number' ? { fit: v } : v;
+      }
+      profile.roles = out;
+      provenance.roles = { source: 'override', method: 'manual', verifiedAt: override.meta && override.meta.verifiedAt || now };
+    }
+    if (override.functional) {
+      for (const [k, v] of Object.entries(override.functional)) {
+        profile.functional[k] = v;
+      }
+      provenance.functional = { source: 'override', method: 'manual', verifiedAt: override.meta && override.meta.verifiedAt || now };
+    }
+    if (override.abilities) {
+      for (const [cls, v] of Object.entries(override.abilities)) {
+        if (profile.abilities[cls]) {
+          Object.assign(profile.abilities[cls], v);
+        } else {
+          profile.abilities[cls] = v;
+        }
+      }
+      provenance.abilities = { source: 'override', method: 'manual', verifiedAt: override.meta && override.meta.verifiedAt || now };
+    }
+    if (override.scaling) { Object.assign(profile.scaling, override.scaling); provenance.scaling = { source: 'override', method: 'manual', verifiedAt: override.meta && override.meta.verifiedAt || now }; }
+    if (override.playstyle) { Object.assign(profile.playstyle, override.playstyle); provenance.playstyle = { source: 'override', method: 'manual', verifiedAt: override.meta && override.meta.verifiedAt || now }; }
+    if (override.constraints) { Object.assign(profile.constraints, override.constraints); provenance.constraints = { source: 'override', method: 'manual', verifiedAt: override.meta && override.meta.verifiedAt || now }; }
+    if (override.combat) {
+      for (const [k, v] of Object.entries(override.combat)) {
+        profile[k] = v;
+        provenance[k] = { source: 'override', method: 'manual', verifiedAt: override.meta && override.meta.verifiedAt || now };
+      }
+    }
+  }
+  return profile;
+}
+
+// =============================================================================
+// Персонажи + talents/passives/combat
+// =============================================================================
 function generateCharactersAndTalents(extIdx, gcsimData, overrides) {
   const rawCharacters = fetchAllGenshinDB('characters', 50);
   const characters = [];
@@ -1430,6 +1714,7 @@ function generateCharactersAndTalents(extIdx, gcsimData, overrides) {
       const passiveIds = [];
       const constellationIds = [];
       const talentMap = { normal: null, skill: null, burst: null };
+      const passivesList = [];
       let passiveIdx = 0;
 
       if (talentsObj && typeof talentsObj === 'object') {
@@ -1450,11 +1735,13 @@ function generateCharactersAndTalents(extIdx, gcsimData, overrides) {
           } else if (cls === 'passive') {
             const pid = `${id}_passive_${passiveIdx++}`;
             passiveIds.push(pid);
-            passives.push({
+            const passiveObj = {
               id: pid, characterId: id, key, name, description: desc,
               unlock: safeGet(t, ['unlock', 'unlockLevel', 'ascension', 'level']) || null,
               raw: dumpObject(t)
-            });
+            };
+            passives.push(passiveObj);
+            passivesList.push({ description: desc, name });
           }
         }
       }
@@ -1477,7 +1764,10 @@ function generateCharactersAndTalents(extIdx, gcsimData, overrides) {
             } else if (cls === 'passive') {
               const pid = `${id}_passive_${passiveIdx++}`;
               passiveIds.push(pid);
-              passives.push({ id: pid, characterId: id, key, name: safeGet(t, ['name', 'englishName']) || '', description: pickText(t), unlock: safeGet(t, ['unlock', 'unlockLevel', 'ascension']) || null, raw: dumpObject(t) });
+              const desc = pickText(t);
+              const passiveObj = { id: pid, characterId: id, key, name: safeGet(t, ['name', 'englishName']) || '', description: desc, unlock: safeGet(t, ['unlock', 'unlockLevel', 'ascension']) || null, raw: dumpObject(t) };
+              passives.push(passiveObj);
+              passivesList.push({ description: desc, name: passiveObj.name });
             }
           }
           break;
@@ -1491,7 +1781,10 @@ function generateCharactersAndTalents(extIdx, gcsimData, overrides) {
             if (!p || typeof p !== 'object') return;
             const pid = `${id}_passive_${passiveIdx++}`;
             passiveIds.push(pid);
-            passives.push({ id: pid, characterId: id, name: safeGet(p, ['name', 'englishName']) || '', description: pickText(p), unlock: safeGet(p, ['unlock', 'unlockLevel', 'ascension']) || null, raw: dumpObject(p) });
+            const desc = pickText(p);
+            const passiveObj = { id: pid, characterId: id, name: safeGet(p, ['name', 'englishName']) || '', description: desc, unlock: safeGet(p, ['unlock', 'unlockLevel', 'ascension']) || null, raw: dumpObject(p) };
+            passives.push(passiveObj);
+            passivesList.push({ description: desc, name: passiveObj.name });
           });
         }
       }
@@ -1541,55 +1834,9 @@ function generateCharactersAndTalents(extIdx, gcsimData, overrides) {
       const gcsimProfile = parseGcsimCharacterProfile(gcsimEntry);
       if (gcsimProfile.available) sourcesCount.gcsim++;
 
-      const normalDesc = (talentMap.normal && talentMap.normal.description) || '';
-      const skillDesc = (talentMap.skill && talentMap.skill.description) || '';
-      const burstDesc = (talentMap.burst && talentMap.burst.description) || '';
-      const allDesc = [normalDesc, skillDesc, burstDesc].join('\n');
-      const heuristicParticles = extractParticleHints(allDesc);
-
-      const provenance = {};
-      const combat = {
-        id, gameId, name: englishName || id, element, weaponType,
-        roles: null, energyCost: null, cooldowns: null, durations: null, particles: null, icd: null, frames: null, hitmarks: null,
-        provenance,
-        raw: { genshinDbTalents: talentsRaw || null, genshinDbConstellations: constellationsRaw || null, gcsim: gcsimProfile.raw, override: override ? override.combat || override : null }
-      };
-
-      const energyCostMatch = burstDesc.match(/energy cost[:\s]*(\d+)/i) || burstDesc.match(/(\d+)\s*energy/i);
-      if (energyCostMatch) { combat.energyCost = { burst: Number(energyCostMatch[1]) }; provenance.energyCost = 'genshin-db-talents'; }
-
-      const cdSkillMatch = skillDesc.match(/cooldown[:\s]*(\d+(?:\.\d+)?)\s*s/i);
-      const cdBurstMatch = burstDesc.match(/cooldown[:\s]*(\d+(?:\.\d+)?)\s*s/i);
-      if (cdSkillMatch || cdBurstMatch) {
-        combat.cooldowns = {};
-        if (cdSkillMatch) combat.cooldowns.skill = Number(cdSkillMatch[1]);
-        if (cdBurstMatch) combat.cooldowns.burst = Number(cdBurstMatch[1]);
-        provenance.cooldowns = 'genshin-db-talents';
-      }
-
-      const durSkillMatch = skillDesc.match(/(?:lasts?|duration of)\s*(\d+(?:\.\d+)?)\s*s/i);
-      const durBurstMatch = burstDesc.match(/(?:lasts?|duration of)\s*(\d+(?:\.\d+)?)\s*s/i);
-      if (durSkillMatch || durBurstMatch) {
-        combat.durations = {};
-        if (durSkillMatch) combat.durations.skill = Number(durSkillMatch[1]);
-        if (durBurstMatch) combat.durations.burst = Number(durBurstMatch[1]);
-        provenance.durations = 'genshin-db-talents';
-      }
-
-      if (gcsimProfile.frames) { combat.frames = gcsimProfile.frames; provenance.frames = 'gcsim'; }
-      if (gcsimProfile.hitmarks) { combat.hitmarks = gcsimProfile.hitmarks; provenance.hitmarks = 'gcsim'; }
-      if (gcsimProfile.icd) { combat.icd = gcsimProfile.icd; provenance.icd = 'gcsim'; }
-      if (gcsimProfile.particles) { combat.particles = gcsimProfile.particles; provenance.particles = 'gcsim'; }
-      else if (heuristicParticles && heuristicParticles.skill) { combat.particles = heuristicParticles; provenance.particles = 'genshin-db-talents-heuristic'; }
-      if (gcsimProfile.durations && !combat.durations) { combat.durations = gcsimProfile.durations; provenance.durations = 'gcsim'; }
-      if (gcsimProfile.energyCost && !combat.energyCost) { combat.energyCost = gcsimProfile.energyCost; provenance.energyCost = 'gcsim'; }
-
-      combat.roles = override && override.roles ? override.roles : inferCharacterRoles(characterHeuristicInput(englishName, element, weaponType, normalDesc, skillDesc, burstDesc));
-      provenance.roles = override && override.roles ? 'override' : 'heuristic';
-
-      if (override && override.combat) {
-        for (const [k, v] of Object.entries(override.combat)) { combat[k] = v; provenance[k] = 'override'; }
-      }
+      const combat = buildCombatProfile(id, gameId, englishName || id, element, weaponType, talentMap, passivesList, override, gcsimProfile);
+      combat.raw.genshinDbTalents = talentsRaw || null;
+      combat.raw.genshinDbConstellations = constellationsRaw || null;
       combatProfiles.push(combat);
 
       for (const lang of LANGUAGES) {
@@ -1614,44 +1861,6 @@ function generateCharactersAndTalents(extIdx, gcsimData, overrides) {
   console.log(`Персонажи: ${characters.length}, навыки: ${skills.length}, пассивки: ${passives.length}, созвездия: ${constellations.length}, бой: ${combatProfiles.length}`);
   console.log(`Источники: ${JSON.stringify(sourcesCount)}`);
   return { characters, skills, passives, constellations, combatProfiles };
-}
-
-function characterHeuristicInput(name, element, weaponType, normalDesc, skillDesc, burstDesc) {
-  const all = [normalDesc, skillDesc, burstDesc].join(' ').toLowerCase();
-  return {
-    name, element, weaponType, all,
-    isHealer: /(heal|healing|restore[sd]?.*hp|regenerate[sd]?.*hp)/i.test(all),
-    isShielder: /(shield)/i.test(all),
-    isBuffer: /(increase[sd]?.*(attack|atk|dmg|damage|crit|elemental mastery|em)|buff|bonus)/i.test(all),
-    isOffField: /(off[- ]?field|turret|summon|remains on the field|stays on the field|coordinated)/i.test(all),
-    isMainDPS: /(infusion|convert.*damage|normal attack dmg|charged attack dmg|plunging attack dmg)/i.test(all),
-    isSubDPS: /(elemental skill dmg|elemental burst dmg|off[- ]?field|turret|summon)/i.test(all)
-  };
-}
-
-function inferCharacterRoles(info) {
-  const roles = [];
-  if (info.isMainDPS) roles.push('mainDPS');
-  if (info.isSubDPS || info.isOffField) roles.push('subDPS');
-  if (info.isBuffer) roles.push('support');
-  if (info.isHealer) roles.push('healer');
-  if (info.isShielder) roles.push('shielder');
-  if (!roles.length) roles.push('dps');
-  return Array.from(new Set(roles));
-}
-
-function extractParticleHints(text) {
-  if (!text) return null;
-  const results = {};
-  const re = /(?:generates?|produce[sd]?|create[sd]?)\s*(\d+(?:[-–]\d+)?)\s*(?:elemental\s*)?particles?/gi;
-  let m;
-  while ((m = re.exec(text)) !== null) {
-    const raw = m[1];
-    const nums = raw.split(/[-–]/).map(Number);
-    if (!results.skill) results.skill = [];
-    results.skill.push(nums.length === 2 ? { min: nums[0], max: nums[1] } : { value: nums[0] });
-  }
-  return Object.keys(results).length ? results : null;
 }
 
 // =============================================================================
@@ -1693,10 +1902,11 @@ function generateManifest(context) {
     'artifacts.json', 'artifact_effects.json', 'uid_map.json'
   ];
   const manifest = {
-    generatedAt: new Date().toISOString(),
-    version: '1.9.0',
+    generatedAt: nowIso(),
+    version: BUILD_VERSION,
     gameVersion: context.gameVersion,
     sourcesStatus: context.sourcesStatus,
+    enkaWeaponsDebug: context.enkaWeaponsDebug,
     gcsimStatus: context.gcsimStatus,
     curvesStatus: context.curvesStatus,
     overridesStatus: {
@@ -1724,11 +1934,14 @@ function generateManifest(context) {
 // main
 // =============================================================================
 async function main() {
-  console.log('=== Генерация данных (v1.9) ===');
+  console.log(`=== Генерация данных (v${BUILD_VERSION}) ===`);
 
   console.log('→ Внешние справочники...');
   const ext = await fetchExternalData();
   console.log('   статус:', ext.sourcesStatus);
+  if (ext.enkaWeaponsDebug && ext.enkaWeaponsDebug.storeFiles) {
+    console.log(`   Enka store files: ${JSON.stringify(ext.enkaWeaponsDebug.storeFiles)}`);
+  }
   const extIdx = buildExternalIndexes(ext);
 
   console.log('→ Версия игры...');
@@ -1740,12 +1953,17 @@ async function main() {
         version: yv,
         source: 'yatta-items',
         url: null,
-        fetchedAt: new Date().toISOString(),
-        allCandidates: gameVersion.allCandidates
+        fetchedAt: nowIso(),
+        allCandidates: gameVersion.allCandidates || [],
+        debug: gameVersion.debug,
+        warning: gameVersion.warning
       };
     }
   }
   console.log(`   version=${gameVersion.version} (${gameVersion.source})`);
+  if (!gameVersion.version && gameVersion.debug) {
+    console.warn(`   ⚠ debug: ${JSON.stringify(gameVersion.debug)}`);
+  }
 
   const overrides = loadOverrides(gameVersion.version);
   if (overrides.loaded) {
@@ -1774,6 +1992,7 @@ async function main() {
   generateManifest({
     gameVersion,
     sourcesStatus: ext.sourcesStatus,
+    enkaWeaponsDebug: ext.enkaWeaponsDebug,
     gcsimStatus: gcsim.status,
     curvesStatus: curvesResult.status,
     overrides
