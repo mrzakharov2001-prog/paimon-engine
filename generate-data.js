@@ -28,6 +28,21 @@ function sha256(content) {
   return crypto.createHash('sha256').update(content).digest('hex');
 }
 
+function safeGet(obj, keys) {
+  for (const k of keys) {
+    if (obj && obj[k] !== undefined && obj[k] !== null) return obj[k];
+  }
+  return undefined;
+}
+
+function slugify(str) {
+  return String(str || '')
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '') || 'unknown';
+}
+
 function normType(raw) {
   const s = String(raw || '').toLowerCase();
   if (s.includes('sword') || s.includes('one_hand')) return 'sword';
@@ -38,11 +53,14 @@ function normType(raw) {
   return s.replace('weapon_', '') || 'unknown';
 }
 
-function safeGet(obj, keys) {
-  for (const k of keys) {
-    if (obj && obj[k] !== undefined && obj[k] !== null) return obj[k];
-  }
-  return undefined;
+function normSlot(raw) {
+  const s = String(raw || '').toLowerCase();
+  if (s.includes('flower')) return 'flower';
+  if (s.includes('plume') || s.includes('feather') || s.includes('death')) return 'plume';
+  if (s.includes('sands') || s.includes('time')) return 'sands';
+  if (s.includes('goblet') || s.includes('cup')) return 'goblet';
+  if (s.includes('circlet') || s.includes('crown')) return 'circlet';
+  return s || 'unknown';
 }
 
 function generateWeapons() {
@@ -50,23 +68,24 @@ function generateWeapons() {
   const weapons = [];
   const passives = [];
   const locales = { ru: {}, en: {}, zh: {} };
+  const langMap = { ru: 'Russian', en: 'English', zh: 'ChineseSimplified' };
 
   for (const name of names) {
     try {
       const w = genshin.weapons(name, { resultLanguage: 'English' });
       if (!w) continue;
 
-      const id = safeGet(w, ['internalName', 'id', 'name']) || String(name).toLowerCase().replace(/\s+/g, '_');
+      const id = String(safeGet(w, ['internalName', 'id', 'name']) || slugify(name));
       const type = normType(safeGet(w, ['weaponType', 'type', 'weaponText']));
-      const rarity = safeGet(w, ['rarity', 'stars']) || 0;
+      const rarity = Number(safeGet(w, ['rarity', 'stars'])) || 0;
       const iconName = safeGet(w, ['iconName', 'icon', 'filename']) || '';
-      const baseAtk = safeGet(w, ['baseAtk', 'atk', 'baseAttack']) || 0;
+      const baseAtk = Number(safeGet(w, ['baseAtk', 'atk', 'baseAttack'])) || 0;
       const subStatRaw = safeGet(w, ['mainStat', 'subStat', 'secondaryStat']);
       let subStat = null;
       if (subStatRaw && typeof subStatRaw === 'object') {
         subStat = {
           type: safeGet(subStatRaw, ['type', 'name', 'statType']) || 'unknown',
-          value: safeGet(subStatRaw, ['value', 'statValue']) || 0
+          value: Number(safeGet(subStatRaw, ['value', 'statValue'])) || 0
         };
       } else if (typeof subStatRaw === 'string') {
         subStat = { type: subStatRaw, value: 0 };
@@ -79,7 +98,7 @@ function generateWeapons() {
       if (passiveRaw && typeof passiveRaw === 'object') {
         passiveName = safeGet(passiveRaw, ['name', 'title']) || '';
         const r = safeGet(passiveRaw, ['refines', 'ranks', 'values']);
-        if (Array.isArray(r)) refines = r.map(v => (typeof v === 'number' ? v : Number(v) || 0));
+        if (Array.isArray(r)) refines = r.map(v => Number(v) || 0);
       } else if (typeof passiveRaw === 'string') {
         passiveName = passiveRaw;
       }
@@ -104,7 +123,6 @@ function generateWeapons() {
       });
 
       for (const lang of ['ru', 'en', 'zh']) {
-        const langMap = { ru: 'Russian', en: 'English', zh: 'ChineseSimplified' };
         try {
           const loc = genshin.weapons(name, { resultLanguage: langMap[lang] });
           if (loc) {
@@ -131,12 +149,147 @@ function generateWeapons() {
   writeIfChanged('locales/en/weapons.json', JSON.stringify(locales.en, null, 2));
   writeIfChanged('locales/zh/weapons.json', JSON.stringify(locales.zh, null, 2));
 
+  const passiveIds = new Set(passives.map(p => p.passiveId));
+  for (const w of weapons) {
+    if (!passiveIds.has(w.passiveId)) {
+      console.error(`Ошибка: passiveId ${w.passiveId} у оружия ${w.id} не найден`);
+      process.exit(1);
+    }
+  }
+
   return { weapons, passives };
 }
 
 function generateArtifacts() {
-  console.log('generateArtifacts: заглушка');
+  let rawList = [];
+  try {
+    rawList = genshin.artifacts('all', { matchCategories: true }) || [];
+    if (!Array.isArray(rawList)) rawList = [];
+  } catch (e) {
+    try {
+      rawList = genshin.artifacts('all') || [];
+      if (!Array.isArray(rawList)) rawList = [];
+    } catch (e2) {
+      console.warn('  не удалось получить список артефактов:', e2.message);
+      rawList = [];
+    }
+  }
+
+  const setsMap = new Map();
+  const langMap = { ru: 'Russian', en: 'English', zh: 'ChineseSimplified' };
+  const locales = { ru: {}, en: {}, zh: {} };
+
+  for (const item of rawList) {
+    try {
+      const a = typeof item === 'string'
+        ? genshin.artifacts(item, { resultLanguage: 'English' })
+        : item;
+      if (!a) continue;
+
+      const setName = String(safeGet(a, ['set', 'setName', 'artifactSet', 'name']) || '');
+      if (!setName) continue;
+
+      const setId = slugify(setName);
+      const rarity = Number(safeGet(a, ['rarity', 'maxRarity', 'stars'])) || 0;
+      const slot = normSlot(safeGet(a, ['slot', 'pieceType', 'type']));
+      const iconName = safeGet(a, ['iconName', 'icon', 'filename']) || '';
+
+      if (!setsMap.has(setId)) {
+        setsMap.set(setId, {
+          id: setId,
+          gameId: safeGet(a, ['setId', 'id']) || null,
+          rarities: new Set(),
+          pieces: {},
+          iconName: '',
+          effectId: `${setId}_effect`,
+          bonuses: {}
+        });
+      }
+
+      const setObj = setsMap.get(setId);
+      if (rarity) setObj.rarities.add(rarity);
+      if (slot) setObj.pieces[slot] = { iconName };
+      if (!setObj.iconName && iconName) setObj.iconName = iconName;
+
+      const bonuses = safeGet(a, ['bonuses', 'setBonus', 'effects']);
+      if (bonuses && typeof bonuses === 'object') {
+        if (bonuses['2pc'] || bonuses['2']) setObj.bonuses.twoPiece = bonuses['2pc'] || bonuses['2'];
+        if (bonuses['4pc'] || bonuses['4']) setObj.bonuses.fourPiece = bonuses['4pc'] || bonuses['4'];
+      }
+
+      for (const lang of ['ru', 'en', 'zh']) {
+        try {
+          const loc = typeof item === 'string'
+            ? genshin.artifacts(item, { resultLanguage: langMap[lang] })
+            : genshin.artifacts(safeGet(a, ['name', 'setName']), { resultLanguage: langMap[lang] });
+          if (loc) {
+            if (!locales[lang][setId]) {
+              locales[lang][setId] = { name: setName, bonuses: {}, pieces: {} };
+            }
+            if (slot) {
+              locales[lang][setId].pieces[slot] = safeGet(loc, ['name', 'englishName']) || '';
+            }
+            const locBonuses = safeGet(loc, ['bonuses', 'setBonus', 'effects']);
+            if (locBonuses && typeof locBonuses === 'object') {
+              if (locBonuses['2pc'] || locBonuses['2']) locales[lang][setId].bonuses.twoPiece = locBonuses['2pc'] || locBonuses['2'];
+              if (locBonuses['4pc'] || locBonuses['4']) locales[lang][setId].bonuses.fourPiece = locBonuses['4pc'] || locBonuses['4'];
+            }
+          }
+        } catch (e) {}
+      }
+    } catch (e) {
+      console.warn(`  пропущен артефакт: ${e.message}`);
+    }
+  }
+
+  const artifacts = [];
+  const effects = [];
+
+  for (const [, setObj] of setsMap.entries()) {
+    artifacts.push({
+      id: setObj.id,
+      gameId: setObj.gameId,
+      rarities: Array.from(setObj.rarities).sort((a, b) => a - b),
+      iconName: setObj.iconName,
+      pieces: setObj.pieces,
+      effectId: setObj.effectId
+    });
+
+    effects.push({
+      effectId: setObj.effectId,
+      artifactId: setObj.id,
+      twoPiece: [],
+      fourPiece: [],
+      rawBonuses: setObj.bonuses
+    });
+
+    if (locales.en[setObj.id] && setObj.bonuses.twoPiece) {
+      locales.en[setObj.id].bonuses.twoPiece = setObj.bonuses.twoPiece;
+    }
+    if (locales.en[setObj.id] && setObj.bonuses.fourPiece) {
+      locales.en[setObj.id].bonuses.fourPiece = setObj.bonuses.fourPiece;
+    }
+  }
+
+  console.log(`Обработано сетов артефактов: ${artifacts.length}, эффектов: ${effects.length}`);
+
+  writeIfChanged('artifacts.json', JSON.stringify(artifacts, null, 2));
+  writeIfChanged('artifact_effects.json', JSON.stringify(effects, null, 2));
+  writeIfChanged('locales/ru/artifacts.json', JSON.stringify(locales.ru, null, 2));
+  writeIfChanged('locales/en/artifacts.json', JSON.stringify(locales.en, null, 2));
+  writeIfChanged('locales/zh/artifacts.json', JSON.stringify(locales.zh, null, 2));
+
+  const effectIds = new Set(effects.map(e => e.effectId));
+  for (const a of artifacts) {
+    if (!effectIds.has(a.effectId)) {
+      console.error(`Ошибка: effectId ${a.effectId} у артефакта ${a.id} не найден`);
+      process.exit(1);
+    }
+  }
+
+  return { artifacts, effects };
 }
+
 function generateCharacters() {
   console.log('generateCharacters: заглушка');
 }
@@ -164,6 +317,8 @@ function updateManifest(files) {
     schema: {
       weapons: '1.0.0',
       weapon_passives: '1.0.0',
+      artifacts: '1.0.0',
+      artifact_effects: '1.0.0',
       engine: '1.0.0'
     }
   };
@@ -176,7 +331,8 @@ function updateManifest(files) {
 
   manifest.meta.generatedAt = new Date().toISOString();
 
-  for (const [file, info] of Object.entries(files)) {
+  for (const file of files) {
+    if (!fs.existsSync(file)) continue;
     const content = fs.readFileSync(file, 'utf8');
     manifest.files[file] = {
       version: '1.0.0',
@@ -190,29 +346,23 @@ function updateManifest(files) {
 }
 
 function main() {
-  const { weapons, passives } = generateWeapons();
-
-  // Валидация ссылочной целостности
-  const passiveIds = new Set(passives.map(p => p.passiveId));
-  for (const w of weapons) {
-    if (!passiveIds.has(w.passiveId)) {
-      console.error(`Ошибка: passiveId ${w.passiveId} у оружия ${w.id} не найден в weapon_passives.json`);
-      process.exit(1);
-    }
-  }
-  console.log('Валидация ссылочной целостности пройдена');
-
+  generateWeapons();
   generateArtifacts();
   generateCharacters();
   generateSkills();
 
-  updateManifest({
-    'weapons.json': true,
-    'weapon_passives.json': true,
-    'locales/ru/weapons.json': true,
-    'locales/en/weapons.json': true,
-    'locales/zh/weapons.json': true
-  });
+  updateManifest([
+    'weapons.json',
+    'weapon_passives.json',
+    'locales/ru/weapons.json',
+    'locales/en/weapons.json',
+    'locales/zh/weapons.json',
+    'artifacts.json',
+    'artifact_effects.json',
+    'locales/ru/artifacts.json',
+    'locales/en/artifacts.json',
+    'locales/zh/artifacts.json'
+  ]);
 
   console.log('DONE');
 }
