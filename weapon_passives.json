@@ -11495,8 +11495,7 @@
           "crit"
         ],
         "icd": 12,
-        "cooldownSeconds": 12,
-        "notes": "Крит попаданием генерирует элементальные частицы; работает у неактивного персонажа."
+        "cooldownSeconds": 12
       },
       "yattaAffix": null,
       "override": null,

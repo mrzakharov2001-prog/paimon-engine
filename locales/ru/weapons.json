@@ -204,7 +204,15 @@
       },
       "version": "4.7"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11515,
+      "rank": 5,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Отпущение грехов",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Sword_Estoc",
+      "route": "Absolution"
+    }
   },
   "akuoumaru": {
     "name": "Акуомару",
@@ -412,7 +420,15 @@
       },
       "version": "2.2"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12416,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Акуомару",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Claymore_Maria",
+      "route": "Akuoumaru"
+    }
   },
   "alley_hunter": {
     "name": "Охотник во тьме",
@@ -626,7 +642,15 @@
       },
       "version": "1.4"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15410,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Охотник во тьме",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Bow_Outlaw",
+      "route": "Alley Hunter"
+    }
   },
   "amenoma_kageuchi": {
     "name": "Амэнома Кагэути",
@@ -830,7 +854,15 @@
       },
       "version": "2.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11414,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Амэнома Кагэути",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Sword_Bakufu",
+      "route": "Amenoma Kageuchi"
+    }
   },
   "amos_bow": {
     "name": "Лук Амос",
@@ -1039,7 +1071,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15502,
+      "rank": 5,
+      "type": "WEAPON_BOW",
+      "name": "Лук Амос",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Bow_Amos",
+      "route": "Amos' Bow"
+    }
   },
   "angelos_heptades": {
     "name": "Гептада ангела",
@@ -1256,7 +1296,15 @@
       },
       "version": "6.6"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14523,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Гептада ангела",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Catalyst_FairyGarden",
+      "route": "Angelos' Heptades"
+    }
   },
   "apprentices_notes": {
     "name": "Записи ученика",
@@ -1381,7 +1429,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14101,
+      "rank": 1,
+      "type": "WEAPON_CATALYST",
+      "name": "Записи ученика",
+      "specialProp": "NONE",
+      "icon": "UI_EquipIcon_Catalyst_Apprentice",
+      "route": "Apprentice's Notes"
+    }
   },
   "aqua_simulacra": {
     "name": "Аква симулякрум",
@@ -1590,7 +1646,15 @@
       },
       "version": "2.7"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15508,
+      "rank": 5,
+      "type": "WEAPON_BOW",
+      "name": "Аква симулякрум",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Bow_Kirin",
+      "route": "Aqua Simulacra"
+    }
   },
   "aquila_favonia": {
     "name": "Меч Сокола",
@@ -1804,7 +1868,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11501,
+      "rank": 5,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Меч Сокола",
+      "specialProp": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+      "icon": "UI_EquipIcon_Sword_Falcon",
+      "route": "Aquila Favonia"
+    }
   },
   "ash_graven_drinking_horn": {
     "name": "Пепельный рог",
@@ -2006,7 +2078,15 @@
       },
       "version": "5.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14427,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Пепельный рог",
+      "specialProp": "FIGHT_PROP_HP_PERCENT",
+      "icon": "UI_EquipIcon_Catalyst_ConchSprayer",
+      "route": "Ash-Graven Drinking Horn"
+    }
   },
   "astral_vultures_crimson_plumage": {
     "name": "Алое перо звёздного грифа",
@@ -2218,7 +2298,15 @@
       },
       "version": "5.2"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15514,
+      "rank": 5,
+      "type": "WEAPON_BOW",
+      "name": "Алое перо звёздного грифа",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Bow_Qoyllorsnova",
+      "route": "Astral Vulture's Crimson Plumage"
+    }
   },
   "a_teaspoon_of_transcendence": {
     "name": "Чайная ложка трансцендентности",
@@ -2425,7 +2513,15 @@
       },
       "version": "6.7"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12516,
+      "rank": 5,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Чайная ложка трансцендентности",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Claymore_CrystallineSword",
+      "route": "A Teaspoon of Transcendence"
+    }
   },
   "athame_artis": {
     "name": "Атаме артис",
@@ -2637,7 +2733,15 @@
       },
       "version": "6.2"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11518,
+      "rank": 5,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Атаме артис",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Sword_Motsognir",
+      "route": "Athame Artis"
+    }
   },
   "a_thousand_blazing_suns": {
     "name": "Тысяча ослепительных солнц",
@@ -2844,7 +2948,15 @@
       },
       "version": "5.3"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12514,
+      "rank": 5,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Тысяча ослепительных солнц",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Claymore_RadianceSword",
+      "route": "A Thousand Blazing Suns"
+    }
   },
   "a_thousand_floating_dreams": {
     "name": "Сновидения тысячи ночей",
@@ -3058,7 +3170,15 @@
       },
       "version": "3.2"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14511,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Сновидения тысячи ночей",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Catalyst_Ayus",
+      "route": "A Thousand Floating Dreams"
+    }
   },
   "azurelight": {
     "name": "Лазурное сияние",
@@ -3270,7 +3390,15 @@
       },
       "version": "5.7"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11517,
+      "rank": 5,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Лазурное сияние",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Sword_OuterSword",
+      "route": "Azurelight"
+    }
   },
   "ballad_of_the_boundless_blue": {
     "name": "Песнь необъятной лазури",
@@ -3477,7 +3605,15 @@
       },
       "version": "4.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14426,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Песнь необъятной лазури",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Catalyst_DandelionPoem",
+      "route": "Ballad of the Boundless Blue"
+    }
   },
   "ballad_of_the_fjords": {
     "name": "Баллада фьордов",
@@ -3681,7 +3817,15 @@
       },
       "version": "4.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13424,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Баллада фьордов",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Pole_Shanty",
+      "route": "Ballad of the Fjords"
+    }
   },
   "beacon_of_the_reed_sea": {
     "name": "Маяк тростникового моря",
@@ -3895,7 +4039,15 @@
       },
       "version": "3.5"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12511,
+      "rank": 5,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Маяк тростникового моря",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Claymore_Deshret",
+      "route": "Beacon of the Reed Sea"
+    }
   },
   "beginners_protector": {
     "name": "Копьё новичка",
@@ -4020,7 +4172,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13101,
+      "rank": 1,
+      "type": "WEAPON_POLE",
+      "name": "Копьё новичка",
+      "specialProp": "NONE",
+      "icon": "UI_EquipIcon_Pole_Gewalt",
+      "route": "Beginner's Protector"
+    }
   },
   "beyond_the_chrysalis": {
     "name": "За пределами кокона",
@@ -4237,7 +4397,15 @@
       },
       "version": "7.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11522,
+      "rank": 5,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "За пределами кокона",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Sword_Samosvist",
+      "route": "Beyond the Chrysalis"
+    }
   },
   "blackcliff_agate": {
     "name": "Черногорский агат",
@@ -4441,7 +4609,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14408,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Черногорский агат",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Catalyst_Blackrock",
+      "route": "Blackcliff Agate"
+    }
   },
   "blackcliff_longsword": {
     "name": "Черногорский длинный меч",
@@ -4645,7 +4821,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11408,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Черногорский длинный меч",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Sword_Blackrock",
+      "route": "Blackcliff Longsword"
+    }
   },
   "blackcliff_pole": {
     "name": "Черногорская пика",
@@ -4849,7 +5033,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13404,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Черногорская пика",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Pole_Blackrock",
+      "route": "Blackcliff Pole"
+    }
   },
   "blackcliff_slasher": {
     "name": "Черногорская бритва",
@@ -5053,7 +5245,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12408,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Черногорская бритва",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Claymore_Blackrock",
+      "route": "Blackcliff Slasher"
+    }
   },
   "blackcliff_warbow": {
     "name": "Черногорский боевой лук",
@@ -5257,7 +5457,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15408,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Черногорский боевой лук",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Bow_Blackrock",
+      "route": "Blackcliff Warbow"
+    }
   },
   "blackmarrow_lantern": {
     "name": "Фонарь чёрной сердцевины",
@@ -5469,7 +5677,15 @@
       },
       "version": "6.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14433,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Фонарь чёрной сердцевины",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Catalyst_Ilmarinen",
+      "route": "Blackmarrow Lantern"
+    }
   },
   "black_tassel": {
     "name": "Чёрная кисть",
@@ -5673,7 +5889,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13303,
+      "rank": 3,
+      "type": "WEAPON_POLE",
+      "name": "Чёрная кисть",
+      "specialProp": "FIGHT_PROP_HP_PERCENT",
+      "icon": "UI_EquipIcon_Pole_Noire",
+      "route": "Black Tassel"
+    }
   },
   "blade_of_atonement": {
     "name": "Клинок искупления",
@@ -5880,7 +6104,15 @@
       },
       "version": "7.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12436,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Клинок искупления",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Claymore_GlintstoneClaymore",
+      "route": "Blade of Atonement"
+    }
   },
   "bloodsoaked_ruins": {
     "name": "Окровавленные руины",
@@ -6092,7 +6324,15 @@
       },
       "version": "6.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13516,
+      "rank": 5,
+      "type": "WEAPON_POLE",
+      "name": "Окровавленные руины",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Pole_TummaLyhty",
+      "route": "Bloodsoaked Ruins"
+    }
   },
   "bloodtainted_greatsword": {
     "name": "Меч драконьей крови",
@@ -6296,7 +6536,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12302,
+      "rank": 3,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Меч драконьей крови",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Claymore_Siegfry",
+      "route": "Bloodtainted Greatsword"
+    }
   },
   "breezeborne_refrain": {
     "name": "Напевы нежного ветра",
@@ -6503,7 +6751,15 @@
       },
       "version": "7.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15437,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Напевы нежного ветра",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Bow_Windtalker",
+      "route": "Breezeborne Refrain"
+    }
   },
   "calamity_of_eshu": {
     "name": "Бедствие Эшу",
@@ -6710,7 +6966,15 @@
       },
       "version": "5.2"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11432,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Бедствие Эшу",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Sword_SacrificialNgombe",
+      "route": "Calamity of Eshu"
+    }
   },
   "calamity_queller": {
     "name": "Усмиритель бед",
@@ -6918,7 +7182,15 @@
       },
       "version": "2.4"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13507,
+      "rank": 5,
+      "type": "WEAPON_POLE",
+      "name": "Усмиритель бед",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Pole_Santika",
+      "route": "Calamity Queller"
+    }
   },
   "cashflow_supervision": {
     "name": "Казначейский надзор",
@@ -7135,7 +7407,15 @@
       },
       "version": "4.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14513,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Казначейский надзор",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Catalyst_Wheatley",
+      "route": "Cashflow Supervision"
+    }
   },
   "chain_breaker": {
     "name": "Разбивающий цепи",
@@ -7342,7 +7622,15 @@
       },
       "version": "5.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15431,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Разбивающий цепи",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Bow_Isikhulu",
+      "route": "Chain Breaker"
+    }
   },
   "cinnabar_spindle": {
     "name": "Киноварное веретено",
@@ -7545,7 +7833,15 @@
       },
       "version": "2.3"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11415,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Киноварное веретено",
+      "specialProp": "FIGHT_PROP_DEFENSE_PERCENT",
+      "icon": "UI_EquipIcon_Sword_Opus",
+      "route": "Cinnabar Spindle"
+    }
   },
   "clash_of_kings": {
     "name": "Игры королей",
@@ -7752,7 +8048,15 @@
       },
       "version": "7.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14435,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Игры королей",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Catalyst_SandMemoria",
+      "route": "Clash of Kings"
+    }
   },
   "cloudforged": {
     "name": "Выкованный из облаков",
@@ -7954,7 +8258,15 @@
       },
       "version": "4.7"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15426,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Выкованный из облаков",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Bow_Ultimatum",
+      "route": "Cloudforged"
+    }
   },
   "compound_bow": {
     "name": "Составной лук",
@@ -8163,7 +8475,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15407,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Составной лук",
+      "specialProp": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+      "icon": "UI_EquipIcon_Bow_Exotic",
+      "route": "Compound Bow"
+    }
   },
   "cool_steel": {
     "name": "Холодное лезвие",
@@ -8367,7 +8687,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11301,
+      "rank": 3,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Холодное лезвие",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Sword_Steel",
+      "route": "Cool Steel"
+    }
   },
   "covenant_of_frost_and_snow": {
     "name": "Завет льда и снега",
@@ -8569,7 +8897,15 @@
       },
       "version": "7.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15436,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Завет льда и снега",
+      "specialProp": "FIGHT_PROP_DEFENSE_PERCENT",
+      "icon": "UI_EquipIcon_Bow_GlintstoneBow",
+      "route": "Covenant of Frost and Snow"
+    }
   },
   "cranes_echoing_call": {
     "name": "Звонкий клич журавля",
@@ -8776,7 +9112,15 @@
       },
       "version": "4.4"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14515,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Звонкий клич журавля",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Catalyst_MountainGale",
+      "route": "Crane's Echoing Call"
+    }
   },
   "crescent_pike": {
     "name": "Пика полумесяца",
@@ -8980,7 +9324,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13403,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Пика полумесяца",
+      "specialProp": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+      "icon": "UI_EquipIcon_Pole_Exotic",
+      "route": "Crescent Pike"
+    }
   },
   "crimson_moons_semblance": {
     "name": "Очертания алой луны",
@@ -9187,7 +9539,15 @@
       },
       "version": "4.6"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13512,
+      "rank": 5,
+      "type": "WEAPON_POLE",
+      "name": "Очертания алой луны",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Pole_BloodMoon",
+      "route": "Crimson Moon's Semblance"
+    }
   },
   "dark_iron_sword": {
     "name": "Тёмный железный меч",
@@ -9391,7 +9751,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11304,
+      "rank": 3,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Тёмный железный меч",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Sword_Darker",
+      "route": "Dark Iron Sword"
+    }
   },
   "dawning_frost": {
     "name": "Рассветный иней",
@@ -9598,7 +9966,15 @@
       },
       "version": "6.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14434,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Рассветный иней",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Catalyst_Ziedas",
+      "route": "Dawning Frost"
+    }
   },
   "deathmatch": {
     "name": "Смертельный бой",
@@ -9807,7 +10183,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13405,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Смертельный бой",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Pole_Gladiator",
+      "route": "Deathmatch"
+    }
   },
   "debate_club": {
     "name": "Дубина переговоров",
@@ -10011,7 +10395,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12305,
+      "rank": 3,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Дубина переговоров",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Claymore_Reasoning",
+      "route": "Debate Club"
+    }
   },
   "dialogues_of_the_desert_sages": {
     "name": "Диалог пустынных мудрецов",
@@ -10213,7 +10605,15 @@
       },
       "version": "4.5"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13426,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Диалог пустынных мудрецов",
+      "specialProp": "FIGHT_PROP_HP_PERCENT",
+      "icon": "UI_EquipIcon_Pole_Caduceus",
+      "route": "Dialogues of the Desert Sages"
+    }
   },
   "disaster_and_remorse": {
     "name": "Бедствие и раскаяние",
@@ -10420,7 +10820,15 @@
       },
       "version": "6.6"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13517,
+      "rank": 5,
+      "type": "WEAPON_POLE",
+      "name": "Бедствие и раскаяние",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Pole_Carbine",
+      "route": "Disaster and Remorse"
+    }
   },
   "dodoco_tales": {
     "name": "Истории Додоко",
@@ -10629,7 +11037,15 @@
       },
       "version": "1.6"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14413,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Истории Додоко",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Catalyst_Ludiharpastum",
+      "route": "Dodoco Tales"
+    }
   },
   "dragons_bane": {
     "name": "Гроза драконов",
@@ -10833,7 +11249,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13401,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Гроза драконов",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Pole_Stardust",
+      "route": "Dragon's Bane"
+    }
   },
   "dragonspine_spear": {
     "name": "Копьё Драконьего хребта",
@@ -11046,7 +11470,15 @@
       },
       "version": "1.2"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13409,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Копьё Драконьего хребта",
+      "specialProp": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+      "icon": "UI_EquipIcon_Pole_Everfrost",
+      "route": "Dragonspine Spear"
+    }
   },
   "dull_blade": {
     "name": "Тупой меч",
@@ -11171,7 +11603,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11101,
+      "rank": 1,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Тупой меч",
+      "specialProp": "NONE",
+      "icon": "UI_EquipIcon_Sword_Blunt",
+      "route": "Dull Blade"
+    }
   },
   "earth_shaker": {
     "name": "Сотрясающий землю",
@@ -11373,7 +11813,15 @@
       },
       "version": "5.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12431,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Сотрясающий землю",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Claymore_Isikhulu",
+      "route": "Earth Shaker"
+    }
   },
   "echoes_of_the_heart": {
     "name": "Отголоски сердца",
@@ -11580,7 +12028,15 @@
       },
       "version": "7.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14436,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Отголоски сердца",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Catalyst_GlintstoneCatalyst",
+      "route": "Echoes of the Heart"
+    }
   },
   "elegy_for_the_end": {
     "name": "Элегия погибели",
@@ -11794,7 +12250,15 @@
       },
       "version": "1.4"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15503,
+      "rank": 5,
+      "type": "WEAPON_BOW",
+      "name": "Элегия погибели",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Bow_Widsith",
+      "route": "Elegy for the End"
+    }
   },
   "emberwell": {
     "name": "Источник пламени",
@@ -12001,7 +12465,15 @@
       },
       "version": "7.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11436,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Источник пламени",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Sword_GlintstoneSword",
+      "route": "Emberwell"
+    }
   },
   "emerald_orb": {
     "name": "Изумрудный шар",
@@ -12205,7 +12677,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14304,
+      "rank": 3,
+      "type": "WEAPON_CATALYST",
+      "name": "Изумрудный шар",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Catalyst_Jade",
+      "route": "Emerald Orb"
+    }
   },
   "end_of_the_line": {
     "name": "Иссушитель",
@@ -12409,7 +12889,15 @@
       },
       "version": "3.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15418,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Иссушитель",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Bow_Fin",
+      "route": "End of the Line"
+    }
   },
   "engulfing_lightning": {
     "name": "Сияющая жатва",
@@ -12622,7 +13110,15 @@
       },
       "version": "2.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13509,
+      "rank": 5,
+      "type": "WEAPON_POLE",
+      "name": "Сияющая жатва",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Pole_Narukami",
+      "route": "Engulfing Lightning"
+    }
   },
   "etherlight_spindlelute": {
     "name": "Лютня ткача света",
@@ -12824,7 +13320,15 @@
       },
       "version": "6.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14432,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Лютня ткача света",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Catalyst_SeeliesLute",
+      "route": "Etherlight Spindlelute"
+    }
   },
   "everlasting_moonglow": {
     "name": "Вечное лунное сияние",
@@ -13033,7 +13537,15 @@
       },
       "version": "2.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14506,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Вечное лунное сияние",
+      "specialProp": "FIGHT_PROP_HP_PERCENT",
+      "icon": "UI_EquipIcon_Catalyst_Kaleido",
+      "route": "Everlasting Moonglow"
+    }
   },
   "exaiphanes_blade": {
     "name": "Клинок озарения",
@@ -13152,7 +13664,15 @@
       },
       "version": "7.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11521,
+      "rank": 5,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Клинок озарения",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Sword_WeaponQuestSnezhnaya",
+      "route": "Exaiphanes Blade"
+    }
   },
   "eye_of_perception": {
     "name": "Око сознания",
@@ -13361,7 +13881,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14409,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Око сознания",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Catalyst_Truelens",
+      "route": "Eye of Perception"
+    }
   },
   "fading_twilight": {
     "name": "Гаснущие сумерки",
@@ -13565,7 +14093,15 @@
       },
       "version": "2.7"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15411,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Гаснущие сумерки",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Bow_Fallensun",
+      "route": "Fading Twilight"
+    }
   },
   "fang_of_the_mountain_king": {
     "name": "Клык Горного короля",
@@ -13767,7 +14303,15 @@
       },
       "version": "5.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12513,
+      "rank": 5,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Клык Горного короля",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Claymore_EmeraldSword",
+      "route": "Fang of the Mountain King"
+    }
   },
   "favonius_codex": {
     "name": "Кодекс Фавония",
@@ -13976,7 +14520,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14401,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Кодекс Фавония",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Catalyst_Zephyrus",
+      "route": "Favonius Codex"
+    }
   },
   "favonius_greatsword": {
     "name": "Двуручный меч Фавония",
@@ -14185,7 +14737,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12401,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Двуручный меч Фавония",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Claymore_Zephyrus",
+      "route": "Favonius Greatsword"
+    }
   },
   "favonius_lance": {
     "name": "Копьё Фавония",
@@ -14394,7 +14954,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13407,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Копьё Фавония",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Pole_Zephyrus",
+      "route": "Favonius Lance"
+    }
   },
   "favonius_sword": {
     "name": "Меч Фавония",
@@ -14603,7 +15171,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11401,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Меч Фавония",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Sword_Zephyrus",
+      "route": "Favonius Sword"
+    }
   },
   "favonius_warbow": {
     "name": "Боевой лук Фавония",
@@ -14812,7 +15388,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15401,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Боевой лук Фавония",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Bow_Zephyrus",
+      "route": "Favonius Warbow"
+    }
   },
   "ferrous_shadow": {
     "name": "Металлическая тень",
@@ -15021,7 +15605,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12301,
+      "rank": 3,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Металлическая тень",
+      "specialProp": "FIGHT_PROP_HP_PERCENT",
+      "icon": "UI_EquipIcon_Claymore_Glaive",
+      "route": "Ferrous Shadow"
+    }
   },
   "festering_desire": {
     "name": "Осквернённое желание",
@@ -15229,7 +15821,15 @@
       },
       "version": "1.2"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11413,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Осквернённое желание",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Sword_Magnum",
+      "route": "Festering Desire"
+    }
   },
   "fillet_blade": {
     "name": "Филейный нож",
@@ -15438,7 +16038,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11305,
+      "rank": 3,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Филейный нож",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Sword_Sashimi",
+      "route": "Fillet Blade"
+    }
   },
   "finale_of_the_deep": {
     "name": "Грандиозный финал глубин",
@@ -15652,7 +16260,15 @@
       },
       "version": "4.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11425,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Грандиозный финал глубин",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Sword_Vorpal",
+      "route": "Finale of the Deep"
+    }
   },
   "flame_forged_insight": {
     "name": "Выкованное пламенем озарение",
@@ -15859,7 +16475,15 @@
       },
       "version": "5.8"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12432,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Выкованное пламенем озарение",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Claymore_Polilith",
+      "route": "Flame-Forged Insight"
+    }
   },
   "fleuve_cendre_ferryman": {
     "name": "Перевозчик Флёв Сандр",
@@ -16068,7 +16692,15 @@
       },
       "version": "4.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11426,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Перевозчик Флёв Сандр",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Sword_Machination",
+      "route": "Fleuve Cendre Ferryman"
+    }
   },
   "flower_wreathed_feathers": {
     "name": "Украшенные цветами перья",
@@ -16270,7 +16902,15 @@
       },
       "version": "5.2"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15430,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Украшенные цветами перья",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Bow_Umpakati",
+      "route": "Flower-Wreathed Feathers"
+    }
   },
   "flowing_purity": {
     "name": "Сверкание чистых вод",
@@ -16484,7 +17124,15 @@
       },
       "version": "4.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14425,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Сверкание чистых вод",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Catalyst_Vorpal",
+      "route": "Flowing Purity"
+    }
   },
   "flute_of_ezpitzal": {
     "name": "Флейта Эспицаль",
@@ -16686,7 +17334,15 @@
       },
       "version": "5.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11431,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Флейта Эспицаль",
+      "specialProp": "FIGHT_PROP_DEFENSE_PERCENT",
+      "icon": "UI_EquipIcon_Sword_Isikhulu",
+      "route": "Flute of Ezpitzal"
+    }
   },
   "footprint_of_the_rainbow": {
     "name": "След радуги",
@@ -16888,7 +17544,15 @@
       },
       "version": "5.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13431,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "След радуги",
+      "specialProp": "FIGHT_PROP_DEFENSE_PERCENT",
+      "icon": "UI_EquipIcon_Pole_Isikhulu",
+      "route": "Footprint of the Rainbow"
+    }
   },
   "forest_regalia": {
     "name": "Регалия леса",
@@ -17092,7 +17756,15 @@
       },
       "version": "3.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12417,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Регалия леса",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Claymore_Arakalari",
+      "route": "Forest Regalia"
+    }
   },
   "forged_by_the_golden_melody": {
     "name": "Творение золотой мелодии",
@@ -17304,7 +17976,15 @@
       },
       "version": "7.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12435,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Творение золотой мелодии",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Claymore_EscapeWheel",
+      "route": "Forged by the Golden Melody"
+    }
   },
   "fractured_halo": {
     "name": "Расколотый ореол",
@@ -17511,7 +18191,15 @@
       },
       "version": "5.8"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13515,
+      "rank": 5,
+      "type": "WEAPON_POLE",
+      "name": "Расколотый ореол",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Pole_Perdix",
+      "route": "Fractured Halo"
+    }
   },
   "freedom_sworn": {
     "name": "Клятва свободы",
@@ -17725,7 +18413,15 @@
       },
       "version": "1.6"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11503,
+      "rank": 5,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Клятва свободы",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Sword_Widsith",
+      "route": "Freedom-Sworn"
+    }
   },
   "frostbearer": {
     "name": "Плод вечной мерзлоты",
@@ -17938,7 +18634,15 @@
       },
       "version": "1.2"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14412,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Плод вечной мерзлоты",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Catalyst_Everfrost",
+      "route": "Frostbearer"
+    }
   },
   "frostbreath": {
     "name": "Морозное дыхание",
@@ -18145,7 +18849,15 @@
       },
       "version": "7.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13435,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Морозное дыхание",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Pole_FaesCrystalle",
+      "route": "Frostbreath"
+    }
   },
   "fruitful_hook": {
     "name": "Плодотворный крюк",
@@ -18352,7 +19064,15 @@
       },
       "version": "5.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12430,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Плодотворный крюк",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Claymore_Umpakati",
+      "route": "Fruitful Hook"
+    }
   },
   "fruit_of_fulfillment": {
     "name": "Плод восполнения",
@@ -18556,7 +19276,15 @@
       },
       "version": "3.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14417,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Плод восполнения",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Catalyst_Arakalari",
+      "route": "Fruit of Fulfillment"
+    }
   },
   "gest_of_the_mighty_wolf": {
     "name": "Подвиг могучего волка",
@@ -18763,7 +19491,15 @@
       },
       "version": "6.4"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12515,
+      "rank": 5,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Подвиг могучего волка",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Claymore_EnsisAquilonis",
+      "route": "Gest of the Mighty Wolf"
+    }
   },
   "golden_frostbound_oath": {
     "name": "Золотая клятва льда",
@@ -18985,7 +19721,15 @@
       },
       "version": "6.5"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15516,
+      "rank": 5,
+      "type": "WEAPON_BOW",
+      "name": "Золотая клятва льда",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Bow_Alkonost",
+      "route": "Golden Frostbound Oath"
+    }
   },
   "hakushin_ring": {
     "name": "Кольцо Хакусин",
@@ -19189,7 +19933,15 @@
       },
       "version": "2.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14414,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Кольцо Хакусин",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Catalyst_Bakufu",
+      "route": "Hakushin Ring"
+    }
   },
   "halberd": {
     "name": "Алебарда Миллелита",
@@ -19393,7 +20145,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13302,
+      "rank": 3,
+      "type": "WEAPON_POLE",
+      "name": "Алебарда Миллелита",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Pole_Halberd",
+      "route": "Halberd"
+    }
   },
   "hamayumi": {
     "name": "Хамаюми",
@@ -19602,7 +20362,15 @@
       },
       "version": "2.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15414,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Хамаюми",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Bow_Bakufu",
+      "route": "Hamayumi"
+    }
   },
   "haran_geppaku_futsu": {
     "name": "Харан гэппаку фуцу",
@@ -19811,7 +20579,15 @@
       },
       "version": "2.6"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11510,
+      "rank": 5,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Харан гэппаку фуцу",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Sword_Amenoma",
+      "route": "Haran Geppaku Futsu"
+    }
   },
   "harbinger_of_dawn": {
     "name": "Предвестник зари",
@@ -20015,7 +20791,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11302,
+      "rank": 3,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Предвестник зари",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Sword_Dawn",
+      "route": "Harbinger of Dawn"
+    }
   },
   "heretics_molten_blade": {
     "name": "Расплавленный клинок еретика",
@@ -20222,7 +21006,15 @@
       },
       "version": "7.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11435,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Расплавленный клинок еретика",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Sword_SerpentTooth",
+      "route": "Heretic's Molten Blade"
+    }
   },
   "hunters_bow": {
     "name": "Лук охотника",
@@ -20347,7 +21139,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15101,
+      "rank": 1,
+      "type": "WEAPON_BOW",
+      "name": "Лук охотника",
+      "specialProp": "NONE",
+      "icon": "UI_EquipIcon_Bow_Hunters",
+      "route": "Hunter's Bow"
+    }
   },
   "hunters_path": {
     "name": "Охотничья тропа",
@@ -20556,7 +21356,15 @@
       },
       "version": "3.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15511,
+      "rank": 5,
+      "type": "WEAPON_BOW",
+      "name": "Охотничья тропа",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Bow_Ayus",
+      "route": "Hunter's Path"
+    }
   },
   "hymn_of_the_maelstrom": {
     "name": "Ода водоворота",
@@ -20773,7 +21581,15 @@
       },
       "version": "7.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14524,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Ода водоворота",
+      "specialProp": "FIGHT_PROP_HP_PERCENT",
+      "icon": "UI_EquipIcon_Catalyst_Bludnye",
+      "route": "Hymn of the Maelstrom"
+    }
   },
   "ibis_piercer": {
     "name": "Клюв ибиса",
@@ -20977,7 +21793,15 @@
       },
       "version": "3.7"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15419,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Клюв ибиса",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Bow_Ibis",
+      "route": "Ibis Piercer"
+    }
   },
   "iron_point": {
     "name": "Железный наконечник",
@@ -21102,7 +21926,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13201,
+      "rank": 2,
+      "type": "WEAPON_POLE",
+      "name": "Железный наконечник",
+      "specialProp": "NONE",
+      "icon": "UI_EquipIcon_Pole_Rod",
+      "route": "Iron Point"
+    }
   },
   "iron_sting": {
     "name": "Стальное жало",
@@ -21306,7 +22138,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11407,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Стальное жало",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Sword_Exotic",
+      "route": "Iron Sting"
+    }
   },
   "jadefalls_splendor": {
     "name": "Великолепие лазурного свода",
@@ -21520,7 +22360,15 @@
       },
       "version": "3.6"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14505,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Великолепие лазурного свода",
+      "specialProp": "FIGHT_PROP_HP_PERCENT",
+      "icon": "UI_EquipIcon_Catalyst_Morax",
+      "route": "Jadefall's Splendor"
+    }
   },
   "jade_vista": {
     "name": "Поникшая артемизия",
@@ -21727,7 +22575,15 @@
       },
       "version": "7.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15435,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Поникшая артемизия",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Bow_ShatteredMirror",
+      "route": "Jade Vista"
+    }
   },
   "kagotsurube_isshin": {
     "name": "Кагоцурубэ Иссин",
@@ -21905,7 +22761,15 @@
       },
       "version": "2.8"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11416,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Кагоцурубэ Иссин",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Sword_Youtou",
+      "route": "Kagotsurube Isshin"
+    }
   },
   "kaguras_verity": {
     "name": "Истина кагура",
@@ -22113,7 +22977,15 @@
       },
       "version": "2.5"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14509,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Истина кагура",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Catalyst_Narukami",
+      "route": "Kagura's Verity"
+    }
   },
   "katsuragikiri_nagamasa": {
     "name": "Кацурагикири Нагамаса",
@@ -22322,7 +23194,15 @@
       },
       "version": "2.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12414,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Кацурагикири Нагамаса",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Claymore_Bakufu",
+      "route": "Katsuragikiri Nagamasa"
+    }
   },
   "key_of_khaj_nisut": {
     "name": "Ключ Хадж-нисут",
@@ -22536,7 +23416,15 @@
       },
       "version": "3.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11511,
+      "rank": 5,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Ключ Хадж-нисут",
+      "specialProp": "FIGHT_PROP_HP_PERCENT",
+      "icon": "UI_EquipIcon_Sword_Deshret",
+      "route": "Key of Khaj-Nisut"
+    }
   },
   "kings_squire": {
     "name": "Приближённый короля",
@@ -22745,7 +23633,15 @@
       },
       "version": "3.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15417,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Приближённый короля",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Bow_Arakalari",
+      "route": "King's Squire"
+    }
   },
   "kitain_cross_spear": {
     "name": "Крест-копьё Китаин",
@@ -22954,7 +23850,15 @@
       },
       "version": "2.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13414,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Крест-копьё Китаин",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Pole_Bakufu",
+      "route": "Kitain Cross Spear"
+    }
   },
   "lightbearing_moonshard": {
     "name": "Светоносный осколок луны",
@@ -23161,7 +24065,15 @@
       },
       "version": "6.3"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11519,
+      "rank": 5,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Светоносный осколок луны",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Sword_SilverwareSaw",
+      "route": "Lightbearing Moonshard"
+    }
   },
   "light_of_foliar_incision": {
     "name": "Свет лиственного разреза",
@@ -23370,7 +24282,15 @@
       },
       "version": "3.4"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11512,
+      "rank": 5,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Свет лиственного разреза",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Sword_Ayus",
+      "route": "Light of Foliar Incision"
+    }
   },
   "lions_roar": {
     "name": "Драконий рык",
@@ -23574,7 +24494,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11405,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Драконий рык",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Sword_Rockkiller",
+      "route": "Lion's Roar"
+    }
   },
   "lithic_blade": {
     "name": "Каменный меч",
@@ -23783,7 +24711,15 @@
       },
       "version": "1.3"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12410,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Каменный меч",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Claymore_Lapis",
+      "route": "Lithic Blade"
+    }
   },
   "lithic_spear": {
     "name": "Каменное копьё",
@@ -23992,7 +24928,15 @@
       },
       "version": "1.3"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13406,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Каменное копьё",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Pole_Lapis",
+      "route": "Lithic Spear"
+    }
   },
   "lost_prayer_to_the_sacred_winds": {
     "name": "Молитва святым ветрам",
@@ -24196,7 +25140,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14502,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Молитва святым ветрам",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Catalyst_Fourwinds",
+      "route": "Lost Prayer to the Sacred Winds"
+    }
   },
   "lumidouce_elegy": {
     "name": "Элегия Люмидус",
@@ -24408,7 +25360,15 @@
       },
       "version": "4.8"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13513,
+      "rank": 5,
+      "type": "WEAPON_POLE",
+      "name": "Элегия Люмидус",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Pole_Muguet",
+      "route": "Lumidouce Elegy"
+    }
   },
   "luxurious_sea_lord": {
     "name": "Благодатный владыка вод",
@@ -24616,7 +25576,15 @@
       },
       "version": "2.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12412,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Благодатный владыка вод",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Claymore_MillenniaTuna",
+      "route": "Luxurious Sea-Lord"
+    }
   },
   "magic_guide": {
     "name": "Руководство по магии",
@@ -24820,7 +25788,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14301,
+      "rank": 3,
+      "type": "WEAPON_CATALYST",
+      "name": "Руководство по магии",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Catalyst_Intro",
+      "route": "Magic Guide"
+    }
   },
   "mailed_flower": {
     "name": "Цветок в латах",
@@ -25029,7 +26005,15 @@
       },
       "version": "3.5"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12418,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Цветок в латах",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Claymore_Fleurfair",
+      "route": "Mailed Flower"
+    }
   },
   "makhaira_aquamarine": {
     "name": "Аквамарин Махайры",
@@ -25233,7 +26217,15 @@
       },
       "version": "3.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12415,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Аквамарин Махайры",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Claymore_Pleroma",
+      "route": "Makhaira Aquamarine"
+    }
   },
   "mappa_mare": {
     "name": "Морской атлас",
@@ -25437,7 +26429,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14407,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Морской атлас",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Catalyst_Exotic",
+      "route": "Mappa Mare"
+    }
   },
   "master_key": {
     "name": "Мастер-ключ",
@@ -25644,7 +26644,15 @@
       },
       "version": "6.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12433,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Мастер-ключ",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Claymore_Ilmarinen",
+      "route": "Master Key"
+    }
   },
   "memory_of_dust": {
     "name": "Память о пыли",
@@ -25853,7 +26861,15 @@
       },
       "version": "1.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14504,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Память о пыли",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Catalyst_Kunwu",
+      "route": "Memory of Dust"
+    }
   },
   "messenger": {
     "name": "Посыльный",
@@ -26057,7 +27073,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15305,
+      "rank": 3,
+      "type": "WEAPON_BOW",
+      "name": "Посыльный",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Bow_Msg",
+      "route": "Messenger"
+    }
   },
   "missive_windspear": {
     "name": "Копьё послания ветров",
@@ -26266,7 +27290,15 @@
       },
       "version": "3.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13419,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Копьё послания ветров",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Pole_Windvane",
+      "route": "Missive Windspear"
+    }
   },
   "mistsplitter_reforged": {
     "name": "Рассекающий туман",
@@ -26475,7 +27507,15 @@
       },
       "version": "2.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11509,
+      "rank": 5,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Рассекающий туман",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Sword_Narukami",
+      "route": "Mistsplitter Reforged"
+    }
   },
   "mitternachts_waltz": {
     "name": "Вальс Нирваны Ночи",
@@ -26684,7 +27724,15 @@
       },
       "version": "1.6"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15412,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Вальс Нирваны Ночи",
+      "specialProp": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+      "icon": "UI_EquipIcon_Bow_Nachtblind",
+      "route": "Mitternachts Waltz"
+    }
   },
   "moonpiercer": {
     "name": "Пронзающий луну",
@@ -26888,7 +27936,15 @@
       },
       "version": "3.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13417,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Пронзающий луну",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Pole_Arakalari",
+      "route": "Moonpiercer"
+    }
   },
   "moonweavers_dawn": {
     "name": "Рассвет прядильщицы луны",
@@ -27095,7 +28151,15 @@
       },
       "version": "6.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11434,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Рассвет прядильщицы луны",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Sword_Miekka",
+      "route": "Moonweaver's Dawn"
+    }
   },
   "mountain_bracing_bolt": {
     "name": "Крепящий горы шип",
@@ -27302,7 +28366,15 @@
       },
       "version": "5.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13430,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Крепящий горы шип",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Pole_Umpakati",
+      "route": "Mountain-Bracing Bolt"
+    }
   },
   "mouuns_moon": {
     "name": "Луна Моун",
@@ -27510,7 +28582,15 @@
       },
       "version": "2.2"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15416,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Луна Моун",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Bow_Maria",
+      "route": "Mouun's Moon"
+    }
   },
   "new_bough": {
     "name": "Новая ветвь",
@@ -27727,7 +28807,15 @@
       },
       "version": "7.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11437,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Новая ветвь",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Sword_SpikedStake",
+      "route": "New Bough"
+    }
   },
   "nightweavers_looking_glass": {
     "name": "Зеркало прядильщицы ночи",
@@ -27949,7 +29037,15 @@
       },
       "version": "6.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14520,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Зеркало прядильщицы ночи",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Catalyst_MenulisRing",
+      "route": "Nightweaver's Looking Glass"
+    }
   },
   "nocturnes_curtain_call": {
     "name": "Вызов ноктюрна",
@@ -28166,7 +29262,15 @@
       },
       "version": "6.3"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14522,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Вызов ноктюрна",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Catalyst_Brisingamen",
+      "route": "Nocturne's Curtain Call"
+    }
   },
   "oathsworn_eye": {
     "name": "Око клятвы",
@@ -28369,7 +29473,15 @@
       },
       "version": "2.5"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14415,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Око клятвы",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Catalyst_Jyanome",
+      "route": "Oathsworn Eye"
+    }
   },
   "old_mercs_pal": {
     "name": "Лучший друг наёмника",
@@ -28494,7 +29606,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12201,
+      "rank": 2,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Лучший друг наёмника",
+      "specialProp": "NONE",
+      "icon": "UI_EquipIcon_Claymore_Oyaji",
+      "route": "Old Merc's Pal"
+    }
   },
   "otherworldly_story": {
     "name": "Потусторонняя история",
@@ -28698,7 +29818,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14303,
+      "rank": 3,
+      "type": "WEAPON_CATALYST",
+      "name": "Потусторонняя история",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Catalyst_Lightnov",
+      "route": "Otherworldly Story"
+    }
   },
   "peak_patrol_song": {
     "name": "Песнь патруля пиков",
@@ -28915,7 +30043,15 @@
       },
       "version": "5.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11516,
+      "rank": 5,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Песнь патруля пиков",
+      "specialProp": "FIGHT_PROP_DEFENSE_PERCENT",
+      "icon": "UI_EquipIcon_Sword_XochitlsTube",
+      "route": "Peak Patrol Song"
+    }
   },
   "pocket_grimoire": {
     "name": "Карманный гримуар",
@@ -29040,7 +30176,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14201,
+      "rank": 2,
+      "type": "WEAPON_CATALYST",
+      "name": "Карманный гримуар",
+      "specialProp": "NONE",
+      "icon": "UI_EquipIcon_Catalyst_Pocket",
+      "route": "Pocket Grimoire"
+    }
   },
   "polar_star": {
     "name": "Полярная звезда",
@@ -29248,7 +30392,15 @@
       },
       "version": "2.2"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15507,
+      "rank": 5,
+      "type": "WEAPON_BOW",
+      "name": "Полярная звезда",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Bow_Worldbane",
+      "route": "Polar Star"
+    }
   },
   "portable_power_saw": {
     "name": "Переносная мотопила",
@@ -29455,7 +30607,15 @@
       },
       "version": "4.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12427,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Переносная мотопила",
+      "specialProp": "FIGHT_PROP_HP_PERCENT",
+      "icon": "UI_EquipIcon_Claymore_Mechanic",
+      "route": "Portable Power Saw"
+    }
   },
   "predator": {
     "name": "Хищник",
@@ -29632,7 +30792,15 @@
       },
       "version": "2.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15415,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Хищник",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Bow_Predator",
+      "route": "Predator"
+    }
   },
   "primordial_jade_cutter": {
     "name": "Драгоценный омут",
@@ -29841,7 +31009,15 @@
       },
       "version": "1.3"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11505,
+      "rank": 5,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Драгоценный омут",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Sword_Morax",
+      "route": "Primordial Jade Cutter"
+    }
   },
   "primordial_jade_winged_spear": {
     "name": "Нефритовый коршун",
@@ -30050,7 +31226,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13505,
+      "rank": 5,
+      "type": "WEAPON_POLE",
+      "name": "Нефритовый коршун",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Pole_Morax",
+      "route": "Primordial Jade Winged-Spear"
+    }
   },
   "prized_isshin_blade": {
     "name": "Легендарный клинок Иссин",
@@ -30343,7 +31527,15 @@
       },
       "version": "4.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13427,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Бур рудоискателя",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Pole_Mechanic",
+      "route": "Prospector's Drill"
+    }
   },
   "prospectors_shovel": {
     "name": "Лопата старателя",
@@ -30555,7 +31747,15 @@
       },
       "version": "6.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13433,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Лопата старателя",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Pole_Ilmarinen",
+      "route": "Prospector's Shovel"
+    }
   },
   "prototype_amber": {
     "name": "Прототип: Янтарь",
@@ -30764,7 +31964,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14406,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Прототип: Янтарь",
+      "specialProp": "FIGHT_PROP_HP_PERCENT",
+      "icon": "UI_EquipIcon_Catalyst_Proto",
+      "route": "Prototype Amber"
+    }
   },
   "prototype_archaic": {
     "name": "Прототип: Архаичный",
@@ -30968,7 +32176,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12406,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Прототип: Архаичный",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Claymore_Proto",
+      "route": "Prototype Archaic"
+    }
   },
   "prototype_crescent": {
     "name": "Прототип: Полумесяц",
@@ -31172,7 +32388,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15406,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Прототип: Полумесяц",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Bow_Proto",
+      "route": "Prototype Crescent"
+    }
   },
   "prototype_rancour": {
     "name": "Прототип: Злоба",
@@ -31376,7 +32600,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11406,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Прототип: Злоба",
+      "specialProp": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+      "icon": "UI_EquipIcon_Sword_Proto",
+      "route": "Prototype Rancour"
+    }
   },
   "prototype_starglitter": {
     "name": "Прототип: Звёздный блеск",
@@ -31580,7 +32812,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13402,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Прототип: Звёздный блеск",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Pole_Proto",
+      "route": "Prototype Starglitter"
+    }
   },
   "rainbow_serpents_rain_bow": {
     "name": "Струны дождя радужного змея",
@@ -31782,7 +33022,15 @@
       },
       "version": "6.2"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15434,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Струны дождя радужного змея",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Bow_ElegguaBow",
+      "route": "Rainbow Serpent's Rain Bow"
+    }
   },
   "rainslasher": {
     "name": "Дождерез",
@@ -31986,7 +33234,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12405,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Дождерез",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Claymore_Perdue",
+      "route": "Rainslasher"
+    }
   },
   "range_gauge": {
     "name": "Дальномер",
@@ -32193,7 +33449,15 @@
       },
       "version": "4.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15427,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Дальномер",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Bow_Mechanic",
+      "route": "Range Gauge"
+    }
   },
   "raven_bow": {
     "name": "Лук ворона",
@@ -32397,7 +33661,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15301,
+      "rank": 3,
+      "type": "WEAPON_BOW",
+      "name": "Лук ворона",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Bow_Crowfeather",
+      "route": "Raven Bow"
+    }
   },
   "recurve_bow": {
     "name": "Изогнутый лук",
@@ -32601,7 +33873,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15303,
+      "rank": 3,
+      "type": "WEAPON_BOW",
+      "name": "Изогнутый лук",
+      "specialProp": "FIGHT_PROP_HP_PERCENT",
+      "icon": "UI_EquipIcon_Bow_Curve",
+      "route": "Recurve Bow"
+    }
   },
   "redhorn_stonethresher": {
     "name": "Краснорогий камнеруб",
@@ -32809,7 +34089,15 @@
       },
       "version": "2.3"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12510,
+      "rank": 5,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Краснорогий камнеруб",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Claymore_Itadorimaru",
+      "route": "Redhorn Stonethresher"
+    }
   },
   "reliquary_of_truth": {
     "name": "Шкатулка истин",
@@ -33021,7 +34309,15 @@
       },
       "version": "6.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14521,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Шкатулка истин",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Catalyst_Sistrum",
+      "route": "Reliquary of Truth"
+    }
   },
   "rightful_reward": {
     "name": "Справедливая награда",
@@ -33225,7 +34521,15 @@
       },
       "version": "4.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13425,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Справедливая награда",
+      "specialProp": "FIGHT_PROP_HP_PERCENT",
+      "icon": "UI_EquipIcon_Pole_Vorpal",
+      "route": "Rightful Reward"
+    }
   },
   "ring_of_yaxche": {
     "name": "Кольцо Яшче",
@@ -33432,7 +34736,15 @@
       },
       "version": "5.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14431,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Кольцо Яшче",
+      "specialProp": "FIGHT_PROP_HP_PERCENT",
+      "icon": "UI_EquipIcon_Catalyst_Isikhulu",
+      "route": "Ring of Yaxche"
+    }
   },
   "royal_bow": {
     "name": "Королевский лук",
@@ -33636,7 +34948,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15404,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Королевский лук",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Bow_Theocrat",
+      "route": "Royal Bow"
+    }
   },
   "royal_greatsword": {
     "name": "Королевский двуручный меч",
@@ -33840,7 +35160,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12404,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Королевский двуручный меч",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Claymore_Theocrat",
+      "route": "Royal Greatsword"
+    }
   },
   "royal_grimoire": {
     "name": "Королевский гримуар",
@@ -34044,7 +35372,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14404,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Королевский гримуар",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Catalyst_Theocrat",
+      "route": "Royal Grimoire"
+    }
   },
   "royal_longsword": {
     "name": "Меч аристократов",
@@ -34248,7 +35584,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11404,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Меч аристократов",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Sword_Theocrat",
+      "route": "Royal Longsword"
+    }
   },
   "royal_spear": {
     "name": "Королевское копьё",
@@ -34451,7 +35795,15 @@
       },
       "version": "1.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13408,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Королевское копьё",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Pole_Theocrat",
+      "route": "Royal Spear"
+    }
   },
   "rust": {
     "name": "Ржавый лук",
@@ -34655,7 +36007,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15405,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Ржавый лук",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Bow_Recluse",
+      "route": "Rust"
+    }
   },
   "sacrificers_staff": {
     "name": "Посох жертвующей",
@@ -34862,7 +36222,15 @@
       },
       "version": "6.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13434,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Посох жертвующей",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Pole_Krivule",
+      "route": "Sacrificer's Staff"
+    }
   },
   "sacrificial_bow": {
     "name": "Церемониальный лук",
@@ -35071,7 +36439,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15403,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Церемониальный лук",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Bow_Fossil",
+      "route": "Sacrificial Bow"
+    }
   },
   "sacrificial_fragments": {
     "name": "Церемониальные мемуары",
@@ -35280,7 +36656,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14403,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Церемониальные мемуары",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Catalyst_Fossil",
+      "route": "Sacrificial Fragments"
+    }
   },
   "sacrificial_greatsword": {
     "name": "Церемониальный двуручный меч",
@@ -35489,7 +36873,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12403,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Церемониальный двуручный меч",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Claymore_Fossil",
+      "route": "Sacrificial Greatsword"
+    }
   },
   "sacrificial_jade": {
     "name": "Жертвенный нефрит",
@@ -35698,7 +37090,15 @@
       },
       "version": "4.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14424,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Жертвенный нефрит",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Catalyst_Yue",
+      "route": "Sacrificial Jade"
+    }
   },
   "sacrificial_sword": {
     "name": "Церемониальный меч",
@@ -35907,7 +37307,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11403,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Церемониальный меч",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Sword_Fossil",
+      "route": "Sacrificial Sword"
+    }
   },
   "sapwood_blade": {
     "name": "Деревянный клинок",
@@ -36111,7 +37519,15 @@
       },
       "version": "3.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11417,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Деревянный клинок",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Sword_Arakalari",
+      "route": "Sapwood Blade"
+    }
   },
   "scion_of_the_blazing_sun": {
     "name": "Наследник слепящего солнца",
@@ -36320,7 +37736,15 @@
       },
       "version": "4.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15424,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Наследник слепящего солнца",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Bow_Gurabad",
+      "route": "Scion of the Blazing Sun"
+    }
   },
   "seasoned_hunters_bow": {
     "name": "Лук опытного охотника",
@@ -36445,7 +37869,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15201,
+      "rank": 2,
+      "type": "WEAPON_BOW",
+      "name": "Лук опытного охотника",
+      "specialProp": "NONE",
+      "icon": "UI_EquipIcon_Bow_Old",
+      "route": "Seasoned Hunter's Bow"
+    }
   },
   "sequence_of_solitude": {
     "name": "Каденция одиночества",
@@ -36647,7 +38079,15 @@
       },
       "version": "5.6"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15432,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Каденция одиночества",
+      "specialProp": "FIGHT_PROP_HP_PERCENT",
+      "icon": "UI_EquipIcon_Bow_Stinger",
+      "route": "Sequence of Solitude"
+    }
   },
   "serenitys_call": {
     "name": "Зов безмятежности",
@@ -36854,7 +38294,15 @@
       },
       "version": "6.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11433,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Зов безмятежности",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Sword_Ilmarinen",
+      "route": "Serenity's Call"
+    }
   },
   "serpent_spine": {
     "name": "Меч драконьей кости",
@@ -37063,7 +38511,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12409,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Меч драконьей кости",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Claymore_Kione",
+      "route": "Serpent Spine"
+    }
   },
   "sharpshooters_oath": {
     "name": "Клятва стрелка",
@@ -37267,7 +38723,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15302,
+      "rank": 3,
+      "type": "WEAPON_BOW",
+      "name": "Клятва стрелка",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Bow_Arjuna",
+      "route": "Sharpshooter's Oath"
+    }
   },
   "silver_light": {
     "name": "Серебряный свет",
@@ -37469,7 +38933,15 @@
       },
       "version": "7.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11438,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Серебряный свет",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Sword_Fajian",
+      "route": "Silver Light"
+    }
   },
   "silvershower_heartstrings": {
     "name": "Сердечные струны дождя",
@@ -37676,7 +39148,15 @@
       },
       "version": "4.7"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15513,
+      "rank": 5,
+      "type": "WEAPON_BOW",
+      "name": "Сердечные струны дождя",
+      "specialProp": "FIGHT_PROP_HP_PERCENT",
+      "icon": "UI_EquipIcon_Bow_Arcdange",
+      "route": "Silvershower Heartstrings"
+    }
   },
   "silver_sword": {
     "name": "Серебряный меч",
@@ -37801,7 +39281,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11201,
+      "rank": 2,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Серебряный меч",
+      "specialProp": "NONE",
+      "icon": "UI_EquipIcon_Sword_Silver",
+      "route": "Silver Sword"
+    }
   },
   "skyrider_greatsword": {
     "name": "Большой меч небесного всадника",
@@ -38005,7 +39493,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12306,
+      "rank": 3,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Большой меч небесного всадника",
+      "specialProp": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+      "icon": "UI_EquipIcon_Claymore_Mitsurugi",
+      "route": "Skyrider Greatsword"
+    }
   },
   "skyrider_sword": {
     "name": "Меч небесного всадника",
@@ -38209,7 +39705,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11306,
+      "rank": 3,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Меч небесного всадника",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Sword_Mitsurugi",
+      "route": "Skyrider Sword"
+    }
   },
   "skyward_atlas": {
     "name": "Небесный атлас",
@@ -38418,7 +39922,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14501,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Небесный атлас",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Catalyst_Dvalin",
+      "route": "Skyward Atlas"
+    }
   },
   "skyward_blade": {
     "name": "Небесный меч",
@@ -38632,7 +40144,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11502,
+      "rank": 5,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Небесный меч",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Sword_Dvalin",
+      "route": "Skyward Blade"
+    }
   },
   "skyward_harp": {
     "name": "Небесное крыло",
@@ -38846,7 +40366,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15501,
+      "rank": 5,
+      "type": "WEAPON_BOW",
+      "name": "Небесное крыло",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Bow_Dvalin",
+      "route": "Skyward Harp"
+    }
   },
   "skyward_pride": {
     "name": "Небесное величие",
@@ -39055,7 +40583,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12501,
+      "rank": 5,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Небесное величие",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Claymore_Dvalin",
+      "route": "Skyward Pride"
+    }
   },
   "skyward_spine": {
     "name": "Небесная ось",
@@ -39274,7 +40810,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13502,
+      "rank": 5,
+      "type": "WEAPON_POLE",
+      "name": "Небесная ось",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Pole_Dvalin",
+      "route": "Skyward Spine"
+    }
   },
   "slingshot": {
     "name": "Рогатка",
@@ -39478,7 +41022,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15304,
+      "rank": 3,
+      "type": "WEAPON_BOW",
+      "name": "Рогатка",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Bow_Sling",
+      "route": "Slingshot"
+    }
   },
   "snare_hook": {
     "name": "Крюк силка",
@@ -39685,7 +41237,15 @@
       },
       "version": "6.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15433,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Крюк силка",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Bow_Ilmarinen",
+      "route": "Snare Hook"
+    }
   },
   "snow_tombed_starsilver": {
     "name": "Заснеженное звёздное серебро",
@@ -39899,7 +41459,15 @@
       },
       "version": "1.2"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12411,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Заснеженное звёздное серебро",
+      "specialProp": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+      "icon": "UI_EquipIcon_Claymore_Dragonfell",
+      "route": "Snow-Tombed Starsilver"
+    }
   },
   "solar_pearl": {
     "name": "Солнечная жемчужина",
@@ -40108,7 +41676,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14405,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Солнечная жемчужина",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Catalyst_Resurrection",
+      "route": "Solar Pearl"
+    }
   },
   "song_of_broken_pines": {
     "name": "Песнь разбитых сосен",
@@ -40322,7 +41898,15 @@
       },
       "version": "1.5"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12503,
+      "rank": 5,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Песнь разбитых сосен",
+      "specialProp": "FIGHT_PROP_PHYSICAL_ADD_HURT",
+      "icon": "UI_EquipIcon_Claymore_Widsith",
+      "route": "Song of Broken Pines"
+    }
   },
   "song_of_stillness": {
     "name": "Мелодия покоя",
@@ -40526,7 +42110,15 @@
       },
       "version": "4.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15425,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Мелодия покоя",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Bow_Vorpal",
+      "route": "Song of Stillness"
+    }
   },
   "song_of_the_vigil": {
     "name": "Песнь бдения",
@@ -40733,7 +42325,15 @@
       },
       "version": "7.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13436,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Песнь бдения",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Pole_GlintstonePolearm",
+      "route": "Song of the Vigil"
+    }
   },
   "splendor_of_tranquil_waters": {
     "name": "Блеск тихих вод",
@@ -40940,7 +42540,15 @@
       },
       "version": "4.2"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11513,
+      "rank": 5,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Блеск тихих вод",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Sword_Regalis",
+      "route": "Splendor of Tranquil Waters"
+    }
   },
   "staff_of_homa": {
     "name": "Посох Хомы",
@@ -41154,7 +42762,15 @@
       },
       "version": "1.3"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13501,
+      "rank": 5,
+      "type": "WEAPON_POLE",
+      "name": "Посох Хомы",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Pole_Homa",
+      "route": "Staff of Homa"
+    }
   },
   "staff_of_the_scarlet_sands": {
     "name": "Посох алых песков",
@@ -41363,7 +42979,15 @@
       },
       "version": "3.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13511,
+      "rank": 5,
+      "type": "WEAPON_POLE",
+      "name": "Посох алых песков",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Pole_Deshret",
+      "route": "Staff of the Scarlet Sands"
+    }
   },
   "starcallers_watch": {
     "name": "Бдение взывающего к звёздам",
@@ -41570,7 +43194,15 @@
       },
       "version": "5.3"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14517,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Бдение взывающего к звёздам",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Catalyst_Figurines",
+      "route": "Starcaller's Watch"
+    }
   },
   "starsealed_edict": {
     "name": "Звёздный указ",
@@ -41787,7 +43419,15 @@
       },
       "version": "7.2"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14525,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Звёздный указ",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Catalyst_Chernaya",
+      "route": "Starsealed Edict"
+    }
   },
   "sturdy_bone": {
     "name": "Крепкая кость",
@@ -41989,7 +43629,15 @@
       },
       "version": "5.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11430,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Крепкая кость",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Sword_Umpakati",
+      "route": "Sturdy Bone"
+    }
   },
   "summit_shaper": {
     "name": "Кромсатель пиков",
@@ -42198,7 +43846,15 @@
       },
       "version": "1.2"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11504,
+      "rank": 5,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Кромсатель пиков",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Sword_Kunwu",
+      "route": "Summit Shaper"
+    }
   },
   "sunny_morning_sleep_in": {
     "name": "Сон солнечным утром",
@@ -42410,7 +44066,15 @@
       },
       "version": "5.4"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14518,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Сон солнечным утром",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Catalyst_SakuraFan",
+      "route": "Sunny Morning Sleep-In"
+    }
   },
   "surfs_up": {
     "name": "Лови волну",
@@ -42617,7 +44281,15 @@
       },
       "version": "5.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14516,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Лови волну",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Catalyst_MechaPufferfish",
+      "route": "Surf's Up"
+    }
   },
   "sword_of_descension": {
     "name": "Меч нисхождения",
@@ -42799,7 +44471,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11412,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Меч нисхождения",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Sword_Psalmus",
+      "route": "Sword of Descension"
+    }
   },
   "sword_of_narzissenkreuz": {
     "name": "Меч Нарциссенкрейца",
@@ -43001,7 +44681,15 @@
       },
       "version": "4.2"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11428,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Меч Нарциссенкрейца",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Sword_Purewill",
+      "route": "Sword of Narzissenkreuz"
+    }
   },
   "symphonist_of_scents": {
     "name": "Симфонист ароматов",
@@ -43213,7 +44901,15 @@
       },
       "version": "5.6"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13514,
+      "rank": 5,
+      "type": "WEAPON_POLE",
+      "name": "Симфонист ароматов",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Pole_Trident",
+      "route": "Symphonist of Scents"
+    }
   },
   "talking_stick": {
     "name": "Говорящая палица",
@@ -43422,7 +45118,15 @@
       },
       "version": "4.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12424,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Говорящая палица",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Claymore_BeastTamer",
+      "route": "Talking Stick"
+    }
   },
   "tamayuratei_no_ohanashi": {
     "name": "Тамаюратэй но оханаси",
@@ -43624,7 +45328,15 @@
       },
       "version": "5.4"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13432,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Тамаюратэй но оханаси",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Pole_Aoandon",
+      "route": "Tamayuratei no Ohanashi"
+    }
   },
   "the_alley_flash": {
     "name": "Вспышка во тьме",
@@ -43828,7 +45540,15 @@
       },
       "version": "1.4"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11410,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Вспышка во тьме",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Sword_Outlaw",
+      "route": "The Alley Flash"
+    }
   },
   "the_bell": {
     "name": "Меч-колокол",
@@ -44042,7 +45762,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12402,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Меч-колокол",
+      "specialProp": "FIGHT_PROP_HP_PERCENT",
+      "icon": "UI_EquipIcon_Claymore_Troupe",
+      "route": "The Bell"
+    }
   },
   "the_black_sword": {
     "name": "Чёрный меч",
@@ -44251,7 +45979,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11409,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Чёрный меч",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Sword_Bloodstained",
+      "route": "The Black Sword"
+    }
   },
   "the_catch": {
     "name": "«Улов»",
@@ -44459,7 +46195,15 @@
       },
       "version": "2.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13415,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "«Улов»",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Pole_Mori",
+      "route": "\"The Catch\""
+    }
   },
   "the_daybreak_chronicles": {
     "name": "Хроники рассвета",
@@ -44681,7 +46425,15 @@
       },
       "version": "6.2"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15515,
+      "rank": 5,
+      "type": "WEAPON_BOW",
+      "name": "Хроники рассвета",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Bow_Arianna",
+      "route": "The Daybreak Chronicles"
+    }
   },
   "the_dockhands_assistant": {
     "name": "Верфь",
@@ -44888,7 +46640,15 @@
       },
       "version": "4.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11427,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Верфь",
+      "specialProp": "FIGHT_PROP_HP_PERCENT",
+      "icon": "UI_EquipIcon_Sword_Mechanic",
+      "route": "The Dockhand's Assistant"
+    }
   },
   "the_first_great_magic": {
     "name": "Первый великий фокус",
@@ -45102,7 +46862,15 @@
       },
       "version": "4.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15512,
+      "rank": 5,
+      "type": "WEAPON_BOW",
+      "name": "Первый великий фокус",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Bow_Pledge",
+      "route": "The First Great Magic"
+    }
   },
   "the_flute": {
     "name": "Меч-флейта",
@@ -45306,7 +47074,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11402,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Меч-флейта",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Sword_Troupe",
+      "route": "The Flute"
+    }
   },
   "the_stringless": {
     "name": "Бесструнный",
@@ -45510,7 +47286,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15402,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Бесструнный",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Bow_Troupe",
+      "route": "The Stringless"
+    }
   },
   "the_unforged": {
     "name": "Некованый",
@@ -45719,7 +47503,15 @@
       },
       "version": "1.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12504,
+      "rank": 5,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Некованый",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Claymore_Kunwu",
+      "route": "The Unforged"
+    }
   },
   "the_viridescent_hunt": {
     "name": "Зелёный лук",
@@ -45928,7 +47720,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15409,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Зелёный лук",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Bow_Viridescent",
+      "route": "The Viridescent Hunt"
+    }
   },
   "the_widsith": {
     "name": "Песнь странника",
@@ -46142,7 +47942,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14402,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Песнь странника",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Catalyst_Troupe",
+      "route": "The Widsith"
+    }
   },
   "thrilling_tales_of_dragon_slayers": {
     "name": "Эпос о драконоборцах",
@@ -46346,7 +48154,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14302,
+      "rank": 3,
+      "type": "WEAPON_CATALYST",
+      "name": "Эпос о драконоборцах",
+      "specialProp": "FIGHT_PROP_HP_PERCENT",
+      "icon": "UI_EquipIcon_Catalyst_Pulpfic",
+      "route": "Thrilling Tales of Dragon Slayers"
+    }
   },
   "thundering_pulse": {
     "name": "Громовой пульс",
@@ -46555,7 +48371,15 @@
       },
       "version": "2.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15509,
+      "rank": 5,
+      "type": "WEAPON_BOW",
+      "name": "Громовой пульс",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Bow_Narukami",
+      "route": "Thundering Pulse"
+    }
   },
   "tidal_shadow": {
     "name": "Тень волны",
@@ -46759,7 +48583,15 @@
       },
       "version": "4.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12425,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Тень волны",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Claymore_Vorpal",
+      "route": "Tidal Shadow"
+    }
   },
   "tome_of_the_eternal_flow": {
     "name": "Обряд вечного течения",
@@ -46971,7 +48803,15 @@
       },
       "version": "4.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14514,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Обряд вечного течения",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Catalyst_Iudex",
+      "route": "Tome of the Eternal Flow"
+    }
   },
   "toukabou_shigure": {
     "name": "Токабо сигурэ",
@@ -47175,7 +49015,15 @@
       },
       "version": "3.3"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11422,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Токабо сигурэ",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Sword_Kasabouzu",
+      "route": "Toukabou Shigure"
+    }
   },
   "travelers_handy_sword": {
     "name": "Меч путешественника",
@@ -47379,7 +49227,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11303,
+      "rank": 3,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Меч путешественника",
+      "specialProp": "FIGHT_PROP_DEFENSE_PERCENT",
+      "icon": "UI_EquipIcon_Sword_Traveler",
+      "route": "Traveler's Handy Sword"
+    }
   },
   "tulaytullahs_remembrance": {
     "name": "Воспоминания Тулайтуллы",
@@ -47598,7 +49454,15 @@
       },
       "version": "3.3"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14512,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Воспоминания Тулайтуллы",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Catalyst_Alaya",
+      "route": "Tulaytullah's Remembrance"
+    }
   },
   "twin_nephrite": {
     "name": "Парный нефрит",
@@ -47802,7 +49666,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14305,
+      "rank": 3,
+      "type": "WEAPON_CATALYST",
+      "name": "Парный нефрит",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Catalyst_Phoney",
+      "route": "Twin Nephrite"
+    }
   },
   "ultimate_overlords_mega_magic_sword": {
     "name": "«Магический супермеч высшего владыки»",
@@ -48009,7 +49881,15 @@
       },
       "version": "4.3"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12426,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "«Магический супермеч высшего владыки»",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Claymore_Champion",
+      "route": "\"Ultimate Overlord's Mega Magic Sword\""
+    }
   },
   "uraku_misugiri": {
     "name": "Ураку мисугири",
@@ -48221,7 +50101,15 @@
       },
       "version": "4.5"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11514,
+      "rank": 5,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Ураку мисугири",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Sword_Needle",
+      "route": "Uraku Misugiri"
+    }
   },
   "verdict": {
     "name": "Вердикт",
@@ -48428,7 +50316,15 @@
       },
       "version": "4.3"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12512,
+      "rank": 5,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Вердикт",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Claymore_GoldenVerdict",
+      "route": "Verdict"
+    }
   },
   "vivid_notions": {
     "name": "Переливающиеся чаяния",
@@ -48640,7 +50536,15 @@
       },
       "version": "5.5"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14519,
+      "rank": 5,
+      "type": "WEAPON_CATALYST",
+      "name": "Переливающиеся чаяния",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Catalyst_VaresaTransformer",
+      "route": "Vivid Notions"
+    }
   },
   "vortex_vanquisher": {
     "name": "Покоритель вихря",
@@ -48849,7 +50753,15 @@
       },
       "version": "1.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13504,
+      "rank": 5,
+      "type": "WEAPON_POLE",
+      "name": "Покоритель вихря",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Pole_Kunwu",
+      "route": "Vortex Vanquisher"
+    }
   },
   "wandering_evenstar": {
     "name": "Скитающаяся звезда",
@@ -49053,7 +50965,15 @@
       },
       "version": "3.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14416,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Скитающаяся звезда",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Catalyst_Pleroma",
+      "route": "Wandering Evenstar"
+    }
   },
   "waster_greatsword": {
     "name": "Двуручный меч богатыря",
@@ -49178,7 +51098,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12101,
+      "rank": 1,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Двуручный меч богатыря",
+      "specialProp": "NONE",
+      "icon": "UI_EquipIcon_Claymore_Aniki",
+      "route": "Waster Greatsword"
+    }
   },
   "wavebreakers_fin": {
     "name": "Режущий волны плавник",
@@ -49386,7 +51314,15 @@
       },
       "version": "2.2"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13416,
+      "rank": 4,
+      "type": "WEAPON_POLE",
+      "name": "Режущий волны плавник",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Pole_Maria",
+      "route": "Wavebreaker's Fin"
+    }
   },
   "waveriding_whirl": {
     "name": "Вихрь на волнах",
@@ -49598,7 +51534,15 @@
       },
       "version": "5.2"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14430,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Вихрь на волнах",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Catalyst_Umpakati",
+      "route": "Waveriding Whirl"
+    }
   },
   "whiteblind": {
     "name": "Белая тень",
@@ -49802,7 +51746,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12407,
+      "rank": 4,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Белая тень",
+      "specialProp": "FIGHT_PROP_DEFENSE_PERCENT",
+      "icon": "UI_EquipIcon_Claymore_Exotic",
+      "route": "Whiteblind"
+    }
   },
   "white_iron_greatsword": {
     "name": "Меч из белого железа",
@@ -50006,7 +51958,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12303,
+      "rank": 3,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Меч из белого железа",
+      "specialProp": "FIGHT_PROP_DEFENSE_PERCENT",
+      "icon": "UI_EquipIcon_Claymore_Tin",
+      "route": "White Iron Greatsword"
+    }
   },
   "whitelake_frostfeather": {
     "name": "Морозное перо белого озера",
@@ -50218,7 +52178,15 @@
       },
       "version": "7.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11520,
+      "rank": 5,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Морозное перо белого озера",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Sword_Swanlake",
+      "route": "Whitelake Frostfeather"
+    }
   },
   "white_tassel": {
     "name": "Белая кисть",
@@ -50422,7 +52390,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 13301,
+      "rank": 3,
+      "type": "WEAPON_POLE",
+      "name": "Белая кисть",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Pole_Ruby",
+      "route": "White Tassel"
+    }
   },
   "windblume_ode": {
     "name": "Ода анемонии",
@@ -50626,7 +52602,15 @@
       },
       "version": "1.4"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 15413,
+      "rank": 4,
+      "type": "WEAPON_BOW",
+      "name": "Ода анемонии",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Bow_Fleurfair",
+      "route": "Windblume Ode"
+    }
   },
   "wine_and_song": {
     "name": "Вино и песни",
@@ -50835,7 +52819,15 @@
       },
       "version": "1.4"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14410,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Вино и песни",
+      "specialProp": "FIGHT_PROP_CHARGE_EFFICIENCY",
+      "icon": "UI_EquipIcon_Catalyst_Outlaw",
+      "route": "Wine and Song"
+    }
   },
   "winters_heavy_heart": {
     "name": "Застывшее сердце зимы",
@@ -51052,7 +53044,15 @@
       },
       "version": "7.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 14437,
+      "rank": 4,
+      "type": "WEAPON_CATALYST",
+      "name": "Застывшее сердце зимы",
+      "specialProp": "FIGHT_PROP_CRITICAL_HURT",
+      "icon": "UI_EquipIcon_Catalyst_FrostScepter",
+      "route": "Winter's Heavy Heart"
+    }
   },
   "wolf_fang": {
     "name": "Волчий клык",
@@ -51266,7 +53266,15 @@
       },
       "version": "4.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11424,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Волчий клык",
+      "specialProp": "FIGHT_PROP_CRITICAL",
+      "icon": "UI_EquipIcon_Sword_Boreas",
+      "route": "Wolf-Fang"
+    }
   },
   "wolfs_gravestone": {
     "name": "Волчья погибель",
@@ -51475,7 +53483,15 @@
       },
       "version": "1.0"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 12502,
+      "rank": 5,
+      "type": "WEAPON_CLAYMORE",
+      "name": "Волчья погибель",
+      "specialProp": "FIGHT_PROP_ATTACK_PERCENT",
+      "icon": "UI_EquipIcon_Claymore_Wolfmound",
+      "route": "Wolf's Gravestone"
+    }
   },
   "xiphos_moonlight": {
     "name": "Лунное сияние ксифоса",
@@ -51679,6 +53695,14 @@
       },
       "version": "3.1"
     },
-    "yattaRaw": null
+    "yattaRaw": {
+      "id": 11418,
+      "rank": 4,
+      "type": "WEAPON_SWORD_ONE_HAND",
+      "name": "Лунное сияние ксифоса",
+      "specialProp": "FIGHT_PROP_ELEMENT_MASTERY",
+      "icon": "UI_EquipIcon_Sword_Pleroma",
+      "route": "Xiphos' Moonlight"
+    }
   }
 }

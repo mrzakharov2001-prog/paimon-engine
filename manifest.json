@@ -1,24 +1,26 @@
 {
-  "generatedAt": "2026-12-15T16:16:43.929Z",
-  "version": "1.3.0",
+  "generatedAt": "2026-12-15T16:29:59.387Z",
+  "version": "1.4.0",
   "gameVersion": {
     "version": null,
     "source": "none",
-    "fetchedAt": "2026-12-15T16:16:42.384Z",
+    "fetchedAt": "2026-12-15T16:29:57.451Z",
     "allCandidates": []
   },
   "sourcesStatus": {
+    "yatta_weapon_ru": 279,
+    "yatta_reliquary_ru": 63,
+    "yatta_weapon_en": 279,
+    "yatta_reliquary_en": 63,
     "enka_loc": 17,
     "enka_characters": 134,
-    "enka_weapons": 0,
-    "yatta_detail_ok": 0,
-    "yatta_detail_fail": 0
+    "enka_weapons": 0
   },
   "gcsimStatus": {
-    "tried": 4,
-    "foundUrl": null,
-    "count": 0,
-    "error": "not-found"
+    "tried": 7,
+    "foundUrl": "https://raw.githubusercontent.com/genshinsim/gcsim/main/ui/packages/data/src/latest_chars.json",
+    "count": 1,
+    "error": null
   },
   "overridesStatus": {
     "loaded": false,
@@ -31,44 +33,44 @@
   },
   "files": {
     "weapons.json": {
-      "sha256": "6fd0a32985548f54d061a66f5b8d7b4ff4e8d68c77a71f15d936f838991e3de2",
-      "size": 2964419
+      "sha256": "4e5253ffc8c4c2de5b03777adb68478eab3145f9d815eaafd114f703f16c5de3",
+      "size": 3038200
     },
     "weapon_passives.json": {
-      "sha256": "6023c56cd44952369864290a0ca5e6a2446e5ef3a9fb99f98a04ab631666f83c",
-      "size": 1979122
+      "sha256": "411da2599877056b73c65737ec6b1191a3eb6cb8899ac39b30f87f981ad4c9a5",
+      "size": 1979018
     },
     "characters.json": {
-      "sha256": "50f158c232cf7207a4a1b1242c68f669cf9ab4cb95c954e00d7ce18799eb893e",
-      "size": 28416
+      "sha256": "17e19398f6fa4c5c4a9aa99a3c1d9b729c754163fb21beca6ea24457f275ee74",
+      "size": 4197315
     },
     "skills.json": {
-      "sha256": "17728713a3cd5458a4859553f1d7bb8d57afa87b74aa786a5bfaa25b602e37dd",
-      "size": 76484
+      "sha256": "e7c9c4540aff96b8d064a2f069b385b6c7ee15072b1c8c394917dd6e9197c59e",
+      "size": 2824609
     },
     "character_passives.json": {
-      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "size": 2
+      "sha256": "195cd92de07951be218934361ac41997f988e249a4717d3af2ebb0be63e33377",
+      "size": 423205
     },
     "constellations.json": {
-      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "size": 2
+      "sha256": "6e951a623c7c7568507e1c9c8e25eec5fe2b19d207dc177cf57f89e29fdf82d6",
+      "size": 749381
     },
     "character_combat.json": {
-      "sha256": "d8db4a39d2478d681059bb62c484256de981a7db707710029f440d090ffa39cf",
-      "size": 1344
+      "sha256": "f6c74ee91e9f0db13aa58fd054c8c3d4962af9925b9b29527282095ee60409cc",
+      "size": 3227181
     },
     "artifacts.json": {
-      "sha256": "10e76371d3e17eeae2698884302ea38a7be15963c8a39e4cd9ba3e5d0aec1324",
-      "size": 808253
+      "sha256": "1863849cefb6c6fe6f9673cae525a14382cf772bef29b550bb7e6515cdb1b9d7",
+      "size": 843342
     },
     "artifact_effects.json": {
       "sha256": "276a8c2f6eabdd7007bc01c5886fd707df2b1009e328389ff72b41b725ba7998",
       "size": 177962
     },
     "uid_map.json": {
-      "sha256": "c6cadbaaae33cdc420f6640ed377180542290c811fb445bf084aa5acc9aee5e8",
-      "size": 29388
+      "sha256": "17efdf34889000806dc661895a76cfdac933f56576a34923f175b496b9559783",
+      "size": 51188
     }
   }
 }
