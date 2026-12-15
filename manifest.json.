@@ -1,12 +1,173 @@
 {
   "meta": {
-    "schemaVersion": 1,
+    "schemaVersion": "1.0.0",
     "generatedAt": "2026-12-15T00:00:00.000Z",
-    "patch": null,
-    "generatorVersion": "1.0.0"
+    "generatorVersion": "1.0.0",
+    "patch": "unknown",
+    "project": "Paimon's Choice",
+    "repository": "mrzakharov2001-prog/paimon-engine"
   },
-  "files": {},
+  "files": {
+    "engine.json": {
+      "version": "1.0.0",
+      "hash": null,
+      "size": null,
+      "generatedAt": null,
+      "note": "будет заполнено генератором"
+    },
+    "weapons.json": {
+      "version": "1.0.0",
+      "hash": null,
+      "size": null,
+      "generatedAt": null,
+      "note": "будет заполнено генератором"
+    },
+    "weapon_passives.json": {
+      "version": "1.0.0",
+      "hash": null,
+      "size": null,
+      "generatedAt": null,
+      "note": "будет заполнено генератором"
+    },
+    "locales/ru/weapons.json": {
+      "version": "1.0.0",
+      "hash": null,
+      "size": null,
+      "generatedAt": null,
+      "note": "будет заполнено генератором"
+    },
+    "locales/en/weapons.json": {
+      "version": "1.0.0",
+      "hash": null,
+      "size": null,
+      "generatedAt": null,
+      "note": "будет заполнено генератором"
+    },
+    "locales/zh/weapons.json": {
+      "version": "1.0.0",
+      "hash": null,
+      "size": null,
+      "generatedAt": null,
+      "note": "будет заполнено генератором"
+    },
+    "package.json": {
+      "version": "1.0.0",
+      "hash": null,
+      "size": null,
+      "generatedAt": null,
+      "note": "будет заполнено генератором"
+    },
+    "artifacts.json": {
+      "status": "pending",
+      "hash": null,
+      "size": null,
+      "generatedAt": null
+    },
+    "artifact_effects.json": {
+      "status": "pending",
+      "hash": null,
+      "size": null,
+      "generatedAt": null
+    },
+    "characters.json": {
+      "status": "pending",
+      "hash": null,
+      "size": null,
+      "generatedAt": null
+    },
+    "skills.json": {
+      "status": "pending",
+      "hash": null,
+      "size": null,
+      "generatedAt": null
+    },
+    "passives.json": {
+      "status": "pending",
+      "hash": null,
+      "size": null,
+      "generatedAt": null
+    },
+    "buffs.json": {
+      "status": "pending",
+      "hash": null,
+      "size": null,
+      "generatedAt": null
+    },
+    "mechanics.json": {
+      "status": "pending",
+      "hash": null,
+      "size": null,
+      "generatedAt": null
+    },
+    "conditions.json": {
+      "status": "pending",
+      "hash": null,
+      "size": null,
+      "generatedAt": null
+    },
+    "triggers.json": {
+      "status": "pending",
+      "hash": null,
+      "size": null,
+      "generatedAt": null
+    },
+    "modifiers.json": {
+      "status": "pending",
+      "hash": null,
+      "size": null,
+      "generatedAt": null
+    },
+    "enemy.json": {
+      "status": "pending",
+      "hash": null,
+      "size": null,
+      "generatedAt": null
+    },
+    "reactions.json": {
+      "status": "pending",
+      "hash": null,
+      "size": null,
+      "generatedAt": null
+    },
+    "artifact_rules.json": {
+      "status": "pending",
+      "hash": null,
+      "size": null,
+      "generatedAt": null
+    },
+    "rules.json": {
+      "status": "pending",
+      "hash": null,
+      "size": null,
+      "generatedAt": null
+    },
+    "grading.json": {
+      "status": "pending",
+      "hash": null,
+      "size": null,
+      "generatedAt": null
+    }
+  },
   "dependencies": [
-    "genshin-db"
-  ]
+    {
+      "name": "genshin-db",
+      "version": "latest",
+      "role": "source"
+    },
+    {
+      "name": "genshinsim/gcsim",
+      "version": "latest",
+      "role": "mechanics-source"
+    }
+  ],
+  "locales": [
+    "ru",
+    "en",
+    "zh"
+  ],
+  "schema": {
+    "weapons": "1.0.0",
+    "weapon_passives": "1.0.0",
+    "engine": "1.0.0"
+  }
 }
