@@ -1,28 +1,28 @@
 {
-  "generatedAt": "2026-12-15T21:16:22.800Z",
-  "version": "1.7.0",
+  "generatedAt": "2026-12-15T21:28:38.085Z",
+  "version": "1.8.0",
   "gameVersion": {
     "version": null,
     "source": "none",
-    "fetchedAt": "2026-12-15T21:16:18.134Z",
+    "fetchedAt": "2026-12-15T21:28:36.423Z",
     "allCandidates": []
   },
   "sourcesStatus": {
     "yatta_weapon_ru": 282,
-    "yatta_character_ru": 140,
-    "yatta_reliquary_ru": 65,
+    "yatta_character_ru": 138,
+    "yatta_reliquary_ru": 63,
     "yatta_weapon_en": 279,
     "yatta_character_en": 138,
-    "yatta_reliquary_en": 63,
+    "yatta_reliquary_en": 65,
     "enka_loc": 17,
     "enka_characters": 134,
     "enka_weapons": 0
   },
   "gcsimStatus": {
-    "tried": 1,
-    "foundUrl": "https://raw.githubusercontent.com/genshinsim/gcsim/main/ui/packages/docs/src/components/AoE/character.dm.json",
-    "count": 128,
-    "error": null
+    "tried": 0,
+    "foundUrl": null,
+    "count": 0,
+    "error": "disabled"
   },
   "curvesStatus": {
     "fetched": {
@@ -49,7 +49,7 @@
   },
   "files": {
     "curves.json": {
-      "sha256": "2a4d2dfcac07e42a5337373b7b81820cd41d167011f1e7371af945b859aaa08b",
+      "sha256": "c4c3f10d65e592276345a189c9b59e533408b6d33ee616f4354c1da6d743ec36",
       "size": 917383
     },
     "weapons.json": {
@@ -77,8 +77,8 @@
       "size": 749381
     },
     "character_combat.json": {
-      "sha256": "a125a73631dcc067f3dcaba2adeae6fb11df594642fb432262a0d8679d1fcd77",
-      "size": 3515541
+      "sha256": "f6c74ee91e9f0db13aa58fd054c8c3d4962af9925b9b29527282095ee60409cc",
+      "size": 3227181
     },
     "artifacts.json": {
       "sha256": "1863849cefb6c6fe6f9673cae525a14382cf772bef29b550bb7e6515cdb1b9d7",
