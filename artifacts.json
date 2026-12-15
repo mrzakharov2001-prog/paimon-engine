@@ -42,14 +42,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -69,7 +67,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -91,14 +90,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -118,7 +115,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -228,14 +226,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -255,7 +251,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -277,14 +274,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -304,7 +299,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -420,14 +416,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -447,7 +441,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -469,14 +464,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -496,7 +489,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -611,14 +605,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -638,7 +630,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -660,14 +653,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -687,7 +678,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -797,14 +789,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -824,7 +814,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -846,14 +837,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -873,7 +862,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -988,14 +978,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -1019,7 +1007,8 @@
           "stats": {
             "cryoDMG": 15
           }
-        }
+        },
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -1041,14 +1030,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -1074,7 +1061,8 @@
             "cryoAffected": 20,
             "frozen": 20
           }
-        }
+        },
+        "override": null
       }
     },
     "sources": [
@@ -1190,14 +1178,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -1217,7 +1203,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -1239,14 +1226,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -1266,7 +1251,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -1381,14 +1367,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -1408,7 +1392,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -1430,14 +1415,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -1457,7 +1440,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -1572,14 +1556,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -1599,7 +1581,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -1621,14 +1604,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -1648,7 +1629,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -1758,14 +1740,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -1789,7 +1769,8 @@
           "stats": {
             "pyroDMG": 15
           }
-        }
+        },
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -1811,14 +1792,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -1852,7 +1831,8 @@
             "burning": 40,
             "burgeon": 40
           }
-        }
+        },
+        "override": null
       }
     },
     "sources": [
@@ -1968,14 +1948,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -1999,7 +1977,8 @@
           "stats": {
             "dendroDMG": 15
           }
-        }
+        },
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -2021,14 +2000,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -2063,7 +2040,8 @@
             "value": 30,
             "durationSeconds": 8
           }
-        }
+        },
+        "override": null
       }
     },
     "sources": [
@@ -2179,14 +2157,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -2206,7 +2182,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -2228,14 +2205,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -2255,7 +2230,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -2370,14 +2346,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -2397,7 +2371,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -2419,14 +2394,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -2446,7 +2419,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -2561,14 +2535,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -2588,7 +2560,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -2610,14 +2583,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -2637,7 +2608,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -2747,14 +2719,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -2774,7 +2744,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -2796,14 +2767,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -2823,7 +2792,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -2938,14 +2908,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -2969,7 +2937,8 @@
           "stats": {
             "energyRecharge": 20
           }
-        }
+        },
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -2991,14 +2960,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -3024,7 +2991,8 @@
             "burstDMGFromER": 25,
             "maxBurstDMG": 75
           }
-        }
+        },
+        "override": null
       }
     },
     "sources": [
@@ -3140,14 +3108,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -3167,7 +3133,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -3189,14 +3156,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -3216,7 +3181,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -3326,14 +3292,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -3353,7 +3317,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -3375,14 +3340,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -3402,7 +3365,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -3517,14 +3481,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -3544,7 +3506,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -3566,14 +3529,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -3593,7 +3554,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -3703,14 +3665,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -3730,7 +3690,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -3752,14 +3713,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -3779,7 +3738,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -3894,14 +3854,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -3925,7 +3883,8 @@
           "stats": {
             "elementalMastery": 80
           }
-        }
+        },
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -3947,14 +3906,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -3984,7 +3941,8 @@
             "diffElement": 50
           },
           "maxStacks": 3
-        }
+        },
+        "override": null
       }
     },
     "sources": [
@@ -4100,14 +4058,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -4127,7 +4083,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -4149,14 +4106,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -4176,7 +4131,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -4291,14 +4247,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -4322,7 +4276,8 @@
           "stats": {
             "elementalSkillDMG": 20
           }
-        }
+        },
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -4344,14 +4299,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -4381,7 +4334,8 @@
             "offField": 25,
             "onField": 15
           }
-        }
+        },
+        "override": null
       }
     },
     "sources": [
@@ -4497,14 +4451,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -4524,7 +4476,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -4546,14 +4499,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -4573,7 +4524,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -4688,14 +4640,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -4715,7 +4665,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -4737,14 +4688,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -4764,7 +4713,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -4874,14 +4824,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -4901,7 +4849,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -4923,14 +4872,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -4950,7 +4897,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -5065,14 +5013,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -5092,7 +5038,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -5114,14 +5061,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -5141,7 +5086,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -5256,14 +5202,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -5283,7 +5227,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -5305,14 +5250,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -5332,7 +5275,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -5447,14 +5391,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -5474,7 +5416,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -5496,14 +5439,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -5523,7 +5464,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -5633,14 +5575,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -5660,7 +5600,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -5682,14 +5623,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -5709,7 +5648,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -5825,14 +5765,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -5852,7 +5790,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -5874,14 +5813,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -5901,7 +5838,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -6016,14 +5954,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -6048,7 +5984,8 @@
             "normalAttackDMG": 15,
             "chargedAttackDMG": 15
           }
-        }
+        },
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -6070,14 +6007,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -6107,7 +6042,8 @@
           "buff": {
             "critRateByStack": 12
           }
-        }
+        },
+        "override": null
       }
     },
     "sources": [
@@ -6223,14 +6159,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -6250,7 +6184,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -6272,14 +6207,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -6299,7 +6232,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -6414,14 +6348,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -6441,7 +6373,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -6463,14 +6396,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -6490,7 +6421,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -6600,14 +6532,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -6627,7 +6557,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -6649,14 +6580,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -6676,7 +6605,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -6786,14 +6716,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -6817,7 +6745,8 @@
           "stats": {
             "elementalBurstDMG": 20
           }
-        }
+        },
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -6839,14 +6768,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -6876,7 +6803,8 @@
           "durationSeconds": 12,
           "teamBuff": true,
           "offField": true
-        }
+        },
+        "override": null
       }
     },
     "sources": [
@@ -6992,14 +6920,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -7019,7 +6945,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -7041,14 +6968,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -7068,7 +6993,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -7183,14 +7109,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -7214,7 +7138,8 @@
           "stats": {
             "nightsoul": 20
           }
-        }
+        },
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -7236,14 +7161,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -7272,7 +7195,8 @@
           "buff": {
             "dmgBonusByConsumption": 40
           }
-        }
+        },
+        "override": null
       }
     },
     "sources": [
@@ -7383,14 +7307,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -7410,7 +7332,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -7432,14 +7355,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -7459,7 +7380,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -7574,14 +7496,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -7601,7 +7521,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -7623,14 +7544,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -7650,7 +7569,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -7765,14 +7685,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -7792,7 +7710,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -7814,14 +7733,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -7841,7 +7758,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -7915,14 +7833,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -7942,7 +7858,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -7964,14 +7881,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -7991,7 +7906,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -8065,14 +7981,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -8092,7 +8006,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -8114,14 +8029,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -8141,7 +8054,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -8215,14 +8129,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -8242,7 +8154,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -8264,14 +8177,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -8291,7 +8202,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -8365,14 +8277,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -8392,7 +8302,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -8414,14 +8325,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -8441,7 +8350,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -8556,14 +8466,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -8583,7 +8491,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -8605,14 +8514,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -8632,7 +8539,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -8747,14 +8655,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -8774,7 +8680,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -8796,14 +8703,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -8823,7 +8728,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -8933,14 +8839,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -8960,7 +8864,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -8982,14 +8887,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -9009,7 +8912,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -9124,14 +9028,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -9155,7 +9057,8 @@
           "stats": {
             "energyRecharge": 20
           }
-        }
+        },
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -9177,14 +9080,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -9216,7 +9117,8 @@
             "elementalDMGByTrigger": 12,
             "elementalDMGOther": 28
           }
-        }
+        },
+        "override": null
       }
     },
     "sources": [
@@ -9327,14 +9229,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -9354,7 +9254,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -9376,14 +9277,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -9403,7 +9302,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -9518,14 +9418,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -9545,7 +9443,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -9567,14 +9466,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -9594,7 +9491,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -9704,14 +9602,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -9731,7 +9627,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -9753,14 +9650,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -9780,7 +9675,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -9890,14 +9786,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -9921,7 +9815,8 @@
           "stats": {
             "hpPercent": 20
           }
-        }
+        },
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -9943,14 +9838,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -9982,7 +9875,8 @@
           "cooldownSeconds": 0.5,
           "teamBuff": true,
           "offField": true
-        }
+        },
+        "override": null
       }
     },
     "sources": [
@@ -10098,14 +9992,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -10125,7 +10017,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -10147,14 +10040,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -10174,7 +10065,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -10289,14 +10181,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -10316,7 +10206,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -10338,14 +10229,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -10365,7 +10254,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -10480,14 +10370,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -10507,7 +10395,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -10529,14 +10418,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -10556,7 +10443,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -10671,14 +10559,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -10698,7 +10584,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -10720,14 +10607,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -10747,7 +10632,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -10862,14 +10748,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -10889,7 +10773,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -10911,14 +10796,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -10938,7 +10821,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -11054,14 +10938,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -11081,7 +10963,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -11103,14 +10986,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -11130,7 +11011,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -11240,14 +11122,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -11267,7 +11147,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -11289,14 +11170,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -11316,7 +11195,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -11431,14 +11311,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -11462,7 +11340,8 @@
           "stats": {
             "anemoDMG": 15
           }
-        }
+        },
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -11484,14 +11363,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -11524,7 +11401,8 @@
             "value": 40,
             "durationSeconds": 10
           }
-        }
+        },
+        "override": null
       }
     },
     "sources": [
@@ -11640,14 +11518,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -11667,7 +11543,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -11689,14 +11566,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -11716,7 +11591,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
@@ -11831,14 +11707,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -11858,7 +11732,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       },
       "4": {
         "textRaw": null,
@@ -11880,14 +11755,12 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "durationByRefine": [],
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
-        "statsByRefine": [],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -11907,7 +11780,8 @@
           []
         ],
         "stats": {},
-        "manual": null
+        "manual": null,
+        "override": null
       }
     },
     "sources": [
