@@ -6,30 +6,44 @@ on:
     paths:
       - 'generate-data.js'
 
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-genshin-data
+  cancel-in-progress: true
+
 jobs:
   generate:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Install genshin-db
-        run: npm install genshin-db
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          npm install genshin-db
 
       - name: Run generator
         run: node generate-data.js
 
-      - name: Commit generated JSON
+      - name: Commit all generated JSON
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add characters.json weapons.json artifacts.json
-          git diff --staged --quiet || git commit -m "Auto-generate data files"
-          git push
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Нет изменений для коммита"
+          else
+            git commit -m "chore(data): auto-generate all databases"
+            git pull --rebase origin main
+            git push origin main
+          fi
