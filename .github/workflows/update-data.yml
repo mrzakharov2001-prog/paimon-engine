@@ -18,6 +18,7 @@ permissions:
 jobs:
   update-data:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -31,61 +32,32 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-          fi
+        run: npm install
 
       - name: Generate data
         run: node generate-data.js
 
       - name: Validate generated JSON
         run: |
-          node -e '
-          const fs = require("fs");
-          const path = require("path");
-          const roots = [];
-          if (fs.existsSync("data")) roots.push("data");
-          if (fs.existsSync("manifest.json")) roots.push("manifest.json");
-          if (roots.length === 0) {
-            console.error("No generated JSON files found");
-            process.exit(1);
-          }
-          const files = [];
-          function walk(p) {
-            const stat = fs.statSync(p);
-            if (stat.isDirectory()) {
-              for (const entry of fs.readdirSync(p)) walk(path.join(p, entry));
-            } else if (p.endsWith(".json")) {
-              files.push(p);
+          node -e "
+            const fs = require('fs');
+            const files = ['weapons.json','weapon_passives.json','locales/ru/weapons.json','locales/en/weapons.json','locales/zh/weapons.json','manifest.json'];
+            for (const f of files) {
+              if (!fs.existsSync(f)) { console.error('Missing file:', f); process.exit(1); }
+              const data = fs.readFileSync(f, 'utf8');
+              try { JSON.parse(data); } catch (e) { console.error('Invalid JSON in', f, e.message); process.exit(1); }
             }
-          }
-          for (const root of roots) walk(root);
-          if (files.length === 0) {
-            console.error("No JSON files found");
-            process.exit(1);
-          }
-          for (const file of files) {
-            JSON.parse(fs.readFileSync(file, "utf8"));
-            console.log("OK", file);
-          }
-          '
+            console.log('All generated JSON files are valid');
+          "
 
       - name: Commit and push changes
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -d data ]; then
-            find data -name '*.json' -print0 | xargs -0 -r git add --
-          fi
-          if [ -f manifest.json ]; then
-            git add manifest.json
-          fi
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add weapons.json weapon_passives.json locales/ru/weapons.json locales/en/weapons.json locales/zh/weapons.json manifest.json
           if git diff --cached --quiet; then
             echo "No changes to commit"
-            exit 0
+          else
+            git commit -m "chore(data): auto-update databases"
+            git push
           fi
-          git commit -m "chore(data): auto-update databases"
-          git push origin HEAD:${GITHUB_REF_NAME}
