@@ -1,23 +1,16 @@
-name: Update databases
+name: Update Databases
 
 on:
-  workflow_dispatch:
   schedule:
-    - cron: '0 3 * * 1'
-  push:
-    branches:
-      - main
-    paths:
-      - 'generate-data.js'
-      - 'package.json'
-      - '.github/workflows/update-data.yml'
-
-concurrency:
-  group: update-databases-${{ github.ref }}
-  cancel-in-progress: false
+    - cron: '0 0 * * *'   # раз в сутки, в 00:00 UTC
+  workflow_dispatch:      # ручной запуск из вкладки Actions
 
 permissions:
-  contents: write
+  contents: write         # нужно для push в main
+
+concurrency:
+  group: update-databases
+  cancel-in-progress: true   # новый запуск отменяет старый, чтобы не было гонки
 
 jobs:
   update-data:
@@ -27,15 +20,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 0          # полная история, чтобы rebase работал корректно
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Generate data
         run: node generate-data.js
@@ -44,24 +38,53 @@ jobs:
         run: |
           node -e "
             const fs = require('fs');
-            const files = ['weapons.json','weapon_passives.json','locales/ru/weapons.json','locales/en/weapons.json','locales/zh/weapons.json','artifacts.json','artifact_effects.json','locales/ru/artifacts.json','locales/en/artifacts.json','locales/zh/artifacts.json','manifest.json'];
+            const files = [
+              'weapons.json',
+              'weapon_passives.json',
+              'characters.json',
+              'skills.json',
+              'character_passives.json',
+              'constellations.json',
+              'artifacts.json',
+              'artifact_effects.json',
+              'manifest.json'
+            ];
             for (const f of files) {
-              if (!fs.existsSync(f)) { console.error('Missing file:', f); process.exit(1); }
-              const data = fs.readFileSync(f, 'utf8');
-              try { JSON.parse(data); } catch (e) { console.error('Invalid JSON in', f, e.message); process.exit(1); }
+              if (!fs.existsSync(f)) {
+                console.error('❌ Нет файла: ' + f);
+                process.exit(1);
+              }
+              try {
+                JSON.parse(fs.readFileSync(f, 'utf8'));
+                console.log('✅ ' + f);
+              } catch (e) {
+                console.error('❌ Битый JSON в ' + f + ': ' + e.message);
+                process.exit(1);
+              }
             }
-            console.log('All generated JSON files are valid');
           "
 
-      - name: Commit and push changes
+      - name: Configure Git
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add weapons.json weapon_passives.json locales/ru/weapons.json locales/en/weapons.json locales/zh/weapons.json artifacts.json artifact_effects.json locales/ru/artifacts.json locales/en/artifacts.json locales/zh/artifacts.json manifest.json
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # 1. Сначала коммитим изменения — до любых pull/rebase
+      - name: Commit generated data
+        id: commit
+        run: |
+          git add -A
           if git diff --cached --quiet; then
-            echo "No changes to commit"
+            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "Нет изменений для коммита"
           else
+            echo "changed=true" >> $GITHUB_OUTPUT
             git commit -m "chore(data): auto-update databases"
-            git pull --rebase origin main
-            git push origin main
           fi
+
+      # 2. Только если коммит был — подтягиваем изменения из main и пушим
+      - name: Pull latest main and push
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          git pull --rebase origin main
+          git push origin main
