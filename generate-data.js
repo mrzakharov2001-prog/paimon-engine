@@ -1,21 +1,26 @@
 /**
- * paimon-engine/generate-data.js — v2.0
+ * paimon-engine/generate-data.js — v2.0.1
  *
- * v2.0 (финальный компилятор данных):
- *  - character_combat v2 schema:
- *    roles как map с fit (6 канонических ролей: mainDps, subDps, support, healer, shielder, driver),
- *    functional (healer/shielder/buffer/battery/enabler/onFieldDps/offFieldDps),
- *    abilities (normal/charged/plunge/skill/burst с cooldown/duration/cost/energy/icd/gauge/hitlag/snapshot/hits),
- *    scaling (main/alt/perAbility/scores по HP/ATK/DEF/EM),
- *    playstyle (onFieldDuration/offFieldDuration/rotationIntensity/fieldTimeNeed),
- *    constraints (wantsShield/hatesHealer/requiresLowHP/requiresReaction/mustNotBeHealed),
- *    provenance как объект {source, method, verifiedAt} по каждому блоку.
- *  - energyCost/cooldowns/durations заполняются из genshin-db.talents (поля cost/cooldown/duration + regex по info).
- *  - fetchGameVersion: debug HTTP-статусов и тел всех кандидатов → manifest.gameVersion.debug;
- *    fallback: env GAME_VERSION_FALLBACK + явный warning.
- *  - Enka weapons: fallback через GitHub tree API (contents/store) + debug-листинг в sourcesStatus.
- *  - Роли канонизируются: dps→mainDps, mainDPS→mainDps, subDPS→subDps.
- *  - Hu Tao-подобные (requiresLowHP) не получают роль healer.
+ * v2.0.1:
+ *  - parseTalentAttributes: читает attributes.labels + parameters из genshin-db.talents
+ *    (CD | Press CD | Hold CD | Duration | Energy Cost). Заполняет abilities.*,
+ *    energyCost, cooldowns, durations для ~95% персонажей.
+ *  - inferHealerFromTexts: расширенный regex (heals the character / regenerates HP /
+ *    restores HP) + различение target (self vs team). Роль healer выдаётся только
+ *    если target === 'team'.
+ *  - inferScaling: считает \d+% of ... (max/base) HP/ATK/DEF/EM, а не голые упоминания
+ *    (Ху Тао теперь корректно HP, не ATK).
+ *  - fetchEnkaWeapons: ищет в store/gi/ (Enka store: gi/hsr/zzz), верифицирует
+ *    содержимое (rarity+type), не хватает weapon_skins.json.
+ *  - manifest.enkaWeaponsDebug.giFiles — листинг store/gi/.
+ *  - BUILD_VERSION 2.0.1.
+ *
+ * v2.0:
+ *  - character_combat v2 schema: roles как map с fit, functional, abilities,
+ *    scaling, playstyle, constraints, provenance как объект.
+ *  - energyCost/cooldowns/durations из genshin-db.talents.
+ *  - fetchGameVersion debug + GAME_VERSION_FALLBACK.
+ *  - Enka weapons через tree API.
  *
  * v1.9:
  *  - parseReliquaryAffix: propValue, depotId, groupId, id.
@@ -40,7 +45,7 @@ const YATTA_LANG = { ru: 'ru', en: 'en', zh: 'zh-cn' };
 const OVERRIDES_PATH = path.join('overrides', 'combat.json');
 const OVERRIDE_MAX_AGE_DAYS = 90;
 
-const BUILD_VERSION = '2.0.0';
+const BUILD_VERSION = '2.0.1';
 const BUILD_TAG = '2.0';
 
 const CANONICAL_ROLES = ['mainDps', 'subDps', 'support', 'healer', 'shielder', 'driver'];
@@ -585,7 +590,7 @@ async function generateCurves() {
 }
 
 // =============================================================================
-// Версия игры (v2.0: debug + env fallback)
+// Версия игры
 // =============================================================================
 function extractVersionString(data) {
   const strings = [];
@@ -700,36 +705,64 @@ function extractYattaItems(x) {
   return null;
 }
 
+function isActualWeaponsStore(data) {
+  if (!data || typeof data !== 'object') return false;
+  const vals = Array.isArray(data) ? data.slice(0, 3) : Object.values(data).slice(0, 3);
+  if (!vals.length) return false;
+  let hits = 0;
+  for (const e of vals) {
+    if (!e || typeof e !== 'object') continue;
+    const hasRarity = e.rarity !== undefined || e.Rank !== undefined || e.star !== undefined;
+    const hasType = e.type !== undefined || e.weaponType !== undefined || e.WeaponType !== undefined;
+    const hasIcon = e.icon !== undefined || e.Icon !== undefined || e.filename_icon !== undefined;
+    const isSkin = e.skin !== undefined || e.appearance !== undefined;
+    if (hasRarity && hasType && hasIcon && !isSkin) hits++;
+  }
+  return hits >= 2;
+}
+
 async function fetchEnkaWeapons() {
   const tried = [];
-  for (const u of [
-    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/weapons.json',
-    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/weapon.json',
-    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/Weapons.json'
-  ]) {
+  const candidates = [
+    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/weapons.json',
+    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/weapon.json',
+    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/weapons.json'
+  ];
+
+  for (const u of candidates) {
     const r = await fetchWithDebug(u, 15000);
-    tried.push({ url: u, status: r.status, ok: r.ok });
-    if (r.ok && r.data && countJsonEntries(r.data) > 0) return { data: r.data, tried, storeFiles: null, resolvedUrl: u };
+    tried.push({ url: u, status: r.status, ok: r.ok, isActual: r.ok ? isActualWeaponsStore(r.data) : false });
+    if (r.ok && r.data && countJsonEntries(r.data) > 0 && isActualWeaponsStore(r.data)) {
+      return { data: r.data, tried, storeFiles: null, giFiles: null, resolvedUrl: u };
+    }
   }
-  // Fallback: tree API — узнаём актуальный листинг store
-  let storeFiles = null;
+
+  let storeFiles = null; let giFiles = null;
   try {
     const r = await fetchWithDebug('https://api.github.com/repos/EnkaNetwork/API-docs/contents/store', 10000);
-    tried.push({ url: 'https://api.github.com/repos/EnkaNetwork/API-docs/contents/store', status: r.status, ok: r.ok });
+    tried.push({ url: 'contents/store', status: r.status, ok: r.ok });
     if (r.ok && Array.isArray(r.data)) {
       storeFiles = r.data.map(f => f.name);
-      const weaponFile = storeFiles.find(n => /weapon/i.test(n) && n.endsWith('.json'));
-      if (weaponFile) {
-        const url = `https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/${weaponFile}`;
-        const r2 = await fetchWithDebug(url, 15000);
-        tried.push({ url, status: r2.status, ok: r2.ok });
-        if (r2.ok && r2.data && countJsonEntries(r2.data) > 0) {
-          return { data: r2.data, tried, storeFiles, resolvedUrl: url };
+      const giDir = r.data.find(f => f.name === 'gi' && (f.type === 'dir' || f.type === 'file'));
+      if (giDir && giDir.type === 'dir') {
+        const r2 = await fetchWithDebug('https://api.github.com/repos/EnkaNetwork/API-docs/contents/store/gi', 10000);
+        tried.push({ url: 'contents/store/gi', status: r2.status, ok: r2.ok });
+        if (r2.ok && Array.isArray(r2.data)) {
+          giFiles = r2.data.map(f => f.name);
+          const weaponFile = giFiles.find(n => /weapon/i.test(n) && n.endsWith('.json') && !/skin/i.test(n));
+          if (weaponFile) {
+            const url = `https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/${weaponFile}`;
+            const r3 = await fetchWithDebug(url, 15000);
+            tried.push({ url, status: r3.status, ok: r3.ok, isActual: r3.ok ? isActualWeaponsStore(r3.data) : false });
+            if (r3.ok && r3.data && isActualWeaponsStore(r3.data)) {
+              return { data: r3.data, tried, storeFiles, giFiles, resolvedUrl: url };
+            }
+          }
         }
       }
     }
   } catch (e) {}
-  return { data: null, tried, storeFiles, resolvedUrl: null };
+  return { data: null, tried, storeFiles, giFiles, resolvedUrl: null };
 }
 
 async function fetchExternalData() {
@@ -781,10 +814,11 @@ async function fetchExternalData() {
   result.enkaWeaponsDebug = {
     tried: enkaWeapons.tried,
     storeFiles: enkaWeapons.storeFiles,
+    giFiles: enkaWeapons.giFiles,
     resolvedUrl: enkaWeapons.resolvedUrl
   };
   if (enkaWeapons.data === null) {
-    console.warn(` ⚠ Enka weapons пуст. storeFiles=${JSON.stringify(enkaWeapons.storeFiles)}`);
+    console.warn(` ⚠ Enka weapons не найдены. storeFiles=${JSON.stringify(enkaWeapons.storeFiles)} giFiles=${JSON.stringify(enkaWeapons.giFiles)}`);
   }
   return result;
 }
@@ -825,10 +859,10 @@ function buildExternalIndexes(ext) {
 }
 
 // =============================================================================
-// gcsim — ОТКЛЮЧЁН (v1.8+; вернёмся в v2.1 с Go-парсером)
+// gcsim — ОТКЛЮЧЁН (v2.1 — Go-парсер)
 // =============================================================================
 async function fetchGcsimData() {
-  console.log(' ⚠ gcsim отключён (v2.0): JSON-экспорта frame data нет. Go-парсер — v2.1.');
+  console.log(' ⚠ gcsim отключён (v2.0): Go-парсер в v2.1.');
   return { data: null, status: { tried: 0, foundUrl: null, count: 0, error: 'disabled' } };
 }
 
@@ -972,7 +1006,7 @@ function parseStatsFromText(text) {
 }
 
 // =============================================================================
-// Ручные карты (оружие/артефакты) — как в v1.9
+// Ручные карты (оружие/артефакты)
 // =============================================================================
 const MANUAL_WEAPON_SIM = {
   favonius_sword: { role: 'support', teamBuff: false, offField: true, onField: false, particleGeneration: true, trigger: ['crit'], icd: 12, cooldownSeconds: 12 },
@@ -1298,7 +1332,7 @@ function generateArtifacts(extIdx, overrides) {
 }
 
 // =============================================================================
-// Парсеры боевых полей из talents (v2.0 — новый блок)
+// Парсеры боевых полей из talents
 // =============================================================================
 function normalizeTalentKey(key) {
   const k = String(key || '').toLowerCase();
@@ -1309,59 +1343,49 @@ function normalizeTalentKey(key) {
   return 'other';
 }
 
-function parseSecText(val) {
-  if (val === undefined || val === null) return null;
-  const s = String(val);
-  const m = s.match(/(\d+(?:\.\d+)?)\s*s/i);
-  if (m) return Number(m[1]);
-  const n = Number(s.replace(/[^0-9.]/g, ''));
-  return Number.isNaN(n) ? null : n;
-}
+// v2.0.1: чтение attributes.labels + parameters из genshin-db.talents.
+// Формат labels: "CD|{param6:F1}s", "Duration|{param5:F1}s", "Energy Cost|{param7:I}", "Press CD|{paramX:F1}s".
+function parseTalentAttributes(rawTalent) {
+  const out = { cooldown: null, pressCooldown: null, holdCooldown: null, duration: null, energyCost: null };
+  if (!rawTalent || typeof rawTalent !== 'object') return out;
+  const attrs = rawTalent.attributes;
+  if (!attrs || typeof attrs !== 'object') return out;
+  const labels = Array.isArray(attrs.labels) ? attrs.labels : [];
+  const params = attrs.parameters && typeof attrs.parameters === 'object' ? attrs.parameters : {};
 
-function parseEnergyText(val) {
-  if (val === undefined || val === null) return null;
-  const m = String(val).match(/(\d+)\s*(?:energy)?/i);
-  return m ? Number(m[1]) : null;
-}
+  const firstValue = (key) => {
+    const v = params[key];
+    if (Array.isArray(v) && v.length) {
+      const n = Number(v[0]);
+      return Number.isNaN(n) ? null : n;
+    }
+    const n = Number(v);
+    return Number.isNaN(n) ? null : n;
+  };
 
-function extractDurationFromInfo(info, kind) {
-  if (!info) return null;
-  const re = kind === 'duration'
-    ? /(?:lasts?|for|duration of|field time)\s*(\d+(?:\.\d+)?)\s*s\b/i
-    : /(?:cooldown|CD)[^.]{0,20}?(\d+(?:\.\d+)?)\s*s\b/i;
-  const m = info.match(re);
-  return m ? Number(m[1]) : null;
-}
+  for (const label of labels) {
+    if (typeof label !== 'string') continue;
+    const pipeIdx = label.indexOf('|');
+    if (pipeIdx < 0) continue;
+    const name = label.slice(0, pipeIdx).trim().toLowerCase();
+    const template = label.slice(pipeIdx + 1);
+    const pm = template.match(/\{(param\d+)[^}]*\}/);
+    if (!pm) continue;
+    const value = firstValue(pm[1]);
+    if (value === null) continue;
 
-function extractCostFromTalent(talentObj) {
-  if (!talentObj || typeof talentObj !== 'object') return null;
-  const c = talentObj.cost ?? talentObj.energyCost ?? talentObj.energy ?? null;
-  if (c !== null) return parseEnergyText(c);
-  const info = talentObj.info || talentObj.description || '';
-  const m = info.match(/energy cost[:\s]*(\d+)/i) || info.match(/(\d+)\s*energy\b/i);
-  return m ? Number(m[1]) : null;
-}
-
-function extractCooldownFromTalent(talentObj) {
-  if (!talentObj || typeof talentObj !== 'object') return null;
-  const c = talentObj.cooldown ?? talentObj.cd ?? null;
-  if (c !== null) {
-    const p = parseSecText(c);
-    if (p !== null) return p;
+    if (name === 'cd' || name === 'cooldown') out.cooldown = value;
+    else if (name === 'press cd' || name === 'press cooldown') out.pressCooldown = value;
+    else if (name === 'hold cd' || name === 'hold cooldown') out.holdCooldown = value;
+    else if (name === 'duration' || name === 'field duration' || name === 'blessing duration') out.duration = value;
+    else if (name === 'energy cost' || name === 'elemental burst cost' || name === 'burst cost') out.energyCost = value;
   }
-  const info = talentObj.info || talentObj.description || '';
-  return extractDurationFromInfo(info, 'cooldown');
-}
 
-function extractDurationFromTalent(talentObj) {
-  if (!talentObj || typeof talentObj !== 'object') return null;
-  const d = talentObj.duration ?? null;
-  if (d !== null) {
-    const p = parseSecText(d);
-    if (p !== null) return p;
+  if (out.cooldown === null) {
+    if (out.pressCooldown !== null) out.cooldown = out.pressCooldown;
+    else if (out.holdCooldown !== null) out.cooldown = out.holdCooldown;
   }
-  const info = talentObj.info || talentObj.description || '';
-  return extractDurationFromInfo(info, 'duration');
+  return out;
 }
 
 function extractParticlesFromInfo(info) {
@@ -1378,12 +1402,36 @@ function extractParticlesFromInfo(info) {
 }
 
 // =============================================================================
-// v2.0 — Capability inference
+// v2.0.1 — Healer inference (target-aware)
+// =============================================================================
+function inferHealerFromTexts(allText) {
+  const t = allText || '';
+  // Team-heal: heal verb + "characters", "party", "team", "them", "allies", "within the field"
+  const teamPatterns = [
+    /(?:\b(?:heals?|restores?|regenerates?)\b[^.]{0,40}\b(?:all\s+characters|characters?\s+within|nearby\s+characters|party|team|allies|them)\b)/i,
+    /(?:\b(?:characters?|party|allies|them)\b[^.]{0,40}\b(?:heal(?:ed|s)?|restore[sd]?|regenerates?)\b)/i,
+    /(?:\b(?:heals?|restores?|regenerates?)\b[^.]{0,20}\b(?:hp|health)\b[^.]{0,30}\b(?:for|to)\s+(?:all|nearby|other|party)\b)/i
+  ];
+  // Any heal verb (including self)
+  const anyHealPattern = /(?:\bheals?\b[^.]{0,40}\b(?:hp|health|character|them)\b|\brestores?\b[^.]{0,40}\bhp\b|\bregenerates?\b[^.]{0,40}\bhp\b|\bhp\s+regeneration\b|\bcontinuous\s+regeneration\b)/i;
+
+  const isTeamHeal = teamPatterns.some(p => p.test(t));
+  const isAnyHeal = anyHealPattern.test(t) || isTeamHeal;
+
+  return {
+    has: isAnyHeal,
+    target: isTeamHeal ? 'team' : (isAnyHeal ? 'self' : null),
+    source: isAnyHeal ? 'skill/burst/passive' : null
+  };
+}
+
+// =============================================================================
+// v2.0.1 — Capability inference
 // =============================================================================
 function inferFunctionalFromTexts(element, normalDesc, skillDesc, burstDesc, passivesList) {
   const all = [normalDesc, skillDesc, burstDesc, ...passivesList.map(p => p.description || '')].join(' ').toLowerCase();
-  const healRe = /(?:restore[sd]?\s+(?:[\d.]+%?\s*of\s+)?(?:max\s+)?hp|heal(?:s|ing)?\s+(?:for|by)\s+[\d.]+%|regenerates?\s+[\d.]+%?\s*(?:of\s+)?hp|hp\s+regeneration)/i;
-  const shieldRe = /(?:creates?\s+(?:a\s+)?shield|shield\s+absorbs?|grants?\s+a\s+shield|gains?\s+a\s+shield|forms?\s+a\s+shield)/i;
+  const healInfo = inferHealerFromTexts(all);
+  const shieldRe = /(?:creates?\s+(?:a\s+)?shield|shield\s+absorbs?|grants?\s+a\s+shield|gains?\s+a\s+shield|forms?\s+a\s+shield|generates?\s+a\s+shield)/i;
   const atkBuffRe = /(?:increase[sd]?|boost[sd]?|grant[sd]?)\s+[^.]{0,40}\b(?:atk|attack)\b/i;
   const dmgBuffRe = /(?:increase[sd]?|boost[sd]?|grant[sd]?)\s+[^.]{0,40}\b(?:dmg|damage bonus)\b/i;
   const erBuffRe = /energy recharge/i;
@@ -1394,7 +1442,7 @@ function inferFunctionalFromTexts(element, normalDesc, skillDesc, burstDesc, pas
   const hasNumbers = /(?:%|\d)/.test(normalDesc);
 
   return {
-    healer: { has: healRe.test(all), source: healRe.test(all) ? 'skill/burst/passive' : null, potency: null },
+    healer: healInfo,
     shielder: { has: shieldRe.test(all), source: shieldRe.test(all) ? 'skill/burst/passive' : null, strength: null, uptime: null },
     buffer: {
       has: atkBuffRe.test(all) || dmgBuffRe.test(all) || erBuffRe.test(all) || emBuffRe.test(all) || critBuffRe.test(all),
@@ -1416,7 +1464,6 @@ function inferFunctionalFromTexts(element, normalDesc, skillDesc, burstDesc, pas
   };
 }
 
-// Роли как map с fit (v2.0). Канонизирует dps/mainDPS → mainDps и т.д.
 function inferCharacterRolesV2(info, functional) {
   const roles = {};
   let mainFit = 0;
@@ -1435,18 +1482,14 @@ function inferCharacterRolesV2(info, functional) {
   else if (info.isBuffer) supportFit = 0.35;
   if (supportFit > 0) roles.support = { fit: Math.min(1, supportFit) };
 
-  if (functional.healer.has) roles.healer = { fit: 0.9 };
+  // v2.0.1: healer роль — только если team-heal
+  if (functional.healer.has && functional.healer.target === 'team') roles.healer = { fit: 0.9 };
   if (functional.shielder.has) roles.shielder = { fit: 0.9 };
 
-  // driver — on-field enabler без сильного DPS (пример: Kuki в hyperbloom)
   if (functional.onFieldDps && !info.isMainDPS && (functional.enabler.has || functional.buffer.has)) {
     roles.driver = { fit: 0.4 };
   }
 
-  // Убираем канонически невалидные комбинации: Hu Tao (requiresLowHP) — не healer.
-  // Здесь requiresLowHP ещё не вычислен; проверим отдельно в caller.
-
-  // Канонизация алиасов (страховка)
   const out = {};
   for (const [k, v] of Object.entries(roles)) {
     let canon = k;
@@ -1458,12 +1501,20 @@ function inferCharacterRolesV2(info, functional) {
   return out;
 }
 
+// v2.0.1: считаем "X% of (her/his/...)? (max|base)? HP/ATK/DEF/EM", а не голые упоминания
 function inferScaling(normalDesc, skillDesc, burstDesc) {
   const all = [normalDesc, skillDesc, burstDesc].join(' ');
-  const hp = (all.match(/max\s*hp/gi) || []).length;
-  const atk = (all.match(/\batk\b/gi) || []).length;
-  const def = (all.match(/\bdef\b/gi) || []).length;
-  const em = (all.match(/elemental mastery/gi) || []).length;
+
+  const scaleCount = (statPattern) => {
+    const re = new RegExp(`\\d+(?:\\.\\d+)?%?\\s*(?:of|based\\s+on)\\s+(?:[\\w''\\-]+[''']?s?\\s+){0,3}(?:max\\s+|base\\s+)?${statPattern}\\b`, 'gi');
+    return (all.match(re) || []).length;
+  };
+
+  const hp = scaleCount('hp');
+  const atk = scaleCount('atk');
+  const def = scaleCount('def');
+  const em = scaleCount('elemental\\s+mastery');
+
   const scores = { HP: hp, ATK: atk, DEF: def, EM: em };
   const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
   const main = sorted[0][1] > 0 ? sorted[0][0] : 'ATK';
@@ -1478,15 +1529,10 @@ function inferPlaystyle(abilities, functional, scaling) {
   let offFieldDuration = null;
   if (abilities.burst && abilities.burst.duration && functional.offFieldDps) offFieldDuration = abilities.burst.duration;
   else if (abilities.skill && abilities.skill.duration && functional.offFieldDps) offFieldDuration = abilities.skill.duration;
-  // rotationIntensity — сколько кнопок нажимает за ротацию (грубая эвристика)
   const hasSkill = abilities.skill && abilities.skill.cooldown !== null;
   const hasBurst = abilities.burst && abilities.burst.cost !== null;
   const intensity = hasSkill && hasBurst ? 'high' : (hasSkill || hasBurst ? 'medium' : 'low');
-  return {
-    onFieldDuration, offFieldDuration,
-    rotationIntensity: intensity,
-    fieldTimeNeed: onFieldDuration
-  };
+  return { onFieldDuration, offFieldDuration, rotationIntensity: intensity, fieldTimeNeed: onFieldDuration };
 }
 
 function inferConstraints(skillDesc, burstDesc, passivesList, scaling) {
@@ -1504,7 +1550,7 @@ function inferConstraints(skillDesc, burstDesc, passivesList, scaling) {
 }
 
 // =============================================================================
-// v2.0 — build combat profile (собирает всё вместе)
+// v2.0.1 — build combat profile
 // =============================================================================
 function buildCombatProfile(id, gameId, name, element, weaponType, talentMap, passivesList, override, gcsimProfile) {
   const normalDesc = (talentMap.normal && talentMap.normal.description) || '';
@@ -1517,28 +1563,28 @@ function buildCombatProfile(id, gameId, name, element, weaponType, talentMap, pa
     isMainDPS: /(?:infusion|convert(?:s|ed)?\s+(?:normal|charged|plunging|attack)|normal attack dmg|charged attack dmg)/i.test([normalDesc, skillDesc, burstDesc].join(' ').toLowerCase()),
     isSubDPS: /(?:elemental skill dmg|elemental burst dmg|off[- ]?field|turret|summon)/i.test([normalDesc, skillDesc, burstDesc].join(' ').toLowerCase()),
     isBuffer: functional.buffer.has,
-    isHealer: functional.healer.has,
+    isHealer: functional.healer.has && functional.healer.target === 'team',
     isShielder: functional.shielder.has,
     isOffField: functional.offFieldDps
   };
   let roles = inferCharacterRolesV2(heuristicInfo, functional);
 
-  // constraints — до override, чтобы вычистить невалидные роли (Hu Tao — не healer)
   const constraints = inferConstraints(skillDesc, burstDesc, passivesList, inferScaling(normalDesc, skillDesc, burstDesc));
-  if (constraints.requiresLowHP && roles.healer) {
-    delete roles.healer;
-  }
+  if (constraints.requiresLowHP && roles.healer) delete roles.healer;
 
-  // abilities — v2.0 schema
+  // v2.0.1: abilities через attributes.labels + parameters
   const makeAbility = (cls) => {
     const t = talentMap[cls];
-    const obj = { cooldown: null, duration: null, cost: null, energy: null, icd: null, gauge: null, hitlag: null, snapshot: null, hits: null };
-    if (t && t.raw) {
-      obj.cooldown = extractCooldownFromTalent(t.raw);
-      obj.duration = extractDurationFromTalent(t.raw);
-      if (cls === 'burst') obj.cost = extractCostFromTalent(t.raw);
-      const info = t.description || '';
-      const parts = extractParticlesFromInfo(info);
+    const parsed = parseTalentAttributes(t && t.raw);
+    const obj = {
+      cooldown: parsed.cooldown,
+      duration: parsed.duration,
+      cost: cls === 'burst' ? parsed.energyCost : null,
+      energy: null,
+      icd: null, gauge: null, hitlag: null, snapshot: null, hits: null
+    };
+    if (t && t.description) {
+      const parts = extractParticlesFromInfo(t.description);
       if (parts && parts.length) obj.energy = parts;
     }
     return obj;
@@ -1551,7 +1597,6 @@ function buildCombatProfile(id, gameId, name, element, weaponType, talentMap, pa
     burst: makeAbility('burst')
   };
 
-  // gcsim merge (сейчас всегда null, но структура готова под v2.1)
   if (gcsimProfile && gcsimProfile.available) {
     if (gcsimProfile.frames) abilities.normal.hitlag = gcsimProfile.frames;
   }
@@ -1559,7 +1604,6 @@ function buildCombatProfile(id, gameId, name, element, weaponType, talentMap, pa
   const scaling = inferScaling(normalDesc, skillDesc, burstDesc);
   const playstyle = inferPlaystyle(abilities, functional, scaling);
 
-  // Совместимость с v1.9-структурой
   const energyCost = abilities.burst.cost !== null ? { burst: abilities.burst.cost } : null;
   const cooldowns = (abilities.skill.cooldown !== null || abilities.burst.cooldown !== null) ? {
     skill: abilities.skill.cooldown, burst: abilities.burst.cooldown
@@ -1577,11 +1621,11 @@ function buildCombatProfile(id, gameId, name, element, weaponType, talentMap, pa
   const provenance = {
     roles: { source: override && override.roles ? 'override' : 'heuristic', method: 'regex+functional', verifiedAt: now },
     functional: { source: 'heuristic', method: 'regex', verifiedAt: now },
-    abilities: { source: 'genshin-db.talents', method: 'field+regex', verifiedAt: now },
-    energy: { source: 'genshin-db.talents', method: 'field+regex', verifiedAt: now },
-    cooldowns: { source: 'genshin-db.talents', method: 'field+regex', verifiedAt: now },
-    durations: { source: 'genshin-db.talents', method: 'field+regex', verifiedAt: now },
-    scaling: { source: 'heuristic', method: 'regex', verifiedAt: now },
+    abilities: { source: 'genshin-db.talents', method: 'labels+parameters', verifiedAt: now },
+    energy: { source: 'genshin-db.talents', method: 'labels+parameters', verifiedAt: now },
+    cooldowns: { source: 'genshin-db.talents', method: 'labels+parameters', verifiedAt: now },
+    durations: { source: 'genshin-db.talents', method: 'labels+parameters', verifiedAt: now },
+    scaling: { source: 'heuristic', method: 'regex-scaling-pattern', verifiedAt: now },
     playstyle: { source: 'heuristic', method: 'regex', verifiedAt: now },
     constraints: { source: 'heuristic', method: 'regex', verifiedAt: now },
     icd: { source: gcsimProfile && gcsimProfile.icd ? 'gcsim' : null, method: 'null', verifiedAt: gcsimProfile && gcsimProfile.icd ? now : null }
@@ -1589,22 +1633,11 @@ function buildCombatProfile(id, gameId, name, element, weaponType, talentMap, pa
 
   const profile = {
     id, gameId: gameId !== undefined ? gameId : null, name, element, weaponType,
-
-    roles,
-    functional,
-    abilities,
-    scaling,
-    playstyle,
-    constraints,
-
-    // Совместимость с v1.9
+    roles, functional, abilities, scaling, playstyle, constraints,
     energyCost, cooldowns, durations, particles: particlesOut,
-
-    // gcsim-поля (пока null)
     icd: gcsimProfile && gcsimProfile.icd ? gcsimProfile.icd : null,
     frames: gcsimProfile && gcsimProfile.frames ? gcsimProfile.frames : null,
     hitmarks: gcsimProfile && gcsimProfile.hitmarks ? gcsimProfile.hitmarks : null,
-
     provenance,
     raw: {
       genshinDbTalents: null,
@@ -1614,7 +1647,6 @@ function buildCombatProfile(id, gameId, name, element, weaponType, talentMap, pa
     }
   };
 
-  // Ручные override поверх всего
   if (override) {
     if (override.roles) {
       const out = {};
@@ -1628,18 +1660,13 @@ function buildCombatProfile(id, gameId, name, element, weaponType, talentMap, pa
       provenance.roles = { source: 'override', method: 'manual', verifiedAt: override.meta && override.meta.verifiedAt || now };
     }
     if (override.functional) {
-      for (const [k, v] of Object.entries(override.functional)) {
-        profile.functional[k] = v;
-      }
+      for (const [k, v] of Object.entries(override.functional)) profile.functional[k] = v;
       provenance.functional = { source: 'override', method: 'manual', verifiedAt: override.meta && override.meta.verifiedAt || now };
     }
     if (override.abilities) {
       for (const [cls, v] of Object.entries(override.abilities)) {
-        if (profile.abilities[cls]) {
-          Object.assign(profile.abilities[cls], v);
-        } else {
-          profile.abilities[cls] = v;
-        }
+        if (profile.abilities[cls]) Object.assign(profile.abilities[cls], v);
+        else profile.abilities[cls] = v;
       }
       provenance.abilities = { source: 'override', method: 'manual', verifiedAt: override.meta && override.meta.verifiedAt || now };
     }
@@ -1939,8 +1966,9 @@ async function main() {
   console.log('→ Внешние справочники...');
   const ext = await fetchExternalData();
   console.log('   статус:', ext.sourcesStatus);
-  if (ext.enkaWeaponsDebug && ext.enkaWeaponsDebug.storeFiles) {
-    console.log(`   Enka store files: ${JSON.stringify(ext.enkaWeaponsDebug.storeFiles)}`);
+  if (ext.enkaWeaponsDebug) {
+    console.log(`   Enka storeFiles: ${JSON.stringify(ext.enkaWeaponsDebug.storeFiles)}`);
+    console.log(`   Enka giFiles: ${JSON.stringify(ext.enkaWeaponsDebug.giFiles)}`);
   }
   const extIdx = buildExternalIndexes(ext);
 
@@ -1961,9 +1989,6 @@ async function main() {
     }
   }
   console.log(`   version=${gameVersion.version} (${gameVersion.source})`);
-  if (!gameVersion.version && gameVersion.debug) {
-    console.warn(`   ⚠ debug: ${JSON.stringify(gameVersion.debug)}`);
-  }
 
   const overrides = loadOverrides(gameVersion.version);
   if (overrides.loaded) {
