@@ -36,7 +36,7 @@ const ANIMEGAME_FILES = {
   weaponCurve: 'WeaponCurveExcelConfigData.json',
   reliquaryLevel: 'ReliquaryLevelExcelConfigData.json',
   reliquaryAffix: 'ReliquaryAffixExcelConfigData.json',
-  avatarExcel: 'AvatarExcelExcelConfigData.json',
+  avatarExcel: 'AvatarExcelConfigData.json',
   avatarPromote: 'AvatarPromoteExcelConfigData.json',
   weaponExcel: 'WeaponExcelConfigData.json',
   reactionCandidates: ['ElementalReactionExcelConfigData.json', 'ReactionExcelConfigData.json']
