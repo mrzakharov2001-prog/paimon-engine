@@ -1,6 +1,6 @@
 [
   {
-    "id": 11515,
+    "id": "11515",
     "gameId": 11515,
     "type": "sword",
     "rarity": 5,
@@ -11,7 +11,7 @@
     "passiveId": "11515_passive"
   },
   {
-    "id": 12416,
+    "id": "12416",
     "gameId": 12416,
     "type": "claymore",
     "rarity": 4,
@@ -22,7 +22,7 @@
     "passiveId": "12416_passive"
   },
   {
-    "id": 15410,
+    "id": "15410",
     "gameId": 15410,
     "type": "bow",
     "rarity": 4,
@@ -33,7 +33,7 @@
     "passiveId": "15410_passive"
   },
   {
-    "id": 11414,
+    "id": "11414",
     "gameId": 11414,
     "type": "sword",
     "rarity": 4,
@@ -44,7 +44,7 @@
     "passiveId": "11414_passive"
   },
   {
-    "id": 15502,
+    "id": "15502",
     "gameId": 15502,
     "type": "bow",
     "rarity": 5,
@@ -55,7 +55,7 @@
     "passiveId": "15502_passive"
   },
   {
-    "id": 14523,
+    "id": "14523",
     "gameId": 14523,
     "type": "catalyst",
     "rarity": 5,
@@ -66,7 +66,7 @@
     "passiveId": "14523_passive"
   },
   {
-    "id": 14101,
+    "id": "14101",
     "gameId": 14101,
     "type": "catalyst",
     "rarity": 1,
@@ -77,7 +77,7 @@
     "passiveId": "14101_passive"
   },
   {
-    "id": 15508,
+    "id": "15508",
     "gameId": 15508,
     "type": "bow",
     "rarity": 5,
@@ -88,7 +88,7 @@
     "passiveId": "15508_passive"
   },
   {
-    "id": 11501,
+    "id": "11501",
     "gameId": 11501,
     "type": "sword",
     "rarity": 5,
@@ -99,7 +99,7 @@
     "passiveId": "11501_passive"
   },
   {
-    "id": 14427,
+    "id": "14427",
     "gameId": 14427,
     "type": "catalyst",
     "rarity": 4,
@@ -110,7 +110,7 @@
     "passiveId": "14427_passive"
   },
   {
-    "id": 15514,
+    "id": "15514",
     "gameId": 15514,
     "type": "bow",
     "rarity": 5,
@@ -121,7 +121,7 @@
     "passiveId": "15514_passive"
   },
   {
-    "id": 12516,
+    "id": "12516",
     "gameId": 12516,
     "type": "claymore",
     "rarity": 5,
@@ -132,7 +132,7 @@
     "passiveId": "12516_passive"
   },
   {
-    "id": 11518,
+    "id": "11518",
     "gameId": 11518,
     "type": "sword",
     "rarity": 5,
@@ -143,7 +143,7 @@
     "passiveId": "11518_passive"
   },
   {
-    "id": 12514,
+    "id": "12514",
     "gameId": 12514,
     "type": "claymore",
     "rarity": 5,
@@ -154,7 +154,7 @@
     "passiveId": "12514_passive"
   },
   {
-    "id": 14511,
+    "id": "14511",
     "gameId": 14511,
     "type": "catalyst",
     "rarity": 5,
@@ -165,7 +165,7 @@
     "passiveId": "14511_passive"
   },
   {
-    "id": 11517,
+    "id": "11517",
     "gameId": 11517,
     "type": "sword",
     "rarity": 5,
@@ -176,7 +176,7 @@
     "passiveId": "11517_passive"
   },
   {
-    "id": 14426,
+    "id": "14426",
     "gameId": 14426,
     "type": "catalyst",
     "rarity": 4,
@@ -187,7 +187,7 @@
     "passiveId": "14426_passive"
   },
   {
-    "id": 13424,
+    "id": "13424",
     "gameId": 13424,
     "type": "polearm",
     "rarity": 4,
@@ -198,7 +198,7 @@
     "passiveId": "13424_passive"
   },
   {
-    "id": 12511,
+    "id": "12511",
     "gameId": 12511,
     "type": "claymore",
     "rarity": 5,
@@ -209,7 +209,7 @@
     "passiveId": "12511_passive"
   },
   {
-    "id": 13101,
+    "id": "13101",
     "gameId": 13101,
     "type": "polearm",
     "rarity": 1,
@@ -220,7 +220,7 @@
     "passiveId": "13101_passive"
   },
   {
-    "id": 11522,
+    "id": "11522",
     "gameId": 11522,
     "type": "sword",
     "rarity": 5,
@@ -231,7 +231,7 @@
     "passiveId": "11522_passive"
   },
   {
-    "id": 14408,
+    "id": "14408",
     "gameId": 14408,
     "type": "catalyst",
     "rarity": 4,
@@ -242,7 +242,7 @@
     "passiveId": "14408_passive"
   },
   {
-    "id": 11408,
+    "id": "11408",
     "gameId": 11408,
     "type": "sword",
     "rarity": 4,
@@ -253,7 +253,7 @@
     "passiveId": "11408_passive"
   },
   {
-    "id": 13404,
+    "id": "13404",
     "gameId": 13404,
     "type": "polearm",
     "rarity": 4,
@@ -264,7 +264,7 @@
     "passiveId": "13404_passive"
   },
   {
-    "id": 12408,
+    "id": "12408",
     "gameId": 12408,
     "type": "claymore",
     "rarity": 4,
@@ -275,7 +275,7 @@
     "passiveId": "12408_passive"
   },
   {
-    "id": 15408,
+    "id": "15408",
     "gameId": 15408,
     "type": "bow",
     "rarity": 4,
@@ -286,7 +286,7 @@
     "passiveId": "15408_passive"
   },
   {
-    "id": 14433,
+    "id": "14433",
     "gameId": 14433,
     "type": "catalyst",
     "rarity": 4,
@@ -297,7 +297,7 @@
     "passiveId": "14433_passive"
   },
   {
-    "id": 13303,
+    "id": "13303",
     "gameId": 13303,
     "type": "polearm",
     "rarity": 3,
@@ -308,7 +308,7 @@
     "passiveId": "13303_passive"
   },
   {
-    "id": 12436,
+    "id": "12436",
     "gameId": 12436,
     "type": "claymore",
     "rarity": 4,
@@ -319,7 +319,7 @@
     "passiveId": "12436_passive"
   },
   {
-    "id": 13516,
+    "id": "13516",
     "gameId": 13516,
     "type": "polearm",
     "rarity": 5,
@@ -330,7 +330,7 @@
     "passiveId": "13516_passive"
   },
   {
-    "id": 12302,
+    "id": "12302",
     "gameId": 12302,
     "type": "claymore",
     "rarity": 3,
@@ -341,7 +341,7 @@
     "passiveId": "12302_passive"
   },
   {
-    "id": 15437,
+    "id": "15437",
     "gameId": 15437,
     "type": "bow",
     "rarity": 4,
@@ -352,7 +352,7 @@
     "passiveId": "15437_passive"
   },
   {
-    "id": 11432,
+    "id": "11432",
     "gameId": 11432,
     "type": "sword",
     "rarity": 4,
@@ -363,7 +363,7 @@
     "passiveId": "11432_passive"
   },
   {
-    "id": 13507,
+    "id": "13507",
     "gameId": 13507,
     "type": "polearm",
     "rarity": 5,
@@ -374,7 +374,7 @@
     "passiveId": "13507_passive"
   },
   {
-    "id": 14513,
+    "id": "14513",
     "gameId": 14513,
     "type": "catalyst",
     "rarity": 5,
@@ -385,7 +385,7 @@
     "passiveId": "14513_passive"
   },
   {
-    "id": 15431,
+    "id": "15431",
     "gameId": 15431,
     "type": "bow",
     "rarity": 4,
@@ -396,7 +396,7 @@
     "passiveId": "15431_passive"
   },
   {
-    "id": 11415,
+    "id": "11415",
     "gameId": 11415,
     "type": "sword",
     "rarity": 4,
@@ -407,7 +407,7 @@
     "passiveId": "11415_passive"
   },
   {
-    "id": 14435,
+    "id": "14435",
     "gameId": 14435,
     "type": "catalyst",
     "rarity": 4,
@@ -418,7 +418,7 @@
     "passiveId": "14435_passive"
   },
   {
-    "id": 15426,
+    "id": "15426",
     "gameId": 15426,
     "type": "bow",
     "rarity": 4,
@@ -429,7 +429,7 @@
     "passiveId": "15426_passive"
   },
   {
-    "id": 15407,
+    "id": "15407",
     "gameId": 15407,
     "type": "bow",
     "rarity": 4,
@@ -440,7 +440,7 @@
     "passiveId": "15407_passive"
   },
   {
-    "id": 11301,
+    "id": "11301",
     "gameId": 11301,
     "type": "sword",
     "rarity": 3,
@@ -451,7 +451,7 @@
     "passiveId": "11301_passive"
   },
   {
-    "id": 15436,
+    "id": "15436",
     "gameId": 15436,
     "type": "bow",
     "rarity": 4,
@@ -462,7 +462,7 @@
     "passiveId": "15436_passive"
   },
   {
-    "id": 14515,
+    "id": "14515",
     "gameId": 14515,
     "type": "catalyst",
     "rarity": 5,
@@ -473,7 +473,7 @@
     "passiveId": "14515_passive"
   },
   {
-    "id": 13403,
+    "id": "13403",
     "gameId": 13403,
     "type": "polearm",
     "rarity": 4,
@@ -484,7 +484,7 @@
     "passiveId": "13403_passive"
   },
   {
-    "id": 13512,
+    "id": "13512",
     "gameId": 13512,
     "type": "polearm",
     "rarity": 5,
@@ -495,7 +495,7 @@
     "passiveId": "13512_passive"
   },
   {
-    "id": 11304,
+    "id": "11304",
     "gameId": 11304,
     "type": "sword",
     "rarity": 3,
@@ -506,7 +506,7 @@
     "passiveId": "11304_passive"
   },
   {
-    "id": 14434,
+    "id": "14434",
     "gameId": 14434,
     "type": "catalyst",
     "rarity": 4,
@@ -517,7 +517,7 @@
     "passiveId": "14434_passive"
   },
   {
-    "id": 13405,
+    "id": "13405",
     "gameId": 13405,
     "type": "polearm",
     "rarity": 4,
@@ -528,7 +528,7 @@
     "passiveId": "13405_passive"
   },
   {
-    "id": 12305,
+    "id": "12305",
     "gameId": 12305,
     "type": "claymore",
     "rarity": 3,
@@ -539,7 +539,7 @@
     "passiveId": "12305_passive"
   },
   {
-    "id": 13426,
+    "id": "13426",
     "gameId": 13426,
     "type": "polearm",
     "rarity": 4,
@@ -550,7 +550,7 @@
     "passiveId": "13426_passive"
   },
   {
-    "id": 13517,
+    "id": "13517",
     "gameId": 13517,
     "type": "polearm",
     "rarity": 5,
@@ -561,7 +561,7 @@
     "passiveId": "13517_passive"
   },
   {
-    "id": 14413,
+    "id": "14413",
     "gameId": 14413,
     "type": "catalyst",
     "rarity": 4,
@@ -572,7 +572,7 @@
     "passiveId": "14413_passive"
   },
   {
-    "id": 13401,
+    "id": "13401",
     "gameId": 13401,
     "type": "polearm",
     "rarity": 4,
@@ -583,7 +583,7 @@
     "passiveId": "13401_passive"
   },
   {
-    "id": 13409,
+    "id": "13409",
     "gameId": 13409,
     "type": "polearm",
     "rarity": 4,
@@ -594,7 +594,7 @@
     "passiveId": "13409_passive"
   },
   {
-    "id": 11101,
+    "id": "11101",
     "gameId": 11101,
     "type": "sword",
     "rarity": 1,
@@ -605,7 +605,7 @@
     "passiveId": "11101_passive"
   },
   {
-    "id": 12431,
+    "id": "12431",
     "gameId": 12431,
     "type": "claymore",
     "rarity": 4,
@@ -616,7 +616,7 @@
     "passiveId": "12431_passive"
   },
   {
-    "id": 14436,
+    "id": "14436",
     "gameId": 14436,
     "type": "catalyst",
     "rarity": 4,
@@ -627,7 +627,7 @@
     "passiveId": "14436_passive"
   },
   {
-    "id": 15503,
+    "id": "15503",
     "gameId": 15503,
     "type": "bow",
     "rarity": 5,
@@ -638,7 +638,7 @@
     "passiveId": "15503_passive"
   },
   {
-    "id": 11436,
+    "id": "11436",
     "gameId": 11436,
     "type": "sword",
     "rarity": 4,
@@ -649,7 +649,7 @@
     "passiveId": "11436_passive"
   },
   {
-    "id": 14304,
+    "id": "14304",
     "gameId": 14304,
     "type": "catalyst",
     "rarity": 3,
@@ -660,7 +660,7 @@
     "passiveId": "14304_passive"
   },
   {
-    "id": 15418,
+    "id": "15418",
     "gameId": 15418,
     "type": "bow",
     "rarity": 4,
@@ -671,7 +671,7 @@
     "passiveId": "15418_passive"
   },
   {
-    "id": 13509,
+    "id": "13509",
     "gameId": 13509,
     "type": "polearm",
     "rarity": 5,
@@ -682,7 +682,7 @@
     "passiveId": "13509_passive"
   },
   {
-    "id": 14432,
+    "id": "14432",
     "gameId": 14432,
     "type": "catalyst",
     "rarity": 4,
@@ -693,7 +693,7 @@
     "passiveId": "14432_passive"
   },
   {
-    "id": 14506,
+    "id": "14506",
     "gameId": 14506,
     "type": "catalyst",
     "rarity": 5,
@@ -704,7 +704,7 @@
     "passiveId": "14506_passive"
   },
   {
-    "id": 11521,
+    "id": "11521",
     "gameId": 11521,
     "type": "sword",
     "rarity": 5,
@@ -715,7 +715,7 @@
     "passiveId": "11521_passive"
   },
   {
-    "id": 14409,
+    "id": "14409",
     "gameId": 14409,
     "type": "catalyst",
     "rarity": 4,
@@ -726,7 +726,7 @@
     "passiveId": "14409_passive"
   },
   {
-    "id": 15411,
+    "id": "15411",
     "gameId": 15411,
     "type": "bow",
     "rarity": 4,
@@ -737,7 +737,7 @@
     "passiveId": "15411_passive"
   },
   {
-    "id": 12513,
+    "id": "12513",
     "gameId": 12513,
     "type": "claymore",
     "rarity": 5,
@@ -748,7 +748,7 @@
     "passiveId": "12513_passive"
   },
   {
-    "id": 14401,
+    "id": "14401",
     "gameId": 14401,
     "type": "catalyst",
     "rarity": 4,
@@ -759,7 +759,7 @@
     "passiveId": "14401_passive"
   },
   {
-    "id": 12401,
+    "id": "12401",
     "gameId": 12401,
     "type": "claymore",
     "rarity": 4,
@@ -770,7 +770,7 @@
     "passiveId": "12401_passive"
   },
   {
-    "id": 13407,
+    "id": "13407",
     "gameId": 13407,
     "type": "polearm",
     "rarity": 4,
@@ -781,7 +781,7 @@
     "passiveId": "13407_passive"
   },
   {
-    "id": 11401,
+    "id": "11401",
     "gameId": 11401,
     "type": "sword",
     "rarity": 4,
@@ -792,7 +792,7 @@
     "passiveId": "11401_passive"
   },
   {
-    "id": 15401,
+    "id": "15401",
     "gameId": 15401,
     "type": "bow",
     "rarity": 4,
@@ -803,7 +803,7 @@
     "passiveId": "15401_passive"
   },
   {
-    "id": 12301,
+    "id": "12301",
     "gameId": 12301,
     "type": "claymore",
     "rarity": 3,
@@ -814,7 +814,7 @@
     "passiveId": "12301_passive"
   },
   {
-    "id": 11413,
+    "id": "11413",
     "gameId": 11413,
     "type": "sword",
     "rarity": 4,
@@ -825,7 +825,7 @@
     "passiveId": "11413_passive"
   },
   {
-    "id": 11305,
+    "id": "11305",
     "gameId": 11305,
     "type": "sword",
     "rarity": 3,
@@ -836,7 +836,7 @@
     "passiveId": "11305_passive"
   },
   {
-    "id": 11425,
+    "id": "11425",
     "gameId": 11425,
     "type": "sword",
     "rarity": 4,
@@ -847,7 +847,7 @@
     "passiveId": "11425_passive"
   },
   {
-    "id": 12432,
+    "id": "12432",
     "gameId": 12432,
     "type": "claymore",
     "rarity": 4,
@@ -858,7 +858,7 @@
     "passiveId": "12432_passive"
   },
   {
-    "id": 11426,
+    "id": "11426",
     "gameId": 11426,
     "type": "sword",
     "rarity": 4,
@@ -869,7 +869,7 @@
     "passiveId": "11426_passive"
   },
   {
-    "id": 15430,
+    "id": "15430",
     "gameId": 15430,
     "type": "bow",
     "rarity": 4,
@@ -880,7 +880,7 @@
     "passiveId": "15430_passive"
   },
   {
-    "id": 14425,
+    "id": "14425",
     "gameId": 14425,
     "type": "catalyst",
     "rarity": 4,
@@ -891,7 +891,7 @@
     "passiveId": "14425_passive"
   },
   {
-    "id": 11431,
+    "id": "11431",
     "gameId": 11431,
     "type": "sword",
     "rarity": 4,
@@ -902,7 +902,7 @@
     "passiveId": "11431_passive"
   },
   {
-    "id": 13431,
+    "id": "13431",
     "gameId": 13431,
     "type": "polearm",
     "rarity": 4,
@@ -913,7 +913,7 @@
     "passiveId": "13431_passive"
   },
   {
-    "id": 12417,
+    "id": "12417",
     "gameId": 12417,
     "type": "claymore",
     "rarity": 4,
@@ -924,7 +924,7 @@
     "passiveId": "12417_passive"
   },
   {
-    "id": 12435,
+    "id": "12435",
     "gameId": 12435,
     "type": "claymore",
     "rarity": 4,
@@ -935,7 +935,7 @@
     "passiveId": "12435_passive"
   },
   {
-    "id": 13515,
+    "id": "13515",
     "gameId": 13515,
     "type": "polearm",
     "rarity": 5,
@@ -946,7 +946,7 @@
     "passiveId": "13515_passive"
   },
   {
-    "id": 11503,
+    "id": "11503",
     "gameId": 11503,
     "type": "sword",
     "rarity": 5,
@@ -957,7 +957,7 @@
     "passiveId": "11503_passive"
   },
   {
-    "id": 14412,
+    "id": "14412",
     "gameId": 14412,
     "type": "catalyst",
     "rarity": 4,
@@ -968,7 +968,7 @@
     "passiveId": "14412_passive"
   },
   {
-    "id": 13435,
+    "id": "13435",
     "gameId": 13435,
     "type": "polearm",
     "rarity": 4,
@@ -979,7 +979,7 @@
     "passiveId": "13435_passive"
   },
   {
-    "id": 12430,
+    "id": "12430",
     "gameId": 12430,
     "type": "claymore",
     "rarity": 4,
@@ -990,7 +990,7 @@
     "passiveId": "12430_passive"
   },
   {
-    "id": 14417,
+    "id": "14417",
     "gameId": 14417,
     "type": "catalyst",
     "rarity": 4,
@@ -1001,7 +1001,7 @@
     "passiveId": "14417_passive"
   },
   {
-    "id": 12515,
+    "id": "12515",
     "gameId": 12515,
     "type": "claymore",
     "rarity": 5,
@@ -1012,7 +1012,7 @@
     "passiveId": "12515_passive"
   },
   {
-    "id": 15516,
+    "id": "15516",
     "gameId": 15516,
     "type": "bow",
     "rarity": 5,
@@ -1023,7 +1023,7 @@
     "passiveId": "15516_passive"
   },
   {
-    "id": 14414,
+    "id": "14414",
     "gameId": 14414,
     "type": "catalyst",
     "rarity": 4,
@@ -1034,7 +1034,7 @@
     "passiveId": "14414_passive"
   },
   {
-    "id": 13302,
+    "id": "13302",
     "gameId": 13302,
     "type": "polearm",
     "rarity": 3,
@@ -1045,7 +1045,7 @@
     "passiveId": "13302_passive"
   },
   {
-    "id": 15414,
+    "id": "15414",
     "gameId": 15414,
     "type": "bow",
     "rarity": 4,
@@ -1056,7 +1056,7 @@
     "passiveId": "15414_passive"
   },
   {
-    "id": 11510,
+    "id": "11510",
     "gameId": 11510,
     "type": "sword",
     "rarity": 5,
@@ -1067,7 +1067,7 @@
     "passiveId": "11510_passive"
   },
   {
-    "id": 11302,
+    "id": "11302",
     "gameId": 11302,
     "type": "sword",
     "rarity": 3,
@@ -1078,7 +1078,7 @@
     "passiveId": "11302_passive"
   },
   {
-    "id": 11435,
+    "id": "11435",
     "gameId": 11435,
     "type": "sword",
     "rarity": 4,
@@ -1089,7 +1089,7 @@
     "passiveId": "11435_passive"
   },
   {
-    "id": 15101,
+    "id": "15101",
     "gameId": 15101,
     "type": "bow",
     "rarity": 1,
@@ -1100,7 +1100,7 @@
     "passiveId": "15101_passive"
   },
   {
-    "id": 15511,
+    "id": "15511",
     "gameId": 15511,
     "type": "bow",
     "rarity": 5,
@@ -1111,7 +1111,7 @@
     "passiveId": "15511_passive"
   },
   {
-    "id": 14524,
+    "id": "14524",
     "gameId": 14524,
     "type": "catalyst",
     "rarity": 5,
@@ -1122,7 +1122,7 @@
     "passiveId": "14524_passive"
   },
   {
-    "id": 15419,
+    "id": "15419",
     "gameId": 15419,
     "type": "bow",
     "rarity": 4,
@@ -1133,7 +1133,7 @@
     "passiveId": "15419_passive"
   },
   {
-    "id": 13201,
+    "id": "13201",
     "gameId": 13201,
     "type": "polearm",
     "rarity": 2,
@@ -1144,7 +1144,7 @@
     "passiveId": "13201_passive"
   },
   {
-    "id": 11407,
+    "id": "11407",
     "gameId": 11407,
     "type": "sword",
     "rarity": 4,
@@ -1155,7 +1155,7 @@
     "passiveId": "11407_passive"
   },
   {
-    "id": 14505,
+    "id": "14505",
     "gameId": 14505,
     "type": "catalyst",
     "rarity": 5,
@@ -1166,7 +1166,7 @@
     "passiveId": "14505_passive"
   },
   {
-    "id": 15435,
+    "id": "15435",
     "gameId": 15435,
     "type": "bow",
     "rarity": 4,
@@ -1177,7 +1177,7 @@
     "passiveId": "15435_passive"
   },
   {
-    "id": 11416,
+    "id": "11416",
     "gameId": 11416,
     "type": "sword",
     "rarity": 4,
@@ -1188,7 +1188,7 @@
     "passiveId": "11416_passive"
   },
   {
-    "id": 14509,
+    "id": "14509",
     "gameId": 14509,
     "type": "catalyst",
     "rarity": 5,
@@ -1199,7 +1199,7 @@
     "passiveId": "14509_passive"
   },
   {
-    "id": 12414,
+    "id": "12414",
     "gameId": 12414,
     "type": "claymore",
     "rarity": 4,
@@ -1210,7 +1210,7 @@
     "passiveId": "12414_passive"
   },
   {
-    "id": 11511,
+    "id": "11511",
     "gameId": 11511,
     "type": "sword",
     "rarity": 5,
@@ -1221,7 +1221,7 @@
     "passiveId": "11511_passive"
   },
   {
-    "id": 15417,
+    "id": "15417",
     "gameId": 15417,
     "type": "bow",
     "rarity": 4,
@@ -1232,7 +1232,7 @@
     "passiveId": "15417_passive"
   },
   {
-    "id": 13414,
+    "id": "13414",
     "gameId": 13414,
     "type": "polearm",
     "rarity": 4,
@@ -1243,7 +1243,7 @@
     "passiveId": "13414_passive"
   },
   {
-    "id": 11519,
+    "id": "11519",
     "gameId": 11519,
     "type": "sword",
     "rarity": 5,
@@ -1254,7 +1254,7 @@
     "passiveId": "11519_passive"
   },
   {
-    "id": 11512,
+    "id": "11512",
     "gameId": 11512,
     "type": "sword",
     "rarity": 5,
@@ -1265,7 +1265,7 @@
     "passiveId": "11512_passive"
   },
   {
-    "id": 11405,
+    "id": "11405",
     "gameId": 11405,
     "type": "sword",
     "rarity": 4,
@@ -1276,7 +1276,7 @@
     "passiveId": "11405_passive"
   },
   {
-    "id": 12410,
+    "id": "12410",
     "gameId": 12410,
     "type": "claymore",
     "rarity": 4,
@@ -1287,7 +1287,7 @@
     "passiveId": "12410_passive"
   },
   {
-    "id": 13406,
+    "id": "13406",
     "gameId": 13406,
     "type": "polearm",
     "rarity": 4,
@@ -1298,7 +1298,7 @@
     "passiveId": "13406_passive"
   },
   {
-    "id": 14502,
+    "id": "14502",
     "gameId": 14502,
     "type": "catalyst",
     "rarity": 5,
@@ -1309,7 +1309,7 @@
     "passiveId": "14502_passive"
   },
   {
-    "id": 13513,
+    "id": "13513",
     "gameId": 13513,
     "type": "polearm",
     "rarity": 5,
@@ -1320,7 +1320,7 @@
     "passiveId": "13513_passive"
   },
   {
-    "id": 12412,
+    "id": "12412",
     "gameId": 12412,
     "type": "claymore",
     "rarity": 4,
@@ -1331,7 +1331,7 @@
     "passiveId": "12412_passive"
   },
   {
-    "id": 14301,
+    "id": "14301",
     "gameId": 14301,
     "type": "catalyst",
     "rarity": 3,
@@ -1342,7 +1342,7 @@
     "passiveId": "14301_passive"
   },
   {
-    "id": 12418,
+    "id": "12418",
     "gameId": 12418,
     "type": "claymore",
     "rarity": 4,
@@ -1353,7 +1353,7 @@
     "passiveId": "12418_passive"
   },
   {
-    "id": 12415,
+    "id": "12415",
     "gameId": 12415,
     "type": "claymore",
     "rarity": 4,
@@ -1364,7 +1364,7 @@
     "passiveId": "12415_passive"
   },
   {
-    "id": 14407,
+    "id": "14407",
     "gameId": 14407,
     "type": "catalyst",
     "rarity": 4,
@@ -1375,7 +1375,7 @@
     "passiveId": "14407_passive"
   },
   {
-    "id": 12433,
+    "id": "12433",
     "gameId": 12433,
     "type": "claymore",
     "rarity": 4,
@@ -1386,7 +1386,7 @@
     "passiveId": "12433_passive"
   },
   {
-    "id": 14504,
+    "id": "14504",
     "gameId": 14504,
     "type": "catalyst",
     "rarity": 5,
@@ -1397,7 +1397,7 @@
     "passiveId": "14504_passive"
   },
   {
-    "id": 15305,
+    "id": "15305",
     "gameId": 15305,
     "type": "bow",
     "rarity": 3,
@@ -1408,7 +1408,7 @@
     "passiveId": "15305_passive"
   },
   {
-    "id": 13419,
+    "id": "13419",
     "gameId": 13419,
     "type": "polearm",
     "rarity": 4,
@@ -1419,7 +1419,7 @@
     "passiveId": "13419_passive"
   },
   {
-    "id": 11509,
+    "id": "11509",
     "gameId": 11509,
     "type": "sword",
     "rarity": 5,
@@ -1430,7 +1430,7 @@
     "passiveId": "11509_passive"
   },
   {
-    "id": 15412,
+    "id": "15412",
     "gameId": 15412,
     "type": "bow",
     "rarity": 4,
@@ -1441,7 +1441,7 @@
     "passiveId": "15412_passive"
   },
   {
-    "id": 13417,
+    "id": "13417",
     "gameId": 13417,
     "type": "polearm",
     "rarity": 4,
@@ -1452,7 +1452,7 @@
     "passiveId": "13417_passive"
   },
   {
-    "id": 11434,
+    "id": "11434",
     "gameId": 11434,
     "type": "sword",
     "rarity": 4,
@@ -1463,7 +1463,7 @@
     "passiveId": "11434_passive"
   },
   {
-    "id": 13430,
+    "id": "13430",
     "gameId": 13430,
     "type": "polearm",
     "rarity": 4,
@@ -1474,7 +1474,7 @@
     "passiveId": "13430_passive"
   },
   {
-    "id": 15416,
+    "id": "15416",
     "gameId": 15416,
     "type": "bow",
     "rarity": 4,
@@ -1485,7 +1485,7 @@
     "passiveId": "15416_passive"
   },
   {
-    "id": 11437,
+    "id": "11437",
     "gameId": 11437,
     "type": "sword",
     "rarity": 4,
@@ -1496,7 +1496,7 @@
     "passiveId": "11437_passive"
   },
   {
-    "id": 14520,
+    "id": "14520",
     "gameId": 14520,
     "type": "catalyst",
     "rarity": 5,
@@ -1507,7 +1507,7 @@
     "passiveId": "14520_passive"
   },
   {
-    "id": 14522,
+    "id": "14522",
     "gameId": 14522,
     "type": "catalyst",
     "rarity": 5,
@@ -1518,7 +1518,7 @@
     "passiveId": "14522_passive"
   },
   {
-    "id": 14415,
+    "id": "14415",
     "gameId": 14415,
     "type": "catalyst",
     "rarity": 4,
@@ -1529,7 +1529,7 @@
     "passiveId": "14415_passive"
   },
   {
-    "id": 12201,
+    "id": "12201",
     "gameId": 12201,
     "type": "claymore",
     "rarity": 2,
@@ -1540,7 +1540,7 @@
     "passiveId": "12201_passive"
   },
   {
-    "id": 14303,
+    "id": "14303",
     "gameId": 14303,
     "type": "catalyst",
     "rarity": 3,
@@ -1551,7 +1551,7 @@
     "passiveId": "14303_passive"
   },
   {
-    "id": 11516,
+    "id": "11516",
     "gameId": 11516,
     "type": "sword",
     "rarity": 5,
@@ -1562,7 +1562,7 @@
     "passiveId": "11516_passive"
   },
   {
-    "id": 14201,
+    "id": "14201",
     "gameId": 14201,
     "type": "catalyst",
     "rarity": 2,
@@ -1573,7 +1573,7 @@
     "passiveId": "14201_passive"
   },
   {
-    "id": 15507,
+    "id": "15507",
     "gameId": 15507,
     "type": "bow",
     "rarity": 5,
@@ -1584,7 +1584,7 @@
     "passiveId": "15507_passive"
   },
   {
-    "id": 12427,
+    "id": "12427",
     "gameId": 12427,
     "type": "claymore",
     "rarity": 4,
@@ -1595,7 +1595,7 @@
     "passiveId": "12427_passive"
   },
   {
-    "id": 15415,
+    "id": "15415",
     "gameId": 15415,
     "type": "bow",
     "rarity": 4,
@@ -1606,7 +1606,7 @@
     "passiveId": "15415_passive"
   },
   {
-    "id": 11505,
+    "id": "11505",
     "gameId": 11505,
     "type": "sword",
     "rarity": 5,
@@ -1617,7 +1617,7 @@
     "passiveId": "11505_passive"
   },
   {
-    "id": 13505,
+    "id": "13505",
     "gameId": 13505,
     "type": "polearm",
     "rarity": 5,
@@ -1628,7 +1628,7 @@
     "passiveId": "13505_passive"
   },
   {
-    "id": 11419,
+    "id": "11419",
     "gameId": 11419,
     "type": "sword",
     "rarity": 4,
@@ -1639,7 +1639,7 @@
     "passiveId": "11419_passive"
   },
   {
-    "id": 11419,
+    "id": "11419",
     "gameId": 11419,
     "type": "sword",
     "rarity": 4,
@@ -1650,7 +1650,7 @@
     "passiveId": "11419_passive"
   },
   {
-    "id": 11419,
+    "id": "11419",
     "gameId": 11419,
     "type": "sword",
     "rarity": 4,
@@ -1661,7 +1661,7 @@
     "passiveId": "11419_passive"
   },
   {
-    "id": 13427,
+    "id": "13427",
     "gameId": 13427,
     "type": "polearm",
     "rarity": 4,
@@ -1672,7 +1672,7 @@
     "passiveId": "13427_passive"
   },
   {
-    "id": 13433,
+    "id": "13433",
     "gameId": 13433,
     "type": "polearm",
     "rarity": 4,
@@ -1683,7 +1683,7 @@
     "passiveId": "13433_passive"
   },
   {
-    "id": 14406,
+    "id": "14406",
     "gameId": 14406,
     "type": "catalyst",
     "rarity": 4,
@@ -1694,7 +1694,7 @@
     "passiveId": "14406_passive"
   },
   {
-    "id": 12406,
+    "id": "12406",
     "gameId": 12406,
     "type": "claymore",
     "rarity": 4,
@@ -1705,7 +1705,7 @@
     "passiveId": "12406_passive"
   },
   {
-    "id": 15406,
+    "id": "15406",
     "gameId": 15406,
     "type": "bow",
     "rarity": 4,
@@ -1716,7 +1716,7 @@
     "passiveId": "15406_passive"
   },
   {
-    "id": 11406,
+    "id": "11406",
     "gameId": 11406,
     "type": "sword",
     "rarity": 4,
@@ -1727,7 +1727,7 @@
     "passiveId": "11406_passive"
   },
   {
-    "id": 13402,
+    "id": "13402",
     "gameId": 13402,
     "type": "polearm",
     "rarity": 4,
@@ -1738,7 +1738,7 @@
     "passiveId": "13402_passive"
   },
   {
-    "id": 15434,
+    "id": "15434",
     "gameId": 15434,
     "type": "bow",
     "rarity": 4,
@@ -1749,7 +1749,7 @@
     "passiveId": "15434_passive"
   },
   {
-    "id": 12405,
+    "id": "12405",
     "gameId": 12405,
     "type": "claymore",
     "rarity": 4,
@@ -1760,7 +1760,7 @@
     "passiveId": "12405_passive"
   },
   {
-    "id": 15427,
+    "id": "15427",
     "gameId": 15427,
     "type": "bow",
     "rarity": 4,
@@ -1771,7 +1771,7 @@
     "passiveId": "15427_passive"
   },
   {
-    "id": 15301,
+    "id": "15301",
     "gameId": 15301,
     "type": "bow",
     "rarity": 3,
@@ -1782,7 +1782,7 @@
     "passiveId": "15301_passive"
   },
   {
-    "id": 15303,
+    "id": "15303",
     "gameId": 15303,
     "type": "bow",
     "rarity": 3,
@@ -1793,7 +1793,7 @@
     "passiveId": "15303_passive"
   },
   {
-    "id": 12510,
+    "id": "12510",
     "gameId": 12510,
     "type": "claymore",
     "rarity": 5,
@@ -1804,7 +1804,7 @@
     "passiveId": "12510_passive"
   },
   {
-    "id": 14521,
+    "id": "14521",
     "gameId": 14521,
     "type": "catalyst",
     "rarity": 5,
@@ -1815,7 +1815,7 @@
     "passiveId": "14521_passive"
   },
   {
-    "id": 13425,
+    "id": "13425",
     "gameId": 13425,
     "type": "polearm",
     "rarity": 4,
@@ -1826,7 +1826,7 @@
     "passiveId": "13425_passive"
   },
   {
-    "id": 14431,
+    "id": "14431",
     "gameId": 14431,
     "type": "catalyst",
     "rarity": 4,
@@ -1837,7 +1837,7 @@
     "passiveId": "14431_passive"
   },
   {
-    "id": 15404,
+    "id": "15404",
     "gameId": 15404,
     "type": "bow",
     "rarity": 4,
@@ -1848,7 +1848,7 @@
     "passiveId": "15404_passive"
   },
   {
-    "id": 12404,
+    "id": "12404",
     "gameId": 12404,
     "type": "claymore",
     "rarity": 4,
@@ -1859,7 +1859,7 @@
     "passiveId": "12404_passive"
   },
   {
-    "id": 14404,
+    "id": "14404",
     "gameId": 14404,
     "type": "catalyst",
     "rarity": 4,
@@ -1870,7 +1870,7 @@
     "passiveId": "14404_passive"
   },
   {
-    "id": 11404,
+    "id": "11404",
     "gameId": 11404,
     "type": "sword",
     "rarity": 4,
@@ -1881,7 +1881,7 @@
     "passiveId": "11404_passive"
   },
   {
-    "id": 13408,
+    "id": "13408",
     "gameId": 13408,
     "type": "polearm",
     "rarity": 4,
@@ -1892,7 +1892,7 @@
     "passiveId": "13408_passive"
   },
   {
-    "id": 15405,
+    "id": "15405",
     "gameId": 15405,
     "type": "bow",
     "rarity": 4,
@@ -1903,7 +1903,7 @@
     "passiveId": "15405_passive"
   },
   {
-    "id": 13434,
+    "id": "13434",
     "gameId": 13434,
     "type": "polearm",
     "rarity": 4,
@@ -1914,7 +1914,7 @@
     "passiveId": "13434_passive"
   },
   {
-    "id": 15403,
+    "id": "15403",
     "gameId": 15403,
     "type": "bow",
     "rarity": 4,
@@ -1925,7 +1925,7 @@
     "passiveId": "15403_passive"
   },
   {
-    "id": 14403,
+    "id": "14403",
     "gameId": 14403,
     "type": "catalyst",
     "rarity": 4,
@@ -1936,7 +1936,7 @@
     "passiveId": "14403_passive"
   },
   {
-    "id": 12403,
+    "id": "12403",
     "gameId": 12403,
     "type": "claymore",
     "rarity": 4,
@@ -1947,7 +1947,7 @@
     "passiveId": "12403_passive"
   },
   {
-    "id": 14424,
+    "id": "14424",
     "gameId": 14424,
     "type": "catalyst",
     "rarity": 4,
@@ -1958,7 +1958,7 @@
     "passiveId": "14424_passive"
   },
   {
-    "id": 11403,
+    "id": "11403",
     "gameId": 11403,
     "type": "sword",
     "rarity": 4,
@@ -1969,7 +1969,7 @@
     "passiveId": "11403_passive"
   },
   {
-    "id": 11417,
+    "id": "11417",
     "gameId": 11417,
     "type": "sword",
     "rarity": 4,
@@ -1980,7 +1980,7 @@
     "passiveId": "11417_passive"
   },
   {
-    "id": 15424,
+    "id": "15424",
     "gameId": 15424,
     "type": "bow",
     "rarity": 4,
@@ -1991,7 +1991,7 @@
     "passiveId": "15424_passive"
   },
   {
-    "id": 15201,
+    "id": "15201",
     "gameId": 15201,
     "type": "bow",
     "rarity": 2,
@@ -2002,7 +2002,7 @@
     "passiveId": "15201_passive"
   },
   {
-    "id": 15432,
+    "id": "15432",
     "gameId": 15432,
     "type": "bow",
     "rarity": 4,
@@ -2013,7 +2013,7 @@
     "passiveId": "15432_passive"
   },
   {
-    "id": 11433,
+    "id": "11433",
     "gameId": 11433,
     "type": "sword",
     "rarity": 4,
@@ -2024,7 +2024,7 @@
     "passiveId": "11433_passive"
   },
   {
-    "id": 12409,
+    "id": "12409",
     "gameId": 12409,
     "type": "claymore",
     "rarity": 4,
@@ -2035,7 +2035,7 @@
     "passiveId": "12409_passive"
   },
   {
-    "id": 15302,
+    "id": "15302",
     "gameId": 15302,
     "type": "bow",
     "rarity": 3,
@@ -2046,7 +2046,7 @@
     "passiveId": "15302_passive"
   },
   {
-    "id": 11438,
+    "id": "11438",
     "gameId": 11438,
     "type": "sword",
     "rarity": 4,
@@ -2057,7 +2057,7 @@
     "passiveId": "11438_passive"
   },
   {
-    "id": 15513,
+    "id": "15513",
     "gameId": 15513,
     "type": "bow",
     "rarity": 5,
@@ -2068,7 +2068,7 @@
     "passiveId": "15513_passive"
   },
   {
-    "id": 11201,
+    "id": "11201",
     "gameId": 11201,
     "type": "sword",
     "rarity": 2,
@@ -2079,7 +2079,7 @@
     "passiveId": "11201_passive"
   },
   {
-    "id": 12306,
+    "id": "12306",
     "gameId": 12306,
     "type": "claymore",
     "rarity": 3,
@@ -2090,7 +2090,7 @@
     "passiveId": "12306_passive"
   },
   {
-    "id": 11306,
+    "id": "11306",
     "gameId": 11306,
     "type": "sword",
     "rarity": 3,
@@ -2101,7 +2101,7 @@
     "passiveId": "11306_passive"
   },
   {
-    "id": 14501,
+    "id": "14501",
     "gameId": 14501,
     "type": "catalyst",
     "rarity": 5,
@@ -2112,7 +2112,7 @@
     "passiveId": "14501_passive"
   },
   {
-    "id": 11502,
+    "id": "11502",
     "gameId": 11502,
     "type": "sword",
     "rarity": 5,
@@ -2123,7 +2123,7 @@
     "passiveId": "11502_passive"
   },
   {
-    "id": 15501,
+    "id": "15501",
     "gameId": 15501,
     "type": "bow",
     "rarity": 5,
@@ -2134,7 +2134,7 @@
     "passiveId": "15501_passive"
   },
   {
-    "id": 12501,
+    "id": "12501",
     "gameId": 12501,
     "type": "claymore",
     "rarity": 5,
@@ -2145,7 +2145,7 @@
     "passiveId": "12501_passive"
   },
   {
-    "id": 13502,
+    "id": "13502",
     "gameId": 13502,
     "type": "polearm",
     "rarity": 5,
@@ -2156,7 +2156,7 @@
     "passiveId": "13502_passive"
   },
   {
-    "id": 15304,
+    "id": "15304",
     "gameId": 15304,
     "type": "bow",
     "rarity": 3,
@@ -2167,7 +2167,7 @@
     "passiveId": "15304_passive"
   },
   {
-    "id": 15433,
+    "id": "15433",
     "gameId": 15433,
     "type": "bow",
     "rarity": 4,
@@ -2178,7 +2178,7 @@
     "passiveId": "15433_passive"
   },
   {
-    "id": 12411,
+    "id": "12411",
     "gameId": 12411,
     "type": "claymore",
     "rarity": 4,
@@ -2189,7 +2189,7 @@
     "passiveId": "12411_passive"
   },
   {
-    "id": 14405,
+    "id": "14405",
     "gameId": 14405,
     "type": "catalyst",
     "rarity": 4,
@@ -2200,7 +2200,7 @@
     "passiveId": "14405_passive"
   },
   {
-    "id": 12503,
+    "id": "12503",
     "gameId": 12503,
     "type": "claymore",
     "rarity": 5,
@@ -2211,7 +2211,7 @@
     "passiveId": "12503_passive"
   },
   {
-    "id": 15425,
+    "id": "15425",
     "gameId": 15425,
     "type": "bow",
     "rarity": 4,
@@ -2222,7 +2222,7 @@
     "passiveId": "15425_passive"
   },
   {
-    "id": 13436,
+    "id": "13436",
     "gameId": 13436,
     "type": "polearm",
     "rarity": 4,
@@ -2233,7 +2233,7 @@
     "passiveId": "13436_passive"
   },
   {
-    "id": 11513,
+    "id": "11513",
     "gameId": 11513,
     "type": "sword",
     "rarity": 5,
@@ -2244,7 +2244,7 @@
     "passiveId": "11513_passive"
   },
   {
-    "id": 13501,
+    "id": "13501",
     "gameId": 13501,
     "type": "polearm",
     "rarity": 5,
@@ -2255,7 +2255,7 @@
     "passiveId": "13501_passive"
   },
   {
-    "id": 13511,
+    "id": "13511",
     "gameId": 13511,
     "type": "polearm",
     "rarity": 5,
@@ -2266,7 +2266,7 @@
     "passiveId": "13511_passive"
   },
   {
-    "id": 14517,
+    "id": "14517",
     "gameId": 14517,
     "type": "catalyst",
     "rarity": 5,
@@ -2277,7 +2277,7 @@
     "passiveId": "14517_passive"
   },
   {
-    "id": 14525,
+    "id": "14525",
     "gameId": 14525,
     "type": "catalyst",
     "rarity": 5,
@@ -2288,7 +2288,7 @@
     "passiveId": "14525_passive"
   },
   {
-    "id": 11430,
+    "id": "11430",
     "gameId": 11430,
     "type": "sword",
     "rarity": 4,
@@ -2299,7 +2299,7 @@
     "passiveId": "11430_passive"
   },
   {
-    "id": 11504,
+    "id": "11504",
     "gameId": 11504,
     "type": "sword",
     "rarity": 5,
@@ -2310,7 +2310,7 @@
     "passiveId": "11504_passive"
   },
   {
-    "id": 14518,
+    "id": "14518",
     "gameId": 14518,
     "type": "catalyst",
     "rarity": 5,
@@ -2321,7 +2321,7 @@
     "passiveId": "14518_passive"
   },
   {
-    "id": 14516,
+    "id": "14516",
     "gameId": 14516,
     "type": "catalyst",
     "rarity": 5,
@@ -2332,7 +2332,7 @@
     "passiveId": "14516_passive"
   },
   {
-    "id": 11412,
+    "id": "11412",
     "gameId": 11412,
     "type": "sword",
     "rarity": 4,
@@ -2343,7 +2343,7 @@
     "passiveId": "11412_passive"
   },
   {
-    "id": 11428,
+    "id": "11428",
     "gameId": 11428,
     "type": "sword",
     "rarity": 4,
@@ -2354,7 +2354,7 @@
     "passiveId": "11428_passive"
   },
   {
-    "id": 13514,
+    "id": "13514",
     "gameId": 13514,
     "type": "polearm",
     "rarity": 5,
@@ -2365,7 +2365,7 @@
     "passiveId": "13514_passive"
   },
   {
-    "id": 12424,
+    "id": "12424",
     "gameId": 12424,
     "type": "claymore",
     "rarity": 4,
@@ -2376,7 +2376,7 @@
     "passiveId": "12424_passive"
   },
   {
-    "id": 13432,
+    "id": "13432",
     "gameId": 13432,
     "type": "polearm",
     "rarity": 4,
@@ -2387,7 +2387,7 @@
     "passiveId": "13432_passive"
   },
   {
-    "id": 11410,
+    "id": "11410",
     "gameId": 11410,
     "type": "sword",
     "rarity": 4,
@@ -2398,7 +2398,7 @@
     "passiveId": "11410_passive"
   },
   {
-    "id": 12402,
+    "id": "12402",
     "gameId": 12402,
     "type": "claymore",
     "rarity": 4,
@@ -2409,7 +2409,7 @@
     "passiveId": "12402_passive"
   },
   {
-    "id": 11409,
+    "id": "11409",
     "gameId": 11409,
     "type": "sword",
     "rarity": 4,
@@ -2420,7 +2420,7 @@
     "passiveId": "11409_passive"
   },
   {
-    "id": 13415,
+    "id": "13415",
     "gameId": 13415,
     "type": "polearm",
     "rarity": 4,
@@ -2431,7 +2431,7 @@
     "passiveId": "13415_passive"
   },
   {
-    "id": 15515,
+    "id": "15515",
     "gameId": 15515,
     "type": "bow",
     "rarity": 5,
@@ -2442,7 +2442,7 @@
     "passiveId": "15515_passive"
   },
   {
-    "id": 11427,
+    "id": "11427",
     "gameId": 11427,
     "type": "sword",
     "rarity": 4,
@@ -2453,7 +2453,7 @@
     "passiveId": "11427_passive"
   },
   {
-    "id": 15512,
+    "id": "15512",
     "gameId": 15512,
     "type": "bow",
     "rarity": 5,
@@ -2464,7 +2464,7 @@
     "passiveId": "15512_passive"
   },
   {
-    "id": 11402,
+    "id": "11402",
     "gameId": 11402,
     "type": "sword",
     "rarity": 4,
@@ -2475,7 +2475,7 @@
     "passiveId": "11402_passive"
   },
   {
-    "id": 15402,
+    "id": "15402",
     "gameId": 15402,
     "type": "bow",
     "rarity": 4,
@@ -2486,7 +2486,7 @@
     "passiveId": "15402_passive"
   },
   {
-    "id": 12504,
+    "id": "12504",
     "gameId": 12504,
     "type": "claymore",
     "rarity": 5,
@@ -2497,7 +2497,7 @@
     "passiveId": "12504_passive"
   },
   {
-    "id": 15409,
+    "id": "15409",
     "gameId": 15409,
     "type": "bow",
     "rarity": 4,
@@ -2508,7 +2508,7 @@
     "passiveId": "15409_passive"
   },
   {
-    "id": 14402,
+    "id": "14402",
     "gameId": 14402,
     "type": "catalyst",
     "rarity": 4,
@@ -2519,7 +2519,7 @@
     "passiveId": "14402_passive"
   },
   {
-    "id": 14302,
+    "id": "14302",
     "gameId": 14302,
     "type": "catalyst",
     "rarity": 3,
@@ -2530,7 +2530,7 @@
     "passiveId": "14302_passive"
   },
   {
-    "id": 15509,
+    "id": "15509",
     "gameId": 15509,
     "type": "bow",
     "rarity": 5,
@@ -2541,7 +2541,7 @@
     "passiveId": "15509_passive"
   },
   {
-    "id": 12425,
+    "id": "12425",
     "gameId": 12425,
     "type": "claymore",
     "rarity": 4,
@@ -2552,7 +2552,7 @@
     "passiveId": "12425_passive"
   },
   {
-    "id": 14514,
+    "id": "14514",
     "gameId": 14514,
     "type": "catalyst",
     "rarity": 5,
@@ -2563,7 +2563,7 @@
     "passiveId": "14514_passive"
   },
   {
-    "id": 11422,
+    "id": "11422",
     "gameId": 11422,
     "type": "sword",
     "rarity": 4,
@@ -2574,7 +2574,7 @@
     "passiveId": "11422_passive"
   },
   {
-    "id": 11303,
+    "id": "11303",
     "gameId": 11303,
     "type": "sword",
     "rarity": 3,
@@ -2585,7 +2585,7 @@
     "passiveId": "11303_passive"
   },
   {
-    "id": 14512,
+    "id": "14512",
     "gameId": 14512,
     "type": "catalyst",
     "rarity": 5,
@@ -2596,7 +2596,7 @@
     "passiveId": "14512_passive"
   },
   {
-    "id": 14305,
+    "id": "14305",
     "gameId": 14305,
     "type": "catalyst",
     "rarity": 3,
@@ -2607,7 +2607,7 @@
     "passiveId": "14305_passive"
   },
   {
-    "id": 12426,
+    "id": "12426",
     "gameId": 12426,
     "type": "claymore",
     "rarity": 4,
@@ -2618,7 +2618,7 @@
     "passiveId": "12426_passive"
   },
   {
-    "id": 11514,
+    "id": "11514",
     "gameId": 11514,
     "type": "sword",
     "rarity": 5,
@@ -2629,7 +2629,7 @@
     "passiveId": "11514_passive"
   },
   {
-    "id": 12512,
+    "id": "12512",
     "gameId": 12512,
     "type": "claymore",
     "rarity": 5,
@@ -2640,7 +2640,7 @@
     "passiveId": "12512_passive"
   },
   {
-    "id": 14519,
+    "id": "14519",
     "gameId": 14519,
     "type": "catalyst",
     "rarity": 5,
@@ -2651,7 +2651,7 @@
     "passiveId": "14519_passive"
   },
   {
-    "id": 13504,
+    "id": "13504",
     "gameId": 13504,
     "type": "polearm",
     "rarity": 5,
@@ -2662,7 +2662,7 @@
     "passiveId": "13504_passive"
   },
   {
-    "id": 14416,
+    "id": "14416",
     "gameId": 14416,
     "type": "catalyst",
     "rarity": 4,
@@ -2673,7 +2673,7 @@
     "passiveId": "14416_passive"
   },
   {
-    "id": 12101,
+    "id": "12101",
     "gameId": 12101,
     "type": "claymore",
     "rarity": 1,
@@ -2684,7 +2684,7 @@
     "passiveId": "12101_passive"
   },
   {
-    "id": 13416,
+    "id": "13416",
     "gameId": 13416,
     "type": "polearm",
     "rarity": 4,
@@ -2695,7 +2695,7 @@
     "passiveId": "13416_passive"
   },
   {
-    "id": 14430,
+    "id": "14430",
     "gameId": 14430,
     "type": "catalyst",
     "rarity": 4,
@@ -2706,7 +2706,7 @@
     "passiveId": "14430_passive"
   },
   {
-    "id": 12407,
+    "id": "12407",
     "gameId": 12407,
     "type": "claymore",
     "rarity": 4,
@@ -2717,7 +2717,7 @@
     "passiveId": "12407_passive"
   },
   {
-    "id": 12303,
+    "id": "12303",
     "gameId": 12303,
     "type": "claymore",
     "rarity": 3,
@@ -2728,7 +2728,7 @@
     "passiveId": "12303_passive"
   },
   {
-    "id": 11520,
+    "id": "11520",
     "gameId": 11520,
     "type": "sword",
     "rarity": 5,
@@ -2739,7 +2739,7 @@
     "passiveId": "11520_passive"
   },
   {
-    "id": 13301,
+    "id": "13301",
     "gameId": 13301,
     "type": "polearm",
     "rarity": 3,
@@ -2750,7 +2750,7 @@
     "passiveId": "13301_passive"
   },
   {
-    "id": 15413,
+    "id": "15413",
     "gameId": 15413,
     "type": "bow",
     "rarity": 4,
@@ -2761,7 +2761,7 @@
     "passiveId": "15413_passive"
   },
   {
-    "id": 14410,
+    "id": "14410",
     "gameId": 14410,
     "type": "catalyst",
     "rarity": 4,
@@ -2772,7 +2772,7 @@
     "passiveId": "14410_passive"
   },
   {
-    "id": 14437,
+    "id": "14437",
     "gameId": 14437,
     "type": "catalyst",
     "rarity": 4,
@@ -2783,7 +2783,7 @@
     "passiveId": "14437_passive"
   },
   {
-    "id": 11424,
+    "id": "11424",
     "gameId": 11424,
     "type": "sword",
     "rarity": 4,
@@ -2794,7 +2794,7 @@
     "passiveId": "11424_passive"
   },
   {
-    "id": 12502,
+    "id": "12502",
     "gameId": 12502,
     "type": "claymore",
     "rarity": 5,
@@ -2805,7 +2805,7 @@
     "passiveId": "12502_passive"
   },
   {
-    "id": 11418,
+    "id": "11418",
     "gameId": 11418,
     "type": "sword",
     "rarity": 4,
