@@ -12,6 +12,10 @@ on:
       - 'package.json'
       - '.github/workflows/update-data.yml'
 
+concurrency:
+  group: update-databases-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -40,7 +44,7 @@ jobs:
         run: |
           node -e "
             const fs = require('fs');
-            const files = ['weapons.json','weapon_passives.json','locales/ru/weapons.json','locales/en/weapons.json','locales/zh/weapons.json','manifest.json'];
+            const files = ['weapons.json','weapon_passives.json','locales/ru/weapons.json','locales/en/weapons.json','locales/zh/weapons.json','artifacts.json','artifact_effects.json','locales/ru/artifacts.json','locales/en/artifacts.json','locales/zh/artifacts.json','manifest.json'];
             for (const f of files) {
               if (!fs.existsSync(f)) { console.error('Missing file:', f); process.exit(1); }
               const data = fs.readFileSync(f, 'utf8');
@@ -53,10 +57,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add weapons.json weapon_passives.json locales/ru/weapons.json locales/en/weapons.json locales/zh/weapons.json manifest.json
+          git add weapons.json weapon_passives.json locales/ru/weapons.json locales/en/weapons.json locales/zh/weapons.json artifacts.json artifact_effects.json locales/ru/artifacts.json locales/en/artifacts.json locales/zh/artifacts.json manifest.json
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
             git commit -m "chore(data): auto-update databases"
-            git push
+            git pull --rebase origin main
+            git push origin main
           fi
