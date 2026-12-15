@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-15T20:49:14.152Z",
+  "generatedAt": "2026-12-15T20:51:51.749Z",
   "version": "1.7.0",
   "gameVersion": {
     "version": null,
     "source": "none",
-    "fetchedAt": "2026-12-15T20:49:10.593Z",
+    "fetchedAt": "2026-12-15T20:51:49.459Z",
     "allCandidates": []
   },
   "sourcesStatus": {
@@ -19,10 +19,10 @@
     "enka_weapons": 0
   },
   "gcsimStatus": {
-    "tried": 1,
-    "foundUrl": "https://raw.githubusercontent.com/genshinsim/gcsim/main/ui/packages/docs/src/components/AoE/character.dm.json",
-    "count": 128,
-    "error": null
+    "tried": 6,
+    "foundUrl": null,
+    "count": 0,
+    "error": "not-found"
   },
   "curvesStatus": {
     "fetched": {
@@ -49,7 +49,7 @@
   },
   "files": {
     "curves.json": {
-      "sha256": "00acf4cd787f88657c98870e2f97d58c1ad1060e9998404e97cdc1d97424d4b4",
+      "sha256": "b6455fd472d4255581ba005a54a91a013ccc162cd8ae97daa7c35aa1cc86fd60",
       "size": 181175
     },
     "weapons.json": {
@@ -77,8 +77,8 @@
       "size": 749381
     },
     "character_combat.json": {
-      "sha256": "a125a73631dcc067f3dcaba2adeae6fb11df594642fb432262a0d8679d1fcd77",
-      "size": 3515541
+      "sha256": "f6c74ee91e9f0db13aa58fd054c8c3d4962af9925b9b29527282095ee60409cc",
+      "size": 3227181
     },
     "artifacts.json": {
       "sha256": "1863849cefb6c6fe6f9673cae525a14382cf772bef29b550bb7e6515cdb1b9d7",
