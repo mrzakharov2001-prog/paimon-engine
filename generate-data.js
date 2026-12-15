@@ -1,11 +1,16 @@
 /**
- * paimon-engine/generate-data.js — v1.7
+ * paimon-engine/generate-data.js — v1.8
  *
- * Фиксы v1.6:
+ * v1.8:
+ *  - gcsim отключён (JSON-экспорта frame data в репе gcsim нет, данные в Go-коде).
+ *    Раньше тянулся AoE/character.dm.json → pollution в character_combat.json.
+ *  - parseWeaponExcel: defensive (array-or-object, перебор полей, unwrap {value}).
+ *  - parseReliquaryAffix: defensive (array-or-object, перебор полей, unwrap {value}).
+ *  - getGenshinDbVersion: fallback-скан characters('all') на поле version.
+ *
+ * v1.7:
  *  - AnimeGameData: GitLab raw (Dimbreath/AnimeGameData, Dimbreath/GenshinData)
  *    + GitHub-зеркала + jsDelivr. Параллельный поиск первого успешного URL.
- *  - gcsim: countJsonEntries (учитывает вложенные записи), выбор самого
- *    большого файла с персонажами, поиск записи по имени/id/slug.
  *  - gameVersion: API -> genshin-db.getVersion/latest -> Yatta-записи.
  *  - Enka counts корректно считают массивы.
  */
@@ -96,6 +101,25 @@ function safeGet(obj, keys) {
     if (obj[k] !== undefined && obj[k] !== null && obj[k] !== '') return obj[k];
   }
   return undefined;
+}
+
+function pickFirst(obj, keys) {
+  if (!obj || typeof obj !== 'object') return undefined;
+  for (const k of keys) {
+    if (obj[k] !== undefined && obj[k] !== null) return obj[k];
+  }
+  return undefined;
+}
+
+function unwrapValue(v) {
+  if (v === null || v === undefined) return null;
+  if (typeof v === 'object' && !Array.isArray(v)) {
+    if (v.value !== undefined) return v.value;
+    if (v.Value !== undefined) return v.Value;
+    if (v.val !== undefined) return v.val;
+    if (v.Val !== undefined) return v.Val;
+  }
+  return v;
 }
 
 function pickText(obj) {
@@ -280,7 +304,7 @@ async function fetchJson(url, timeoutMs = 15000, quiet = false) {
     const res = await fetchFn(url, {
       signal: ctrl.signal,
       headers: {
-        'User-Agent': 'paimon-engine-data-builder/1.7',
+        'User-Agent': 'paimon-engine-data-builder/1.8',
         'Accept': 'application/json,text/plain,*/*'
       }
     });
@@ -407,18 +431,31 @@ function parseReliquaryLevel(arr) {
   return byRarityLevel;
 }
 
+// Defensive: array-or-object, перебор полей, unwrap {value}
 function parseReliquaryAffix(arr) {
   const byPropType = {};
-  if (!Array.isArray(arr)) return byPropType;
-  for (const entry of arr) {
+  if (!arr) return byPropType;
+  let entries;
+  if (Array.isArray(arr)) entries = arr;
+  else if (typeof arr === 'object') entries = Object.values(arr);
+  else return byPropType;
+
+  for (const entry of entries) {
     if (!entry || typeof entry !== 'object') continue;
-    const pt = entry.PropType || entry.propType;
-    const val = entry.Value ?? entry.value;
-    if (pt === undefined || val === undefined) continue;
-    const rarity = entry.Rarity ?? entry.rarity ?? null;
-    const id = entry.Id ?? entry.id ?? null;
-    if (!byPropType[pt]) byPropType[pt] = [];
-    byPropType[pt].push({ value: val, rarity, id });
+    const ptRaw = pickFirst(entry, ['PropType', 'propType', 'Type', 'type', 'Prop', 'prop']);
+    const valRaw = pickFirst(entry, ['Value', 'value', 'Val', 'val', 'Amount', 'amount']);
+    const pt = unwrapValue(ptRaw);
+    const val = unwrapValue(valRaw);
+    if (pt === undefined || pt === null || val === undefined || val === null) continue;
+    const ptStr = String(pt);
+    const numVal = typeof val === 'number' ? val : Number(val);
+    if (Number.isNaN(numVal)) continue;
+    const rarityRaw = pickFirst(entry, ['Rarity', 'rarity', 'Rank', 'rank']);
+    const rarity = rarityRaw !== undefined && rarityRaw !== null ? Number(unwrapValue(rarityRaw)) : null;
+    const idRaw = pickFirst(entry, ['Id', 'id']);
+    const id = idRaw !== undefined && idRaw !== null ? unwrapValue(idRaw) : null;
+    if (!byPropType[ptStr]) byPropType[ptStr] = [];
+    byPropType[ptStr].push({ value: numVal, rarity, id });
   }
   for (const pt of Object.keys(byPropType)) {
     const seen = new Set();
@@ -495,18 +532,42 @@ function buildAscensionByGameId(avatarExcel, avatarPromote) {
   return out;
 }
 
+// Defensive: array-or-object, перебор полей, unwrap {value}
 function parseWeaponExcel(arr) {
   const byGameId = {};
-  if (!Array.isArray(arr)) return byGameId;
-  for (const entry of arr) {
+  if (!arr) return byGameId;
+  let entries;
+  if (Array.isArray(arr)) {
+    entries = arr.map(e => [null, e]);
+  } else if (typeof arr === 'object') {
+    entries = Object.entries(arr);
+  } else {
+    return byGameId;
+  }
+
+  for (const [key, entry] of entries) {
     if (!entry || typeof entry !== 'object') continue;
-    const id = entry.Id ?? entry.id;
-    if (id === undefined) continue;
-    byGameId[String(id)] = {
-      weaponCurve: entry.WeaponCurve ?? entry.weaponCurve ?? null,
-      weaponType: entry.WeaponType ?? entry.weaponType ?? null,
-      rank: entry.Rank ?? entry.rank ?? null,
-      baseAttack: entry.BaseAttack ?? entry.baseAttack ?? null
+    const rawId = pickFirst(entry, ['Id', 'id']) ?? key;
+    if (rawId === null || rawId === undefined) continue;
+    const id = String(unwrapValue(rawId));
+
+    const curveRaw = pickFirst(entry, [
+      'WeaponCurve', 'weaponCurve',
+      'GrowCurve', 'growCurve',
+      'Curve', 'curve',
+      'CurveType', 'curveType'
+    ]);
+    const curve = unwrapValue(curveRaw);
+
+    const typeRaw = pickFirst(entry, ['WeaponType', 'weaponType', 'weaponBaseType', 'WeaponBaseType', 'type']);
+    const rankRaw = pickFirst(entry, ['Rank', 'rank', 'Rarity', 'rarity']);
+    const baseRaw = pickFirst(entry, ['BaseAttack', 'baseAttack', 'baseAtk', 'attack']);
+
+    byGameId[id] = {
+      weaponCurve: curve !== undefined && curve !== null ? String(curve) : null,
+      weaponType: typeRaw !== undefined && typeRaw !== null ? String(unwrapValue(typeRaw)) : null,
+      rank: rankRaw !== undefined && rankRaw !== null ? Number(unwrapValue(rankRaw)) : null,
+      baseAttack: baseRaw !== undefined && baseRaw !== null ? Number(unwrapValue(baseRaw)) : null
     };
   }
   return byGameId;
@@ -584,7 +645,7 @@ async function generateCurves() {
   };
 
   writeIfChanged('curves.json', JSON.stringify(curves, null, 2));
-  console.log(`curves.json: avatarCurve levels=${Object.keys(avatarCurve.byLevel).length}, weaponCurve levels=${Object.keys(weaponCurve.byLevel).length}, artifactMain rarities=${Object.keys(artifactMainStats).length}, ascension gameIds=${Object.keys(ascensionByGameId).length}`);
+  console.log(`curves.json: avatarCurve levels=${Object.keys(avatarCurve.byLevel).length}, weaponCurve levels=${Object.keys(weaponCurve.byLevel).length}, artifactMain rarities=${Object.keys(artifactMainStats).length}, ascension gameIds=${Object.keys(ascensionByGameId).length}, weaponCurveTypes=${Object.keys(weaponCurveTypeByGameId).length}, artifactSubstats props=${Object.keys(artifactSubstats).length}`);
   return { status, curves };
 }
 
@@ -635,6 +696,24 @@ function getGenshinDbVersion() {
       if (typeof v === 'string' && /\d+\.\d+/.test(v)) return v;
     }
   }
+  // Fallback: scan characters('all') for a version field
+  try {
+    if (typeof genshin.characters === 'function') {
+      const all = genshin.characters('all', { resultLanguage: 'English' });
+      if (Array.isArray(all)) {
+        const versions = [];
+        for (const ch of all) {
+          if (!ch || typeof ch !== 'object') continue;
+          const v = ch.version || ch.Version;
+          if (typeof v === 'string' && /^\d+\.\d+$/.test(v)) versions.push(v);
+        }
+        if (versions.length) {
+          versions.sort(compareVersion);
+          return versions[versions.length - 1];
+        }
+      }
+    }
+  } catch (e) {}
   return null;
 }
 
@@ -792,43 +871,11 @@ function buildExternalIndexes(ext) {
 }
 
 // =============================================================================
-// gcsim
+// gcsim — ОТКЛЮЧЁН
 // =============================================================================
 async function fetchGcsimData() {
-  const status = { tried: 0, foundUrl: null, count: 0, error: null };
-  let best = { data: null, count: 0, url: null };
-
-  const tree = await getRepoTree('genshinsim/gcsim');
-  const entries = (tree.entries || []).filter(e =>
-    e.type === 'blob' &&
-    /\.json$/i.test(e.path) &&
-    /char/i.test(e.path) &&
-    !/latest_chars/i.test(e.path) &&
-    (e.size || 0) > 10000
-  );
-  entries.sort((a, b) => (b.size || 0) - (a.size || 0));
-  const urls = entries.slice(0, 25).map(e => `https://raw.githubusercontent.com/genshinsim/gcsim/${tree.branch}/${e.path}`);
-  for (const u of GCSIM_CHAR_URLS) if (!urls.includes(u)) urls.push(u);
-
-  for (const url of urls) {
-    status.tried++;
-    const resp = await fetchJson(url, 20000, true);
-    if (resp && typeof resp === 'object') {
-      const count = countJsonEntries(resp);
-      if (count > best.count) { best = { data: resp, count, url }; }
-      if (count > 80) break;
-    }
-  }
-
-  if (!best.data) {
-    console.warn(' ⚠ gcsim data не найдена');
-    status.error = 'not-found';
-    return { data: null, status };
-  }
-  status.foundUrl = best.url;
-  status.count = best.count;
-  console.log(` gcsim: ${best.url} (${best.count} entries)`);
-  return { data: best.data, status };
+  console.log(' ⚠ gcsim отключён (v1.8): JSON-экспорта frame data в репозитории gcsim не существует.');
+  return { data: null, status: { tried: 0, foundUrl: null, count: 0, error: 'disabled' } };
 }
 
 function findGcsimEntry(data, names) {
@@ -1637,7 +1684,7 @@ function generateManifest(context) {
   ];
   const manifest = {
     generatedAt: new Date().toISOString(),
-    version: '1.7.0',
+    version: '1.8.0',
     gameVersion: context.gameVersion,
     sourcesStatus: context.sourcesStatus,
     gcsimStatus: context.gcsimStatus,
@@ -1667,7 +1714,7 @@ function generateManifest(context) {
 // main
 // =============================================================================
 async function main() {
-  console.log('=== Генерация данных (v1.7) ===');
+  console.log('=== Генерация данных (v1.8) ===');
 
   console.log('→ Внешние справочники...');
   const ext = await fetchExternalData();
