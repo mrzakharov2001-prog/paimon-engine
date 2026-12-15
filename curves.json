@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-15T21:42:12.455Z",
+    "generatedAt": "2026-12-15T21:59:48.446Z",
     "source": "Dimbreath/AnimeGameData (GitLab) + mirrors",
     "sourceFiles": {
       "avatarCurve": "AvatarCurveExcelConfigData.json",
@@ -4901,7 +4901,2174 @@
       }
     }
   },
-  "artifactSubstats": {},
+  "artifactSubstats": {
+    "FIGHT_PROP_HP": [
+      {
+        "value": 23.9,
+        "depotId": 101,
+        "groupId": 2,
+        "id": 101021
+      },
+      {
+        "value": 29.88,
+        "depotId": 101,
+        "groupId": 2,
+        "id": 101022
+      },
+      {
+        "value": 50.19,
+        "depotId": 201,
+        "groupId": 2,
+        "id": 201021
+      },
+      {
+        "value": 60.95,
+        "depotId": 201,
+        "groupId": 2,
+        "id": 201022
+      },
+      {
+        "value": 71.7,
+        "depotId": 201,
+        "groupId": 2,
+        "id": 201023
+      },
+      {
+        "value": 100.38,
+        "depotId": 301,
+        "groupId": 2,
+        "id": 301021
+      },
+      {
+        "value": 114.72,
+        "depotId": 301,
+        "groupId": 2,
+        "id": 301022
+      },
+      {
+        "value": 129.06,
+        "depotId": 301,
+        "groupId": 2,
+        "id": 301023
+      },
+      {
+        "value": 143.4,
+        "depotId": 301,
+        "groupId": 2,
+        "id": 301024
+      },
+      {
+        "value": 167.3,
+        "depotId": 401,
+        "groupId": 2,
+        "id": 401021
+      },
+      {
+        "value": 191.2,
+        "depotId": 401,
+        "groupId": 2,
+        "id": 401022
+      },
+      {
+        "value": 215.1,
+        "depotId": 401,
+        "groupId": 2,
+        "id": 401023
+      },
+      {
+        "value": 239,
+        "depotId": 401,
+        "groupId": 2,
+        "id": 401024
+      },
+      {
+        "value": 209.13,
+        "depotId": 501,
+        "groupId": 2,
+        "id": 501021
+      },
+      {
+        "value": 239,
+        "depotId": 501,
+        "groupId": 2,
+        "id": 501022
+      },
+      {
+        "value": 268.88,
+        "depotId": 501,
+        "groupId": 2,
+        "id": 501023
+      },
+      {
+        "value": 298.75,
+        "depotId": 501,
+        "groupId": 2,
+        "id": 501024
+      },
+      {
+        "value": 203.15,
+        "depotId": 947,
+        "groupId": 22,
+        "id": 947008
+      },
+      {
+        "value": 746.88,
+        "depotId": 961,
+        "groupId": 2,
+        "id": 961008
+      },
+      {
+        "value": 746.88,
+        "depotId": 962,
+        "groupId": 2,
+        "id": 962008
+      },
+      {
+        "value": 746.88,
+        "depotId": 963,
+        "groupId": 2,
+        "id": 963008
+      },
+      {
+        "value": 746.88,
+        "depotId": 964,
+        "groupId": 2,
+        "id": 964008
+      },
+      {
+        "value": 746.88,
+        "depotId": 965,
+        "groupId": 2,
+        "id": 965008
+      },
+      {
+        "value": 478,
+        "depotId": 996,
+        "groupId": 22,
+        "id": 996008
+      }
+    ],
+    "FIGHT_PROP_HP_PERCENT": [
+      {
+        "value": 0.0117,
+        "depotId": 101,
+        "groupId": 3,
+        "id": 101031
+      },
+      {
+        "value": 0.0146,
+        "depotId": 101,
+        "groupId": 3,
+        "id": 101032
+      },
+      {
+        "value": 0.0163,
+        "depotId": 201,
+        "groupId": 3,
+        "id": 201031
+      },
+      {
+        "value": 0.0198,
+        "depotId": 201,
+        "groupId": 3,
+        "id": 201032
+      },
+      {
+        "value": 0.0233,
+        "depotId": 201,
+        "groupId": 3,
+        "id": 201033
+      },
+      {
+        "value": 0.0245,
+        "depotId": 301,
+        "groupId": 3,
+        "id": 301031
+      },
+      {
+        "value": 0.028,
+        "depotId": 301,
+        "groupId": 3,
+        "id": 301032
+      },
+      {
+        "value": 0.0315,
+        "depotId": 301,
+        "groupId": 3,
+        "id": 301033
+      },
+      {
+        "value": 0.035,
+        "depotId": 301,
+        "groupId": 3,
+        "id": 301034
+      },
+      {
+        "value": 0.0326,
+        "depotId": 401,
+        "groupId": 3,
+        "id": 401031
+      },
+      {
+        "value": 0.0373,
+        "depotId": 401,
+        "groupId": 3,
+        "id": 401032
+      },
+      {
+        "value": 0.042,
+        "depotId": 401,
+        "groupId": 3,
+        "id": 401033
+      },
+      {
+        "value": 0.0466,
+        "depotId": 401,
+        "groupId": 3,
+        "id": 401034
+      },
+      {
+        "value": 0.0408,
+        "depotId": 501,
+        "groupId": 3,
+        "id": 501031
+      },
+      {
+        "value": 0.0466,
+        "depotId": 501,
+        "groupId": 3,
+        "id": 501032
+      },
+      {
+        "value": 0.0525,
+        "depotId": 501,
+        "groupId": 3,
+        "id": 501033
+      },
+      {
+        "value": 0.0583,
+        "depotId": 501,
+        "groupId": 3,
+        "id": 501034
+      },
+      {
+        "value": 0.0932,
+        "depotId": 941,
+        "groupId": 3,
+        "id": 941001
+      },
+      {
+        "value": 0.0932,
+        "depotId": 942,
+        "groupId": 3,
+        "id": 942001
+      },
+      {
+        "value": 0.0932,
+        "depotId": 943,
+        "groupId": 3,
+        "id": 943001
+      },
+      {
+        "value": 0.0932,
+        "depotId": 946,
+        "groupId": 3,
+        "id": 946001
+      },
+      {
+        "value": 0.0396,
+        "depotId": 947,
+        "groupId": 3,
+        "id": 947001
+      },
+      {
+        "value": 0.1457,
+        "depotId": 951,
+        "groupId": 3,
+        "id": 951001
+      },
+      {
+        "value": 0.1457,
+        "depotId": 952,
+        "groupId": 3,
+        "id": 952001
+      },
+      {
+        "value": 0.1457,
+        "depotId": 953,
+        "groupId": 3,
+        "id": 953001
+      },
+      {
+        "value": 0.1457,
+        "depotId": 956,
+        "groupId": 3,
+        "id": 956001
+      },
+      {
+        "value": 0.1457,
+        "depotId": 961,
+        "groupId": 3,
+        "id": 961001
+      },
+      {
+        "value": 0.1457,
+        "depotId": 962,
+        "groupId": 3,
+        "id": 962001
+      },
+      {
+        "value": 0.1457,
+        "depotId": 963,
+        "groupId": 3,
+        "id": 963001
+      },
+      {
+        "value": 0.1457,
+        "depotId": 964,
+        "groupId": 3,
+        "id": 964001
+      },
+      {
+        "value": 0.1457,
+        "depotId": 965,
+        "groupId": 3,
+        "id": 965001
+      },
+      {
+        "value": 0.1457,
+        "depotId": 995,
+        "groupId": 3,
+        "id": 995001
+      },
+      {
+        "value": 0.0932,
+        "depotId": 996,
+        "groupId": 3,
+        "id": 996001
+      },
+      {
+        "value": 0.0932,
+        "depotId": 997,
+        "groupId": 3,
+        "id": 997001
+      },
+      {
+        "value": 0.1457,
+        "depotId": 998,
+        "groupId": 3,
+        "id": 998001
+      }
+    ],
+    "FIGHT_PROP_ATTACK": [
+      {
+        "value": 1.56,
+        "depotId": 101,
+        "groupId": 5,
+        "id": 101051
+      },
+      {
+        "value": 1.95,
+        "depotId": 101,
+        "groupId": 5,
+        "id": 101052
+      },
+      {
+        "value": 3.27,
+        "depotId": 201,
+        "groupId": 5,
+        "id": 201051
+      },
+      {
+        "value": 3.97,
+        "depotId": 201,
+        "groupId": 5,
+        "id": 201052
+      },
+      {
+        "value": 4.67,
+        "depotId": 201,
+        "groupId": 5,
+        "id": 201053
+      },
+      {
+        "value": 6.54,
+        "depotId": 301,
+        "groupId": 5,
+        "id": 301051
+      },
+      {
+        "value": 7.47,
+        "depotId": 301,
+        "groupId": 5,
+        "id": 301052
+      },
+      {
+        "value": 8.4,
+        "depotId": 301,
+        "groupId": 5,
+        "id": 301053
+      },
+      {
+        "value": 9.34,
+        "depotId": 301,
+        "groupId": 5,
+        "id": 301054
+      },
+      {
+        "value": 10.89,
+        "depotId": 401,
+        "groupId": 5,
+        "id": 401051
+      },
+      {
+        "value": 12.45,
+        "depotId": 401,
+        "groupId": 5,
+        "id": 401052
+      },
+      {
+        "value": 14,
+        "depotId": 401,
+        "groupId": 5,
+        "id": 401053
+      },
+      {
+        "value": 15.56,
+        "depotId": 401,
+        "groupId": 5,
+        "id": 401054
+      },
+      {
+        "value": 13.62,
+        "depotId": 501,
+        "groupId": 5,
+        "id": 501051
+      },
+      {
+        "value": 15.56,
+        "depotId": 501,
+        "groupId": 5,
+        "id": 501052
+      },
+      {
+        "value": 17.51,
+        "depotId": 501,
+        "groupId": 5,
+        "id": 501053
+      },
+      {
+        "value": 19.45,
+        "depotId": 501,
+        "groupId": 5,
+        "id": 501054
+      },
+      {
+        "value": 13.23,
+        "depotId": 947,
+        "groupId": 22,
+        "id": 947009
+      },
+      {
+        "value": 48.63,
+        "depotId": 961,
+        "groupId": 5,
+        "id": 961009
+      },
+      {
+        "value": 48.63,
+        "depotId": 962,
+        "groupId": 5,
+        "id": 962009
+      },
+      {
+        "value": 48.63,
+        "depotId": 963,
+        "groupId": 5,
+        "id": 963009
+      },
+      {
+        "value": 48.63,
+        "depotId": 964,
+        "groupId": 5,
+        "id": 964009
+      },
+      {
+        "value": 48.63,
+        "depotId": 965,
+        "groupId": 5,
+        "id": 965009
+      },
+      {
+        "value": 31.12,
+        "depotId": 996,
+        "groupId": 22,
+        "id": 996009
+      },
+      {
+        "value": 233333,
+        "depotId": 999,
+        "groupId": 5,
+        "id": 999003
+      }
+    ],
+    "FIGHT_PROP_ATTACK_PERCENT": [
+      {
+        "value": 0.0117,
+        "depotId": 101,
+        "groupId": 6,
+        "id": 101061
+      },
+      {
+        "value": 0.0146,
+        "depotId": 101,
+        "groupId": 6,
+        "id": 101062
+      },
+      {
+        "value": 0.0163,
+        "depotId": 201,
+        "groupId": 6,
+        "id": 201061
+      },
+      {
+        "value": 0.0198,
+        "depotId": 201,
+        "groupId": 6,
+        "id": 201062
+      },
+      {
+        "value": 0.0233,
+        "depotId": 201,
+        "groupId": 6,
+        "id": 201063
+      },
+      {
+        "value": 0.0245,
+        "depotId": 301,
+        "groupId": 6,
+        "id": 301061
+      },
+      {
+        "value": 0.028,
+        "depotId": 301,
+        "groupId": 6,
+        "id": 301062
+      },
+      {
+        "value": 0.0315,
+        "depotId": 301,
+        "groupId": 6,
+        "id": 301063
+      },
+      {
+        "value": 0.035,
+        "depotId": 301,
+        "groupId": 6,
+        "id": 301064
+      },
+      {
+        "value": 0.0326,
+        "depotId": 401,
+        "groupId": 6,
+        "id": 401061
+      },
+      {
+        "value": 0.0373,
+        "depotId": 401,
+        "groupId": 6,
+        "id": 401062
+      },
+      {
+        "value": 0.042,
+        "depotId": 401,
+        "groupId": 6,
+        "id": 401063
+      },
+      {
+        "value": 0.0466,
+        "depotId": 401,
+        "groupId": 6,
+        "id": 401064
+      },
+      {
+        "value": 0.0408,
+        "depotId": 501,
+        "groupId": 6,
+        "id": 501061
+      },
+      {
+        "value": 0.0466,
+        "depotId": 501,
+        "groupId": 6,
+        "id": 501062
+      },
+      {
+        "value": 0.0525,
+        "depotId": 501,
+        "groupId": 6,
+        "id": 501063
+      },
+      {
+        "value": 0.0583,
+        "depotId": 501,
+        "groupId": 6,
+        "id": 501064
+      },
+      {
+        "value": 0.0932,
+        "depotId": 941,
+        "groupId": 6,
+        "id": 941002
+      },
+      {
+        "value": 0.0932,
+        "depotId": 942,
+        "groupId": 6,
+        "id": 942002
+      },
+      {
+        "value": 0.0932,
+        "depotId": 943,
+        "groupId": 6,
+        "id": 943002
+      },
+      {
+        "value": 0.0932,
+        "depotId": 946,
+        "groupId": 6,
+        "id": 946002
+      },
+      {
+        "value": 0.0396,
+        "depotId": 947,
+        "groupId": 6,
+        "id": 947002
+      },
+      {
+        "value": 0.1457,
+        "depotId": 951,
+        "groupId": 6,
+        "id": 951002
+      },
+      {
+        "value": 0.1457,
+        "depotId": 952,
+        "groupId": 6,
+        "id": 952002
+      },
+      {
+        "value": 0.1457,
+        "depotId": 953,
+        "groupId": 6,
+        "id": 953002
+      },
+      {
+        "value": 0.1457,
+        "depotId": 956,
+        "groupId": 6,
+        "id": 956002
+      },
+      {
+        "value": 0.1457,
+        "depotId": 961,
+        "groupId": 6,
+        "id": 961002
+      },
+      {
+        "value": 0.1457,
+        "depotId": 962,
+        "groupId": 6,
+        "id": 962002
+      },
+      {
+        "value": 0.1457,
+        "depotId": 963,
+        "groupId": 6,
+        "id": 963002
+      },
+      {
+        "value": 0.1457,
+        "depotId": 964,
+        "groupId": 6,
+        "id": 964002
+      },
+      {
+        "value": 0.1457,
+        "depotId": 965,
+        "groupId": 6,
+        "id": 965002
+      },
+      {
+        "value": 0.1457,
+        "depotId": 995,
+        "groupId": 6,
+        "id": 995002
+      },
+      {
+        "value": 0.0932,
+        "depotId": 996,
+        "groupId": 6,
+        "id": 996002
+      },
+      {
+        "value": 0.0932,
+        "depotId": 997,
+        "groupId": 6,
+        "id": 997002
+      },
+      {
+        "value": 0.1457,
+        "depotId": 998,
+        "groupId": 6,
+        "id": 998002
+      }
+    ],
+    "FIGHT_PROP_DEFENSE": [
+      {
+        "value": 1.85,
+        "depotId": 101,
+        "groupId": 8,
+        "id": 101081
+      },
+      {
+        "value": 2.31,
+        "depotId": 101,
+        "groupId": 8,
+        "id": 101082
+      },
+      {
+        "value": 3.89,
+        "depotId": 201,
+        "groupId": 8,
+        "id": 201081
+      },
+      {
+        "value": 4.72,
+        "depotId": 201,
+        "groupId": 8,
+        "id": 201082
+      },
+      {
+        "value": 5.56,
+        "depotId": 201,
+        "groupId": 8,
+        "id": 201083
+      },
+      {
+        "value": 7.78,
+        "depotId": 301,
+        "groupId": 8,
+        "id": 301081
+      },
+      {
+        "value": 8.89,
+        "depotId": 301,
+        "groupId": 8,
+        "id": 301082
+      },
+      {
+        "value": 10,
+        "depotId": 301,
+        "groupId": 8,
+        "id": 301083
+      },
+      {
+        "value": 11.11,
+        "depotId": 301,
+        "groupId": 8,
+        "id": 301084
+      },
+      {
+        "value": 12.96,
+        "depotId": 401,
+        "groupId": 8,
+        "id": 401081
+      },
+      {
+        "value": 14.82,
+        "depotId": 401,
+        "groupId": 8,
+        "id": 401082
+      },
+      {
+        "value": 16.67,
+        "depotId": 401,
+        "groupId": 8,
+        "id": 401083
+      },
+      {
+        "value": 18.52,
+        "depotId": 401,
+        "groupId": 8,
+        "id": 401084
+      },
+      {
+        "value": 16.2,
+        "depotId": 501,
+        "groupId": 8,
+        "id": 501081
+      },
+      {
+        "value": 18.52,
+        "depotId": 501,
+        "groupId": 8,
+        "id": 501082
+      },
+      {
+        "value": 20.83,
+        "depotId": 501,
+        "groupId": 8,
+        "id": 501083
+      },
+      {
+        "value": 23.15,
+        "depotId": 501,
+        "groupId": 8,
+        "id": 501084
+      },
+      {
+        "value": 15.74,
+        "depotId": 947,
+        "groupId": 22,
+        "id": 947010
+      },
+      {
+        "value": 57.87,
+        "depotId": 961,
+        "groupId": 8,
+        "id": 961010
+      },
+      {
+        "value": 57.87,
+        "depotId": 962,
+        "groupId": 8,
+        "id": 962010
+      },
+      {
+        "value": 57.87,
+        "depotId": 963,
+        "groupId": 8,
+        "id": 963010
+      },
+      {
+        "value": 57.87,
+        "depotId": 964,
+        "groupId": 8,
+        "id": 964010
+      },
+      {
+        "value": 57.87,
+        "depotId": 965,
+        "groupId": 8,
+        "id": 965010
+      },
+      {
+        "value": -500,
+        "depotId": 969,
+        "groupId": 8,
+        "id": 969001
+      },
+      {
+        "value": 37.04,
+        "depotId": 996,
+        "groupId": 22,
+        "id": 996010
+      },
+      {
+        "value": 233333,
+        "depotId": 999,
+        "groupId": 8,
+        "id": 999004
+      }
+    ],
+    "FIGHT_PROP_DEFENSE_PERCENT": [
+      {
+        "value": 0.0146,
+        "depotId": 101,
+        "groupId": 9,
+        "id": 101091
+      },
+      {
+        "value": 0.0182,
+        "depotId": 101,
+        "groupId": 9,
+        "id": 101092
+      },
+      {
+        "value": 0.0204,
+        "depotId": 201,
+        "groupId": 9,
+        "id": 201091
+      },
+      {
+        "value": 0.0248,
+        "depotId": 201,
+        "groupId": 9,
+        "id": 201092
+      },
+      {
+        "value": 0.0291,
+        "depotId": 201,
+        "groupId": 9,
+        "id": 201093
+      },
+      {
+        "value": 0.0306,
+        "depotId": 301,
+        "groupId": 9,
+        "id": 301091
+      },
+      {
+        "value": 0.035,
+        "depotId": 301,
+        "groupId": 9,
+        "id": 301092
+      },
+      {
+        "value": 0.0393,
+        "depotId": 301,
+        "groupId": 9,
+        "id": 301093
+      },
+      {
+        "value": 0.0437,
+        "depotId": 301,
+        "groupId": 9,
+        "id": 301094
+      },
+      {
+        "value": 0.0408,
+        "depotId": 401,
+        "groupId": 9,
+        "id": 401091
+      },
+      {
+        "value": 0.0466,
+        "depotId": 401,
+        "groupId": 9,
+        "id": 401092
+      },
+      {
+        "value": 0.0525,
+        "depotId": 401,
+        "groupId": 9,
+        "id": 401093
+      },
+      {
+        "value": 0.0583,
+        "depotId": 401,
+        "groupId": 9,
+        "id": 401094
+      },
+      {
+        "value": 0.051,
+        "depotId": 501,
+        "groupId": 9,
+        "id": 501091
+      },
+      {
+        "value": 0.0583,
+        "depotId": 501,
+        "groupId": 9,
+        "id": 501092
+      },
+      {
+        "value": 0.0656,
+        "depotId": 501,
+        "groupId": 9,
+        "id": 501093
+      },
+      {
+        "value": 0.0729,
+        "depotId": 501,
+        "groupId": 9,
+        "id": 501094
+      },
+      {
+        "value": 0.1166,
+        "depotId": 941,
+        "groupId": 9,
+        "id": 941003
+      },
+      {
+        "value": 0.1166,
+        "depotId": 942,
+        "groupId": 9,
+        "id": 942003
+      },
+      {
+        "value": 0.1166,
+        "depotId": 943,
+        "groupId": 9,
+        "id": 943003
+      },
+      {
+        "value": 0.1166,
+        "depotId": 946,
+        "groupId": 9,
+        "id": 946003
+      },
+      {
+        "value": 0.0495,
+        "depotId": 947,
+        "groupId": 9,
+        "id": 947003
+      },
+      {
+        "value": 0.1821,
+        "depotId": 951,
+        "groupId": 9,
+        "id": 951003
+      },
+      {
+        "value": 0.1821,
+        "depotId": 952,
+        "groupId": 9,
+        "id": 952003
+      },
+      {
+        "value": 0.1821,
+        "depotId": 953,
+        "groupId": 9,
+        "id": 953003
+      },
+      {
+        "value": 0.1821,
+        "depotId": 956,
+        "groupId": 9,
+        "id": 956003
+      },
+      {
+        "value": 0.1821,
+        "depotId": 961,
+        "groupId": 9,
+        "id": 961003
+      },
+      {
+        "value": 0.1821,
+        "depotId": 962,
+        "groupId": 9,
+        "id": 962003
+      },
+      {
+        "value": 0.1821,
+        "depotId": 963,
+        "groupId": 9,
+        "id": 963003
+      },
+      {
+        "value": 0.1821,
+        "depotId": 964,
+        "groupId": 9,
+        "id": 964003
+      },
+      {
+        "value": 0.1821,
+        "depotId": 965,
+        "groupId": 9,
+        "id": 965003
+      },
+      {
+        "value": 0.1821,
+        "depotId": 995,
+        "groupId": 9,
+        "id": 995003
+      },
+      {
+        "value": 0.1166,
+        "depotId": 996,
+        "groupId": 9,
+        "id": 996003
+      },
+      {
+        "value": 0.1166,
+        "depotId": 997,
+        "groupId": 9,
+        "id": 997003
+      },
+      {
+        "value": 0.1821,
+        "depotId": 998,
+        "groupId": 9,
+        "id": 998003
+      }
+    ],
+    "FIGHT_PROP_CHARGE_EFFICIENCY": [
+      {
+        "value": 0.013,
+        "depotId": 101,
+        "groupId": 23,
+        "id": 101231
+      },
+      {
+        "value": 0.0162,
+        "depotId": 101,
+        "groupId": 23,
+        "id": 101232
+      },
+      {
+        "value": 0.0181,
+        "depotId": 201,
+        "groupId": 23,
+        "id": 201231
+      },
+      {
+        "value": 0.022,
+        "depotId": 201,
+        "groupId": 23,
+        "id": 201232
+      },
+      {
+        "value": 0.0259,
+        "depotId": 201,
+        "groupId": 23,
+        "id": 201233
+      },
+      {
+        "value": 0.0272,
+        "depotId": 301,
+        "groupId": 23,
+        "id": 301231
+      },
+      {
+        "value": 0.0311,
+        "depotId": 301,
+        "groupId": 23,
+        "id": 301232
+      },
+      {
+        "value": 0.035,
+        "depotId": 301,
+        "groupId": 23,
+        "id": 301233
+      },
+      {
+        "value": 0.0389,
+        "depotId": 301,
+        "groupId": 23,
+        "id": 301234
+      },
+      {
+        "value": 0.0363,
+        "depotId": 401,
+        "groupId": 23,
+        "id": 401231
+      },
+      {
+        "value": 0.0414,
+        "depotId": 401,
+        "groupId": 23,
+        "id": 401232
+      },
+      {
+        "value": 0.0466,
+        "depotId": 401,
+        "groupId": 23,
+        "id": 401233
+      },
+      {
+        "value": 0.0518,
+        "depotId": 401,
+        "groupId": 23,
+        "id": 401234
+      },
+      {
+        "value": 0.0453,
+        "depotId": 501,
+        "groupId": 23,
+        "id": 501231
+      },
+      {
+        "value": 0.0518,
+        "depotId": 501,
+        "groupId": 23,
+        "id": 501232
+      },
+      {
+        "value": 0.0583,
+        "depotId": 501,
+        "groupId": 23,
+        "id": 501233
+      },
+      {
+        "value": 0.0648,
+        "depotId": 501,
+        "groupId": 23,
+        "id": 501234
+      },
+      {
+        "value": 0.1036,
+        "depotId": 941,
+        "groupId": 23,
+        "id": 941005
+      },
+      {
+        "value": 0.1036,
+        "depotId": 942,
+        "groupId": 23,
+        "id": 942005
+      },
+      {
+        "value": 0.1036,
+        "depotId": 943,
+        "groupId": 23,
+        "id": 943005
+      },
+      {
+        "value": 0.1036,
+        "depotId": 946,
+        "groupId": 23,
+        "id": 946005
+      },
+      {
+        "value": 0.044,
+        "depotId": 947,
+        "groupId": 23,
+        "id": 947005
+      },
+      {
+        "value": 0.1619,
+        "depotId": 951,
+        "groupId": 23,
+        "id": 951005
+      },
+      {
+        "value": 0.1619,
+        "depotId": 952,
+        "groupId": 23,
+        "id": 952005
+      },
+      {
+        "value": 0.1619,
+        "depotId": 953,
+        "groupId": 23,
+        "id": 953005
+      },
+      {
+        "value": 0.1619,
+        "depotId": 956,
+        "groupId": 23,
+        "id": 956005
+      },
+      {
+        "value": 0.1619,
+        "depotId": 961,
+        "groupId": 23,
+        "id": 961005
+      },
+      {
+        "value": 0.1619,
+        "depotId": 962,
+        "groupId": 23,
+        "id": 962005
+      },
+      {
+        "value": 0.1619,
+        "depotId": 963,
+        "groupId": 23,
+        "id": 963005
+      },
+      {
+        "value": 0.1619,
+        "depotId": 964,
+        "groupId": 23,
+        "id": 964005
+      },
+      {
+        "value": 0.1619,
+        "depotId": 965,
+        "groupId": 23,
+        "id": 965005
+      },
+      {
+        "value": 0.1619,
+        "depotId": 995,
+        "groupId": 23,
+        "id": 995005
+      },
+      {
+        "value": 0.1036,
+        "depotId": 996,
+        "groupId": 23,
+        "id": 996005
+      },
+      {
+        "value": 0.1036,
+        "depotId": 997,
+        "groupId": 23,
+        "id": 997005
+      },
+      {
+        "value": 0.1619,
+        "depotId": 998,
+        "groupId": 23,
+        "id": 998005
+      }
+    ],
+    "FIGHT_PROP_ELEMENT_MASTERY": [
+      {
+        "value": 4.66,
+        "depotId": 101,
+        "groupId": 24,
+        "id": 101241
+      },
+      {
+        "value": 5.83,
+        "depotId": 101,
+        "groupId": 24,
+        "id": 101242
+      },
+      {
+        "value": 6.53,
+        "depotId": 201,
+        "groupId": 24,
+        "id": 201241
+      },
+      {
+        "value": 7.93,
+        "depotId": 201,
+        "groupId": 24,
+        "id": 201242
+      },
+      {
+        "value": 9.33,
+        "depotId": 201,
+        "groupId": 24,
+        "id": 201243
+      },
+      {
+        "value": 9.79,
+        "depotId": 301,
+        "groupId": 24,
+        "id": 301241
+      },
+      {
+        "value": 11.19,
+        "depotId": 301,
+        "groupId": 24,
+        "id": 301242
+      },
+      {
+        "value": 12.59,
+        "depotId": 301,
+        "groupId": 24,
+        "id": 301243
+      },
+      {
+        "value": 13.99,
+        "depotId": 301,
+        "groupId": 24,
+        "id": 301244
+      },
+      {
+        "value": 13.06,
+        "depotId": 401,
+        "groupId": 24,
+        "id": 401241
+      },
+      {
+        "value": 14.92,
+        "depotId": 401,
+        "groupId": 24,
+        "id": 401242
+      },
+      {
+        "value": 16.79,
+        "depotId": 401,
+        "groupId": 24,
+        "id": 401243
+      },
+      {
+        "value": 18.65,
+        "depotId": 401,
+        "groupId": 24,
+        "id": 401244
+      },
+      {
+        "value": 16.32,
+        "depotId": 501,
+        "groupId": 24,
+        "id": 501241
+      },
+      {
+        "value": 18.65,
+        "depotId": 501,
+        "groupId": 24,
+        "id": 501242
+      },
+      {
+        "value": 20.98,
+        "depotId": 501,
+        "groupId": 24,
+        "id": 501243
+      },
+      {
+        "value": 23.31,
+        "depotId": 501,
+        "groupId": 24,
+        "id": 501244
+      },
+      {
+        "value": 37.3,
+        "depotId": 941,
+        "groupId": 25,
+        "id": 941006
+      },
+      {
+        "value": 37.3,
+        "depotId": 942,
+        "groupId": 25,
+        "id": 942006
+      },
+      {
+        "value": 37.3,
+        "depotId": 943,
+        "groupId": 25,
+        "id": 943006
+      },
+      {
+        "value": 37.3,
+        "depotId": 946,
+        "groupId": 25,
+        "id": 946006
+      },
+      {
+        "value": 15.85,
+        "depotId": 947,
+        "groupId": 25,
+        "id": 947006
+      },
+      {
+        "value": 58.28,
+        "depotId": 951,
+        "groupId": 25,
+        "id": 951006
+      },
+      {
+        "value": 58.28,
+        "depotId": 952,
+        "groupId": 25,
+        "id": 952006
+      },
+      {
+        "value": 58.28,
+        "depotId": 953,
+        "groupId": 25,
+        "id": 953006
+      },
+      {
+        "value": 58.28,
+        "depotId": 956,
+        "groupId": 25,
+        "id": 956006
+      },
+      {
+        "value": 58.28,
+        "depotId": 961,
+        "groupId": 25,
+        "id": 961006
+      },
+      {
+        "value": 58.28,
+        "depotId": 962,
+        "groupId": 25,
+        "id": 962006
+      },
+      {
+        "value": 58.28,
+        "depotId": 963,
+        "groupId": 25,
+        "id": 963006
+      },
+      {
+        "value": 58.28,
+        "depotId": 964,
+        "groupId": 25,
+        "id": 964006
+      },
+      {
+        "value": 58.28,
+        "depotId": 965,
+        "groupId": 25,
+        "id": 965006
+      },
+      {
+        "value": 300,
+        "depotId": 966,
+        "groupId": 25,
+        "id": 966001
+      },
+      {
+        "value": -300,
+        "depotId": 968,
+        "groupId": 25,
+        "id": 968001
+      },
+      {
+        "value": 58.28,
+        "depotId": 995,
+        "groupId": 25,
+        "id": 995006
+      },
+      {
+        "value": 37.3,
+        "depotId": 996,
+        "groupId": 25,
+        "id": 996006
+      },
+      {
+        "value": 37.3,
+        "depotId": 997,
+        "groupId": 25,
+        "id": 997006
+      },
+      {
+        "value": 58.28,
+        "depotId": 998,
+        "groupId": 25,
+        "id": 998006
+      }
+    ],
+    "FIGHT_PROP_CRITICAL": [
+      {
+        "value": 0.0078,
+        "depotId": 101,
+        "groupId": 20,
+        "id": 101201
+      },
+      {
+        "value": 0.0097,
+        "depotId": 101,
+        "groupId": 20,
+        "id": 101202
+      },
+      {
+        "value": 0.0109,
+        "depotId": 201,
+        "groupId": 20,
+        "id": 201201
+      },
+      {
+        "value": 0.0132,
+        "depotId": 201,
+        "groupId": 20,
+        "id": 201202
+      },
+      {
+        "value": 0.0155,
+        "depotId": 201,
+        "groupId": 20,
+        "id": 201203
+      },
+      {
+        "value": 0.0163,
+        "depotId": 301,
+        "groupId": 20,
+        "id": 301201
+      },
+      {
+        "value": 0.0186,
+        "depotId": 301,
+        "groupId": 20,
+        "id": 301202
+      },
+      {
+        "value": 0.021,
+        "depotId": 301,
+        "groupId": 20,
+        "id": 301203
+      },
+      {
+        "value": 0.0233,
+        "depotId": 301,
+        "groupId": 20,
+        "id": 301204
+      },
+      {
+        "value": 0.0218,
+        "depotId": 401,
+        "groupId": 20,
+        "id": 401201
+      },
+      {
+        "value": 0.0249,
+        "depotId": 401,
+        "groupId": 20,
+        "id": 401202
+      },
+      {
+        "value": 0.028,
+        "depotId": 401,
+        "groupId": 20,
+        "id": 401203
+      },
+      {
+        "value": 0.0311,
+        "depotId": 401,
+        "groupId": 20,
+        "id": 401204
+      },
+      {
+        "value": 0.0272,
+        "depotId": 501,
+        "groupId": 20,
+        "id": 501201
+      },
+      {
+        "value": 0.0311,
+        "depotId": 501,
+        "groupId": 20,
+        "id": 501202
+      },
+      {
+        "value": 0.035,
+        "depotId": 501,
+        "groupId": 20,
+        "id": 501203
+      },
+      {
+        "value": 0.0389,
+        "depotId": 501,
+        "groupId": 20,
+        "id": 501204
+      },
+      {
+        "value": 0.0622,
+        "depotId": 941,
+        "groupId": 20,
+        "id": 941004
+      },
+      {
+        "value": 0.0622,
+        "depotId": 942,
+        "groupId": 20,
+        "id": 942004
+      },
+      {
+        "value": 0.0622,
+        "depotId": 943,
+        "groupId": 20,
+        "id": 943004
+      },
+      {
+        "value": 0.0622,
+        "depotId": 946,
+        "groupId": 20,
+        "id": 946004
+      },
+      {
+        "value": 0.0264,
+        "depotId": 947,
+        "groupId": 20,
+        "id": 947004
+      },
+      {
+        "value": 0.0971,
+        "depotId": 951,
+        "groupId": 20,
+        "id": 951004
+      },
+      {
+        "value": 0.0971,
+        "depotId": 952,
+        "groupId": 20,
+        "id": 952004
+      },
+      {
+        "value": 0.0971,
+        "depotId": 953,
+        "groupId": 20,
+        "id": 953004
+      },
+      {
+        "value": 0.0971,
+        "depotId": 956,
+        "groupId": 20,
+        "id": 956004
+      },
+      {
+        "value": 0.0971,
+        "depotId": 961,
+        "groupId": 20,
+        "id": 961004
+      },
+      {
+        "value": 0.0971,
+        "depotId": 962,
+        "groupId": 20,
+        "id": 962004
+      },
+      {
+        "value": 0.0971,
+        "depotId": 963,
+        "groupId": 20,
+        "id": 963004
+      },
+      {
+        "value": 0.0971,
+        "depotId": 964,
+        "groupId": 20,
+        "id": 964004
+      },
+      {
+        "value": 0.0971,
+        "depotId": 965,
+        "groupId": 20,
+        "id": 965004
+      },
+      {
+        "value": 1,
+        "depotId": 967,
+        "groupId": 20,
+        "id": 967001
+      },
+      {
+        "value": 0.8,
+        "depotId": 994,
+        "groupId": 20,
+        "id": 994001
+      },
+      {
+        "value": 0.0971,
+        "depotId": 995,
+        "groupId": 20,
+        "id": 995004
+      },
+      {
+        "value": 0.0622,
+        "depotId": 996,
+        "groupId": 20,
+        "id": 996004
+      },
+      {
+        "value": 0.0622,
+        "depotId": 997,
+        "groupId": 20,
+        "id": 997004
+      },
+      {
+        "value": 0.0971,
+        "depotId": 998,
+        "groupId": 20,
+        "id": 998004
+      },
+      {
+        "value": 1,
+        "depotId": 999,
+        "groupId": 20,
+        "id": 999002
+      }
+    ],
+    "FIGHT_PROP_CRITICAL_HURT": [
+      {
+        "value": 0.0155,
+        "depotId": 101,
+        "groupId": 22,
+        "id": 101221
+      },
+      {
+        "value": 0.0194,
+        "depotId": 101,
+        "groupId": 22,
+        "id": 101222
+      },
+      {
+        "value": 0.0218,
+        "depotId": 201,
+        "groupId": 22,
+        "id": 201221
+      },
+      {
+        "value": 0.0264,
+        "depotId": 201,
+        "groupId": 22,
+        "id": 201222
+      },
+      {
+        "value": 0.0311,
+        "depotId": 201,
+        "groupId": 22,
+        "id": 201223
+      },
+      {
+        "value": 0.0326,
+        "depotId": 301,
+        "groupId": 22,
+        "id": 301221
+      },
+      {
+        "value": 0.0373,
+        "depotId": 301,
+        "groupId": 22,
+        "id": 301222
+      },
+      {
+        "value": 0.042,
+        "depotId": 301,
+        "groupId": 22,
+        "id": 301223
+      },
+      {
+        "value": 0.0466,
+        "depotId": 301,
+        "groupId": 22,
+        "id": 301224
+      },
+      {
+        "value": 0.0435,
+        "depotId": 401,
+        "groupId": 22,
+        "id": 401221
+      },
+      {
+        "value": 0.0497,
+        "depotId": 401,
+        "groupId": 22,
+        "id": 401222
+      },
+      {
+        "value": 0.056,
+        "depotId": 401,
+        "groupId": 22,
+        "id": 401223
+      },
+      {
+        "value": 0.0622,
+        "depotId": 401,
+        "groupId": 22,
+        "id": 401224
+      },
+      {
+        "value": 0.0544,
+        "depotId": 501,
+        "groupId": 22,
+        "id": 501221
+      },
+      {
+        "value": 0.0622,
+        "depotId": 501,
+        "groupId": 22,
+        "id": 501222
+      },
+      {
+        "value": 0.0699,
+        "depotId": 501,
+        "groupId": 22,
+        "id": 501223
+      },
+      {
+        "value": 0.0777,
+        "depotId": 501,
+        "groupId": 22,
+        "id": 501224
+      },
+      {
+        "value": 0.1243,
+        "depotId": 941,
+        "groupId": 22,
+        "id": 941007
+      },
+      {
+        "value": 0.1243,
+        "depotId": 942,
+        "groupId": 22,
+        "id": 942007
+      },
+      {
+        "value": 0.1243,
+        "depotId": 943,
+        "groupId": 22,
+        "id": 943007
+      },
+      {
+        "value": 0.1243,
+        "depotId": 946,
+        "groupId": 22,
+        "id": 946007
+      },
+      {
+        "value": 0.0528,
+        "depotId": 947,
+        "groupId": 22,
+        "id": 947007
+      },
+      {
+        "value": 0.1943,
+        "depotId": 951,
+        "groupId": 22,
+        "id": 951007
+      },
+      {
+        "value": 0.1943,
+        "depotId": 952,
+        "groupId": 22,
+        "id": 952007
+      },
+      {
+        "value": 0.1943,
+        "depotId": 953,
+        "groupId": 22,
+        "id": 953007
+      },
+      {
+        "value": 0.1943,
+        "depotId": 956,
+        "groupId": 22,
+        "id": 956007
+      },
+      {
+        "value": 0.1943,
+        "depotId": 961,
+        "groupId": 22,
+        "id": 961007
+      },
+      {
+        "value": 0.1943,
+        "depotId": 962,
+        "groupId": 22,
+        "id": 962007
+      },
+      {
+        "value": 0.1943,
+        "depotId": 963,
+        "groupId": 22,
+        "id": 963007
+      },
+      {
+        "value": 0.1943,
+        "depotId": 964,
+        "groupId": 22,
+        "id": 964007
+      },
+      {
+        "value": 0.1943,
+        "depotId": 965,
+        "groupId": 22,
+        "id": 965007
+      },
+      {
+        "value": 0.8,
+        "depotId": 993,
+        "groupId": 22,
+        "id": 993001
+      },
+      {
+        "value": 0.1943,
+        "depotId": 995,
+        "groupId": 22,
+        "id": 995007
+      },
+      {
+        "value": 0.1243,
+        "depotId": 996,
+        "groupId": 22,
+        "id": 996007
+      },
+      {
+        "value": 0.1243,
+        "depotId": 997,
+        "groupId": 22,
+        "id": 997007
+      },
+      {
+        "value": 0.1943,
+        "depotId": 998,
+        "groupId": 22,
+        "id": 998007
+      },
+      {
+        "value": 3.5,
+        "depotId": 999,
+        "groupId": 22,
+        "id": 999001
+      }
+    ],
+    "FIGHT_PROP_SHIELD_COST_MINUS_RATIO": [
+      {
+        "value": 0.8,
+        "depotId": 992,
+        "groupId": 81,
+        "id": 992001
+      }
+    ],
+    "FIGHT_PROP_HEAL_ADD": [
+      {
+        "value": 0.8,
+        "depotId": 991,
+        "groupId": 26,
+        "id": 991001
+      }
+    ],
+    "FIGHT_PROP_HEALED_ADD": [
+      {
+        "value": 0.8,
+        "depotId": 990,
+        "groupId": 27,
+        "id": 990001
+      }
+    ],
+    "FIGHT_PROP_SKILL_CD_MINUS_RATIO": [
+      {
+        "value": 0.5,
+        "depotId": 989,
+        "groupId": 80,
+        "id": 989001
+      }
+    ],
+    "FIGHT_PROP_SPEED_PERCENT": [
+      {
+        "value": 0.3,
+        "depotId": 988,
+        "groupId": 11,
+        "id": 988001
+      }
+    ],
+    "FIGHT_PROP_FIRE_ADD_HURT": [
+      {
+        "value": 0.8,
+        "depotId": 987,
+        "groupId": 40,
+        "id": 987001
+      }
+    ],
+    "FIGHT_PROP_ELEC_ADD_HURT": [
+      {
+        "value": 0.8,
+        "depotId": 986,
+        "groupId": 41,
+        "id": 986001
+      }
+    ],
+    "FIGHT_PROP_WATER_ADD_HURT": [
+      {
+        "value": 0.8,
+        "depotId": 985,
+        "groupId": 42,
+        "id": 985001
+      }
+    ],
+    "FIGHT_PROP_GRASS_ADD_HURT": [
+      {
+        "value": 0.8,
+        "depotId": 984,
+        "groupId": 43,
+        "id": 984001
+      }
+    ],
+    "FIGHT_PROP_WIND_ADD_HURT": [
+      {
+        "value": 0.8,
+        "depotId": 983,
+        "groupId": 44,
+        "id": 983001
+      }
+    ],
+    "FIGHT_PROP_ROCK_ADD_HURT": [
+      {
+        "value": 0.8,
+        "depotId": 982,
+        "groupId": 45,
+        "id": 982001
+      }
+    ],
+    "FIGHT_PROP_ICE_ADD_HURT": [
+      {
+        "value": 0.8,
+        "depotId": 981,
+        "groupId": 46,
+        "id": 981001
+      }
+    ],
+    "FIGHT_PROP_PHYSICAL_ADD_HURT": [
+      {
+        "value": 0.8,
+        "depotId": 980,
+        "groupId": 30,
+        "id": 980001
+      }
+    ],
+    "FIGHT_PROP_FIRE_SUB_HURT": [
+      {
+        "value": 0.8,
+        "depotId": 979,
+        "groupId": 50,
+        "id": 979001
+      }
+    ],
+    "FIGHT_PROP_ELEC_SUB_HURT": [
+      {
+        "value": 0.8,
+        "depotId": 978,
+        "groupId": 51,
+        "id": 978001
+      }
+    ],
+    "FIGHT_PROP_WATER_SUB_HURT": [
+      {
+        "value": 0.8,
+        "depotId": 977,
+        "groupId": 52,
+        "id": 977001
+      }
+    ],
+    "FIGHT_PROP_GRASS_SUB_HURT": [
+      {
+        "value": 0.8,
+        "depotId": 976,
+        "groupId": 53,
+        "id": 976001
+      }
+    ],
+    "FIGHT_PROP_WIND_SUB_HURT": [
+      {
+        "value": 0.8,
+        "depotId": 975,
+        "groupId": 54,
+        "id": 975001
+      }
+    ],
+    "FIGHT_PROP_ROCK_SUB_HURT": [
+      {
+        "value": 0.8,
+        "depotId": 974,
+        "groupId": 55,
+        "id": 974001
+      }
+    ],
+    "FIGHT_PROP_ICE_SUB_HURT": [
+      {
+        "value": 0.8,
+        "depotId": 973,
+        "groupId": 56,
+        "id": 973001
+      }
+    ],
+    "FIGHT_PROP_PHYSICAL_SUB_HURT": [
+      {
+        "value": 0.8,
+        "depotId": 972,
+        "groupId": 29,
+        "id": 972001
+      }
+    ],
+    "FIGHT_PROP_ADD_HURT": [
+      {
+        "value": 0.8,
+        "depotId": 971,
+        "groupId": 24,
+        "id": 971001
+      }
+    ],
+    "FIGHT_PROP_SUB_HURT": [
+      {
+        "value": 0.8,
+        "depotId": 970,
+        "groupId": 29,
+        "id": 970001
+      }
+    ]
+  },
   "ascensionByGameId": {
     "10000001": {
       "avatarPromoteId": 2,
