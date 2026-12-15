@@ -35,11 +35,15 @@ jobs:
       - name: Run generator
         run: node generate-data.js
 
-      - name: Commit all generated JSON
+      - name: Commit generated JSON only
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+
+          # Коммитим только сгенерированные файлы — без node_modules
+          git add weapons.json weapon_passives.json characters.json skills.json character_passives.json constellations.json character_combat.json artifacts.json artifact_effects.json uid_map.json manifest.json
+          git add locales/
+
           if git diff --cached --quiet; then
             echo "Нет изменений для коммита"
           else
