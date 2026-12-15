@@ -1,7 +1,7 @@
 {
   "meta": {
     "schemaVersion": "1.0.0",
-    "generatedAt": "2026-12-15T11:03:04.046Z",
+    "generatedAt": "2026-12-15T11:11:46.706Z",
     "generatorVersion": "1.0.0",
     "patch": null,
     "project": "Paimon's Choice",
@@ -10,33 +10,63 @@
   "files": {
     "weapons.json": {
       "version": "1.0.0",
-      "hash": "d6641e0ce6c935b33057eb11a15456268044d6255be50af1cad3aee97f85249f",
-      "size": 52259,
-      "generatedAt": "2026-12-15T11:03:04.046Z"
+      "hash": "9f4f6e4b3e7cf0e03700fbe58766ea15c26c7aeb0789eca26a9c56e1b978c542",
+      "size": 52771,
+      "generatedAt": "2026-12-15T11:11:46.707Z"
     },
     "weapon_passives.json": {
       "version": "1.0.0",
-      "hash": "e454f7cfb5efa209bf8aec63ad127e3f1b615a9b901a8a03f1b5ef674f5a2dad",
-      "size": 26370,
-      "generatedAt": "2026-12-15T11:03:04.046Z"
+      "hash": "1ce4ae9f46116f3c0d67de5f0f5bd7839dec452fd4d6c00e37a66799b962e05f",
+      "size": 26882,
+      "generatedAt": "2026-12-15T11:11:46.707Z"
     },
     "locales/ru/weapons.json": {
       "version": "1.0.0",
       "hash": "25b917dad0d27ee34ce0e92f991570f8b9ef98e0c726ab6536e986edc3d9ddb2",
       "size": 32275,
-      "generatedAt": "2026-12-15T11:03:04.046Z"
+      "generatedAt": "2026-12-15T11:11:46.708Z"
     },
     "locales/en/weapons.json": {
       "version": "1.0.0",
       "hash": "9b3fbe0cc10005767149a140df687a3a282554919d8c283930437fc143455a17",
       "size": 28324,
-      "generatedAt": "2026-12-15T11:03:04.046Z"
+      "generatedAt": "2026-12-15T11:11:46.708Z"
     },
     "locales/zh/weapons.json": {
       "version": "1.0.0",
       "hash": "3780884e0ea292c14f02fda9f3d524b9b317e5e9b54aff44f27664db93102d68",
       "size": 27183,
-      "generatedAt": "2026-12-15T11:03:04.047Z"
+      "generatedAt": "2026-12-15T11:11:46.708Z"
+    },
+    "artifacts.json": {
+      "version": "1.0.0",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "size": 2,
+      "generatedAt": "2026-12-15T11:11:46.708Z"
+    },
+    "artifact_effects.json": {
+      "version": "1.0.0",
+      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "size": 2,
+      "generatedAt": "2026-12-15T11:11:46.708Z"
+    },
+    "locales/ru/artifacts.json": {
+      "version": "1.0.0",
+      "hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "size": 2,
+      "generatedAt": "2026-12-15T11:11:46.708Z"
+    },
+    "locales/en/artifacts.json": {
+      "version": "1.0.0",
+      "hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "size": 2,
+      "generatedAt": "2026-12-15T11:11:46.709Z"
+    },
+    "locales/zh/artifacts.json": {
+      "version": "1.0.0",
+      "hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "size": 2,
+      "generatedAt": "2026-12-15T11:11:46.709Z"
     }
   },
   "dependencies": [
