@@ -1,14 +1,13 @@
 /**
- * paimon-engine/generate-data.js — v1.5
+ * paimon-engine/generate-data.js — v1.6
  *
- * Новое:
- *  - generateCurves(): тянет AvatarCurve / WeaponCurve / ReliquaryLevel /
- *    ReliquaryAffix / AvatarExcel / AvatarPromote / WeaponExcel из
- *    Dimbreath/AnimeGameData (fallback: Dimbreath/GenshinData) и пишет curves.json.
- *  - curves.json: avatarCurve, weaponCurve, artifactMainStats, artifactSubstats,
- *    ascensionByGameId, weaponCurveTypeByGameId, transformativeReactionBase,
- *    catalyze, reactionDataRaw (если найден).
- *  - manifest.json v1.5.0: добавлен curves.json и curvesStatus.
+ * Фиксы v1.5:
+ *  - AnimeGameData: поиск файлов через GitHub tree API (реальный путь),
+ *    fallback на jsDelivr, а не угадывание путей.
+ *  - Версия игры: рекурсивный поиск строки версии в JSON с нескольких API.
+ *  - Yatta: персонажи через /character, /avatar, /characters.
+ *  - Enka: оружие через несколько вариантов имени файла.
+ *  - gcsim: выбирается JSON с максимальным количеством ключей (а не первый непустой).
  */
 
 const genshin = require('genshin-db');
@@ -33,8 +32,6 @@ const GCSIM_CHAR_URLS = [
 ];
 
 const ANIMEGAME_REPOS = ['Dimbreath/AnimeGameData', 'Dimbreath/GenshinData'];
-const ANIMEGAME_BRANCHES = ['master', 'main'];
-const ANIMEGAME_PATHS = ['ExcelBinOutput/', ''];
 const ANIMEGAME_FILES = {
   avatarCurve: 'AvatarCurveExcelConfigData.json',
   weaponCurve: 'WeaponCurveExcelConfigData.json',
@@ -67,6 +64,7 @@ const FALLBACK_CATALYZE = {
 };
 
 const fetchFn = typeof fetch !== 'undefined' ? fetch : null;
+const repoTreeCache = new Map();
 
 // =============================================================================
 // Утилиты
@@ -268,7 +266,7 @@ async function fetchJson(url, timeoutMs = 15000) {
     const res = await fetchFn(url, {
       signal: ctrl.signal,
       headers: {
-        'User-Agent': 'paimon-engine-data-builder/1.5',
+        'User-Agent': 'paimon-engine-data-builder/1.6',
         'Accept': 'application/json,text/plain,*/*'
       }
     });
@@ -290,79 +288,74 @@ async function fetchJson(url, timeoutMs = 15000) {
   }
 }
 
-async function batchFetch(pairs, concurrency = 8) {
-  const results = {};
-  let idx = 0;
-  async function worker() {
-    while (idx < pairs.length) {
-      const i = idx++;
-      const { key, url } = pairs[i];
-      results[key] = await fetchJson(url, 12000);
-    }
+// =============================================================================
+// GitHub tree cache
+// =============================================================================
+async function getRepoTree(repo) {
+  if (repoTreeCache.has(repo)) return repoTreeCache.get(repo);
+  try {
+    const info = await fetchJson(`https://api.github.com/repos/${repo}`, 10000);
+    const branch = (info && info.default_branch) || 'master';
+    const treeResp = await fetchJson(`https://api.github.com/repos/${repo}/git/trees/${branch}?recursive=1`, 30000);
+    const entries = (treeResp && Array.isArray(treeResp.tree)) ? treeResp.tree : [];
+    const result = { branch, entries, paths: entries.map(e => e.path) };
+    repoTreeCache.set(repo, result);
+    console.log(` tree ${repo}@${branch}: ${entries.length} entries`);
+    return result;
+  } catch (e) {
+    const result = { branch: 'master', entries: [], paths: [] };
+    repoTreeCache.set(repo, result);
+    return result;
   }
-  await Promise.all(Array.from({ length: Math.min(concurrency, pairs.length || 1) }, worker));
-  return results;
+}
+
+function findPathByBasename(paths, basename) {
+  const lower = basename.toLowerCase();
+  const matches = paths.filter(p => {
+    const lp = p.toLowerCase();
+    return lp === lower || lp.endsWith('/' + lower);
+  });
+  if (!matches.length) return null;
+  matches.sort((a, b) => {
+    const aExcel = a.includes('ExcelBinOutput') ? 0 : 1;
+    const bExcel = b.includes('ExcelBinOutput') ? 0 : 1;
+    return aExcel - bExcel || a.length - b.length;
+  });
+  return matches[0];
 }
 
 // =============================================================================
-// Версия игры
-// =============================================================================
-function extractVersionString(data) {
-  if (typeof data === 'string' && /\d+\.\d+/.test(data)) return data;
-  if (!data || typeof data !== 'object') return null;
-  const direct = data.version || (data.data && data.data.version) ||
-    (data.response && data.response.version) || data.v || (data.data && data.data.v);
-  if (typeof direct === 'string' && /\d+\.\d+/.test(direct)) return direct;
-  const nested = findKeyDeep(data, ['version', 'ver', 'gameVersion', 'game_version'], 3);
-  if (typeof nested === 'string' && /\d+\.\d+/.test(nested)) return nested;
-  return null;
-}
-
-function compareVersion(a, b) {
-  const pa = String(a).split('.').map(Number);
-  const pb = String(b).split('.').map(Number);
-  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-    const va = pa[i] || 0;
-    const vb = pb[i] || 0;
-    if (va > vb) return 1;
-    if (va < vb) return -1;
-  }
-  return 0;
-}
-
-async function fetchGameVersion() {
-  const candidates = [
-    { name: 'ambr', url: 'https://api.ambr.top/v2/en/version' },
-    { name: 'ambr-raw', url: 'https://api.ambr.top/v2/raw/version' },
-    { name: 'yatta', url: 'https://gi.yatta.moe/api/v2/en/version' }
-  ];
-  const found = [];
-  for (const c of candidates) {
-    const data = await fetchJson(c.url, 8000);
-    if (!data) continue;
-    const ver = extractVersionString(data);
-    if (ver) found.push({ version: ver, source: c.name, url: c.url });
-  }
-  if (!found.length) {
-    console.warn(' ⚠ Не удалось получить версию игры');
-    return { version: null, source: 'none', fetchedAt: new Date().toISOString(), allCandidates: [] };
-  }
-  found.sort((a, b) => compareVersion(b.version, a.version));
-  return { ...found[0], fetchedAt: new Date().toISOString(), allCandidates: found };
-}
-
-// =============================================================================
-// AnimeGameData → curves.json
+// AnimeGameData
 // =============================================================================
 async function fetchAnimeGameDataFile(filename) {
+  // 1. через tree
   for (const repo of ANIMEGAME_REPOS) {
-    for (const branch of ANIMEGAME_BRANCHES) {
-      for (const p of ANIMEGAME_PATHS) {
-        const url = `https://raw.githubusercontent.com/${repo}/${branch}/${p}${filename}`;
+    const tree = await getRepoTree(repo);
+    const found = findPathByBasename(tree.paths, filename);
+    if (found) {
+      const urls = [
+        `https://raw.githubusercontent.com/${repo}/${tree.branch}/${found}`,
+        `https://cdn.jsdelivr.net/gh/${repo}@${tree.branch}/${found}`
+      ];
+      for (const url of urls) {
         const data = await fetchJson(url, 90000);
-        if (data) return { url, data };
+        if (data) return { url, data, repo, branch: tree.branch, path: found };
       }
     }
+  }
+  // 2. fallback-угадывание
+  const candidates = [];
+  for (const repo of ANIMEGAME_REPOS) {
+    for (const branch of ['master', 'main']) {
+      for (const p of ['ExcelBinOutput/', '']) {
+        candidates.push(`https://raw.githubusercontent.com/${repo}/${branch}/${p}${filename}`);
+        candidates.push(`https://cdn.jsdelivr.net/gh/${repo}@${branch}/${p}${filename}`);
+      }
+    }
+  }
+  for (const url of candidates) {
+    const data = await fetchJson(url, 60000);
+    if (data) return { url, data, repo: null, branch: null, path: null };
   }
   return { url: null, data: null };
 }
@@ -600,8 +593,76 @@ async function generateCurves() {
 }
 
 // =============================================================================
-// Внешние справочники (Yatta / Enka)
+// Версия игры
 // =============================================================================
+function extractVersionString(data) {
+  const strings = [];
+  function walk(obj, depth) {
+    if (depth > 6 || obj === null || obj === undefined) return;
+    if (typeof obj === 'string') { strings.push(obj); return; }
+    if (typeof obj === 'object') {
+      for (const v of Object.values(obj)) walk(v, depth + 1);
+    }
+  }
+  walk(data, 0);
+  for (const s of strings) {
+    const m = s.match(/^(\d+\.\d+(?:\.\d+)?)$/);
+    if (m) return m[1];
+  }
+  for (const s of strings) {
+    const m = s.match(/(?:version|ver|game)[^\d]{0,5}(\d+\.\d+(?:\.\d+)?)/i);
+    if (m) return m[1];
+  }
+  return null;
+}
+
+function compareVersion(a, b) {
+  const pa = String(a).split('.').map(Number);
+  const pb = String(b).split('.').map(Number);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const va = pa[i] || 0;
+    const vb = pb[i] || 0;
+    if (va > vb) return 1;
+    if (va < vb) return -1;
+  }
+  return 0;
+}
+
+async function fetchGameVersion() {
+  const candidates = [
+    { name: 'ambr', url: 'https://api.ambr.top/v2/en/version' },
+    { name: 'ambr-raw', url: 'https://api.ambr.top/v2/raw/version' },
+    { name: 'ambr-alt', url: 'https://api.ambr.top/v2/version' },
+    { name: 'yatta', url: 'https://gi.yatta.moe/api/v2/en/version' },
+    { name: 'yatta-alt', url: 'https://gi.yatta.moe/api/v2/en/version?vh=32F6' }
+  ];
+  const found = [];
+  for (const c of candidates) {
+    const data = await fetchJson(c.url, 8000);
+    if (!data) continue;
+    const ver = extractVersionString(data);
+    if (ver) found.push({ version: ver, source: c.name, url: c.url });
+  }
+  if (!found.length) {
+    console.warn(' ⚠ Не удалось получить версию игры');
+    return { version: null, source: 'none', fetchedAt: new Date().toISOString(), allCandidates: [] };
+  }
+  found.sort((a, b) => compareVersion(b.version, a.version));
+  return { ...found[0], fetchedAt: new Date().toISOString(), allCandidates: found };
+}
+
+// =============================================================================
+// Внешние справочники
+// =============================================================================
+function extractYattaItems(x) {
+  if (!x || typeof x !== 'object') return null;
+  if (x.data && x.data.response && x.data.response.items) return x.data.response.items;
+  if (x.data && x.data.items) return x.data.items;
+  if (x.response && x.response.items) return x.response.items;
+  if (x.data && x.data.response && x.data.response.list) return x.data.response.list;
+  return null;
+}
+
 async function fetchExternalData() {
   const result = {
     yatta: { weapons: {}, characters: {}, reliquaries: {} },
@@ -611,27 +672,44 @@ async function fetchExternalData() {
 
   for (const lang of LANGUAGES) {
     const yl = YATTA_LANG[lang];
-    const [w, c, r] = await Promise.all([
-      fetchJson(`https://gi.yatta.moe/api/v2/${yl}/weapon`),
-      fetchJson(`https://gi.yatta.moe/api/v2/${yl}/character`),
-      fetchJson(`https://gi.yatta.moe/api/v2/${yl}/reliquary`)
-    ]);
-    const extractItems = (x) => {
-      if (x && x.data && x.data.response && x.data.response.items) return x.data.response.items;
-      if (x && x.data && x.data.items) return x.data.items;
-      return null;
-    };
-    const wi = extractItems(w), ci = extractItems(c), ri = extractItems(r);
+    const weaponUrls = [`https://gi.yatta.moe/api/v2/${yl}/weapon`];
+    const characterUrls = [
+      `https://gi.yatta.moe/api/v2/${yl}/character`,
+      `https://gi.yatta.moe/api/v2/${yl}/avatar`,
+      `https://gi.yatta.moe/api/v2/${yl}/characters`
+    ];
+    const reliquaryUrls = [
+      `https://gi.yatta.moe/api/v2/${yl}/reliquary`,
+      `https://gi.yatta.moe/api/v2/${yl}/reliquaries`
+    ];
+
+    let wi = null;
+    for (const u of weaponUrls) { const d = await fetchJson(u); wi = extractYattaItems(d); if (wi) break; }
     if (wi) { result.yatta.weapons[lang] = wi; result.sourcesStatus[`yatta_weapon_${lang}`] = Object.keys(wi).length; }
+
+    let ci = null;
+    for (const u of characterUrls) { const d = await fetchJson(u); ci = extractYattaItems(d); if (ci) break; }
     if (ci) { result.yatta.characters[lang] = ci; result.sourcesStatus[`yatta_character_${lang}`] = Object.keys(ci).length; }
+
+    let ri = null;
+    for (const u of reliquaryUrls) { const d = await fetchJson(u); ri = extractYattaItems(d); if (ri) break; }
     if (ri) { result.yatta.reliquaries[lang] = ri; result.sourcesStatus[`yatta_reliquary_${lang}`] = Object.keys(ri).length; }
   }
 
-  const [loc, charStore, weapStore] = await Promise.all([
+  const [loc, charStore] = await Promise.all([
     fetchJson('https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/loc.json'),
-    fetchJson('https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/characters.json'),
-    fetchJson('https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/weapons.json')
+    fetchJson('https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/characters.json')
   ]);
+  let weapStore = null;
+  const weaponUrls = [
+    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/weapons.json',
+    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/weapon.json'
+  ];
+  for (const u of weaponUrls) {
+    const d = await fetchJson(u);
+    if (d && Object.keys(d).length) { weapStore = d; break; }
+  }
+
   result.enka.loc = loc || null;
   result.enka.characters = charStore || null;
   result.enka.weapons = weapStore || null;
@@ -680,38 +758,39 @@ function buildExternalIndexes(ext) {
 // =============================================================================
 // gcsim
 // =============================================================================
-async function findGcsimUrlsViaTree() {
-  const tree = await fetchJson('https://api.github.com/repos/genshinsim/gcsim/git/trees/main?recursive=1', 20000);
-  if (!tree || !Array.isArray(tree.tree)) return [];
-  const paths = tree.tree
-    .map(x => x.path)
-    .filter(p => /(char|character).*data.*\.json$/i.test(p) || /Data\/.*char.*\.json$/i.test(p));
-  return paths.slice(0, 5).map(p => `https://raw.githubusercontent.com/genshinsim/gcsim/main/${p}`);
-}
-
 async function fetchGcsimData() {
   const status = { tried: 0, foundUrl: null, count: 0, error: null };
-  let data = null;
-  const urls = [...GCSIM_CHAR_URLS];
+  let best = { data: null, count: 0, url: null };
+
+  const tree = await getRepoTree('genshinsim/gcsim');
+  const entries = (tree.entries || []).filter(e =>
+    e.type === 'blob' &&
+    e.path.endsWith('.json') &&
+    (e.path.includes('/ui/') || e.path.includes('/data/') || e.path.includes('/Data/')) &&
+    (e.size || 0) > 20000
+  );
+  entries.sort((a, b) => (b.size || 0) - (a.size || 0));
+  const urls = entries.slice(0, 15).map(e => `https://raw.githubusercontent.com/genshinsim/gcsim/${tree.branch}/${e.path}`);
+  for (const u of GCSIM_CHAR_URLS) if (!urls.includes(u)) urls.push(u);
+
   for (const url of urls) {
     status.tried++;
-    const resp = await fetchJson(url, 15000);
-    if (resp && typeof resp === 'object' && Object.keys(resp).length > 0) {
-      data = resp; status.foundUrl = url; status.count = Object.keys(resp).length; break;
+    const resp = await fetchJson(url, 20000);
+    if (resp && typeof resp === 'object') {
+      const count = Array.isArray(resp) ? resp.length : Object.keys(resp).length;
+      if (count > best.count) { best = { data: resp, count, url }; }
+      if (count > 100) break;
     }
   }
-  if (!data) {
-    const treeUrls = await findGcsimUrlsViaTree();
-    for (const url of treeUrls) {
-      status.tried++;
-      const resp = await fetchJson(url, 15000);
-      if (resp && typeof resp === 'object' && Object.keys(resp).length > 0) {
-        data = resp; status.foundUrl = url; status.count = Object.keys(resp).length; break;
-      }
-    }
+
+  if (!best.data) {
+    console.warn(' ⚠ gcsim data не найдена');
+    status.error = 'not-found';
+    return { data: null, status };
   }
-  if (!data) { console.warn(' ⚠ gcsim data не найдена'); status.error = 'not-found'; }
-  return { data, status };
+  status.foundUrl = best.url;
+  status.count = best.count;
+  return { data: best.data, status };
 }
 
 function parseGcsimCharacterProfile(entry) {
@@ -1505,7 +1584,7 @@ function generateManifest(context) {
   ];
   const manifest = {
     generatedAt: new Date().toISOString(),
-    version: '1.5.0',
+    version: '1.6.0',
     gameVersion: context.gameVersion,
     sourcesStatus: context.sourcesStatus,
     gcsimStatus: context.gcsimStatus,
@@ -1535,7 +1614,7 @@ function generateManifest(context) {
 // main
 // =============================================================================
 async function main() {
-  console.log('=== Генерация данных (v1.5) ===');
+  console.log('=== Генерация данных (v1.6) ===');
   const gameVersion = await fetchGameVersion();
   console.log(`   version=${gameVersion.version} (${gameVersion.source})`);
 
