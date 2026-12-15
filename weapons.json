@@ -4,10 +4,15 @@
     "gameId": 11515,
     "type": "sword",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Estoc",
+    "baseAtk": 47.537,
+    "baseAtkCurve": {
+      "90": 47.537
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 9.6
+    },
     "passiveId": "11515_passive"
   },
   {
@@ -15,10 +20,15 @@
     "gameId": 12416,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Maria",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 9
+    },
     "passiveId": "12416_passive"
   },
   {
@@ -26,10 +36,15 @@
     "gameId": 15410,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Outlaw",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "15410_passive"
   },
   {
@@ -37,10 +52,15 @@
     "gameId": 11414,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Bakufu",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 12
+    },
     "passiveId": "11414_passive"
   },
   {
@@ -48,10 +68,15 @@
     "gameId": 15502,
     "type": "bow",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Amos",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 10.8
+    },
     "passiveId": "15502_passive"
   },
   {
@@ -59,10 +84,15 @@
     "gameId": 14523,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_FairyGarden",
+    "baseAtk": 49.1377,
+    "baseAtkCurve": {
+      "90": 49.1377
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 3.6
+    },
     "passiveId": "14523_passive"
   },
   {
@@ -70,9 +100,11 @@
     "gameId": 14101,
     "type": "catalyst",
     "rarity": 1,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
+    "iconName": "UI_EquipIcon_Catalyst_Apprentice",
+    "baseAtk": 23.245,
+    "baseAtkCurve": {
+      "90": 23.245
+    },
     "subStat": null,
     "passiveId": "14101_passive"
   },
@@ -81,10 +113,15 @@
     "gameId": 15508,
     "type": "bow",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Kirin",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 19.2
+    },
     "passiveId": "15508_passive"
   },
   {
@@ -92,10 +129,15 @@
     "gameId": 11501,
     "type": "sword",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Falcon",
+    "baseAtk": 47.537,
+    "baseAtkCurve": {
+      "90": 47.537
+    },
+    "subStat": {
+      "type": "physicalDMG",
+      "value": 9
+    },
     "passiveId": "11501_passive"
   },
   {
@@ -103,10 +145,15 @@
     "gameId": 14427,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_ConchSprayer",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "hpPercent",
+      "value": 9
+    },
     "passiveId": "14427_passive"
   },
   {
@@ -114,10 +161,15 @@
     "gameId": 15514,
     "type": "bow",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Qoyllorsnova",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 14.4
+    },
     "passiveId": "15514_passive"
   },
   {
@@ -125,10 +177,15 @@
     "gameId": 12516,
     "type": "claymore",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_CrystallineSword",
+    "baseAtk": 47.537,
+    "baseAtkCurve": {
+      "90": 47.537
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 9.6
+    },
     "passiveId": "12516_passive"
   },
   {
@@ -136,10 +193,15 @@
     "gameId": 11518,
     "type": "sword",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Motsognir",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 7.2
+    },
     "passiveId": "11518_passive"
   },
   {
@@ -147,10 +209,15 @@
     "gameId": 12514,
     "type": "claymore",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_RadianceSword",
+    "baseAtk": 49.1377,
+    "baseAtkCurve": {
+      "90": 49.1377
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 2.4
+    },
     "passiveId": "12514_passive"
   },
   {
@@ -158,10 +225,15 @@
     "gameId": 14511,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Ayus",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 58
+    },
     "passiveId": "14511_passive"
   },
   {
@@ -169,10 +241,15 @@
     "gameId": 11517,
     "type": "sword",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_OuterSword",
+    "baseAtk": 47.537,
+    "baseAtkCurve": {
+      "90": 47.537
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 4.8
+    },
     "passiveId": "11517_passive"
   },
   {
@@ -180,10 +257,15 @@
     "gameId": 14426,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_DandelionPoem",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 6.7
+    },
     "passiveId": "14426_passive"
   },
   {
@@ -191,10 +273,15 @@
     "gameId": 13424,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Shanty",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 6
+    },
     "passiveId": "13424_passive"
   },
   {
@@ -202,10 +289,15 @@
     "gameId": 12511,
     "type": "claymore",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Deshret",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 7.2
+    },
     "passiveId": "12511_passive"
   },
   {
@@ -213,9 +305,11 @@
     "gameId": 13101,
     "type": "polearm",
     "rarity": 1,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
+    "iconName": "UI_EquipIcon_Pole_Gewalt",
+    "baseAtk": 23.245,
+    "baseAtkCurve": {
+      "90": 23.245
+    },
     "subStat": null,
     "passiveId": "13101_passive"
   },
@@ -224,10 +318,15 @@
     "gameId": 11522,
     "type": "sword",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Samosvist",
+    "baseAtk": 47.537,
+    "baseAtkCurve": {
+      "90": 47.537
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 9.6
+    },
     "passiveId": "11522_passive"
   },
   {
@@ -235,10 +334,15 @@
     "gameId": 14408,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Blackrock",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 12
+    },
     "passiveId": "14408_passive"
   },
   {
@@ -246,10 +350,15 @@
     "gameId": 11408,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Blackrock",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 8
+    },
     "passiveId": "11408_passive"
   },
   {
@@ -257,10 +366,15 @@
     "gameId": 13404,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Blackrock",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 12
+    },
     "passiveId": "13404_passive"
   },
   {
@@ -268,10 +382,15 @@
     "gameId": 12408,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Blackrock",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 12
+    },
     "passiveId": "12408_passive"
   },
   {
@@ -279,10 +398,15 @@
     "gameId": 15408,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Blackrock",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 8
+    },
     "passiveId": "15408_passive"
   },
   {
@@ -290,10 +414,15 @@
     "gameId": 14433,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Ilmarinen",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 48
+    },
     "passiveId": "14433_passive"
   },
   {
@@ -301,10 +430,15 @@
     "gameId": 13303,
     "type": "polearm",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Noire",
+    "baseAtk": 37.6075,
+    "baseAtkCurve": {
+      "90": 37.6075
+    },
+    "subStat": {
+      "type": "hpPercent",
+      "value": 10.2
+    },
     "passiveId": "13303_passive"
   },
   {
@@ -312,10 +446,15 @@
     "gameId": 12436,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_GlintstoneClaymore",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "12436_passive"
   },
   {
@@ -323,10 +462,15 @@
     "gameId": 13516,
     "type": "polearm",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_TummaLyhty",
+    "baseAtk": 47.537,
+    "baseAtkCurve": {
+      "90": 47.537
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 4.8
+    },
     "passiveId": "13516_passive"
   },
   {
@@ -334,10 +478,15 @@
     "gameId": 12302,
     "type": "claymore",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Siegfry",
+    "baseAtk": 37.6075,
+    "baseAtkCurve": {
+      "90": 37.6075
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 41
+    },
     "passiveId": "12302_passive"
   },
   {
@@ -345,10 +494,15 @@
     "gameId": 15437,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Windtalker",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 6
+    },
     "passiveId": "15437_passive"
   },
   {
@@ -356,10 +510,15 @@
     "gameId": 11432,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_SacrificialNgombe",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "11432_passive"
   },
   {
@@ -367,10 +526,15 @@
     "gameId": 13507,
     "type": "polearm",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Santika",
+    "baseAtk": 49.1377,
+    "baseAtkCurve": {
+      "90": 49.1377
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 3.6
+    },
     "passiveId": "13507_passive"
   },
   {
@@ -378,10 +542,15 @@
     "gameId": 14513,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Wheatley",
+    "baseAtk": 47.537,
+    "baseAtkCurve": {
+      "90": 47.537
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 4.8
+    },
     "passiveId": "14513_passive"
   },
   {
@@ -389,10 +558,15 @@
     "gameId": 15431,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Isikhulu",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "15431_passive"
   },
   {
@@ -400,10 +574,15 @@
     "gameId": 11415,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Opus",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "defPercent",
+      "value": 15
+    },
     "passiveId": "11415_passive"
   },
   {
@@ -411,10 +590,15 @@
     "gameId": 14435,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_SandMemoria",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 6
+    },
     "passiveId": "14435_passive"
   },
   {
@@ -422,10 +606,15 @@
     "gameId": 15426,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Ultimatum",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 36
+    },
     "passiveId": "15426_passive"
   },
   {
@@ -433,10 +622,15 @@
     "gameId": 15407,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Exotic",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "physicalDMG",
+      "value": 15
+    },
     "passiveId": "15407_passive"
   },
   {
@@ -444,10 +638,15 @@
     "gameId": 11301,
     "type": "sword",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Steel",
+    "baseAtk": 38.7413,
+    "baseAtkCurve": {
+      "90": 38.7413
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 7.7
+    },
     "passiveId": "11301_passive"
   },
   {
@@ -455,10 +654,15 @@
     "gameId": 15436,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_GlintstoneBow",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "defPercent",
+      "value": 11.3
+    },
     "passiveId": "15436_passive"
   },
   {
@@ -466,10 +670,15 @@
     "gameId": 14515,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_MountainGale",
+    "baseAtk": 49.1377,
+    "baseAtkCurve": {
+      "90": 49.1377
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 3.6
+    },
     "passiveId": "14515_passive"
   },
   {
@@ -477,10 +686,15 @@
     "gameId": 13403,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Exotic",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "physicalDMG",
+      "value": 7.5
+    },
     "passiveId": "13403_passive"
   },
   {
@@ -488,10 +702,15 @@
     "gameId": 13512,
     "type": "polearm",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_BloodMoon",
+    "baseAtk": 47.537,
+    "baseAtkCurve": {
+      "90": 47.537
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 4.8
+    },
     "passiveId": "13512_passive"
   },
   {
@@ -499,10 +718,15 @@
     "gameId": 11304,
     "type": "sword",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Darker",
+    "baseAtk": 38.7413,
+    "baseAtkCurve": {
+      "90": 38.7413
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 31
+    },
     "passiveId": "11304_passive"
   },
   {
@@ -510,10 +734,15 @@
     "gameId": 14434,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Ziedas",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 12
+    },
     "passiveId": "14434_passive"
   },
   {
@@ -521,10 +750,15 @@
     "gameId": 13405,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Gladiator",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 8
+    },
     "passiveId": "13405_passive"
   },
   {
@@ -532,10 +766,15 @@
     "gameId": 12305,
     "type": "claymore",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Reasoning",
+    "baseAtk": 38.7413,
+    "baseAtkCurve": {
+      "90": 38.7413
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 7.7
+    },
     "passiveId": "12305_passive"
   },
   {
@@ -543,10 +782,15 @@
     "gameId": 13426,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Caduceus",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "hpPercent",
+      "value": 9
+    },
     "passiveId": "13426_passive"
   },
   {
@@ -554,10 +798,15 @@
     "gameId": 13517,
     "type": "polearm",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Carbine",
+    "baseAtk": 47.537,
+    "baseAtkCurve": {
+      "90": 47.537
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 4.8
+    },
     "passiveId": "13517_passive"
   },
   {
@@ -565,10 +814,15 @@
     "gameId": 14413,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Ludiharpastum",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 12
+    },
     "passiveId": "14413_passive"
   },
   {
@@ -576,10 +830,15 @@
     "gameId": 13401,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Stardust",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 48
+    },
     "passiveId": "13401_passive"
   },
   {
@@ -587,10 +846,15 @@
     "gameId": 13409,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Everfrost",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "physicalDMG",
+      "value": 15
+    },
     "passiveId": "13409_passive"
   },
   {
@@ -598,9 +862,11 @@
     "gameId": 11101,
     "type": "sword",
     "rarity": 1,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
+    "iconName": "UI_EquipIcon_Sword_Blunt",
+    "baseAtk": 23.245,
+    "baseAtkCurve": {
+      "90": 23.245
+    },
     "subStat": null,
     "passiveId": "11101_passive"
   },
@@ -609,10 +875,15 @@
     "gameId": 12431,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Isikhulu",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "12431_passive"
   },
   {
@@ -620,10 +891,15 @@
     "gameId": 14436,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_GlintstoneCatalyst",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "14436_passive"
   },
   {
@@ -631,10 +907,15 @@
     "gameId": 15503,
     "type": "bow",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Widsith",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 12
+    },
     "passiveId": "15503_passive"
   },
   {
@@ -642,10 +923,15 @@
     "gameId": 11436,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_GlintstoneSword",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 36
+    },
     "passiveId": "11436_passive"
   },
   {
@@ -653,10 +939,15 @@
     "gameId": 14304,
     "type": "catalyst",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Jade",
+    "baseAtk": 39.8751,
+    "baseAtkCurve": {
+      "90": 39.8751
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 20
+    },
     "passiveId": "14304_passive"
   },
   {
@@ -664,10 +955,15 @@
     "gameId": 15418,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Fin",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 10
+    },
     "passiveId": "15418_passive"
   },
   {
@@ -675,10 +971,15 @@
     "gameId": 13509,
     "type": "polearm",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Narukami",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 12
+    },
     "passiveId": "13509_passive"
   },
   {
@@ -686,10 +987,15 @@
     "gameId": 14432,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_SeeliesLute",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 10
+    },
     "passiveId": "14432_passive"
   },
   {
@@ -697,10 +1003,15 @@
     "gameId": 14506,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Kaleido",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "hpPercent",
+      "value": 10.8
+    },
     "passiveId": "14506_passive"
   },
   {
@@ -708,10 +1019,15 @@
     "gameId": 11521,
     "type": "sword",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_WeaponQuestSnezhnaya",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 7.2
+    },
     "passiveId": "11521_passive"
   },
   {
@@ -719,10 +1035,15 @@
     "gameId": 14409,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Truelens",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 12
+    },
     "passiveId": "14409_passive"
   },
   {
@@ -730,10 +1051,15 @@
     "gameId": 15411,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Fallensun",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 6.7
+    },
     "passiveId": "15411_passive"
   },
   {
@@ -741,10 +1067,15 @@
     "gameId": 12513,
     "type": "claymore",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_EmeraldSword",
+    "baseAtk": 49.1377,
+    "baseAtkCurve": {
+      "90": 49.1377
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 2.4
+    },
     "passiveId": "12513_passive"
   },
   {
@@ -752,10 +1083,15 @@
     "gameId": 14401,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Zephyrus",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 10
+    },
     "passiveId": "14401_passive"
   },
   {
@@ -763,10 +1099,15 @@
     "gameId": 12401,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Zephyrus",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 13.3
+    },
     "passiveId": "12401_passive"
   },
   {
@@ -774,10 +1115,15 @@
     "gameId": 13407,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Zephyrus",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 6.7
+    },
     "passiveId": "13407_passive"
   },
   {
@@ -785,10 +1131,15 @@
     "gameId": 11401,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Zephyrus",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 13.3
+    },
     "passiveId": "11401_passive"
   },
   {
@@ -796,10 +1147,15 @@
     "gameId": 15401,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Zephyrus",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 13.3
+    },
     "passiveId": "15401_passive"
   },
   {
@@ -807,10 +1163,15 @@
     "gameId": 12301,
     "type": "claymore",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Glaive",
+    "baseAtk": 38.7413,
+    "baseAtkCurve": {
+      "90": 38.7413
+    },
+    "subStat": {
+      "type": "hpPercent",
+      "value": 7.7
+    },
     "passiveId": "12301_passive"
   },
   {
@@ -818,10 +1179,15 @@
     "gameId": 11413,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Magnum",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 10
+    },
     "passiveId": "11413_passive"
   },
   {
@@ -829,10 +1195,15 @@
     "gameId": 11305,
     "type": "sword",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Sashimi",
+    "baseAtk": 38.7413,
+    "baseAtkCurve": {
+      "90": 38.7413
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 7.7
+    },
     "passiveId": "11305_passive"
   },
   {
@@ -840,10 +1211,15 @@
     "gameId": 11425,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Vorpal",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "11425_passive"
   },
   {
@@ -851,10 +1227,15 @@
     "gameId": 12432,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Polilith",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 36
+    },
     "passiveId": "12432_passive"
   },
   {
@@ -862,10 +1243,15 @@
     "gameId": 11426,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Machination",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 10
+    },
     "passiveId": "11426_passive"
   },
   {
@@ -873,10 +1259,15 @@
     "gameId": 15430,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Umpakati",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 9
+    },
     "passiveId": "15430_passive"
   },
   {
@@ -884,10 +1275,15 @@
     "gameId": 14425,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Vorpal",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "14425_passive"
   },
   {
@@ -895,10 +1291,15 @@
     "gameId": 11431,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Isikhulu",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "defPercent",
+      "value": 15
+    },
     "passiveId": "11431_passive"
   },
   {
@@ -906,10 +1307,15 @@
     "gameId": 13431,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Isikhulu",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "defPercent",
+      "value": 11.3
+    },
     "passiveId": "13431_passive"
   },
   {
@@ -917,10 +1323,15 @@
     "gameId": 12417,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Arakalari",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 6.7
+    },
     "passiveId": "12417_passive"
   },
   {
@@ -928,10 +1339,15 @@
     "gameId": 12435,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_EscapeWheel",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 6
+    },
     "passiveId": "12435_passive"
   },
   {
@@ -939,10 +1355,15 @@
     "gameId": 13515,
     "type": "polearm",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Perdix",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 14.4
+    },
     "passiveId": "13515_passive"
   },
   {
@@ -950,10 +1371,15 @@
     "gameId": 11503,
     "type": "sword",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Widsith",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 43
+    },
     "passiveId": "11503_passive"
   },
   {
@@ -961,10 +1387,15 @@
     "gameId": 14412,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Everfrost",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 9
+    },
     "passiveId": "14412_passive"
   },
   {
@@ -972,10 +1403,15 @@
     "gameId": 13435,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_FaesCrystalle",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 10
+    },
     "passiveId": "13435_passive"
   },
   {
@@ -983,10 +1419,15 @@
     "gameId": 12430,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Umpakati",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "12430_passive"
   },
   {
@@ -994,10 +1435,15 @@
     "gameId": 14417,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Arakalari",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 10
+    },
     "passiveId": "14417_passive"
   },
   {
@@ -1005,10 +1451,15 @@
     "gameId": 12515,
     "type": "claymore",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_EnsisAquilonis",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 7.2
+    },
     "passiveId": "12515_passive"
   },
   {
@@ -1016,10 +1467,15 @@
     "gameId": 15516,
     "type": "bow",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Alkonost",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 19.2
+    },
     "passiveId": "15516_passive"
   },
   {
@@ -1027,10 +1483,15 @@
     "gameId": 14414,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Bakufu",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 6.7
+    },
     "passiveId": "14414_passive"
   },
   {
@@ -1038,10 +1499,15 @@
     "gameId": 13302,
     "type": "polearm",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Halberd",
+    "baseAtk": 39.8751,
+    "baseAtkCurve": {
+      "90": 39.8751
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 5.1
+    },
     "passiveId": "13302_passive"
   },
   {
@@ -1049,10 +1515,15 @@
     "gameId": 15414,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Bakufu",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 12
+    },
     "passiveId": "15414_passive"
   },
   {
@@ -1060,10 +1531,15 @@
     "gameId": 11510,
     "type": "sword",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Amenoma",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 7.2
+    },
     "passiveId": "11510_passive"
   },
   {
@@ -1071,10 +1547,15 @@
     "gameId": 11302,
     "type": "sword",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Dawn",
+    "baseAtk": 38.7413,
+    "baseAtkCurve": {
+      "90": 38.7413
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 10.2
+    },
     "passiveId": "11302_passive"
   },
   {
@@ -1082,10 +1563,15 @@
     "gameId": 11435,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_SerpentTooth",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 6
+    },
     "passiveId": "11435_passive"
   },
   {
@@ -1093,9 +1579,11 @@
     "gameId": 15101,
     "type": "bow",
     "rarity": 1,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
+    "iconName": "UI_EquipIcon_Bow_Hunters",
+    "baseAtk": 23.245,
+    "baseAtkCurve": {
+      "90": 23.245
+    },
     "subStat": null,
     "passiveId": "15101_passive"
   },
@@ -1104,10 +1592,15 @@
     "gameId": 15511,
     "type": "bow",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Ayus",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 9.6
+    },
     "passiveId": "15511_passive"
   },
   {
@@ -1115,10 +1608,15 @@
     "gameId": 14524,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Bludnye",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "hpPercent",
+      "value": 14.4
+    },
     "passiveId": "14524_passive"
   },
   {
@@ -1126,10 +1624,15 @@
     "gameId": 15419,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Ibis",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "15419_passive"
   },
   {
@@ -1137,9 +1640,11 @@
     "gameId": 13201,
     "type": "polearm",
     "rarity": 2,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
+    "iconName": "UI_EquipIcon_Pole_Rod",
+    "baseAtk": 32.93,
+    "baseAtkCurve": {
+      "90": 32.93
+    },
     "subStat": null,
     "passiveId": "13201_passive"
   },
@@ -1148,10 +1653,15 @@
     "gameId": 11407,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Exotic",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 36
+    },
     "passiveId": "11407_passive"
   },
   {
@@ -1159,10 +1669,15 @@
     "gameId": 14505,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Morax",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "hpPercent",
+      "value": 10.8
+    },
     "passiveId": "14505_passive"
   },
   {
@@ -1170,10 +1685,15 @@
     "gameId": 15435,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_ShatteredMirror",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 6
+    },
     "passiveId": "15435_passive"
   },
   {
@@ -1181,10 +1701,15 @@
     "gameId": 11416,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Youtou",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 9
+    },
     "passiveId": "11416_passive"
   },
   {
@@ -1192,10 +1717,15 @@
     "gameId": 14509,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Narukami",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 14.4
+    },
     "passiveId": "14509_passive"
   },
   {
@@ -1203,10 +1733,15 @@
     "gameId": 12414,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Bakufu",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 10
+    },
     "passiveId": "12414_passive"
   },
   {
@@ -1214,10 +1749,15 @@
     "gameId": 11511,
     "type": "sword",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Deshret",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "hpPercent",
+      "value": 14.4
+    },
     "passiveId": "11511_passive"
   },
   {
@@ -1225,10 +1765,15 @@
     "gameId": 15417,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Arakalari",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 12
+    },
     "passiveId": "15417_passive"
   },
   {
@@ -1236,10 +1781,15 @@
     "gameId": 13414,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Bakufu",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 24
+    },
     "passiveId": "13414_passive"
   },
   {
@@ -1247,10 +1797,15 @@
     "gameId": 11519,
     "type": "sword",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_SilverwareSaw",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 19.2
+    },
     "passiveId": "11519_passive"
   },
   {
@@ -1258,10 +1813,15 @@
     "gameId": 11512,
     "type": "sword",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Ayus",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 19.2
+    },
     "passiveId": "11512_passive"
   },
   {
@@ -1269,10 +1829,15 @@
     "gameId": 11405,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Rockkiller",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 9
+    },
     "passiveId": "11405_passive"
   },
   {
@@ -1280,10 +1845,15 @@
     "gameId": 12410,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Lapis",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 9
+    },
     "passiveId": "12410_passive"
   },
   {
@@ -1291,10 +1861,15 @@
     "gameId": 13406,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Lapis",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "13406_passive"
   },
   {
@@ -1302,10 +1877,15 @@
     "gameId": 14502,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Fourwinds",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 7.2
+    },
     "passiveId": "14502_passive"
   },
   {
@@ -1313,10 +1893,15 @@
     "gameId": 13513,
     "type": "polearm",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Muguet",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 7.2
+    },
     "passiveId": "13513_passive"
   },
   {
@@ -1324,10 +1909,15 @@
     "gameId": 12412,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_MillenniaTuna",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 12
+    },
     "passiveId": "12412_passive"
   },
   {
@@ -1335,10 +1925,15 @@
     "gameId": 14301,
     "type": "catalyst",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Intro",
+    "baseAtk": 37.6075,
+    "baseAtkCurve": {
+      "90": 37.6075
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 41
+    },
     "passiveId": "14301_passive"
   },
   {
@@ -1346,10 +1941,15 @@
     "gameId": 12418,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Fleurfair",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 24
+    },
     "passiveId": "12418_passive"
   },
   {
@@ -1357,10 +1957,15 @@
     "gameId": 12415,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Pleroma",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 36
+    },
     "passiveId": "12415_passive"
   },
   {
@@ -1368,10 +1973,15 @@
     "gameId": 14407,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Exotic",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 24
+    },
     "passiveId": "14407_passive"
   },
   {
@@ -1379,10 +1989,15 @@
     "gameId": 12433,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Ilmarinen",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 13.3
+    },
     "passiveId": "12433_passive"
   },
   {
@@ -1390,10 +2005,15 @@
     "gameId": 14504,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Kunwu",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 10.8
+    },
     "passiveId": "14504_passive"
   },
   {
@@ -1401,10 +2021,15 @@
     "gameId": 15305,
     "type": "bow",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Msg",
+    "baseAtk": 39.8751,
+    "baseAtkCurve": {
+      "90": 39.8751
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 6.8
+    },
     "passiveId": "15305_passive"
   },
   {
@@ -1412,10 +2037,15 @@
     "gameId": 13419,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Windvane",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 9
+    },
     "passiveId": "13419_passive"
   },
   {
@@ -1423,10 +2053,15 @@
     "gameId": 11509,
     "type": "sword",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Narukami",
+    "baseAtk": 47.537,
+    "baseAtkCurve": {
+      "90": 47.537
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 9.6
+    },
     "passiveId": "11509_passive"
   },
   {
@@ -1434,10 +2069,15 @@
     "gameId": 15412,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Nachtblind",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "physicalDMG",
+      "value": 11.3
+    },
     "passiveId": "15412_passive"
   },
   {
@@ -1445,10 +2085,15 @@
     "gameId": 13417,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Arakalari",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 24
+    },
     "passiveId": "13417_passive"
   },
   {
@@ -1456,10 +2101,15 @@
     "gameId": 11434,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Miekka",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "11434_passive"
   },
   {
@@ -1467,10 +2117,15 @@
     "gameId": 13430,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Umpakati",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 6.7
+    },
     "passiveId": "13430_passive"
   },
   {
@@ -1478,10 +2133,15 @@
     "gameId": 15416,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Maria",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "15416_passive"
   },
   {
@@ -1489,10 +2149,15 @@
     "gameId": 11437,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_SpikedStake",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 12
+    },
     "passiveId": "11437_passive"
   },
   {
@@ -1500,10 +2165,15 @@
     "gameId": 14520,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_MenulisRing",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 58
+    },
     "passiveId": "14520_passive"
   },
   {
@@ -1511,10 +2181,15 @@
     "gameId": 14522,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Brisingamen",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 19.2
+    },
     "passiveId": "14522_passive"
   },
   {
@@ -1522,10 +2197,15 @@
     "gameId": 14415,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Jyanome",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "14415_passive"
   },
   {
@@ -1533,9 +2213,11 @@
     "gameId": 12201,
     "type": "claymore",
     "rarity": 2,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
+    "iconName": "UI_EquipIcon_Claymore_Oyaji",
+    "baseAtk": 32.93,
+    "baseAtkCurve": {
+      "90": 32.93
+    },
     "subStat": null,
     "passiveId": "12201_passive"
   },
@@ -1544,10 +2226,15 @@
     "gameId": 14303,
     "type": "catalyst",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Lightnov",
+    "baseAtk": 38.7413,
+    "baseAtkCurve": {
+      "90": 38.7413
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 8.5
+    },
     "passiveId": "14303_passive"
   },
   {
@@ -1555,10 +2242,15 @@
     "gameId": 11516,
     "type": "sword",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_XochitlsTube",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "defPercent",
+      "value": 18
+    },
     "passiveId": "11516_passive"
   },
   {
@@ -1566,9 +2258,11 @@
     "gameId": 14201,
     "type": "catalyst",
     "rarity": 2,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
+    "iconName": "UI_EquipIcon_Catalyst_Pocket",
+    "baseAtk": 32.93,
+    "baseAtkCurve": {
+      "90": 32.93
+    },
     "subStat": null,
     "passiveId": "14201_passive"
   },
@@ -1577,10 +2271,15 @@
     "gameId": 15507,
     "type": "bow",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Worldbane",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 7.2
+    },
     "passiveId": "15507_passive"
   },
   {
@@ -1588,10 +2287,15 @@
     "gameId": 12427,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Mechanic",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "hpPercent",
+      "value": 12
+    },
     "passiveId": "12427_passive"
   },
   {
@@ -1599,10 +2303,15 @@
     "gameId": 15415,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Predator",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 9
+    },
     "passiveId": "15415_passive"
   },
   {
@@ -1610,10 +2319,15 @@
     "gameId": 11505,
     "type": "sword",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Morax",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 9.6
+    },
     "passiveId": "11505_passive"
   },
   {
@@ -1621,10 +2335,15 @@
     "gameId": 13505,
     "type": "polearm",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Morax",
+    "baseAtk": 47.537,
+    "baseAtkCurve": {
+      "90": 47.537
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 4.8
+    },
     "passiveId": "13505_passive"
   },
   {
@@ -1632,32 +2351,15 @@
     "gameId": 11419,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
-    "passiveId": "11419_passive"
-  },
-  {
-    "id": "11419",
-    "gameId": 11419,
-    "type": "sword",
-    "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
-    "passiveId": "11419_passive"
-  },
-  {
-    "id": "11419",
-    "gameId": 11419,
-    "type": "sword",
-    "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_YoutouEnchanted",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 9
+    },
     "passiveId": "11419_passive"
   },
   {
@@ -1665,10 +2367,15 @@
     "gameId": 13427,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Mechanic",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "13427_passive"
   },
   {
@@ -1676,10 +2383,15 @@
     "gameId": 13433,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Ilmarinen",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 9
+    },
     "passiveId": "13433_passive"
   },
   {
@@ -1687,10 +2399,15 @@
     "gameId": 14406,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Proto",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "hpPercent",
+      "value": 9
+    },
     "passiveId": "14406_passive"
   },
   {
@@ -1698,10 +2415,15 @@
     "gameId": 12406,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Proto",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "12406_passive"
   },
   {
@@ -1709,10 +2431,15 @@
     "gameId": 15406,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Proto",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 9
+    },
     "passiveId": "15406_passive"
   },
   {
@@ -1720,10 +2447,15 @@
     "gameId": 11406,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Proto",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "physicalDMG",
+      "value": 7.5
+    },
     "passiveId": "11406_passive"
   },
   {
@@ -1731,10 +2463,15 @@
     "gameId": 13402,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Proto",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 10
+    },
     "passiveId": "13402_passive"
   },
   {
@@ -1742,10 +2479,15 @@
     "gameId": 15434,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_ElegguaBow",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 10
+    },
     "passiveId": "15434_passive"
   },
   {
@@ -1753,10 +2495,15 @@
     "gameId": 12405,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Perdue",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 36
+    },
     "passiveId": "12405_passive"
   },
   {
@@ -1764,10 +2511,15 @@
     "gameId": 15427,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Mechanic",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "15427_passive"
   },
   {
@@ -1775,10 +2527,15 @@
     "gameId": 15301,
     "type": "bow",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Crowfeather",
+    "baseAtk": 39.8751,
+    "baseAtkCurve": {
+      "90": 39.8751
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 20
+    },
     "passiveId": "15301_passive"
   },
   {
@@ -1786,10 +2543,15 @@
     "gameId": 15303,
     "type": "bow",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Curve",
+    "baseAtk": 37.6075,
+    "baseAtkCurve": {
+      "90": 37.6075
+    },
+    "subStat": {
+      "type": "hpPercent",
+      "value": 10.2
+    },
     "passiveId": "15303_passive"
   },
   {
@@ -1797,10 +2559,15 @@
     "gameId": 12510,
     "type": "claymore",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Itadorimaru",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 19.2
+    },
     "passiveId": "12510_passive"
   },
   {
@@ -1808,10 +2575,15 @@
     "gameId": 14521,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Sistrum",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 19.2
+    },
     "passiveId": "14521_passive"
   },
   {
@@ -1819,10 +2591,15 @@
     "gameId": 13425,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Vorpal",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "hpPercent",
+      "value": 6
+    },
     "passiveId": "13425_passive"
   },
   {
@@ -1830,10 +2607,15 @@
     "gameId": 14431,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Isikhulu",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "hpPercent",
+      "value": 9
+    },
     "passiveId": "14431_passive"
   },
   {
@@ -1841,10 +2623,15 @@
     "gameId": 15404,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Theocrat",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 9
+    },
     "passiveId": "15404_passive"
   },
   {
@@ -1852,10 +2639,15 @@
     "gameId": 12404,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Theocrat",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "12404_passive"
   },
   {
@@ -1863,10 +2655,15 @@
     "gameId": 14404,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Theocrat",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "14404_passive"
   },
   {
@@ -1874,10 +2671,15 @@
     "gameId": 11404,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Theocrat",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 9
+    },
     "passiveId": "11404_passive"
   },
   {
@@ -1885,10 +2687,15 @@
     "gameId": 13408,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Theocrat",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "13408_passive"
   },
   {
@@ -1896,10 +2703,15 @@
     "gameId": 15405,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Recluse",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 9
+    },
     "passiveId": "15405_passive"
   },
   {
@@ -1907,10 +2719,15 @@
     "gameId": 13434,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Krivule",
+    "baseAtk": 45.0687,
+    "baseAtkCurve": {
+      "90": 45.0687
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 2
+    },
     "passiveId": "13434_passive"
   },
   {
@@ -1918,10 +2735,15 @@
     "gameId": 15403,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Fossil",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 6.7
+    },
     "passiveId": "15403_passive"
   },
   {
@@ -1929,10 +2751,15 @@
     "gameId": 14403,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Fossil",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 48
+    },
     "passiveId": "14403_passive"
   },
   {
@@ -1940,10 +2767,15 @@
     "gameId": 12403,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Fossil",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 6.7
+    },
     "passiveId": "12403_passive"
   },
   {
@@ -1951,10 +2783,15 @@
     "gameId": 14424,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Yue",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 8
+    },
     "passiveId": "14424_passive"
   },
   {
@@ -1962,10 +2799,15 @@
     "gameId": 11403,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Fossil",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 13.3
+    },
     "passiveId": "11403_passive"
   },
   {
@@ -1973,10 +2815,15 @@
     "gameId": 11417,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Arakalari",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 6.7
+    },
     "passiveId": "11417_passive"
   },
   {
@@ -1984,10 +2831,15 @@
     "gameId": 15424,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Gurabad",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 4
+    },
     "passiveId": "15424_passive"
   },
   {
@@ -1995,9 +2847,11 @@
     "gameId": 15201,
     "type": "bow",
     "rarity": 2,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
+    "iconName": "UI_EquipIcon_Bow_Old",
+    "baseAtk": 32.93,
+    "baseAtkCurve": {
+      "90": 32.93
+    },
     "subStat": null,
     "passiveId": "15201_passive"
   },
@@ -2006,10 +2860,15 @@
     "gameId": 15432,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Stinger",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "hpPercent",
+      "value": 9
+    },
     "passiveId": "15432_passive"
   },
   {
@@ -2017,10 +2876,15 @@
     "gameId": 11433,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Ilmarinen",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 13.3
+    },
     "passiveId": "11433_passive"
   },
   {
@@ -2028,10 +2892,15 @@
     "gameId": 12409,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Kione",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 6
+    },
     "passiveId": "12409_passive"
   },
   {
@@ -2039,10 +2908,15 @@
     "gameId": 15302,
     "type": "bow",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Arjuna",
+    "baseAtk": 38.7413,
+    "baseAtkCurve": {
+      "90": 38.7413
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 10.2
+    },
     "passiveId": "15302_passive"
   },
   {
@@ -2050,10 +2924,15 @@
     "gameId": 11438,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Fajian",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 9
+    },
     "passiveId": "11438_passive"
   },
   {
@@ -2061,10 +2940,15 @@
     "gameId": 15513,
     "type": "bow",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Arcdange",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "hpPercent",
+      "value": 14.4
+    },
     "passiveId": "15513_passive"
   },
   {
@@ -2072,9 +2956,11 @@
     "gameId": 11201,
     "type": "sword",
     "rarity": 2,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
+    "iconName": "UI_EquipIcon_Sword_Silver",
+    "baseAtk": 32.93,
+    "baseAtkCurve": {
+      "90": 32.93
+    },
     "subStat": null,
     "passiveId": "11201_passive"
   },
@@ -2083,10 +2969,15 @@
     "gameId": 12306,
     "type": "claymore",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Mitsurugi",
+    "baseAtk": 38.7413,
+    "baseAtkCurve": {
+      "90": 38.7413
+    },
+    "subStat": {
+      "type": "physicalDMG",
+      "value": 9.6
+    },
     "passiveId": "12306_passive"
   },
   {
@@ -2094,10 +2985,15 @@
     "gameId": 11306,
     "type": "sword",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Mitsurugi",
+    "baseAtk": 37.6075,
+    "baseAtkCurve": {
+      "90": 37.6075
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 11.3
+    },
     "passiveId": "11306_passive"
   },
   {
@@ -2105,10 +3001,15 @@
     "gameId": 14501,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Dvalin",
+    "baseAtk": 47.537,
+    "baseAtkCurve": {
+      "90": 47.537
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 7.2
+    },
     "passiveId": "14501_passive"
   },
   {
@@ -2116,10 +3017,15 @@
     "gameId": 11502,
     "type": "sword",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Dvalin",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 12
+    },
     "passiveId": "11502_passive"
   },
   {
@@ -2127,10 +3033,15 @@
     "gameId": 15501,
     "type": "bow",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Dvalin",
+    "baseAtk": 47.537,
+    "baseAtkCurve": {
+      "90": 47.537
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 4.8
+    },
     "passiveId": "15501_passive"
   },
   {
@@ -2138,10 +3049,15 @@
     "gameId": 12501,
     "type": "claymore",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Dvalin",
+    "baseAtk": 47.537,
+    "baseAtkCurve": {
+      "90": 47.537
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 8
+    },
     "passiveId": "12501_passive"
   },
   {
@@ -2149,10 +3065,15 @@
     "gameId": 13502,
     "type": "polearm",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Dvalin",
+    "baseAtk": 47.537,
+    "baseAtkCurve": {
+      "90": 47.537
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 8
+    },
     "passiveId": "13502_passive"
   },
   {
@@ -2160,10 +3081,15 @@
     "gameId": 15304,
     "type": "bow",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Sling",
+    "baseAtk": 37.6075,
+    "baseAtkCurve": {
+      "90": 37.6075
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 6.8
+    },
     "passiveId": "15304_passive"
   },
   {
@@ -2171,10 +3097,15 @@
     "gameId": 15433,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Ilmarinen",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 13.3
+    },
     "passiveId": "15433_passive"
   },
   {
@@ -2182,10 +3113,15 @@
     "gameId": 12411,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Dragonfell",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "physicalDMG",
+      "value": 7.5
+    },
     "passiveId": "12411_passive"
   },
   {
@@ -2193,10 +3129,15 @@
     "gameId": 14405,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Resurrection",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 6
+    },
     "passiveId": "14405_passive"
   },
   {
@@ -2204,10 +3145,15 @@
     "gameId": 12503,
     "type": "claymore",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Widsith",
+    "baseAtk": 49.1377,
+    "baseAtkCurve": {
+      "90": 49.1377
+    },
+    "subStat": {
+      "type": "physicalDMG",
+      "value": 4.5
+    },
     "passiveId": "12503_passive"
   },
   {
@@ -2215,10 +3161,15 @@
     "gameId": 15425,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Vorpal",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 9
+    },
     "passiveId": "15425_passive"
   },
   {
@@ -2226,10 +3177,15 @@
     "gameId": 13436,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_GlintstonePolearm",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 24
+    },
     "passiveId": "13436_passive"
   },
   {
@@ -2237,10 +3193,15 @@
     "gameId": 11513,
     "type": "sword",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Regalis",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 19.2
+    },
     "passiveId": "11513_passive"
   },
   {
@@ -2248,10 +3209,15 @@
     "gameId": 13501,
     "type": "polearm",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Homa",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 14.4
+    },
     "passiveId": "13501_passive"
   },
   {
@@ -2259,10 +3225,15 @@
     "gameId": 13511,
     "type": "polearm",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Deshret",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 9.6
+    },
     "passiveId": "13511_passive"
   },
   {
@@ -2270,10 +3241,15 @@
     "gameId": 14517,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Figurines",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 58
+    },
     "passiveId": "14517_passive"
   },
   {
@@ -2281,10 +3257,15 @@
     "gameId": 14525,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Chernaya",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 19.2
+    },
     "passiveId": "14525_passive"
   },
   {
@@ -2292,10 +3273,15 @@
     "gameId": 11430,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Umpakati",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 6
+    },
     "passiveId": "11430_passive"
   },
   {
@@ -2303,10 +3289,15 @@
     "gameId": 11504,
     "type": "sword",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Kunwu",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 10.8
+    },
     "passiveId": "11504_passive"
   },
   {
@@ -2314,10 +3305,15 @@
     "gameId": 14518,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_SakuraFan",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 58
+    },
     "passiveId": "14518_passive"
   },
   {
@@ -2325,10 +3321,15 @@
     "gameId": 14516,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_MechaPufferfish",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 19.2
+    },
     "passiveId": "14516_passive"
   },
   {
@@ -2336,10 +3337,15 @@
     "gameId": 11412,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Psalmus",
+    "baseAtk": 38.7413,
+    "baseAtkCurve": {
+      "90": 38.7413
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 7.7
+    },
     "passiveId": "11412_passive"
   },
   {
@@ -2347,10 +3353,15 @@
     "gameId": 11428,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Purewill",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 9
+    },
     "passiveId": "11428_passive"
   },
   {
@@ -2358,10 +3369,15 @@
     "gameId": 13514,
     "type": "polearm",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Trident",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 14.4
+    },
     "passiveId": "13514_passive"
   },
   {
@@ -2369,10 +3385,15 @@
     "gameId": 12424,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_BeastTamer",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 4
+    },
     "passiveId": "12424_passive"
   },
   {
@@ -2380,10 +3401,15 @@
     "gameId": 13432,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Aoandon",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 6.7
+    },
     "passiveId": "13432_passive"
   },
   {
@@ -2391,10 +3417,15 @@
     "gameId": 11410,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Outlaw",
+    "baseAtk": 45.0687,
+    "baseAtkCurve": {
+      "90": 45.0687
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 12
+    },
     "passiveId": "11410_passive"
   },
   {
@@ -2402,10 +3433,15 @@
     "gameId": 12402,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Troupe",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "hpPercent",
+      "value": 9
+    },
     "passiveId": "12402_passive"
   },
   {
@@ -2413,10 +3449,15 @@
     "gameId": 11409,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Bloodstained",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 6
+    },
     "passiveId": "11409_passive"
   },
   {
@@ -2424,10 +3465,15 @@
     "gameId": 13415,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Mori",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 10
+    },
     "passiveId": "13415_passive"
   },
   {
@@ -2435,10 +3481,15 @@
     "gameId": 15515,
     "type": "bow",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Arianna",
+    "baseAtk": 47.537,
+    "baseAtkCurve": {
+      "90": 47.537
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 9.6
+    },
     "passiveId": "15515_passive"
   },
   {
@@ -2446,10 +3497,15 @@
     "gameId": 11427,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Mechanic",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "hpPercent",
+      "value": 9
+    },
     "passiveId": "11427_passive"
   },
   {
@@ -2457,10 +3513,15 @@
     "gameId": 15512,
     "type": "bow",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Pledge",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 14.4
+    },
     "passiveId": "15512_passive"
   },
   {
@@ -2468,10 +3529,15 @@
     "gameId": 11402,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Troupe",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 9
+    },
     "passiveId": "11402_passive"
   },
   {
@@ -2479,10 +3545,15 @@
     "gameId": 15402,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Troupe",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 36
+    },
     "passiveId": "15402_passive"
   },
   {
@@ -2490,10 +3561,15 @@
     "gameId": 12504,
     "type": "claymore",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Kunwu",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 10.8
+    },
     "passiveId": "12504_passive"
   },
   {
@@ -2501,10 +3577,15 @@
     "gameId": 15409,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Viridescent",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 6
+    },
     "passiveId": "15409_passive"
   },
   {
@@ -2512,10 +3593,15 @@
     "gameId": 14402,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Troupe",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 12
+    },
     "passiveId": "14402_passive"
   },
   {
@@ -2523,10 +3609,15 @@
     "gameId": 14302,
     "type": "catalyst",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Pulpfic",
+    "baseAtk": 38.7413,
+    "baseAtkCurve": {
+      "90": 38.7413
+    },
+    "subStat": {
+      "type": "hpPercent",
+      "value": 7.7
+    },
     "passiveId": "14302_passive"
   },
   {
@@ -2534,10 +3625,15 @@
     "gameId": 15509,
     "type": "bow",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Narukami",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 14.4
+    },
     "passiveId": "15509_passive"
   },
   {
@@ -2545,10 +3641,15 @@
     "gameId": 12425,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Vorpal",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 9
+    },
     "passiveId": "12425_passive"
   },
   {
@@ -2556,10 +3657,15 @@
     "gameId": 14514,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Iudex",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 19.2
+    },
     "passiveId": "14514_passive"
   },
   {
@@ -2567,10 +3673,15 @@
     "gameId": 11422,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Kasabouzu",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 36
+    },
     "passiveId": "11422_passive"
   },
   {
@@ -2578,10 +3689,15 @@
     "gameId": 11303,
     "type": "sword",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Traveler",
+    "baseAtk": 39.8751,
+    "baseAtkCurve": {
+      "90": 39.8751
+    },
+    "subStat": {
+      "type": "defPercent",
+      "value": 6.4
+    },
     "passiveId": "11303_passive"
   },
   {
@@ -2589,10 +3705,15 @@
     "gameId": 14512,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Alaya",
+    "baseAtk": 47.537,
+    "baseAtkCurve": {
+      "90": 47.537
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 9.6
+    },
     "passiveId": "14512_passive"
   },
   {
@@ -2600,10 +3721,15 @@
     "gameId": 14305,
     "type": "catalyst",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Phoney",
+    "baseAtk": 39.8751,
+    "baseAtkCurve": {
+      "90": 39.8751
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 3.4
+    },
     "passiveId": "14305_passive"
   },
   {
@@ -2611,10 +3737,15 @@
     "gameId": 12426,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Champion",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 6.7
+    },
     "passiveId": "12426_passive"
   },
   {
@@ -2622,10 +3753,15 @@
     "gameId": 11514,
     "type": "sword",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Needle",
+    "baseAtk": 44.3358,
+    "baseAtkCurve": {
+      "90": 44.3358
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 19.2
+    },
     "passiveId": "11514_passive"
   },
   {
@@ -2633,10 +3769,15 @@
     "gameId": 12512,
     "type": "claymore",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_GoldenVerdict",
+    "baseAtk": 47.537,
+    "baseAtkCurve": {
+      "90": 47.537
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 4.8
+    },
     "passiveId": "12512_passive"
   },
   {
@@ -2644,10 +3785,15 @@
     "gameId": 14519,
     "type": "catalyst",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_VaresaTransformer",
+    "baseAtk": 47.537,
+    "baseAtkCurve": {
+      "90": 47.537
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 9.6
+    },
     "passiveId": "14519_passive"
   },
   {
@@ -2655,10 +3801,15 @@
     "gameId": 13504,
     "type": "polearm",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Kunwu",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 10.8
+    },
     "passiveId": "13504_passive"
   },
   {
@@ -2666,10 +3817,15 @@
     "gameId": 14416,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Pleroma",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 36
+    },
     "passiveId": "14416_passive"
   },
   {
@@ -2677,9 +3833,11 @@
     "gameId": 12101,
     "type": "claymore",
     "rarity": 1,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
+    "iconName": "UI_EquipIcon_Claymore_Aniki",
+    "baseAtk": 23.245,
+    "baseAtkCurve": {
+      "90": 23.245
+    },
     "subStat": null,
     "passiveId": "12101_passive"
   },
@@ -2688,10 +3846,15 @@
     "gameId": 13416,
     "type": "polearm",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Maria",
+    "baseAtk": 45.0687,
+    "baseAtkCurve": {
+      "90": 45.0687
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 3
+    },
     "passiveId": "13416_passive"
   },
   {
@@ -2699,10 +3862,15 @@
     "gameId": 14430,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Umpakati",
+    "baseAtk": 41.0671,
+    "baseAtkCurve": {
+      "90": 41.0671
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 13.3
+    },
     "passiveId": "14430_passive"
   },
   {
@@ -2710,10 +3878,15 @@
     "gameId": 12407,
     "type": "claymore",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Exotic",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "defPercent",
+      "value": 11.3
+    },
     "passiveId": "12407_passive"
   },
   {
@@ -2721,10 +3894,15 @@
     "gameId": 12303,
     "type": "claymore",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Tin",
+    "baseAtk": 38.7413,
+    "baseAtkCurve": {
+      "90": 38.7413
+    },
+    "subStat": {
+      "type": "defPercent",
+      "value": 9.6
+    },
     "passiveId": "12303_passive"
   },
   {
@@ -2732,10 +3910,15 @@
     "gameId": 11520,
     "type": "sword",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Swanlake",
+    "baseAtk": 47.537,
+    "baseAtkCurve": {
+      "90": 47.537
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 4.8
+    },
     "passiveId": "11520_passive"
   },
   {
@@ -2743,10 +3926,15 @@
     "gameId": 13301,
     "type": "polearm",
     "rarity": 3,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Pole_Ruby",
+    "baseAtk": 38.7413,
+    "baseAtkCurve": {
+      "90": 38.7413
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 5.1
+    },
     "passiveId": "13301_passive"
   },
   {
@@ -2754,10 +3942,15 @@
     "gameId": 15413,
     "type": "bow",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Bow_Fleurfair",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 36
+    },
     "passiveId": "15413_passive"
   },
   {
@@ -2765,10 +3958,15 @@
     "gameId": 14410,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_Outlaw",
+    "baseAtk": 43.7349,
+    "baseAtkCurve": {
+      "90": 43.7349
+    },
+    "subStat": {
+      "type": "energyRecharge",
+      "value": 6.7
+    },
     "passiveId": "14410_passive"
   },
   {
@@ -2776,10 +3974,15 @@
     "gameId": 14437,
     "type": "catalyst",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Catalyst_FrostScepter",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "critDMG",
+      "value": 12
+    },
     "passiveId": "14437_passive"
   },
   {
@@ -2787,10 +3990,15 @@
     "gameId": 11424,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Boreas",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "critRate",
+      "value": 6
+    },
     "passiveId": "11424_passive"
   },
   {
@@ -2798,10 +4006,15 @@
     "gameId": 12502,
     "type": "claymore",
     "rarity": 5,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Claymore_Wolfmound",
+    "baseAtk": 45.9364,
+    "baseAtkCurve": {
+      "90": 45.9364
+    },
+    "subStat": {
+      "type": "atkPercent",
+      "value": 10.8
+    },
     "passiveId": "12502_passive"
   },
   {
@@ -2809,10 +4022,15 @@
     "gameId": 11418,
     "type": "sword",
     "rarity": 4,
-    "iconName": "",
-    "baseAtk": 0,
-    "baseAtkCurve": null,
-    "subStat": null,
+    "iconName": "UI_EquipIcon_Sword_Pleroma",
+    "baseAtk": 42.401,
+    "baseAtkCurve": {
+      "90": 42.401
+    },
+    "subStat": {
+      "type": "elementalMastery",
+      "value": 36
+    },
     "passiveId": "11418_passive"
   }
 ]

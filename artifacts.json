@@ -1,1 +1,1010 @@
-[]
+[
+  {
+    "setId": "a_day_carved_from_rising_winds",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15044_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15044_4",
+      "plume": "UI_RelicIcon_15044_2",
+      "sands": "UI_RelicIcon_15044_5",
+      "goblet": "UI_RelicIcon_15044_1",
+      "circlet": "UI_RelicIcon_15044_3"
+    },
+    "effectIds": {
+      "2": "a_day_carved_from_rising_winds_2pc",
+      "4": "a_day_carved_from_rising_winds_4pc"
+    }
+  },
+  {
+    "setId": "adventurer",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_10010_4",
+    "slots": {
+      "flower": "UI_RelicIcon_10010_4",
+      "plume": "UI_RelicIcon_10010_2",
+      "sands": "UI_RelicIcon_10010_5",
+      "goblet": "UI_RelicIcon_10010_1",
+      "circlet": "UI_RelicIcon_10010_3"
+    },
+    "effectIds": {
+      "2": "adventurer_2pc",
+      "4": "adventurer_4pc"
+    }
+  },
+  {
+    "setId": "archaic_petra",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15014_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15014_4",
+      "plume": "UI_RelicIcon_15014_2",
+      "sands": "UI_RelicIcon_15014_5",
+      "goblet": "UI_RelicIcon_15014_1",
+      "circlet": "UI_RelicIcon_15014_3"
+    },
+    "effectIds": {
+      "2": "archaic_petra_2pc",
+      "4": "archaic_petra_4pc"
+    }
+  },
+  {
+    "setId": "aubade_of_morningstar_and_moon",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15043_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15043_4",
+      "plume": "UI_RelicIcon_15043_2",
+      "sands": "UI_RelicIcon_15043_5",
+      "goblet": "UI_RelicIcon_15043_1",
+      "circlet": "UI_RelicIcon_15043_3"
+    },
+    "effectIds": {
+      "2": "aubade_of_morningstar_and_moon_2pc",
+      "4": "aubade_of_morningstar_and_moon_4pc"
+    }
+  },
+  {
+    "setId": "berserker",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_10005_4",
+    "slots": {
+      "flower": "UI_RelicIcon_10005_4",
+      "plume": "UI_RelicIcon_10005_2",
+      "sands": "UI_RelicIcon_10005_5",
+      "goblet": "UI_RelicIcon_10005_1",
+      "circlet": "UI_RelicIcon_10005_3"
+    },
+    "effectIds": {
+      "2": "berserker_2pc",
+      "4": "berserker_4pc"
+    }
+  },
+  {
+    "setId": "blizzard_strayer",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_14001_4",
+    "slots": {
+      "flower": "UI_RelicIcon_14001_4",
+      "plume": "UI_RelicIcon_14001_2",
+      "sands": "UI_RelicIcon_14001_5",
+      "goblet": "UI_RelicIcon_14001_1",
+      "circlet": "UI_RelicIcon_14001_3"
+    },
+    "effectIds": {
+      "2": "blizzard_strayer_2pc",
+      "4": "blizzard_strayer_4pc"
+    }
+  },
+  {
+    "setId": "bloodstained_chivalry",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15008_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15008_4",
+      "plume": "UI_RelicIcon_15008_2",
+      "sands": "UI_RelicIcon_15008_5",
+      "goblet": "UI_RelicIcon_15008_1",
+      "circlet": "UI_RelicIcon_15008_3"
+    },
+    "effectIds": {
+      "2": "bloodstained_chivalry_2pc",
+      "4": "bloodstained_chivalry_4pc"
+    }
+  },
+  {
+    "setId": "brave_heart",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_10002_4",
+    "slots": {
+      "flower": "UI_RelicIcon_10002_4",
+      "plume": "UI_RelicIcon_10002_2",
+      "sands": "UI_RelicIcon_10002_5",
+      "goblet": "UI_RelicIcon_10002_1",
+      "circlet": "UI_RelicIcon_10002_3"
+    },
+    "effectIds": {
+      "2": "brave_heart_2pc",
+      "4": "brave_heart_4pc"
+    }
+  },
+  {
+    "setId": "celestial_gift",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15045_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15045_4",
+      "plume": "UI_RelicIcon_15045_2",
+      "sands": "UI_RelicIcon_15045_5",
+      "goblet": "UI_RelicIcon_15045_1",
+      "circlet": "UI_RelicIcon_15045_3"
+    },
+    "effectIds": {
+      "2": "celestial_gift_2pc",
+      "4": "celestial_gift_4pc"
+    }
+  },
+  {
+    "setId": "crimson_witch_of_flames",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15006_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15006_4",
+      "plume": "UI_RelicIcon_15006_2",
+      "sands": "UI_RelicIcon_15006_5",
+      "goblet": "UI_RelicIcon_15006_1",
+      "circlet": "UI_RelicIcon_15006_3"
+    },
+    "effectIds": {
+      "2": "crimson_witch_of_flames_2pc",
+      "4": "crimson_witch_of_flames_4pc"
+    }
+  },
+  {
+    "setId": "deepwood_memories",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15025_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15025_4",
+      "plume": "UI_RelicIcon_15025_2",
+      "sands": "UI_RelicIcon_15025_5",
+      "goblet": "UI_RelicIcon_15025_1",
+      "circlet": "UI_RelicIcon_15025_3"
+    },
+    "effectIds": {
+      "2": "deepwood_memories_2pc",
+      "4": "deepwood_memories_4pc"
+    }
+  },
+  {
+    "setId": "defenders_will",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_10003_4",
+    "slots": {
+      "flower": "UI_RelicIcon_10003_4",
+      "plume": "UI_RelicIcon_10003_2",
+      "sands": "UI_RelicIcon_10003_5",
+      "goblet": "UI_RelicIcon_10003_1",
+      "circlet": "UI_RelicIcon_10003_3"
+    },
+    "effectIds": {
+      "2": "defenders_will_2pc",
+      "4": "defenders_will_4pc"
+    }
+  },
+  {
+    "setId": "desert_pavilion_chronicle",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15027_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15027_4",
+      "plume": "UI_RelicIcon_15027_2",
+      "sands": "UI_RelicIcon_15027_5",
+      "goblet": "UI_RelicIcon_15027_1",
+      "circlet": "UI_RelicIcon_15027_3"
+    },
+    "effectIds": {
+      "2": "desert_pavilion_chronicle_2pc",
+      "4": "desert_pavilion_chronicle_4pc"
+    }
+  },
+  {
+    "setId": "disenchantment_in_deep_shadow",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15046_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15046_4",
+      "plume": "UI_RelicIcon_15046_2",
+      "sands": "UI_RelicIcon_15046_5",
+      "goblet": "UI_RelicIcon_15046_1",
+      "circlet": "UI_RelicIcon_15046_3"
+    },
+    "effectIds": {
+      "2": "disenchantment_in_deep_shadow_2pc",
+      "4": "disenchantment_in_deep_shadow_4pc"
+    }
+  },
+  {
+    "setId": "echoes_of_an_offering",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15024_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15024_4",
+      "plume": "UI_RelicIcon_15024_2",
+      "sands": "UI_RelicIcon_15024_5",
+      "goblet": "UI_RelicIcon_15024_1",
+      "circlet": "UI_RelicIcon_15024_3"
+    },
+    "effectIds": {
+      "2": "echoes_of_an_offering_2pc",
+      "4": "echoes_of_an_offering_4pc"
+    }
+  },
+  {
+    "setId": "emblem_of_severed_fate",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15020_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15020_4",
+      "plume": "UI_RelicIcon_15020_2",
+      "sands": "UI_RelicIcon_15020_5",
+      "goblet": "UI_RelicIcon_15020_1",
+      "circlet": "UI_RelicIcon_15020_3"
+    },
+    "effectIds": {
+      "2": "emblem_of_severed_fate_2pc",
+      "4": "emblem_of_severed_fate_4pc"
+    }
+  },
+  {
+    "setId": "finale_of_the_deep_galleries",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15040_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15040_4",
+      "plume": "UI_RelicIcon_15040_2",
+      "sands": "UI_RelicIcon_15040_5",
+      "goblet": "UI_RelicIcon_15040_1",
+      "circlet": "UI_RelicIcon_15040_3"
+    },
+    "effectIds": {
+      "2": "finale_of_the_deep_galleries_2pc",
+      "4": "finale_of_the_deep_galleries_4pc"
+    }
+  },
+  {
+    "setId": "flower_of_paradise_lost",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15028_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15028_4",
+      "plume": "UI_RelicIcon_15028_2",
+      "sands": "UI_RelicIcon_15028_5",
+      "goblet": "UI_RelicIcon_15028_1",
+      "circlet": "UI_RelicIcon_15028_3"
+    },
+    "effectIds": {
+      "2": "flower_of_paradise_lost_2pc",
+      "4": "flower_of_paradise_lost_4pc"
+    }
+  },
+  {
+    "setId": "fragment_of_harmonic_whimsy",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15035_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15035_4",
+      "plume": "UI_RelicIcon_15035_2",
+      "sands": "UI_RelicIcon_15035_5",
+      "goblet": "UI_RelicIcon_15035_1",
+      "circlet": "UI_RelicIcon_15035_3"
+    },
+    "effectIds": {
+      "2": "fragment_of_harmonic_whimsy_2pc",
+      "4": "fragment_of_harmonic_whimsy_4pc"
+    }
+  },
+  {
+    "setId": "gambler",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_10008_4",
+    "slots": {
+      "flower": "UI_RelicIcon_10008_4",
+      "plume": "UI_RelicIcon_10008_2",
+      "sands": "UI_RelicIcon_10008_5",
+      "goblet": "UI_RelicIcon_10008_1",
+      "circlet": "UI_RelicIcon_10008_3"
+    },
+    "effectIds": {
+      "2": "gambler_2pc",
+      "4": "gambler_4pc"
+    }
+  },
+  {
+    "setId": "gilded_dreams",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15026_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15026_4",
+      "plume": "UI_RelicIcon_15026_2",
+      "sands": "UI_RelicIcon_15026_5",
+      "goblet": "UI_RelicIcon_15026_1",
+      "circlet": "UI_RelicIcon_15026_3"
+    },
+    "effectIds": {
+      "2": "gilded_dreams_2pc",
+      "4": "gilded_dreams_4pc"
+    }
+  },
+  {
+    "setId": "gladiators_finale",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15001_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15001_4",
+      "plume": "UI_RelicIcon_15001_2",
+      "sands": "UI_RelicIcon_15001_5",
+      "goblet": "UI_RelicIcon_15001_1",
+      "circlet": "UI_RelicIcon_15001_3"
+    },
+    "effectIds": {
+      "2": "gladiators_finale_2pc",
+      "4": "gladiators_finale_4pc"
+    }
+  },
+  {
+    "setId": "golden_troupe",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15032_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15032_4",
+      "plume": "UI_RelicIcon_15032_2",
+      "sands": "UI_RelicIcon_15032_5",
+      "goblet": "UI_RelicIcon_15032_1",
+      "circlet": "UI_RelicIcon_15032_3"
+    },
+    "effectIds": {
+      "2": "golden_troupe_2pc",
+      "4": "golden_troupe_4pc"
+    }
+  },
+  {
+    "setId": "heart_of_depth",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15016_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15016_4",
+      "plume": "UI_RelicIcon_15016_2",
+      "sands": "UI_RelicIcon_15016_5",
+      "goblet": "UI_RelicIcon_15016_1",
+      "circlet": "UI_RelicIcon_15016_3"
+    },
+    "effectIds": {
+      "2": "heart_of_depth_2pc",
+      "4": "heart_of_depth_4pc"
+    }
+  },
+  {
+    "setId": "heart_of_the_furnace",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15048_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15048_4",
+      "plume": "UI_RelicIcon_15048_2",
+      "sands": "UI_RelicIcon_15048_5",
+      "goblet": "UI_RelicIcon_15048_1",
+      "circlet": "UI_RelicIcon_15048_3"
+    },
+    "effectIds": {
+      "2": "heart_of_the_furnace_2pc",
+      "4": "heart_of_the_furnace_4pc"
+    }
+  },
+  {
+    "setId": "husk_of_opulent_dreams",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15021_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15021_4",
+      "plume": "UI_RelicIcon_15021_2",
+      "sands": "UI_RelicIcon_15021_5",
+      "goblet": "UI_RelicIcon_15021_1",
+      "circlet": "UI_RelicIcon_15021_3"
+    },
+    "effectIds": {
+      "2": "husk_of_opulent_dreams_2pc",
+      "4": "husk_of_opulent_dreams_4pc"
+    }
+  },
+  {
+    "setId": "instructor",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_10007_4",
+    "slots": {
+      "flower": "UI_RelicIcon_10007_4",
+      "plume": "UI_RelicIcon_10007_2",
+      "sands": "UI_RelicIcon_10007_5",
+      "goblet": "UI_RelicIcon_10007_1",
+      "circlet": "UI_RelicIcon_10007_3"
+    },
+    "effectIds": {
+      "2": "instructor_2pc",
+      "4": "instructor_4pc"
+    }
+  },
+  {
+    "setId": "lavawalker",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_14003_4",
+    "slots": {
+      "flower": "UI_RelicIcon_14003_4",
+      "plume": "UI_RelicIcon_14003_2",
+      "sands": "UI_RelicIcon_14003_5",
+      "goblet": "UI_RelicIcon_14003_1",
+      "circlet": "UI_RelicIcon_14003_3"
+    },
+    "effectIds": {
+      "2": "lavawalker_2pc",
+      "4": "lavawalker_4pc"
+    }
+  },
+  {
+    "setId": "long_nights_oath",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15039_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15039_4",
+      "plume": "UI_RelicIcon_15039_2",
+      "sands": "UI_RelicIcon_15039_5",
+      "goblet": "UI_RelicIcon_15039_1",
+      "circlet": "UI_RelicIcon_15039_3"
+    },
+    "effectIds": {
+      "2": "long_nights_oath_2pc",
+      "4": "long_nights_oath_4pc"
+    }
+  },
+  {
+    "setId": "lucky_dog",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_10011_4",
+    "slots": {
+      "flower": "UI_RelicIcon_10011_4",
+      "plume": "UI_RelicIcon_10011_2",
+      "sands": "UI_RelicIcon_10011_5",
+      "goblet": "UI_RelicIcon_10011_1",
+      "circlet": "UI_RelicIcon_10011_3"
+    },
+    "effectIds": {
+      "2": "lucky_dog_2pc",
+      "4": "lucky_dog_4pc"
+    }
+  },
+  {
+    "setId": "maiden_beloved",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_14004_4",
+    "slots": {
+      "flower": "UI_RelicIcon_14004_4",
+      "plume": "UI_RelicIcon_14004_2",
+      "sands": "UI_RelicIcon_14004_5",
+      "goblet": "UI_RelicIcon_14004_1",
+      "circlet": "UI_RelicIcon_14004_3"
+    },
+    "effectIds": {
+      "2": "maiden_beloved_2pc",
+      "4": "maiden_beloved_4pc"
+    }
+  },
+  {
+    "setId": "marechaussee_hunter",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15031_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15031_4",
+      "plume": "UI_RelicIcon_15031_2",
+      "sands": "UI_RelicIcon_15031_5",
+      "goblet": "UI_RelicIcon_15031_1",
+      "circlet": "UI_RelicIcon_15031_3"
+    },
+    "effectIds": {
+      "2": "marechaussee_hunter_2pc",
+      "4": "marechaussee_hunter_4pc"
+    }
+  },
+  {
+    "setId": "martial_artist",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_10006_4",
+    "slots": {
+      "flower": "UI_RelicIcon_10006_4",
+      "plume": "UI_RelicIcon_10006_2",
+      "sands": "UI_RelicIcon_10006_5",
+      "goblet": "UI_RelicIcon_10006_1",
+      "circlet": "UI_RelicIcon_10006_3"
+    },
+    "effectIds": {
+      "2": "martial_artist_2pc",
+      "4": "martial_artist_4pc"
+    }
+  },
+  {
+    "setId": "night_of_the_skys_unveiling",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15041_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15041_4",
+      "plume": "UI_RelicIcon_15041_2",
+      "sands": "UI_RelicIcon_15041_5",
+      "goblet": "UI_RelicIcon_15041_1",
+      "circlet": "UI_RelicIcon_15041_3"
+    },
+    "effectIds": {
+      "2": "night_of_the_skys_unveiling_2pc",
+      "4": "night_of_the_skys_unveiling_4pc"
+    }
+  },
+  {
+    "setId": "nighttime_whispers_in_the_echoing_woods",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15034_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15034_4",
+      "plume": "UI_RelicIcon_15034_2",
+      "sands": "UI_RelicIcon_15034_5",
+      "goblet": "UI_RelicIcon_15034_1",
+      "circlet": "UI_RelicIcon_15034_3"
+    },
+    "effectIds": {
+      "2": "nighttime_whispers_in_the_echoing_woods_2pc",
+      "4": "nighttime_whispers_in_the_echoing_woods_4pc"
+    }
+  },
+  {
+    "setId": "noblesse_oblige",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15007_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15007_4",
+      "plume": "UI_RelicIcon_15007_2",
+      "sands": "UI_RelicIcon_15007_5",
+      "goblet": "UI_RelicIcon_15007_1",
+      "circlet": "UI_RelicIcon_15007_3"
+    },
+    "effectIds": {
+      "2": "noblesse_oblige_2pc",
+      "4": "noblesse_oblige_4pc"
+    }
+  },
+  {
+    "setId": "nymphs_dream",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15029_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15029_4",
+      "plume": "UI_RelicIcon_15029_2",
+      "sands": "UI_RelicIcon_15029_5",
+      "goblet": "UI_RelicIcon_15029_1",
+      "circlet": "UI_RelicIcon_15029_3"
+    },
+    "effectIds": {
+      "2": "nymphs_dream_2pc",
+      "4": "nymphs_dream_4pc"
+    }
+  },
+  {
+    "setId": "obsidian_codex",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15038_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15038_4",
+      "plume": "UI_RelicIcon_15038_2",
+      "sands": "UI_RelicIcon_15038_5",
+      "goblet": "UI_RelicIcon_15038_1",
+      "circlet": "UI_RelicIcon_15038_3"
+    },
+    "effectIds": {
+      "2": "obsidian_codex_2pc",
+      "4": "obsidian_codex_4pc"
+    }
+  },
+  {
+    "setId": "ocean_hued_clam",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15022_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15022_4",
+      "plume": "UI_RelicIcon_15022_2",
+      "sands": "UI_RelicIcon_15022_5",
+      "goblet": "UI_RelicIcon_15022_1",
+      "circlet": "UI_RelicIcon_15022_3"
+    },
+    "effectIds": {
+      "2": "ocean_hued_clam_2pc",
+      "4": "ocean_hued_clam_4pc"
+    }
+  },
+  {
+    "setId": "pale_flame",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15018_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15018_4",
+      "plume": "UI_RelicIcon_15018_2",
+      "sands": "UI_RelicIcon_15018_5",
+      "goblet": "UI_RelicIcon_15018_1",
+      "circlet": "UI_RelicIcon_15018_3"
+    },
+    "effectIds": {
+      "2": "pale_flame_2pc",
+      "4": "pale_flame_4pc"
+    }
+  },
+  {
+    "setId": "prayers_for_destiny",
+    "rarity": 0,
+    "iconName": "",
+    "slots": {
+      "flower": "",
+      "plume": "",
+      "sands": "",
+      "goblet": "",
+      "circlet": "UI_RelicIcon_15010_3"
+    },
+    "effectIds": {
+      "2": "prayers_for_destiny_2pc",
+      "4": "prayers_for_destiny_4pc"
+    }
+  },
+  {
+    "setId": "prayers_for_illumination",
+    "rarity": 0,
+    "iconName": "",
+    "slots": {
+      "flower": "",
+      "plume": "",
+      "sands": "",
+      "goblet": "",
+      "circlet": "UI_RelicIcon_15009_3"
+    },
+    "effectIds": {
+      "2": "prayers_for_illumination_2pc",
+      "4": "prayers_for_illumination_4pc"
+    }
+  },
+  {
+    "setId": "prayers_for_wisdom",
+    "rarity": 0,
+    "iconName": "",
+    "slots": {
+      "flower": "",
+      "plume": "",
+      "sands": "",
+      "goblet": "",
+      "circlet": "UI_RelicIcon_15011_3"
+    },
+    "effectIds": {
+      "2": "prayers_for_wisdom_2pc",
+      "4": "prayers_for_wisdom_4pc"
+    }
+  },
+  {
+    "setId": "prayers_to_springtime",
+    "rarity": 0,
+    "iconName": "",
+    "slots": {
+      "flower": "",
+      "plume": "",
+      "sands": "",
+      "goblet": "",
+      "circlet": "UI_RelicIcon_15013_3"
+    },
+    "effectIds": {
+      "2": "prayers_to_springtime_2pc",
+      "4": "prayers_to_springtime_4pc"
+    }
+  },
+  {
+    "setId": "resolution_of_sojourner",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_10001_4",
+    "slots": {
+      "flower": "UI_RelicIcon_10001_4",
+      "plume": "UI_RelicIcon_10001_2",
+      "sands": "UI_RelicIcon_10001_5",
+      "goblet": "UI_RelicIcon_10001_1",
+      "circlet": "UI_RelicIcon_10001_3"
+    },
+    "effectIds": {
+      "2": "resolution_of_sojourner_2pc",
+      "4": "resolution_of_sojourner_4pc"
+    }
+  },
+  {
+    "setId": "retracing_bolide",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15015_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15015_4",
+      "plume": "UI_RelicIcon_15015_2",
+      "sands": "UI_RelicIcon_15015_5",
+      "goblet": "UI_RelicIcon_15015_1",
+      "circlet": "UI_RelicIcon_15015_3"
+    },
+    "effectIds": {
+      "2": "retracing_bolide_2pc",
+      "4": "retracing_bolide_4pc"
+    }
+  },
+  {
+    "setId": "scarlet_proof",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15047_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15047_4",
+      "plume": "UI_RelicIcon_15047_2",
+      "sands": "UI_RelicIcon_15047_5",
+      "goblet": "UI_RelicIcon_15047_1",
+      "circlet": "UI_RelicIcon_15047_3"
+    },
+    "effectIds": {
+      "2": "scarlet_proof_2pc",
+      "4": "scarlet_proof_4pc"
+    }
+  },
+  {
+    "setId": "scholar",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_10012_4",
+    "slots": {
+      "flower": "UI_RelicIcon_10012_4",
+      "plume": "UI_RelicIcon_10012_2",
+      "sands": "UI_RelicIcon_10012_5",
+      "goblet": "UI_RelicIcon_10012_1",
+      "circlet": "UI_RelicIcon_10012_3"
+    },
+    "effectIds": {
+      "2": "scholar_2pc",
+      "4": "scholar_4pc"
+    }
+  },
+  {
+    "setId": "scroll_of_the_hero_of_cinder_city",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15037_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15037_4",
+      "plume": "UI_RelicIcon_15037_2",
+      "sands": "UI_RelicIcon_15037_5",
+      "goblet": "UI_RelicIcon_15037_1",
+      "circlet": "UI_RelicIcon_15037_3"
+    },
+    "effectIds": {
+      "2": "scroll_of_the_hero_of_cinder_city_2pc",
+      "4": "scroll_of_the_hero_of_cinder_city_4pc"
+    }
+  },
+  {
+    "setId": "shimenawas_reminiscence",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15019_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15019_4",
+      "plume": "UI_RelicIcon_15019_2",
+      "sands": "UI_RelicIcon_15019_5",
+      "goblet": "UI_RelicIcon_15019_1",
+      "circlet": "UI_RelicIcon_15019_3"
+    },
+    "effectIds": {
+      "2": "shimenawas_reminiscence_2pc",
+      "4": "shimenawas_reminiscence_4pc"
+    }
+  },
+  {
+    "setId": "silken_moons_serenade",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15042_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15042_4",
+      "plume": "UI_RelicIcon_15042_2",
+      "sands": "UI_RelicIcon_15042_5",
+      "goblet": "UI_RelicIcon_15042_1",
+      "circlet": "UI_RelicIcon_15042_3"
+    },
+    "effectIds": {
+      "2": "silken_moons_serenade_2pc",
+      "4": "silken_moons_serenade_4pc"
+    }
+  },
+  {
+    "setId": "song_of_days_past",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15033_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15033_4",
+      "plume": "UI_RelicIcon_15033_2",
+      "sands": "UI_RelicIcon_15033_5",
+      "goblet": "UI_RelicIcon_15033_1",
+      "circlet": "UI_RelicIcon_15033_3"
+    },
+    "effectIds": {
+      "2": "song_of_days_past_2pc",
+      "4": "song_of_days_past_4pc"
+    }
+  },
+  {
+    "setId": "tenacity_of_the_millelith",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15017_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15017_4",
+      "plume": "UI_RelicIcon_15017_2",
+      "sands": "UI_RelicIcon_15017_5",
+      "goblet": "UI_RelicIcon_15017_1",
+      "circlet": "UI_RelicIcon_15017_3"
+    },
+    "effectIds": {
+      "2": "tenacity_of_the_millelith_2pc",
+      "4": "tenacity_of_the_millelith_4pc"
+    }
+  },
+  {
+    "setId": "the_exile",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_10009_4",
+    "slots": {
+      "flower": "UI_RelicIcon_10009_4",
+      "plume": "UI_RelicIcon_10009_2",
+      "sands": "UI_RelicIcon_10009_5",
+      "goblet": "UI_RelicIcon_10009_1",
+      "circlet": "UI_RelicIcon_10009_3"
+    },
+    "effectIds": {
+      "2": "the_exile_2pc",
+      "4": "the_exile_4pc"
+    }
+  },
+  {
+    "setId": "thundering_fury",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15005_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15005_4",
+      "plume": "UI_RelicIcon_15005_2",
+      "sands": "UI_RelicIcon_15005_5",
+      "goblet": "UI_RelicIcon_15005_1",
+      "circlet": "UI_RelicIcon_15005_3"
+    },
+    "effectIds": {
+      "2": "thundering_fury_2pc",
+      "4": "thundering_fury_4pc"
+    }
+  },
+  {
+    "setId": "thundersoother",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_14002_4",
+    "slots": {
+      "flower": "UI_RelicIcon_14002_4",
+      "plume": "UI_RelicIcon_14002_2",
+      "sands": "UI_RelicIcon_14002_5",
+      "goblet": "UI_RelicIcon_14002_1",
+      "circlet": "UI_RelicIcon_14002_3"
+    },
+    "effectIds": {
+      "2": "thundersoother_2pc",
+      "4": "thundersoother_4pc"
+    }
+  },
+  {
+    "setId": "tiny_miracle",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_10004_4",
+    "slots": {
+      "flower": "UI_RelicIcon_10004_4",
+      "plume": "UI_RelicIcon_10004_2",
+      "sands": "UI_RelicIcon_10004_5",
+      "goblet": "UI_RelicIcon_10004_1",
+      "circlet": "UI_RelicIcon_10004_3"
+    },
+    "effectIds": {
+      "2": "tiny_miracle_2pc",
+      "4": "tiny_miracle_4pc"
+    }
+  },
+  {
+    "setId": "traveling_doctor",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_10013_4",
+    "slots": {
+      "flower": "UI_RelicIcon_10013_4",
+      "plume": "UI_RelicIcon_10013_2",
+      "sands": "UI_RelicIcon_10013_5",
+      "goblet": "UI_RelicIcon_10013_1",
+      "circlet": "UI_RelicIcon_10013_3"
+    },
+    "effectIds": {
+      "2": "traveling_doctor_2pc",
+      "4": "traveling_doctor_4pc"
+    }
+  },
+  {
+    "setId": "unfinished_reverie",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15036_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15036_4",
+      "plume": "UI_RelicIcon_15036_2",
+      "sands": "UI_RelicIcon_15036_5",
+      "goblet": "UI_RelicIcon_15036_1",
+      "circlet": "UI_RelicIcon_15036_3"
+    },
+    "effectIds": {
+      "2": "unfinished_reverie_2pc",
+      "4": "unfinished_reverie_4pc"
+    }
+  },
+  {
+    "setId": "vermillion_hereafter",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15023_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15023_4",
+      "plume": "UI_RelicIcon_15023_2",
+      "sands": "UI_RelicIcon_15023_5",
+      "goblet": "UI_RelicIcon_15023_1",
+      "circlet": "UI_RelicIcon_15023_3"
+    },
+    "effectIds": {
+      "2": "vermillion_hereafter_2pc",
+      "4": "vermillion_hereafter_4pc"
+    }
+  },
+  {
+    "setId": "viridescent_venerer",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15002_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15002_4",
+      "plume": "UI_RelicIcon_15002_2",
+      "sands": "UI_RelicIcon_15002_5",
+      "goblet": "UI_RelicIcon_15002_1",
+      "circlet": "UI_RelicIcon_15002_3"
+    },
+    "effectIds": {
+      "2": "viridescent_venerer_2pc",
+      "4": "viridescent_venerer_4pc"
+    }
+  },
+  {
+    "setId": "vourukashas_glow",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15030_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15030_4",
+      "plume": "UI_RelicIcon_15030_2",
+      "sands": "UI_RelicIcon_15030_5",
+      "goblet": "UI_RelicIcon_15030_1",
+      "circlet": "UI_RelicIcon_15030_3"
+    },
+    "effectIds": {
+      "2": "vourukashas_glow_2pc",
+      "4": "vourukashas_glow_4pc"
+    }
+  },
+  {
+    "setId": "wanderers_troupe",
+    "rarity": 0,
+    "iconName": "UI_RelicIcon_15003_4",
+    "slots": {
+      "flower": "UI_RelicIcon_15003_4",
+      "plume": "UI_RelicIcon_15003_2",
+      "sands": "UI_RelicIcon_15003_5",
+      "goblet": "UI_RelicIcon_15003_1",
+      "circlet": "UI_RelicIcon_15003_3"
+    },
+    "effectIds": {
+      "2": "wanderers_troupe_2pc",
+      "4": "wanderers_troupe_4pc"
+    }
+  }
+]
