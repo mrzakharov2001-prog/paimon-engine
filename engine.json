@@ -1,201 +1,73 @@
 {
   "meta": {
-    "schemaVersion": "1.0.0",
+    "schemaVersion": "2.0.0",
     "game": "Genshin Impact",
-    "targetPatch": "5.x",
-    "maxLevel": 100,
-    "standardLevelCap": 90,
-    "ascendedLevelCap": 100,
-    "fps": 60,
-    "sources": [
-      "genshinsim/gcsim",
-      "Genshin Optimizer",
-      "AnimeGameData",
-      "enka.network"
-    ]
+    "gameVersionRef": "manifest.json#gameVersion",
+    "generatedAt": "2026-12-15T00:00:00.000Z",
+    "dataRefs": {
+      "curves": "curves.json",
+      "characters": "characters.json",
+      "characterCombat": "character_combat.json",
+      "skills": "skills.json",
+      "characterPassives": "character_passives.json",
+      "constellations": "constellations.json",
+      "weapons": "weapons.json",
+      "weaponPassives": "weapon_passives.json",
+      "artifacts": "artifacts.json",
+      "artifactEffects": "artifact_effects.json",
+      "uidMap": "uid_map.json",
+      "grading": "grading.json",
+      "rules": "rules.json"
+    },
+    "sources": ["genshinsim/gcsim", "Genshin Optimizer", "Dimbreath/AnimeGameData", "Enka.Network API-docs", "KQM", "HoYoWiki"],
+    "notes": "engine.json defines formulas and mechanics; curves are in curves.json and are generated from AnimeGameData. Values that are not available in game data are marked with notes or null and should be calibrated in rules.json or overrides."
   },
-  "leveling": {
-    "statCurve": {
-      "description": "Множитель базовых статов персонажа (HP/ATK/DEF) по уровню 1-100",
-      "levels": {
-        "1": 1.0,
-        "2": 1.075,
-        "3": 1.16,
-        "4": 1.255,
-        "5": 1.36,
-        "6": 1.475,
-        "7": 1.6,
-        "8": 1.735,
-        "9": 1.88,
-        "10": 2.035,
-        "11": 2.19,
-        "12": 2.355,
-        "13": 2.53,
-        "14": 2.715,
-        "15": 2.91,
-        "16": 3.115,
-        "17": 3.33,
-        "18": 3.555,
-        "19": 3.79,
-        "20": 4.035,
-        "21": 4.28,
-        "22": 4.535,
-        "23": 4.8,
-        "24": 5.075,
-        "25": 5.36,
-        "26": 5.655,
-        "27": 5.96,
-        "28": 6.275,
-        "29": 6.6,
-        "30": 6.935,
-        "31": 7.27,
-        "32": 7.615,
-        "33": 7.97,
-        "34": 8.335,
-        "35": 8.71,
-        "36": 9.095,
-        "37": 9.49,
-        "38": 9.895,
-        "39": 10.31,
-        "40": 10.735,
-        "41": 11.16,
-        "42": 11.595,
-        "43": 12.04,
-        "44": 12.495,
-        "45": 12.96,
-        "46": 13.435,
-        "47": 13.92,
-        "48": 14.415,
-        "49": 14.92,
-        "50": 15.435,
-        "51": 15.95,
-        "52": 16.475,
-        "53": 17.01,
-        "54": 17.555,
-        "55": 18.11,
-        "56": 18.675,
-        "57": 19.25,
-        "58": 19.835,
-        "59": 20.43,
-        "60": 21.035,
-        "61": 21.65,
-        "62": 22.275,
-        "63": 22.91,
-        "64": 23.555,
-        "65": 24.21,
-        "66": 24.875,
-        "67": 25.55,
-        "68": 26.235,
-        "69": 26.93,
-        "70": 27.635,
-        "71": 28.35,
-        "72": 29.075,
-        "73": 29.81,
-        "74": 30.555,
-        "75": 31.31,
-        "76": 32.075,
-        "77": 32.85,
-        "78": 33.635,
-        "79": 34.43,
-        "80": 35.235,
-        "81": 36.055,
-        "82": 36.885,
-        "83": 37.725,
-        "84": 38.575,
-        "85": 39.435,
-        "86": 40.305,
-        "87": 41.185,
-        "88": 42.075,
-        "89": 42.975,
-        "90": 43.885,
-        "91": 44.385,
-        "92": 44.89,
-        "93": 45.4,
-        "94": 45.915,
-        "95": 46.435,
-        "96": 46.96,
-        "97": 47.49,
-        "98": 48.025,
-        "99": 48.565,
-        "100": 49.11
-      },
-      "note": "Для обратной совместимости с нормализованной кривой gcsim (где Lv90 = 1.0) используйте ratio = curve[lv] / curve[90]; коэффициенты 90-100 учитывают рост через Безымянные звёзды."
+  "curves": {
+    "ref": "curves.json",
+    "avatarCurve": "curves.json#avatarCurve",
+    "weaponCurve": "curves.json#weaponCurve",
+    "artifactMainStats": "curves.json#artifactMainStats",
+    "artifactSubstats": "curves.json#artifactSubstats",
+    "ascension": "curves.json#ascensionByGameId",
+    "weaponCurveTypeByGameId": "curves.json#weaponCurveTypeByGameId",
+    "transformativeReactionBase": "curves.json#transformativeReactionBase",
+    "catalyze": "curves.json#catalyze",
+    "fallbackNote": "If a value is missing in curves.json, sim.js must fall back to rules.json or mark calculation as incomplete rather than inventing numbers."
+  },
+  "stats": {
+    "categories": {
+      "flat": ["hpFlat", "atkFlat", "defFlat", "elementalMastery"],
+      "percent": ["hpPercent", "atkPercent", "defPercent", "energyRecharge", "critRate", "critDMG", "healingBonus", "shieldStrength", "physicalDMG", "pyroDMG", "hydroDMG", "anemoDMG", "electroDMG", "dendroDMG", "cryoDMG", "geoDMG", "allDMG", "normalAttackDMG", "chargedAttackDMG", "plungingAttackDMG", "elementalSkillDMG", "elementalBurstDMG"],
+      "special": ["elementalMastery"]
     },
-    "statCurveNormalizedTo90": {
-      "description": "Нормированная кривая (Lv1 = 1.0, Lv90 = 1.0 базового гейм-керва gcsim/GO: 12.13314)",
-      "referenceLv90Raw": 12.13314,
-      "levels90to100": {
-        "90": 1.0,
-        "91": 1.0114,
-        "92": 1.0229,
-        "93": 1.0345,
-        "94": 1.0462,
-        "95": 1.058,
-        "96": 1.0699,
-        "97": 1.0819,
-        "98": 1.094,
-        "99": 1.1062,
-        "100": 1.1185
-      }
+    "stacking": {
+      "hp": "baseHp * (1 + hpPercent) + hpFlat",
+      "atk": "baseAtk * (1 + atkPercent) + atkFlat",
+      "def": "baseDef * (1 + defPercent) + defFlat",
+      "critRate": "sum(critRate sources) / 100; cap at 1.0",
+      "critDMG": "sum(critDMG sources) / 100",
+      "energyRecharge": "sum(energyRecharge sources) / 100; base 1.0",
+      "elementalMastery": "sum(elementalMastery flat sources)",
+      "dmgBonus": "1 + elementalOrPhysicalBonus + allDamageBonus + specificTypeBonus",
+      "healingBonus": "sum(healingBonus sources) / 100",
+      "shieldStrength": "sum(shieldStrength sources) / 100"
     },
-    "ascensionBonus": {
-      "description": "Бонусы возвышения (скейлинг стата) по фазам",
-      "phases": {
-        "0": { "levelCap": 20, "scalingBonus": 0.0 },
-        "1": { "levelCap": 40, "scalingBonus": 0.09 },
-        "2": { "levelCap": 50, "scalingBonus": 0.18 },
-        "3": { "levelCap": 60, "scalingBonus": 0.27 },
-        "4": { "levelCap": 70, "scalingBonus": 0.36 },
-        "5": { "levelCap": 80, "scalingBonus": 0.45 },
-        "6": { "levelCap": 90, "scalingBonus": 0.54 },
-        "7": { "levelCap": 100, "scalingBonus": 0.63, "note": "Возвышение 90-100 (Безымянные звёзды)" }
-      }
-    },
-    "transformativeReactionBase": {
-      "description": "Базовый множитель уровня для трансформативных реакций (Overloaded, Swirl, Superconduct, Electro-Charged, Shatter, Bloom, Hyperbloom, Burgeon)",
-      "levels": {
-        "1": 17.165606,
-        "10": 34.143342,
-        "20": 80.584775,
-        "30": 136.29291,
-        "40": 207.38205,
-        "50": 323.60175,
-        "60": 492.38005,
-        "70": 765.64005,
-        "80": 1077.44385,
-        "90": 1446.853458,
-        "91": 1503.00881,
-        "92": 1560.20754,
-        "93": 1618.47156,
-        "94": 1677.82305,
-        "95": 1738.28445,
-        "96": 1799.87844,
-        "97": 1862.62803,
-        "98": 1926.55651,
-        "99": 1991.68746,
-        "100": 2030.071808
-      }
-    },
-    "catalyzeReactionBase": {
-      "description": "Базовый множитель для каталитических реакций (Aggravate / Spread)",
-      "aggravateMult": 1.15,
-      "spreadMult": 1.25,
-      "level90Base": 1446.853458,
-      "level100Base": 2030.071808,
-      "level90Aggravate": 1663.881477,
-      "level90Spread": 1808.566822,
-      "level100Aggravate": 2334.582579,
-      "level100Spread": 2537.58976
-    },
-    "enemyLevelDefenseFactor": {
-      "description": "Базовый DEF врага = (уровень врага + 100)",
-      "formula": "enemyDefBase = enemyLevel + 100"
+    "caps": {
+      "critRateMax": 1.0,
+      "critRateOvercapAllowed": false,
+      "energyRechargeMin": 0.0,
+      "resistanceMin": -1.0,
+      "defReductionCap": 0.9,
+      "defIgnoreCap": 1.0
     }
   },
   "formulas": {
     "damage": {
-      "baseDamage": "talentMultiplier * scalingStatValue + additiveBaseDamage",
-      "totalDamage": "baseDamage * (1 + dmgBonus) * critMultiplier * defenseMultiplier * resistanceMultiplier * reactionMultiplier + transformativeDamage",
+      "description": "Final damage formula. additiveBaseDamage includes Aggravate/Spread, flat DMG bonuses (Shenhe, Yun Jin, etc.), and other additive terms applied before DMG bonus and crit.",
+      "baseDamage": "talentMultiplier * scalingStatValue",
+      "additiveBaseDamage": "sum(additiveBaseDamage sources)",
+      "totalBaseDamage": "baseDamage + additiveBaseDamage",
+      "totalDamage": "totalBaseDamage * (1 + dmgBonus) * critMultiplier * defenseMultiplier * resistanceMultiplier * amplifyingReactionMultiplier + transformativeDamage + additionalDamage",
       "critMultiplier": {
         "ifCrit": "1 + critDMG",
         "expected": "1 + critRate * critDMG",
@@ -203,12 +75,14 @@
       },
       "dmgBonus": {
         "formula": "1 + elementalOrPhysicalBonus + allDamageBonus + specificTypeBonus",
-        "elements": ["pyro", "hydro", "anemo", "electro", "dendro", "cryo", "geo", "physical"]
+        "elements": ["pyro", "hydro", "anemo", "electro", "dendro", "cryo", "geo", "physical"],
+        "specificTypes": ["normalAttackDMG", "chargedAttackDMG", "plungingAttackDMG", "elementalSkillDMG", "elementalBurstDMG"]
       },
       "defenseMultiplier": {
         "formula": "(charLevel + 100) / ((charLevel + 100) + (enemyLevel + 100) * (1 - defReduction) * (1 - defIgnore) * (1 - defDebuff))",
         "defReductionCap": 0.9,
-        "defIgnoreCap": 1.0
+        "defIgnoreCap": 1.0,
+        "notes": "defDebuff is additional multiplicative defense reduction; all caps are applied per source before multiplication."
       },
       "resistanceMultiplier": {
         "piecewise": [
@@ -231,13 +105,20 @@
         },
         "emBonusFormula": "2.78 * EM / (EM + 1400)",
         "reactionBonusFormula": "1 + emBonus + amplifyingReactionBonus",
-        "totalReactionMultiplier": "1 + baseMultiplier * reactionBonusFormula - 1"
+        "totalReactionMultiplier": "baseMultiplier * (1 + emBonus + amplifyingReactionBonus)",
+        "affectedByDmgBonus": false,
+        "canCrit": false,
+        "notes": "Amplifying reaction multiplies the whole base damage (after additiveBaseDamage) and is affected by crit and resistance; it is not affected by DMG bonus separately because it multiplies totalDamage."
       },
       "catalyze": {
         "types": ["aggravate", "spread"],
-        "additiveFormula": "catalyzeBase * catalystMult * (1 + 5 * EM / (EM + 1200)) * (1 + catalyzeReactionBonus)",
+        "additiveFormula": "catalyzeBase * catalystMult * (1 + 5 * EM / (EM + 1200) + catalyzeReactionBonus)",
+        "catalystMult": { "aggravate": 1.15, "spread": 1.25 },
         "appliedBeforeCrit": true,
-        "appliedBeforeDmgBonus": false
+        "appliedBeforeDmgBonus": true,
+        "affectedByResistance": true,
+        "affectedByDefense": true,
+        "notes": "Catalyze damage is added to base damage before DMG bonus and crit. Reaction bonus is additive with EM bonus, not multiplicative."
       },
       "transformative": {
         "types": ["overloaded", "swirl", "superconduct", "electroCharged", "shatter", "bloom", "hyperbloom", "burgeon", "burning"],
@@ -255,11 +136,57 @@
         },
         "canCrit": false,
         "affectedByDefense": false,
-        "affectedByDmgBonus": false
+        "affectedByDmgBonus": false,
+        "affectedByResistance": true,
+        "notes": "Transformative reactions ignore DEF and DMG bonus but are affected by resistance. EM bonus and reaction bonus are additive."
+      },
+      "crystallize": {
+        "types": ["crystallize"],
+        "formula": "crystallizeBase * (1 + 4.76 * EM / (EM + 1400) + crystallizeReactionBonus) * (1 + shieldStrengthBonus)",
+        "crystallizeBase": "from curves.json or level multiplier",
+        "affectedByShieldStrength": true,
+        "absorption": { "sameElement": 2.5, "differentElement": 1.0, "physical": 1.0 },
+        "notes": "Crystallize shield absorbs 250% damage of the crystallized element."
+      },
+      "swirl": {
+        "types": ["swirl"],
+        "baseMultiplier": 0.6,
+        "emBonusFormula": "16 * EM / (EM + 2000)",
+        "absorption": {
+          "enabled": true,
+          "elements": ["pyro", "hydro", "electro", "cryo"],
+          "absorbedMultiplier": null,
+          "notes": "Swirl can absorb another element; absorbed damage multiplier to be calibrated from game data."
+        },
+        "canCrit": false,
+        "affectedByDefense": false,
+        "affectedByDmgBonus": false,
+        "affectedByResistance": true
       },
       "lunar": {
         "types": ["lunarCharged", "lunarCrystallize"],
-        "note": "Зарезервировано для будущих механик; расчётные коэффициенты вынесены в reactions.json"
+        "enabled": true,
+        "baseMultipliers": { "lunarCharged": null, "lunarCrystallize": null },
+        "emBonusFormula": null,
+        "reactionBonusFormula": null,
+        "canCrit": null,
+        "affectedByDefense": null,
+        "affectedByDmgBonus": null,
+        "affectedByResistance": true,
+        "notes": "Reserved for 5.x/6.x lunar reactions. Multipliers are null until calibrated from game data; sim.js must skip or mark incomplete if used."
+      },
+      "stellar": {
+        "types": ["stellarSwirl", "stellarConduct"],
+        "enabled": true,
+        "baseMultipliers": { "stellarSwirl": null, "stellarConduct": null },
+        "emBonusFormula": null,
+        "reactionBonusFormula": null,
+        "requiredElements": { "stellarSwirl": ["anemo", "cryo"], "stellarConduct": ["electro", "cryo"] },
+        "canCrit": null,
+        "affectedByDefense": null,
+        "affectedByDmgBonus": null,
+        "affectedByResistance": true,
+        "notes": "7.x stellar reactions. Multipliers are null until calibrated; required elements are set in rules.json."
       }
     },
     "healing": {
@@ -268,50 +195,49 @@
     },
     "shielding": {
       "formula": "shieldBase * (1 + shieldStrengthBonus) * (1 + elementalAbsorptionBonus)",
-      "absorptions": {
-        "sameElement": 2.5,
-        "differentElement": 1.0,
-        "physical": 1.0
-      }
+      "absorptions": { "sameElement": 2.5, "differentElement": 1.0, "physical": 1.0 }
     }
   },
-  "hitlag": {
-    "fps": 60,
-    "description": "Расчёт задержки попадания (hitlag) для активных персонажей",
-    "defaultHitlagFrames": 6,
-    "hitlagMultiplier": {
-      "claymore": 1.5,
-      "polearm": 1.2,
-      "sword": 1.0,
-      "catalyst": 0.7,
-      "bow": 0.7
+  "mechanics": {
+    "hitlag": {
+      "fps": 60,
+      "defaultHitlagFrames": 6,
+      "hitlagMultiplier": { "claymore": 1.5, "polearm": 1.2, "sword": 1.0, "catalyst": 0.7, "bow": 0.7 },
+      "affectsCooldowns": false,
+      "affectsEnergyParticles": false,
+      "affectsAnimation": true,
+      "canQueueDuringHitlag": true
     },
-    "affectsCooldowns": false,
-    "affectsEnergyParticles": false,
-    "affectsAnimation": true,
-    "canQueueDuringHitlag": true
+    "snapshots": {
+      "modes": ["none", "on_cast", "on_hit", "per_tick", "dynamic"],
+      "snappableStats": ["atk", "hp", "def", "em", "critRate", "critDMG", "dmgBonus", "reactionBonus", "amplifyingReactionBonus", "transformativeReactionBonus"],
+      "nonSnappableStats": ["enemyDefense", "enemyResistance", "enemyAura", "characterOnField"],
+      "notes": "Per-skill snapshot mode is read from skills.json/raw or overrides/combat.json."
+    },
+    "energy": {
+      "particleEnergyValues": { "sameElement": 3, "differentElement": 1, "clear": 2 },
+      "onFieldMultiplier": 1.0,
+      "offFieldMultiplier": 0.6,
+      "erScalesParticles": true,
+      "erScalesFlatEnergy": false,
+      "burstCostFrom": "character_combat.json#energyCost",
+      "particlesFrom": "character_combat.json#particles",
+      "notes": "Energy gain = particleCount * particleEnergyValue * onFieldMultiplier * (1 + energyRecharge). ER does not scale flat energy from skills unless explicitly marked."
+    },
+    "application": {
+      "icdDefault": { "hits": 3, "time": 2.5, "resetOn": "newTarget" },
+      "gaugeUnits": { "weak": 1, "medium": 2, "strong": 4 },
+      "auraDurationPerUnit": null,
+      "reactionGaugeCost": null,
+      "notes": "Aura durations and gauge costs are not in genshin-db; populate from rules.json/curves.json when available. Default ICD is 3 hits / 2.5s."
+    },
+    "poise": { "enabled": true, "notes": "Poise/stagger values are not included yet; used for comfort metrics and anti-synergy (Overload)." }
   },
-  "snapshots": {
-    "description": "Правила снапшотов статов при касте/хите",
-    "modes": ["none", "on_cast", "on_hit", "per_tick", "dynamic"],
-    "snappableStats": [
-      "atk",
-      "hp",
-      "def",
-      "em",
-      "critRate",
-      "critDMG",
-      "dmgBonus",
-      "reactionBonus",
-      "amplifyingReactionBonus",
-      "transformativeReactionBonus"
-    ],
-    "nonSnappableStats": [
-      "enemyDefense",
-      "enemyResistance",
-      "enemyAura",
-      "characterOnField"
-    ]
+  "enemyDefaults": {
+    "level": 90,
+    "resistance": { "pyro": 0.1, "hydro": 0.1, "anemo": 0.1, "electro": 0.1, "dendro": 0.1, "cryo": 0.1, "geo": 0.1, "physical": 0.1 },
+    "defenseBaseFormula": "enemyLevel + 100",
+    "notes": "Bosses and specific enemies may override resistance; scenarios are in rules.json#enemyScenarios."
   },
   "enkaStatIds": {
     "FIGHT_PROP_BASE_HP": { "key": "baseHp", "type": "flat" },
@@ -335,6 +261,13 @@
     "FIGHT_PROP_WIND_ADD_HURT": { "key": "anemo_dmg_", "type": "percent" },
     "FIGHT_PROP_ICE_ADD_HURT": { "key": "cryo_dmg_", "type": "percent" },
     "FIGHT_PROP_ROCK_ADD_HURT": { "key": "geo_dmg_", "type": "percent" },
-    "FIGHT_PROP_GRASS_ADD_HURT": { "key": "dendro_dmg_", "type": "percent" }
+    "FIGHT_PROP_GRASS_ADD_HURT": { "key": "dendro_dmg_", "type": "percent" },
+    "FIGHT_PROP_SHIELD_COST_MINUS_RATIO": { "key": "shieldStrength", "type": "percent" }
+  },
+  "validation": {
+    "requireCurves": false,
+    "onMissingCurve": "warn",
+    "onMissingReactionMultiplier": "warn",
+    "onMissingSkillParams": "warn"
   }
 }
