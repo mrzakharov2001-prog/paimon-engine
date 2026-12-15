@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-15T16:29:59.387Z",
+  "generatedAt": "2026-12-15T16:32:10.717Z",
   "version": "1.4.0",
   "gameVersion": {
     "version": null,
     "source": "none",
-    "fetchedAt": "2026-12-15T16:29:57.451Z",
+    "fetchedAt": "2026-12-15T16:32:08.289Z",
     "allCandidates": []
   },
   "sourcesStatus": {
-    "yatta_weapon_ru": 279,
-    "yatta_reliquary_ru": 63,
+    "yatta_weapon_ru": 282,
+    "yatta_reliquary_ru": 65,
     "yatta_weapon_en": 279,
     "yatta_reliquary_en": 63,
     "enka_loc": 17,
