@@ -1,1 +1,443 @@
-{}
+{
+  "a_day_carved_from_rising_winds": {
+    "name": "День восходящих ветров",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "adventurer": {
+    "name": "Искатель приключений",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "archaic_petra": {
+    "name": "Архаичный камень",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "aubade_of_morningstar_and_moon": {
+    "name": "Рассветная песнь звезды и луны",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "berserker": {
+    "name": "Берсерк",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "blizzard_strayer": {
+    "name": "Заблудший в метели",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "bloodstained_chivalry": {
+    "name": "Рыцарь крови",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "brave_heart": {
+    "name": "Душа храбреца",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "celestial_gift": {
+    "name": "Дар небес",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "crimson_witch_of_flames": {
+    "name": "Горящая алая ведьма",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "deepwood_memories": {
+    "name": "Воспоминания дремучего леса",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "defenders_will": {
+    "name": "Воля защитника",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "desert_pavilion_chronicle": {
+    "name": "Хроники Чертогов в пустыне",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "disenchantment_in_deep_shadow": {
+    "name": "Застывшее в тени разочарование",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "echoes_of_an_offering": {
+    "name": "Отголоски подношения",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "emblem_of_severed_fate": {
+    "name": "Эмблема рассечённой судьбы",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "finale_of_the_deep_galleries": {
+    "name": "Финал галерей глубин",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "flower_of_paradise_lost": {
+    "name": "Цветок потерянного рая",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "fragment_of_harmonic_whimsy": {
+    "name": "Фрагмент гармонической фантазии",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "gambler": {
+    "name": "Азартный игрок",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "gilded_dreams": {
+    "name": "Позолоченные сны",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "gladiators_finale": {
+    "name": "Конец гладиатора",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "golden_troupe": {
+    "name": "Золотая труппа",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "heart_of_depth": {
+    "name": "Сердце глубин",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "heart_of_the_furnace": {
+    "name": "Сердце горна",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "husk_of_opulent_dreams": {
+    "name": "Кокон сладких грёз",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "instructor": {
+    "name": "Инструктор",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "lavawalker": {
+    "name": "Ступающий по лаве",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "long_nights_oath": {
+    "name": "Клятва долгой ночи",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "lucky_dog": {
+    "name": "Везунчик",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "maiden_beloved": {
+    "name": "Возлюбленная юная дева",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "marechaussee_hunter": {
+    "name": "Охотник Сумеречного двора",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "martial_artist": {
+    "name": "Воин",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "night_of_the_skys_unveiling": {
+    "name": "Ночь открытия неба",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "nighttime_whispers_in_the_echoing_woods": {
+    "name": "Ночной шёпот в Лесу откликающегося эха",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "noblesse_oblige": {
+    "name": "Церемония древней знати",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "nymphs_dream": {
+    "name": "Сон нимфы",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "obsidian_codex": {
+    "name": "Обсидиановый фолиант",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "ocean_hued_clam": {
+    "name": "Моллюск морских красок",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "pale_flame": {
+    "name": "Бледный огонь",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "prayers_for_destiny": {
+    "name": "Шаман воды",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "prayers_for_illumination": {
+    "name": "Шаман огня",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "prayers_for_wisdom": {
+    "name": "Шаман молнии",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "prayers_to_springtime": {
+    "name": "Шаман льда",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "resolution_of_sojourner": {
+    "name": "Решимость временщика",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "retracing_bolide": {
+    "name": "Встречная комета",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "scarlet_proof": {
+    "name": "Багряное доказательство",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "scholar": {
+    "name": "Учёный",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "scroll_of_the_hero_of_cinder_city": {
+    "name": "Свиток героя сожжённого города",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "shimenawas_reminiscence": {
+    "name": "Воспоминания Симэнавы",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "silken_moons_serenade": {
+    "name": "Серенада шёлковой луны",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "song_of_days_past": {
+    "name": "Песнь былых времён",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "tenacity_of_the_millelith": {
+    "name": "Стойкость Миллелита",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "the_exile": {
+    "name": "Изгнанник",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "thundering_fury": {
+    "name": "Громогласный рёв ярости",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "thundersoother": {
+    "name": "Усмиряющий гром",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "tiny_miracle": {
+    "name": "Маленькое чудо",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "traveling_doctor": {
+    "name": "Целитель",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "unfinished_reverie": {
+    "name": "Незаконченные грёзы",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "vermillion_hereafter": {
+    "name": "Киноварное загробье",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "viridescent_venerer": {
+    "name": "Изумрудная тень",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "vourukashas_glow": {
+    "name": "Сияние Вурукаши",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "wanderers_troupe": {
+    "name": "Странствующий ансамбль",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  }
+}

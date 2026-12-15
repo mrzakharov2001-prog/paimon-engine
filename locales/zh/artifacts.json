@@ -1,1 +1,443 @@
-{}
+{
+  "a_day_carved_from_rising_winds": {
+    "name": "风起之日",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "adventurer": {
+    "name": "冒险家",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "archaic_petra": {
+    "name": "悠古的磐岩",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "aubade_of_morningstar_and_moon": {
+    "name": "晨星与月的晓歌",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "berserker": {
+    "name": "战狂",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "blizzard_strayer": {
+    "name": "冰风迷途的勇士",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "bloodstained_chivalry": {
+    "name": "染血的骑士道",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "brave_heart": {
+    "name": "勇士之心",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "celestial_gift": {
+    "name": "天之美赐",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "crimson_witch_of_flames": {
+    "name": "炽烈的炎之魔女",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "deepwood_memories": {
+    "name": "深林的记忆",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "defenders_will": {
+    "name": "守护之心",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "desert_pavilion_chronicle": {
+    "name": "沙上楼阁史话",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "disenchantment_in_deep_shadow": {
+    "name": "影中沉凝的幻灭",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "echoes_of_an_offering": {
+    "name": "来歆余响",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "emblem_of_severed_fate": {
+    "name": "绝缘之旗印",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "finale_of_the_deep_galleries": {
+    "name": "深廊终曲",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "flower_of_paradise_lost": {
+    "name": "乐园遗落之花",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "fragment_of_harmonic_whimsy": {
+    "name": "谐律异想断章",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "gambler": {
+    "name": "赌徒",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "gilded_dreams": {
+    "name": "饰金之梦",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "gladiators_finale": {
+    "name": "角斗士的终幕礼",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "golden_troupe": {
+    "name": "黄金剧团",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "heart_of_depth": {
+    "name": "沉沦之心",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "heart_of_the_furnace": {
+    "name": "炉火融炼之心",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "husk_of_opulent_dreams": {
+    "name": "华馆梦醒形骸记",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "instructor": {
+    "name": "教官",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "lavawalker": {
+    "name": "渡过烈火的贤人",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "long_nights_oath": {
+    "name": "长夜之誓",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "lucky_dog": {
+    "name": "幸运儿",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "maiden_beloved": {
+    "name": "被怜爱的少女",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "marechaussee_hunter": {
+    "name": "逐影猎人",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "martial_artist": {
+    "name": "武人",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "night_of_the_skys_unveiling": {
+    "name": "穹境示现之夜",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "nighttime_whispers_in_the_echoing_woods": {
+    "name": "回声之林夜话",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "noblesse_oblige": {
+    "name": "昔日宗室之仪",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "nymphs_dream": {
+    "name": "水仙之梦",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "obsidian_codex": {
+    "name": "黑曜秘典",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "ocean_hued_clam": {
+    "name": "海染砗磲",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "pale_flame": {
+    "name": "苍白之火",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "prayers_for_destiny": {
+    "name": "祭水之人",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "prayers_for_illumination": {
+    "name": "祭火之人",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "prayers_for_wisdom": {
+    "name": "祭雷之人",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "prayers_to_springtime": {
+    "name": "祭冰之人",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "resolution_of_sojourner": {
+    "name": "行者之心",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "retracing_bolide": {
+    "name": "逆飞的流星",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "scarlet_proof": {
+    "name": "血红之证",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "scholar": {
+    "name": "学士",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "scroll_of_the_hero_of_cinder_city": {
+    "name": "烬城勇者绘卷",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "shimenawas_reminiscence": {
+    "name": "追忆之注连",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "silken_moons_serenade": {
+    "name": "纺月的夜歌",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "song_of_days_past": {
+    "name": "昔时之歌",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "tenacity_of_the_millelith": {
+    "name": "千岩牢固",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "the_exile": {
+    "name": "流放者",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "thundering_fury": {
+    "name": "如雷的盛怒",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "thundersoother": {
+    "name": "平息鸣雷的尊者",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "tiny_miracle": {
+    "name": "奇迹",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "traveling_doctor": {
+    "name": "游医",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "unfinished_reverie": {
+    "name": "未竟的遐思",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "vermillion_hereafter": {
+    "name": "辰砂往生录",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "viridescent_venerer": {
+    "name": "翠绿之影",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "vourukashas_glow": {
+    "name": "花海甘露之光",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "wanderers_troupe": {
+    "name": "流浪大地的乐团",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  }
+}

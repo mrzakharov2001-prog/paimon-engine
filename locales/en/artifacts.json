@@ -1,1 +1,443 @@
-{}
+{
+  "a_day_carved_from_rising_winds": {
+    "name": "A Day Carved From Rising Winds",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "adventurer": {
+    "name": "Adventurer",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "archaic_petra": {
+    "name": "Archaic Petra",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "aubade_of_morningstar_and_moon": {
+    "name": "Aubade of Morningstar and Moon",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "berserker": {
+    "name": "Berserker",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "blizzard_strayer": {
+    "name": "Blizzard Strayer",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "bloodstained_chivalry": {
+    "name": "Bloodstained Chivalry",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "brave_heart": {
+    "name": "Brave Heart",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "celestial_gift": {
+    "name": "Celestial Gift",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "crimson_witch_of_flames": {
+    "name": "Crimson Witch of Flames",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "deepwood_memories": {
+    "name": "Deepwood Memories",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "defenders_will": {
+    "name": "Defender's Will",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "desert_pavilion_chronicle": {
+    "name": "Desert Pavilion Chronicle",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "disenchantment_in_deep_shadow": {
+    "name": "Disenchantment in Deep Shadow",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "echoes_of_an_offering": {
+    "name": "Echoes of an Offering",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "emblem_of_severed_fate": {
+    "name": "Emblem of Severed Fate",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "finale_of_the_deep_galleries": {
+    "name": "Finale of the Deep Galleries",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "flower_of_paradise_lost": {
+    "name": "Flower of Paradise Lost",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "fragment_of_harmonic_whimsy": {
+    "name": "Fragment of Harmonic Whimsy",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "gambler": {
+    "name": "Gambler",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "gilded_dreams": {
+    "name": "Gilded Dreams",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "gladiators_finale": {
+    "name": "Gladiator's Finale",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "golden_troupe": {
+    "name": "Golden Troupe",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "heart_of_depth": {
+    "name": "Heart of Depth",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "heart_of_the_furnace": {
+    "name": "Heart of the Furnace",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "husk_of_opulent_dreams": {
+    "name": "Husk of Opulent Dreams",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "instructor": {
+    "name": "Instructor",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "lavawalker": {
+    "name": "Lavawalker",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "long_nights_oath": {
+    "name": "Long Night's Oath",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "lucky_dog": {
+    "name": "Lucky Dog",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "maiden_beloved": {
+    "name": "Maiden Beloved",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "marechaussee_hunter": {
+    "name": "Marechaussee Hunter",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "martial_artist": {
+    "name": "Martial Artist",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "night_of_the_skys_unveiling": {
+    "name": "Night of the Sky's Unveiling",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "nighttime_whispers_in_the_echoing_woods": {
+    "name": "Nighttime Whispers in the Echoing Woods",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "noblesse_oblige": {
+    "name": "Noblesse Oblige",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "nymphs_dream": {
+    "name": "Nymph's Dream",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "obsidian_codex": {
+    "name": "Obsidian Codex",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "ocean_hued_clam": {
+    "name": "Ocean-Hued Clam",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "pale_flame": {
+    "name": "Pale Flame",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "prayers_for_destiny": {
+    "name": "Prayers for Destiny",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "prayers_for_illumination": {
+    "name": "Prayers for Illumination",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "prayers_for_wisdom": {
+    "name": "Prayers for Wisdom",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "prayers_to_springtime": {
+    "name": "Prayers to Springtime",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "resolution_of_sojourner": {
+    "name": "Resolution of Sojourner",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "retracing_bolide": {
+    "name": "Retracing Bolide",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "scarlet_proof": {
+    "name": "Scarlet Proof",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "scholar": {
+    "name": "Scholar",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "scroll_of_the_hero_of_cinder_city": {
+    "name": "Scroll of the Hero of Cinder City",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "shimenawas_reminiscence": {
+    "name": "Shimenawa's Reminiscence",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "silken_moons_serenade": {
+    "name": "Silken Moon's Serenade",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "song_of_days_past": {
+    "name": "Song of Days Past",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "tenacity_of_the_millelith": {
+    "name": "Tenacity of the Millelith",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "the_exile": {
+    "name": "The Exile",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "thundering_fury": {
+    "name": "Thundering Fury",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "thundersoother": {
+    "name": "Thundersoother",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "tiny_miracle": {
+    "name": "Tiny Miracle",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "traveling_doctor": {
+    "name": "Traveling Doctor",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "unfinished_reverie": {
+    "name": "Unfinished Reverie",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "vermillion_hereafter": {
+    "name": "Vermillion Hereafter",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "viridescent_venerer": {
+    "name": "Viridescent Venerer",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "vourukashas_glow": {
+    "name": "Vourukasha's Glow",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  },
+  "wanderers_troupe": {
+    "name": "Wanderer's Troupe",
+    "bonuses": {
+      "2": "",
+      "4": ""
+    }
+  }
+}

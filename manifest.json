@@ -1,72 +1,72 @@
 {
   "meta": {
     "schemaVersion": "1.0.0",
-    "generatedAt": "2026-12-15T11:11:46.706Z",
+    "generatedAt": "2026-12-15T11:39:59.665Z",
     "generatorVersion": "1.0.0",
-    "patch": null,
+    "patch": "unknown",
     "project": "Paimon's Choice",
     "repository": "mrzakharov2001-prog/paimon-engine"
   },
   "files": {
     "weapons.json": {
       "version": "1.0.0",
-      "hash": "9f4f6e4b3e7cf0e03700fbe58766ea15c26c7aeb0789eca26a9c56e1b978c542",
-      "size": 52771,
-      "generatedAt": "2026-12-15T11:11:46.707Z"
+      "hash": "fcc063828779d52f8f0a8c0f7cb5e494e468616af8aa37c707695b305c908f2d",
+      "size": 78672,
+      "generatedAt": "2026-12-15T11:39:59.665Z"
     },
     "weapon_passives.json": {
       "version": "1.0.0",
-      "hash": "1ce4ae9f46116f3c0d67de5f0f5bd7839dec452fd4d6c00e37a66799b962e05f",
-      "size": 26882,
-      "generatedAt": "2026-12-15T11:11:46.707Z"
+      "hash": "e41884cea3006e13a147b1033972617fa2b25cf9c13eadda1dfefed41cafc616",
+      "size": 747577,
+      "generatedAt": "2026-12-15T11:39:59.667Z"
     },
     "locales/ru/weapons.json": {
       "version": "1.0.0",
-      "hash": "25b917dad0d27ee34ce0e92f991570f8b9ef98e0c726ab6536e986edc3d9ddb2",
-      "size": 32275,
-      "generatedAt": "2026-12-15T11:11:46.708Z"
+      "hash": "eb53331ce957c90d7cf707a673f6f5297752245cab7a1832c7185bd24784a8ed",
+      "size": 634641,
+      "generatedAt": "2026-12-15T11:39:59.671Z"
     },
     "locales/en/weapons.json": {
       "version": "1.0.0",
-      "hash": "9b3fbe0cc10005767149a140df687a3a282554919d8c283930437fc143455a17",
-      "size": 28324,
-      "generatedAt": "2026-12-15T11:11:46.708Z"
+      "hash": "cd48a10339afce96f7410f1f92ca6041285f72d8898a024d7929de11c2371e29",
+      "size": 357800,
+      "generatedAt": "2026-12-15T11:39:59.672Z"
     },
     "locales/zh/weapons.json": {
       "version": "1.0.0",
-      "hash": "3780884e0ea292c14f02fda9f3d524b9b317e5e9b54aff44f27664db93102d68",
-      "size": 27183,
-      "generatedAt": "2026-12-15T11:11:46.708Z"
+      "hash": "e3014d06ed131f1706cd45353507cf39b6705de6fac715d21e1ea082048680b8",
+      "size": 311443,
+      "generatedAt": "2026-12-15T11:39:59.674Z"
     },
     "artifacts.json": {
       "version": "1.0.0",
-      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "size": 2,
-      "generatedAt": "2026-12-15T11:11:46.708Z"
+      "hash": "a09f09ef54bfcd761da75d4663932058a27bef2aced08cb9be54207f10ffd41a",
+      "size": 25981,
+      "generatedAt": "2026-12-15T11:39:59.674Z"
     },
     "artifact_effects.json": {
       "version": "1.0.0",
-      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "size": 2,
-      "generatedAt": "2026-12-15T11:11:46.708Z"
+      "hash": "0bb2e4af839c12dda9d14dda3a6ac8b0569078f7e45b271c17b3e2eb381f3099",
+      "size": 14846,
+      "generatedAt": "2026-12-15T11:39:59.674Z"
     },
     "locales/ru/artifacts.json": {
       "version": "1.0.0",
-      "hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-      "size": 2,
-      "generatedAt": "2026-12-15T11:11:46.708Z"
+      "hash": "f2c22c75cbfd5b3bade3fcc9704413bc843593ad540eedc07eb373e9504ee279",
+      "size": 8361,
+      "generatedAt": "2026-12-15T11:39:59.674Z"
     },
     "locales/en/artifacts.json": {
       "version": "1.0.0",
-      "hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-      "size": 2,
-      "generatedAt": "2026-12-15T11:11:46.709Z"
+      "hash": "9c2b35671e912f11e6ab474d834fc20e6c7d7a70e382a43413786335c42377b4",
+      "size": 7370,
+      "generatedAt": "2026-12-15T11:39:59.674Z"
     },
     "locales/zh/artifacts.json": {
       "version": "1.0.0",
-      "hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-      "size": 2,
-      "generatedAt": "2026-12-15T11:11:46.709Z"
+      "hash": "80a998c89a02de96e7be7ee27c89f6b6a9bb5e6f5ee18a394a24a2244ac514fa",
+      "size": 7112,
+      "generatedAt": "2026-12-15T11:39:59.674Z"
     }
   },
   "dependencies": [
@@ -89,6 +89,9 @@
   "schema": {
     "weapons": "1.0.0",
     "weapon_passives": "1.0.0",
+    "artifacts": "1.0.0",
+    "artifact_effects": "1.0.0",
+    "locales": "1.0.0",
     "engine": "1.0.0"
   }
 }
