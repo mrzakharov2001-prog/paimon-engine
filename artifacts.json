@@ -1,6 +1,8 @@
 [
   {
     "setId": "a_day_carved_from_rising_winds",
+    "name": "A Day Carved From Rising Winds",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15044_4",
     "slots": {
@@ -13,10 +15,16 @@
     "effectIds": {
       "2": "a_day_carved_from_rising_winds_2pc",
       "4": "a_day_carved_from_rising_winds_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "adventurer",
+    "name": "Adventurer",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_10010_4",
     "slots": {
@@ -29,10 +37,16 @@
     "effectIds": {
       "2": "adventurer_2pc",
       "4": "adventurer_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "archaic_petra",
+    "name": "Archaic Petra",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15014_4",
     "slots": {
@@ -45,10 +59,16 @@
     "effectIds": {
       "2": "archaic_petra_2pc",
       "4": "archaic_petra_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "aubade_of_morningstar_and_moon",
+    "name": "Aubade of Morningstar and Moon",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15043_4",
     "slots": {
@@ -61,10 +81,16 @@
     "effectIds": {
       "2": "aubade_of_morningstar_and_moon_2pc",
       "4": "aubade_of_morningstar_and_moon_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "berserker",
+    "name": "Berserker",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_10005_4",
     "slots": {
@@ -77,10 +103,16 @@
     "effectIds": {
       "2": "berserker_2pc",
       "4": "berserker_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "blizzard_strayer",
+    "name": "Blizzard Strayer",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_14001_4",
     "slots": {
@@ -93,10 +125,16 @@
     "effectIds": {
       "2": "blizzard_strayer_2pc",
       "4": "blizzard_strayer_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "bloodstained_chivalry",
+    "name": "Bloodstained Chivalry",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15008_4",
     "slots": {
@@ -109,10 +147,16 @@
     "effectIds": {
       "2": "bloodstained_chivalry_2pc",
       "4": "bloodstained_chivalry_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "brave_heart",
+    "name": "Brave Heart",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_10002_4",
     "slots": {
@@ -125,10 +169,16 @@
     "effectIds": {
       "2": "brave_heart_2pc",
       "4": "brave_heart_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "celestial_gift",
+    "name": "Celestial Gift",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15045_4",
     "slots": {
@@ -141,10 +191,16 @@
     "effectIds": {
       "2": "celestial_gift_2pc",
       "4": "celestial_gift_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "crimson_witch_of_flames",
+    "name": "Crimson Witch of Flames",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15006_4",
     "slots": {
@@ -157,10 +213,16 @@
     "effectIds": {
       "2": "crimson_witch_of_flames_2pc",
       "4": "crimson_witch_of_flames_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "deepwood_memories",
+    "name": "Deepwood Memories",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15025_4",
     "slots": {
@@ -173,10 +235,16 @@
     "effectIds": {
       "2": "deepwood_memories_2pc",
       "4": "deepwood_memories_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "defenders_will",
+    "name": "Defender's Will",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_10003_4",
     "slots": {
@@ -189,10 +257,16 @@
     "effectIds": {
       "2": "defenders_will_2pc",
       "4": "defenders_will_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "desert_pavilion_chronicle",
+    "name": "Desert Pavilion Chronicle",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15027_4",
     "slots": {
@@ -205,10 +279,16 @@
     "effectIds": {
       "2": "desert_pavilion_chronicle_2pc",
       "4": "desert_pavilion_chronicle_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "disenchantment_in_deep_shadow",
+    "name": "Disenchantment in Deep Shadow",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15046_4",
     "slots": {
@@ -221,10 +301,16 @@
     "effectIds": {
       "2": "disenchantment_in_deep_shadow_2pc",
       "4": "disenchantment_in_deep_shadow_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "echoes_of_an_offering",
+    "name": "Echoes of an Offering",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15024_4",
     "slots": {
@@ -237,10 +323,16 @@
     "effectIds": {
       "2": "echoes_of_an_offering_2pc",
       "4": "echoes_of_an_offering_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "emblem_of_severed_fate",
+    "name": "Emblem of Severed Fate",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15020_4",
     "slots": {
@@ -253,10 +345,16 @@
     "effectIds": {
       "2": "emblem_of_severed_fate_2pc",
       "4": "emblem_of_severed_fate_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "finale_of_the_deep_galleries",
+    "name": "Finale of the Deep Galleries",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15040_4",
     "slots": {
@@ -269,10 +367,16 @@
     "effectIds": {
       "2": "finale_of_the_deep_galleries_2pc",
       "4": "finale_of_the_deep_galleries_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "flower_of_paradise_lost",
+    "name": "Flower of Paradise Lost",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15028_4",
     "slots": {
@@ -285,10 +389,16 @@
     "effectIds": {
       "2": "flower_of_paradise_lost_2pc",
       "4": "flower_of_paradise_lost_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "fragment_of_harmonic_whimsy",
+    "name": "Fragment of Harmonic Whimsy",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15035_4",
     "slots": {
@@ -301,10 +411,16 @@
     "effectIds": {
       "2": "fragment_of_harmonic_whimsy_2pc",
       "4": "fragment_of_harmonic_whimsy_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "gambler",
+    "name": "Gambler",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_10008_4",
     "slots": {
@@ -317,10 +433,16 @@
     "effectIds": {
       "2": "gambler_2pc",
       "4": "gambler_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "gilded_dreams",
+    "name": "Gilded Dreams",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15026_4",
     "slots": {
@@ -333,10 +455,16 @@
     "effectIds": {
       "2": "gilded_dreams_2pc",
       "4": "gilded_dreams_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "gladiators_finale",
+    "name": "Gladiator's Finale",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15001_4",
     "slots": {
@@ -349,10 +477,16 @@
     "effectIds": {
       "2": "gladiators_finale_2pc",
       "4": "gladiators_finale_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "golden_troupe",
+    "name": "Golden Troupe",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15032_4",
     "slots": {
@@ -365,10 +499,16 @@
     "effectIds": {
       "2": "golden_troupe_2pc",
       "4": "golden_troupe_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "heart_of_depth",
+    "name": "Heart of Depth",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15016_4",
     "slots": {
@@ -381,10 +521,16 @@
     "effectIds": {
       "2": "heart_of_depth_2pc",
       "4": "heart_of_depth_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "heart_of_the_furnace",
+    "name": "Heart of the Furnace",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15048_4",
     "slots": {
@@ -397,10 +543,16 @@
     "effectIds": {
       "2": "heart_of_the_furnace_2pc",
       "4": "heart_of_the_furnace_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "husk_of_opulent_dreams",
+    "name": "Husk of Opulent Dreams",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15021_4",
     "slots": {
@@ -413,10 +565,16 @@
     "effectIds": {
       "2": "husk_of_opulent_dreams_2pc",
       "4": "husk_of_opulent_dreams_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "instructor",
+    "name": "Instructor",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_10007_4",
     "slots": {
@@ -429,10 +587,16 @@
     "effectIds": {
       "2": "instructor_2pc",
       "4": "instructor_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "lavawalker",
+    "name": "Lavawalker",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_14003_4",
     "slots": {
@@ -445,10 +609,16 @@
     "effectIds": {
       "2": "lavawalker_2pc",
       "4": "lavawalker_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "long_nights_oath",
+    "name": "Long Night's Oath",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15039_4",
     "slots": {
@@ -461,10 +631,16 @@
     "effectIds": {
       "2": "long_nights_oath_2pc",
       "4": "long_nights_oath_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "lucky_dog",
+    "name": "Lucky Dog",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_10011_4",
     "slots": {
@@ -477,10 +653,16 @@
     "effectIds": {
       "2": "lucky_dog_2pc",
       "4": "lucky_dog_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "maiden_beloved",
+    "name": "Maiden Beloved",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_14004_4",
     "slots": {
@@ -493,10 +675,16 @@
     "effectIds": {
       "2": "maiden_beloved_2pc",
       "4": "maiden_beloved_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "marechaussee_hunter",
+    "name": "Marechaussee Hunter",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15031_4",
     "slots": {
@@ -509,10 +697,16 @@
     "effectIds": {
       "2": "marechaussee_hunter_2pc",
       "4": "marechaussee_hunter_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "martial_artist",
+    "name": "Martial Artist",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_10006_4",
     "slots": {
@@ -525,10 +719,16 @@
     "effectIds": {
       "2": "martial_artist_2pc",
       "4": "martial_artist_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "night_of_the_skys_unveiling",
+    "name": "Night of the Sky's Unveiling",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15041_4",
     "slots": {
@@ -541,10 +741,16 @@
     "effectIds": {
       "2": "night_of_the_skys_unveiling_2pc",
       "4": "night_of_the_skys_unveiling_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "nighttime_whispers_in_the_echoing_woods",
+    "name": "Nighttime Whispers in the Echoing Woods",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15034_4",
     "slots": {
@@ -557,10 +763,16 @@
     "effectIds": {
       "2": "nighttime_whispers_in_the_echoing_woods_2pc",
       "4": "nighttime_whispers_in_the_echoing_woods_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "noblesse_oblige",
+    "name": "Noblesse Oblige",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15007_4",
     "slots": {
@@ -573,10 +785,16 @@
     "effectIds": {
       "2": "noblesse_oblige_2pc",
       "4": "noblesse_oblige_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "nymphs_dream",
+    "name": "Nymph's Dream",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15029_4",
     "slots": {
@@ -589,10 +807,16 @@
     "effectIds": {
       "2": "nymphs_dream_2pc",
       "4": "nymphs_dream_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "obsidian_codex",
+    "name": "Obsidian Codex",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15038_4",
     "slots": {
@@ -605,10 +829,16 @@
     "effectIds": {
       "2": "obsidian_codex_2pc",
       "4": "obsidian_codex_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "ocean_hued_clam",
+    "name": "Ocean-Hued Clam",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15022_4",
     "slots": {
@@ -621,10 +851,16 @@
     "effectIds": {
       "2": "ocean_hued_clam_2pc",
       "4": "ocean_hued_clam_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "pale_flame",
+    "name": "Pale Flame",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15018_4",
     "slots": {
@@ -637,10 +873,16 @@
     "effectIds": {
       "2": "pale_flame_2pc",
       "4": "pale_flame_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "prayers_for_destiny",
+    "name": "Prayers for Destiny",
+    "internalName": null,
     "rarity": 0,
     "iconName": "",
     "slots": {
@@ -653,10 +895,16 @@
     "effectIds": {
       "2": "prayers_for_destiny_2pc",
       "4": "prayers_for_destiny_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "prayers_for_illumination",
+    "name": "Prayers for Illumination",
+    "internalName": null,
     "rarity": 0,
     "iconName": "",
     "slots": {
@@ -669,10 +917,16 @@
     "effectIds": {
       "2": "prayers_for_illumination_2pc",
       "4": "prayers_for_illumination_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "prayers_for_wisdom",
+    "name": "Prayers for Wisdom",
+    "internalName": null,
     "rarity": 0,
     "iconName": "",
     "slots": {
@@ -685,10 +939,16 @@
     "effectIds": {
       "2": "prayers_for_wisdom_2pc",
       "4": "prayers_for_wisdom_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "prayers_to_springtime",
+    "name": "Prayers to Springtime",
+    "internalName": null,
     "rarity": 0,
     "iconName": "",
     "slots": {
@@ -701,10 +961,16 @@
     "effectIds": {
       "2": "prayers_to_springtime_2pc",
       "4": "prayers_to_springtime_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "resolution_of_sojourner",
+    "name": "Resolution of Sojourner",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_10001_4",
     "slots": {
@@ -717,10 +983,16 @@
     "effectIds": {
       "2": "resolution_of_sojourner_2pc",
       "4": "resolution_of_sojourner_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "retracing_bolide",
+    "name": "Retracing Bolide",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15015_4",
     "slots": {
@@ -733,10 +1005,16 @@
     "effectIds": {
       "2": "retracing_bolide_2pc",
       "4": "retracing_bolide_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "scarlet_proof",
+    "name": "Scarlet Proof",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15047_4",
     "slots": {
@@ -749,10 +1027,16 @@
     "effectIds": {
       "2": "scarlet_proof_2pc",
       "4": "scarlet_proof_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "scholar",
+    "name": "Scholar",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_10012_4",
     "slots": {
@@ -765,10 +1049,16 @@
     "effectIds": {
       "2": "scholar_2pc",
       "4": "scholar_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "scroll_of_the_hero_of_cinder_city",
+    "name": "Scroll of the Hero of Cinder City",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15037_4",
     "slots": {
@@ -781,10 +1071,16 @@
     "effectIds": {
       "2": "scroll_of_the_hero_of_cinder_city_2pc",
       "4": "scroll_of_the_hero_of_cinder_city_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "shimenawas_reminiscence",
+    "name": "Shimenawa's Reminiscence",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15019_4",
     "slots": {
@@ -797,10 +1093,16 @@
     "effectIds": {
       "2": "shimenawas_reminiscence_2pc",
       "4": "shimenawas_reminiscence_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "silken_moons_serenade",
+    "name": "Silken Moon's Serenade",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15042_4",
     "slots": {
@@ -813,10 +1115,16 @@
     "effectIds": {
       "2": "silken_moons_serenade_2pc",
       "4": "silken_moons_serenade_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "song_of_days_past",
+    "name": "Song of Days Past",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15033_4",
     "slots": {
@@ -829,10 +1137,16 @@
     "effectIds": {
       "2": "song_of_days_past_2pc",
       "4": "song_of_days_past_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "tenacity_of_the_millelith",
+    "name": "Tenacity of the Millelith",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15017_4",
     "slots": {
@@ -845,10 +1159,16 @@
     "effectIds": {
       "2": "tenacity_of_the_millelith_2pc",
       "4": "tenacity_of_the_millelith_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "the_exile",
+    "name": "The Exile",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_10009_4",
     "slots": {
@@ -861,10 +1181,16 @@
     "effectIds": {
       "2": "the_exile_2pc",
       "4": "the_exile_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "thundering_fury",
+    "name": "Thundering Fury",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15005_4",
     "slots": {
@@ -877,10 +1203,16 @@
     "effectIds": {
       "2": "thundering_fury_2pc",
       "4": "thundering_fury_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "thundersoother",
+    "name": "Thundersoother",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_14002_4",
     "slots": {
@@ -893,10 +1225,16 @@
     "effectIds": {
       "2": "thundersoother_2pc",
       "4": "thundersoother_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "tiny_miracle",
+    "name": "Tiny Miracle",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_10004_4",
     "slots": {
@@ -909,10 +1247,16 @@
     "effectIds": {
       "2": "tiny_miracle_2pc",
       "4": "tiny_miracle_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "traveling_doctor",
+    "name": "Traveling Doctor",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_10013_4",
     "slots": {
@@ -925,10 +1269,16 @@
     "effectIds": {
       "2": "traveling_doctor_2pc",
       "4": "traveling_doctor_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "unfinished_reverie",
+    "name": "Unfinished Reverie",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15036_4",
     "slots": {
@@ -941,10 +1291,16 @@
     "effectIds": {
       "2": "unfinished_reverie_2pc",
       "4": "unfinished_reverie_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "vermillion_hereafter",
+    "name": "Vermillion Hereafter",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15023_4",
     "slots": {
@@ -957,10 +1313,16 @@
     "effectIds": {
       "2": "vermillion_hereafter_2pc",
       "4": "vermillion_hereafter_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "viridescent_venerer",
+    "name": "Viridescent Venerer",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15002_4",
     "slots": {
@@ -973,10 +1335,16 @@
     "effectIds": {
       "2": "viridescent_venerer_2pc",
       "4": "viridescent_venerer_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "vourukashas_glow",
+    "name": "Vourukasha's Glow",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15030_4",
     "slots": {
@@ -989,10 +1357,16 @@
     "effectIds": {
       "2": "vourukashas_glow_2pc",
       "4": "vourukashas_glow_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   },
   {
     "setId": "wanderers_troupe",
+    "name": "Wanderer's Troupe",
+    "internalName": null,
     "rarity": 0,
     "iconName": "UI_RelicIcon_15003_4",
     "slots": {
@@ -1005,6 +1379,10 @@
     "effectIds": {
       "2": "wanderers_troupe_2pc",
       "4": "wanderers_troupe_4pc"
+    },
+    "bonuses": {
+      "2": "",
+      "4": ""
     }
   }
 ]
