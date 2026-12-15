@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-15T21:14:15.677Z",
+  "generatedAt": "2026-12-15T21:16:22.800Z",
   "version": "1.7.0",
   "gameVersion": {
     "version": null,
     "source": "none",
-    "fetchedAt": "2026-12-15T21:14:11.379Z",
+    "fetchedAt": "2026-12-15T21:16:18.134Z",
     "allCandidates": []
   },
   "sourcesStatus": {
@@ -49,7 +49,7 @@
   },
   "files": {
     "curves.json": {
-      "sha256": "e758e17fe0175c5a1a7d5a50ba2d0a7c022905df975d7eebef209a22129ed4e5",
+      "sha256": "2a4d2dfcac07e42a5337373b7b81820cd41d167011f1e7371af945b859aaa08b",
       "size": 917383
     },
     "weapons.json": {
