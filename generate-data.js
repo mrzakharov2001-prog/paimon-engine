@@ -1,36 +1,36 @@
 /**
- * paimon-engine/generate-data.js — v2.0.1
+ * paimon-engine/generate-data.js — v2.0.1.1
+ *
+ * v2.0.1.1:
+ *  - inferHealerFromTexts: добавлены Bennett-style паттерны
+ *    ("health of a character within AoE ... regenerate", "HP restored",
+ *    "their health ... regenerate"). Bennett больше не теряет healer.
+ *  - inferFunctionalFromTexts (buffer): добавлены "gain an ATK Bonus",
+ *    "ATK Bonus" (не только increase/boost/grant ... ATK). Bennett получает support.
+ *  - inferScaling: добавлен паттерн без ведущей цифры —
+ *    "based on her Max HP", "percentage of ... Max HP", "scales off ... Max HP".
+ *    Hu Tao корректно HP-scaling (было ATK).
+ *  - fetchEnkaWeapons: jsDelivr data API fallback (обход 403 GitHub tree API),
+ *    больше URL-кандидатов для store/gi/.
+ *  - BUILD_VERSION 2.0.1.1.
  *
  * v2.0.1:
- *  - parseTalentAttributes: читает attributes.labels + parameters из genshin-db.talents
- *    (CD | Press CD | Hold CD | Duration | Energy Cost). Заполняет abilities.*,
- *    energyCost, cooldowns, durations для ~95% персонажей.
- *  - inferHealerFromTexts: расширенный regex (heals the character / regenerates HP /
- *    restores HP) + различение target (self vs team). Роль healer выдаётся только
- *    если target === 'team'.
- *  - inferScaling: считает \d+% of ... (max/base) HP/ATK/DEF/EM, а не голые упоминания
- *    (Ху Тао теперь корректно HP, не ATK).
- *  - fetchEnkaWeapons: ищет в store/gi/ (Enka store: gi/hsr/zzz), верифицирует
- *    содержимое (rarity+type), не хватает weapon_skins.json.
- *  - manifest.enkaWeaponsDebug.giFiles — листинг store/gi/.
- *  - BUILD_VERSION 2.0.1.
+ *  - parseTalentAttributes: attributes.labels + parameters из genshin-db.talents.
+ *  - inferHealerFromTexts: target (self vs team).
+ *  - inferScaling: % of ... HP/ATK/DEF/EM.
+ *  - fetchEnkaWeapons: store/gi/ + isActualWeaponsStore.
  *
  * v2.0:
- *  - character_combat v2 schema: roles как map с fit, functional, abilities,
- *    scaling, playstyle, constraints, provenance как объект.
- *  - energyCost/cooldowns/durations из genshin-db.talents.
+ *  - character_combat v2 schema (roles map с fit, functional, abilities,
+ *    scaling, playstyle, constraints, provenance object).
  *  - fetchGameVersion debug + GAME_VERSION_FALLBACK.
- *  - Enka weapons через tree API.
  *
  * v1.9:
  *  - parseReliquaryAffix: propValue, depotId, groupId, id.
  * v1.8:
- *  - gcsim отключён (JSON-экспорта frame data нет).
- *  - parseWeaponExcel defensive.
- *  - getGenshinDbVersion fallback.
+ *  - gcsim отключён. parseWeaponExcel defensive. getGenshinDbVersion fallback.
  * v1.7:
- *  - AnimeGameData зеркала + jsDelivr.
- *  - gameVersion: API -> genshin-db -> Yatta.
+ *  - AnimeGameData зеркала + jsDelivr. gameVersion: API -> genshin-db -> Yatta.
  */
 
 const genshin = require('genshin-db');
@@ -45,7 +45,7 @@ const YATTA_LANG = { ru: 'ru', en: 'en', zh: 'zh-cn' };
 const OVERRIDES_PATH = path.join('overrides', 'combat.json');
 const OVERRIDE_MAX_AGE_DAYS = 90;
 
-const BUILD_VERSION = '2.0.1';
+const BUILD_VERSION = '2.0.1.1';
 const BUILD_TAG = '2.0';
 
 const CANONICAL_ROLES = ['mainDps', 'subDps', 'support', 'healer', 'shielder', 'driver'];
@@ -723,10 +723,16 @@ function isActualWeaponsStore(data) {
 
 async function fetchEnkaWeapons() {
   const tried = [];
+  // v2.0.1.1: расширен список кандидатов + jsDelivr CDN
   const candidates = [
     'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/weapons.json',
     'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/weapon.json',
-    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/weapons.json'
+    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/weapons_data.json',
+    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/w.json',
+    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/weapons.json',
+    'https://cdn.jsdelivr.net/gh/EnkaNetwork/API-docs@master/store/gi/weapons.json',
+    'https://cdn.jsdelivr.net/gh/EnkaNetwork/API-docs@master/store/gi/weapon.json',
+    'https://cdn.jsdelivr.net/gh/EnkaNetwork/API-docs@master/store/weapons.json'
   ];
 
   for (const u of candidates) {
@@ -738,13 +744,43 @@ async function fetchEnkaWeapons() {
   }
 
   let storeFiles = null; let giFiles = null;
+
+  // v2.0.1.1: jsDelivr data API — обход 403 GitHub tree API (без токена, без rate limit)
+  try {
+    const r = await fetchWithDebug('https://data.jsdelivr.com/v1/packages/gh/EnkaNetwork/API-docs@master', 10000);
+    tried.push({ url: 'data.jsdelivr.com/v1/packages/gh/EnkaNetwork/API-docs@master', status: r.status, ok: r.ok });
+    if (r.ok && r.data && Array.isArray(r.data.files)) {
+      const flatten = (nodes, prefix = '') => {
+        const out = [];
+        for (const n of nodes || []) {
+          if (n.type === 'directory' && Array.isArray(n.files)) out.push(...flatten(n.files, prefix + n.name + '/'));
+          else out.push(prefix + n.name);
+        }
+        return out;
+      };
+      const allPaths = flatten(r.data.files);
+      storeFiles = allPaths.filter(p => p.startsWith('store/') && !p.slice('store/'.length).includes('/')).map(p => p.slice('store/'.length));
+      giFiles = allPaths.filter(p => p.startsWith('store/gi/')).map(p => p.slice('store/gi/'.length));
+      const weaponFile = giFiles.find(p => /weapon/i.test(p) && p.endsWith('.json') && !/skin/i.test(p));
+      if (weaponFile) {
+        const url = `https://cdn.jsdelivr.net/gh/EnkaNetwork/API-docs@master/store/gi/${weaponFile}`;
+        const r2 = await fetchWithDebug(url, 15000);
+        tried.push({ url, status: r2.status, ok: r2.ok, isActual: r2.ok ? isActualWeaponsStore(r2.data) : false });
+        if (r2.ok && r2.data && isActualWeaponsStore(r2.data)) {
+          return { data: r2.data, tried, storeFiles, giFiles, resolvedUrl: url };
+        }
+      }
+    }
+  } catch (e) {}
+
+  // GitHub tree API fallback (rate-limited, но пусть будет)
   try {
     const r = await fetchWithDebug('https://api.github.com/repos/EnkaNetwork/API-docs/contents/store', 10000);
     tried.push({ url: 'contents/store', status: r.status, ok: r.ok });
     if (r.ok && Array.isArray(r.data)) {
       storeFiles = r.data.map(f => f.name);
-      const giDir = r.data.find(f => f.name === 'gi' && (f.type === 'dir' || f.type === 'file'));
-      if (giDir && giDir.type === 'dir') {
+      const giDir = r.data.find(f => f.name === 'gi' && f.type === 'dir');
+      if (giDir) {
         const r2 = await fetchWithDebug('https://api.github.com/repos/EnkaNetwork/API-docs/contents/store/gi', 10000);
         tried.push({ url: 'contents/store/gi', status: r2.status, ok: r2.ok });
         if (r2.ok && Array.isArray(r2.data)) {
@@ -753,7 +789,7 @@ async function fetchEnkaWeapons() {
           if (weaponFile) {
             const url = `https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/${weaponFile}`;
             const r3 = await fetchWithDebug(url, 15000);
-            tried.push({ url, status: r3.status, ok: r3.ok, isActual: r3.ok ? isActualWeaponsStore(r3.data) : false });
+            tried.push({ url, status: r3.status, ok: r3.ok });
             if (r3.ok && r3.data && isActualWeaponsStore(r3.data)) {
               return { data: r3.data, tried, storeFiles, giFiles, resolvedUrl: url };
             }
@@ -1343,8 +1379,6 @@ function normalizeTalentKey(key) {
   return 'other';
 }
 
-// v2.0.1: чтение attributes.labels + parameters из genshin-db.talents.
-// Формат labels: "CD|{param6:F1}s", "Duration|{param5:F1}s", "Energy Cost|{param7:I}", "Press CD|{paramX:F1}s".
 function parseTalentAttributes(rawTalent) {
   const out = { cooldown: null, pressCooldown: null, holdCooldown: null, duration: null, energyCost: null };
   if (!rawTalent || typeof rawTalent !== 'object') return out;
@@ -1402,18 +1436,22 @@ function extractParticlesFromInfo(info) {
 }
 
 // =============================================================================
-// v2.0.1 — Healer inference (target-aware)
+// v2.0.1.1 — Healer inference (target-aware, Bennett-style patterns)
 // =============================================================================
 function inferHealerFromTexts(allText) {
   const t = allText || '';
-  // Team-heal: heal verb + "characters", "party", "team", "them", "allies", "within the field"
   const teamPatterns = [
     /(?:\b(?:heals?|restores?|regenerates?)\b[^.]{0,40}\b(?:all\s+characters|characters?\s+within|nearby\s+characters|party|team|allies|them)\b)/i,
     /(?:\b(?:characters?|party|allies|them)\b[^.]{0,40}\b(?:heal(?:ed|s)?|restore[sd]?|regenerates?)\b)/i,
-    /(?:\b(?:heals?|restores?|regenerates?)\b[^.]{0,20}\b(?:hp|health)\b[^.]{0,30}\b(?:for|to)\s+(?:all|nearby|other|party)\b)/i
+    /(?:\b(?:heals?|restores?|regenerates?)\b[^.]{0,20}\b(?:hp|health)\b[^.]{0,30}\b(?:for|to)\s+(?:all|nearby|other|party)\b)/i,
+    // v2.0.1.1: "health of a character ... regenerate" / "character within AoE ... restore"
+    /(?:health|hp)\s+of\s+(?:a\s+|an\s+|the\s+)?(?:character|ally)[^.]{0,100}(?:regenerat|restore[sd]?|heal)/i,
+    /(?:character|ally)\s+within\s+(?:the\s+)?(?:AoE|field|area)[^.]{0,100}(?:regenerat|restore[sd]?|heal)/i,
+    // v2.0.1.1: "their health will ... regenerate" / "allies' HP restores"
+    /\b(?:their|allies['']?|the\s+party['']?s?)\s+(?:health|hp)\b[^.]{0,60}(?:regenerat|restore[sd]?|heal)/i
   ];
-  // Any heal verb (including self)
-  const anyHealPattern = /(?:\bheals?\b[^.]{0,40}\b(?:hp|health|character|them)\b|\brestores?\b[^.]{0,40}\bhp\b|\bregenerates?\b[^.]{0,40}\bhp\b|\bhp\s+regeneration\b|\bcontinuous\s+regeneration\b)/i;
+  // v2.0.1.1: расширены варианты глаголов (restored, regenerated, HP restored)
+  const anyHealPattern = /(?:\bheals?\b[^.]{0,40}\b(?:hp|health|character|them)\b|\brestores?\b[^.]{0,40}\b(?:hp|health)\b|\bregenerates?\b[^.]{0,40}\b(?:hp|health)\b|\bhp\s+regenerat(?:e|es|ed|ion|ing)\b|\b(?:continuous|continuous\s+hp)\s+regeneration\b|\bhp\s+restor(?:ed|es|ing)\b|\brestor(?:ed|es|ing)\b[^.]{0,20}\bhp\b|\bhealth\b[^.]{0,40}\bregenerat(?:e|es|ed|ion|ing)\b)/i;
 
   const isTeamHeal = teamPatterns.some(p => p.test(t));
   const isAnyHeal = anyHealPattern.test(t) || isTeamHeal;
@@ -1426,13 +1464,14 @@ function inferHealerFromTexts(allText) {
 }
 
 // =============================================================================
-// v2.0.1 — Capability inference
+// v2.0.1.1 — Capability inference
 // =============================================================================
 function inferFunctionalFromTexts(element, normalDesc, skillDesc, burstDesc, passivesList) {
   const all = [normalDesc, skillDesc, burstDesc, ...passivesList.map(p => p.description || '')].join(' ').toLowerCase();
   const healInfo = inferHealerFromTexts(all);
   const shieldRe = /(?:creates?\s+(?:a\s+)?shield|shield\s+absorbs?|grants?\s+a\s+shield|gains?\s+a\s+shield|forms?\s+a\s+shield|generates?\s+a\s+shield)/i;
-  const atkBuffRe = /(?:increase[sd]?|boost[sd]?|grant[sd]?)\s+[^.]{0,40}\b(?:atk|attack)\b/i;
+  // v2.0.1.1: добавлены "gain an ATK Bonus", "ATK Bonus"
+  const atkBuffRe = /(?:(?:increase[sd]?|boost[sd]?|grant[sd]?|gain[sd]?|receives?|obtains?|provides?)\s+[^.]{0,40}\b(?:atk|attack)\b|\b(?:atk|attack)\s+(?:bonus|increase|boost)\b)/i;
   const dmgBuffRe = /(?:increase[sd]?|boost[sd]?|grant[sd]?)\s+[^.]{0,40}\b(?:dmg|damage bonus)\b/i;
   const erBuffRe = /energy recharge/i;
   const emBuffRe = /elemental mastery/i;
@@ -1482,7 +1521,6 @@ function inferCharacterRolesV2(info, functional) {
   else if (info.isBuffer) supportFit = 0.35;
   if (supportFit > 0) roles.support = { fit: Math.min(1, supportFit) };
 
-  // v2.0.1: healer роль — только если team-heal
   if (functional.healer.has && functional.healer.target === 'team') roles.healer = { fit: 0.9 };
   if (functional.shielder.has) roles.shielder = { fit: 0.9 };
 
@@ -1501,13 +1539,14 @@ function inferCharacterRolesV2(info, functional) {
   return out;
 }
 
-// v2.0.1: считаем "X% of (her/his/...)? (max|base)? HP/ATK/DEF/EM", а не голые упоминания
+// v2.0.1.1: reB — без ведущей цифры ("based on her Max HP", "percentage of ... HP", "scales off ... HP")
 function inferScaling(normalDesc, skillDesc, burstDesc) {
   const all = [normalDesc, skillDesc, burstDesc].join(' ');
 
   const scaleCount = (statPattern) => {
-    const re = new RegExp(`\\d+(?:\\.\\d+)?%?\\s*(?:of|based\\s+on)\\s+(?:[\\w''\\-]+[''']?s?\\s+){0,3}(?:max\\s+|base\\s+)?${statPattern}\\b`, 'gi');
-    return (all.match(re) || []).length;
+    const reA = new RegExp(`\\d+(?:\\.\\d+)?%?\\s*(?:of|based\\s+on)\\s+(?:[\\w''\\-]+[''']?s?\\s+){0,3}(?:max\\s+|base\\s+)?${statPattern}\\b`, 'gi');
+    const reB = new RegExp(`(?:based\\s+on|scales?\\s+(?:off|on|with)|percentage\\s+of|percent\\s+of)\\s+(?:[\\w''\\-]+[''']?s?\\s+){0,3}(?:max\\s+|base\\s+)?${statPattern}\\b`, 'gi');
+    return ((all.match(reA) || []).length) + ((all.match(reB) || []).length);
   };
 
   const hp = scaleCount('hp');
@@ -1550,7 +1589,7 @@ function inferConstraints(skillDesc, burstDesc, passivesList, scaling) {
 }
 
 // =============================================================================
-// v2.0.1 — build combat profile
+// build combat profile
 // =============================================================================
 function buildCombatProfile(id, gameId, name, element, weaponType, talentMap, passivesList, override, gcsimProfile) {
   const normalDesc = (talentMap.normal && talentMap.normal.description) || '';
@@ -1572,7 +1611,6 @@ function buildCombatProfile(id, gameId, name, element, weaponType, talentMap, pa
   const constraints = inferConstraints(skillDesc, burstDesc, passivesList, inferScaling(normalDesc, skillDesc, burstDesc));
   if (constraints.requiresLowHP && roles.healer) delete roles.healer;
 
-  // v2.0.1: abilities через attributes.labels + parameters
   const makeAbility = (cls) => {
     const t = talentMap[cls];
     const parsed = parseTalentAttributes(t && t.raw);
