@@ -1,18 +1,23 @@
 /**
- * paimon-engine/generate-data.js — v2.0.1.1
+ * paimon-engine/generate-data.js — v2.0.1.2
+ *
+ * v2.0.1.2:
+ *  - inferScaling: исключения для ложных HP-срабатываний —
+ *    Bond of Life (Arlecchino/Clorinde), Inherited HP (Amber/Itto/Ganyu),
+ *    health of a character, cannot exceed (ограничения Hu Tao).
+ *    Считаем только damage-контекст (split по .!?, фильтр excludeRe).
+ *  - isActualWeaponsStore: permissive — принимает и id->icon-string формат
+ *    Enka store/gi/weapons.json, и объекты {rarity,type,icon}.
+ *  - buildExternalIndexes: нормализация enka weapons (строка -> {icon}).
+ *  - Логируем список персонажей с non-ATK scaling.main (диагностика).
+ *  - BUILD_VERSION 2.0.1.2.
  *
  * v2.0.1.1:
- *  - inferHealerFromTexts: добавлены Bennett-style паттерны
- *    ("health of a character within AoE ... regenerate", "HP restored",
- *    "their health ... regenerate"). Bennett больше не теряет healer.
- *  - inferFunctionalFromTexts (buffer): добавлены "gain an ATK Bonus",
- *    "ATK Bonus" (не только increase/boost/grant ... ATK). Bennett получает support.
- *  - inferScaling: добавлен паттерн без ведущей цифры —
- *    "based on her Max HP", "percentage of ... Max HP", "scales off ... Max HP".
- *    Hu Tao корректно HP-scaling (было ATK).
- *  - fetchEnkaWeapons: jsDelivr data API fallback (обход 403 GitHub tree API),
- *    больше URL-кандидатов для store/gi/.
- *  - BUILD_VERSION 2.0.1.1.
+ *  - inferHealerFromTexts: Bennett-style паттерны (health of character ... regenerate,
+ *    HP restored). Bennett больше не теряет healer.
+ *  - buffer: "gain an ATK Bonus", "ATK Bonus". Bennett получает support.
+ *  - inferScaling: "based on her Max HP", "percentage of ... Max HP", "scales off ... HP".
+ *  - fetchEnkaWeapons: jsDelivr data API fallback + больше кандидатов.
  *
  * v2.0.1:
  *  - parseTalentAttributes: attributes.labels + parameters из genshin-db.talents.
@@ -45,7 +50,7 @@ const YATTA_LANG = { ru: 'ru', en: 'en', zh: 'zh-cn' };
 const OVERRIDES_PATH = path.join('overrides', 'combat.json');
 const OVERRIDE_MAX_AGE_DAYS = 90;
 
-const BUILD_VERSION = '2.0.1.1';
+const BUILD_VERSION = '2.0.1.2';
 const BUILD_TAG = '2.0';
 
 const CANONICAL_ROLES = ['mainDps', 'subDps', 'support', 'healer', 'shielder', 'driver'];
@@ -705,25 +710,36 @@ function extractYattaItems(x) {
   return null;
 }
 
+// v2.0.1.2: permissive — Enka store/gi/weapons.json может быть id -> icon string
+// (не объект {rarity,type,icon}). Принимаем оба формата, отклоняем skins-only.
 function isActualWeaponsStore(data) {
   if (!data || typeof data !== 'object') return false;
-  const vals = Array.isArray(data) ? data.slice(0, 3) : Object.values(data).slice(0, 3);
-  if (!vals.length) return false;
-  let hits = 0;
-  for (const e of vals) {
-    if (!e || typeof e !== 'object') continue;
-    const hasRarity = e.rarity !== undefined || e.Rank !== undefined || e.star !== undefined;
-    const hasType = e.type !== undefined || e.weaponType !== undefined || e.WeaponType !== undefined;
-    const hasIcon = e.icon !== undefined || e.Icon !== undefined || e.filename_icon !== undefined;
-    const isSkin = e.skin !== undefined || e.appearance !== undefined;
-    if (hasRarity && hasType && hasIcon && !isSkin) hits++;
+  const entries = Array.isArray(data) ? data.slice(0, 5) : Object.values(data).slice(0, 5);
+  if (!entries.length) return false;
+
+  let stringHits = 0; // id -> "UI_EquipIcon_..."
+  let objectHits = 0; // {rarity, type, icon}
+  for (const e of entries) {
+    if (typeof e === 'string') {
+      if (/^UI_/i.test(e) || /^[A-Za-z][A-Za-z0-9_]+$/.test(e)) stringHits++;
+    } else if (e && typeof e === 'object') {
+      const hasRarity = e.rarity !== undefined || e.Rank !== undefined || e.star !== undefined;
+      const hasType = e.type !== undefined || e.weaponType !== undefined || e.WeaponType !== undefined;
+      const hasIcon = e.icon !== undefined || e.Icon !== undefined || e.filename_icon !== undefined;
+      const isSkin = e.skin !== undefined && e.appearance !== undefined;
+      if (hasRarity && hasType && hasIcon && !isSkin) objectHits++;
+    }
   }
-  return hits >= 2;
+  // если объект — должен пройти objectHits>=2 (строгий)
+  // если плоский id->string — stringHits>=3 (permissive)
+  // skin-стор отклоняется: его значения обычно объекты без rarity/type (hasIcon но не hasType)
+  if (stringHits >= 3) return true;
+  if (objectHits >= 2) return true;
+  return false;
 }
 
 async function fetchEnkaWeapons() {
   const tried = [];
-  // v2.0.1.1: расширен список кандидатов + jsDelivr CDN
   const candidates = [
     'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/weapons.json',
     'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/weapon.json',
@@ -745,7 +761,6 @@ async function fetchEnkaWeapons() {
 
   let storeFiles = null; let giFiles = null;
 
-  // v2.0.1.1: jsDelivr data API — обход 403 GitHub tree API (без токена, без rate limit)
   try {
     const r = await fetchWithDebug('https://data.jsdelivr.com/v1/packages/gh/EnkaNetwork/API-docs@master', 10000);
     tried.push({ url: 'data.jsdelivr.com/v1/packages/gh/EnkaNetwork/API-docs@master', status: r.status, ok: r.ok });
@@ -773,7 +788,6 @@ async function fetchEnkaWeapons() {
     }
   } catch (e) {}
 
-  // GitHub tree API fallback (rate-limited, но пусть будет)
   try {
     const r = await fetchWithDebug('https://api.github.com/repos/EnkaNetwork/API-docs/contents/store', 10000);
     tried.push({ url: 'contents/store', status: r.status, ok: r.ok });
@@ -789,7 +803,7 @@ async function fetchEnkaWeapons() {
           if (weaponFile) {
             const url = `https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/${weaponFile}`;
             const r3 = await fetchWithDebug(url, 15000);
-            tried.push({ url, status: r3.status, ok: r3.ok });
+            tried.push({ url, status: r3.status, ok: r3.ok, isActual: r3.ok ? isActualWeaponsStore(r3.data) : false });
             if (r3.ok && r3.data && isActualWeaponsStore(r3.data)) {
               return { data: r3.data, tried, storeFiles, giFiles, resolvedUrl: url };
             }
@@ -890,7 +904,13 @@ function buildExternalIndexes(ext) {
     idx.externalReliquaries[lang] = ext.yatta.reliquaries[lang] || {};
   }
   if (ext.enka.characters) for (const [id, item] of Object.entries(ext.enka.characters)) idx.enkaCharById[id] = item;
-  if (ext.enka.weapons) for (const [id, item] of Object.entries(ext.enka.weapons)) idx.enkaWeaponById[id] = item;
+  if (ext.enka.weapons) {
+    for (const [id, item] of Object.entries(ext.enka.weapons)) {
+      // v2.0.1.2: нормализация — если строка (icon), оборачиваем в объект
+      if (typeof item === 'string') idx.enkaWeaponById[id] = { icon: item };
+      else idx.enkaWeaponById[id] = item;
+    }
+  }
   return idx;
 }
 
@@ -1177,7 +1197,10 @@ function generateWeaponsAndPassives(extIdx, overrides) {
       const gameId = yatta && yatta.id ? yatta.id : (wIdGuess !== undefined ? wIdGuess : null);
       const type = normWeaponType(safeGet(w, ['weaponType', 'type', 'weapon_type']) || (yatta && yatta.type));
       const rarity = Number(safeGet(w, ['rarity', 'stars', 'quality']) || (yatta && yatta.rank) || 0);
-      const iconName = safeGet(w, ['filename_icon', 'icon', 'iconName', 'filename']) || (yatta && yatta.icon) || (enkaWeapon && enkaWeapon.icon) || '';
+      // v2.0.1.2: enkaWeapon может быть {icon: string} (нормализовано) или {icon}
+      let enkaIcon = '';
+      if (enkaWeapon) enkaIcon = enkaWeapon.icon || enkaWeapon.Icon || enkaWeapon.filename_icon || '';
+      const iconName = safeGet(w, ['filename_icon', 'icon', 'iconName', 'filename']) || (yatta && yatta.icon) || enkaIcon || '';
       const baseAtk = Number(safeGet(w, ['baseAtkValue', 'baseAtk', 'baseAttack'])) || Number(yatta && yatta.base && yatta.base.attack) || 0;
 
       let subStat = null;
@@ -1444,13 +1467,10 @@ function inferHealerFromTexts(allText) {
     /(?:\b(?:heals?|restores?|regenerates?)\b[^.]{0,40}\b(?:all\s+characters|characters?\s+within|nearby\s+characters|party|team|allies|them)\b)/i,
     /(?:\b(?:characters?|party|allies|them)\b[^.]{0,40}\b(?:heal(?:ed|s)?|restore[sd]?|regenerates?)\b)/i,
     /(?:\b(?:heals?|restores?|regenerates?)\b[^.]{0,20}\b(?:hp|health)\b[^.]{0,30}\b(?:for|to)\s+(?:all|nearby|other|party)\b)/i,
-    // v2.0.1.1: "health of a character ... regenerate" / "character within AoE ... restore"
     /(?:health|hp)\s+of\s+(?:a\s+|an\s+|the\s+)?(?:character|ally)[^.]{0,100}(?:regenerat|restore[sd]?|heal)/i,
     /(?:character|ally)\s+within\s+(?:the\s+)?(?:AoE|field|area)[^.]{0,100}(?:regenerat|restore[sd]?|heal)/i,
-    // v2.0.1.1: "their health will ... regenerate" / "allies' HP restores"
     /\b(?:their|allies['']?|the\s+party['']?s?)\s+(?:health|hp)\b[^.]{0,60}(?:regenerat|restore[sd]?|heal)/i
   ];
-  // v2.0.1.1: расширены варианты глаголов (restored, regenerated, HP restored)
   const anyHealPattern = /(?:\bheals?\b[^.]{0,40}\b(?:hp|health|character|them)\b|\brestores?\b[^.]{0,40}\b(?:hp|health)\b|\bregenerates?\b[^.]{0,40}\b(?:hp|health)\b|\bhp\s+regenerat(?:e|es|ed|ion|ing)\b|\b(?:continuous|continuous\s+hp)\s+regeneration\b|\bhp\s+restor(?:ed|es|ing)\b|\brestor(?:ed|es|ing)\b[^.]{0,20}\bhp\b|\bhealth\b[^.]{0,40}\bregenerat(?:e|es|ed|ion|ing)\b)/i;
 
   const isTeamHeal = teamPatterns.some(p => p.test(t));
@@ -1470,7 +1490,6 @@ function inferFunctionalFromTexts(element, normalDesc, skillDesc, burstDesc, pas
   const all = [normalDesc, skillDesc, burstDesc, ...passivesList.map(p => p.description || '')].join(' ').toLowerCase();
   const healInfo = inferHealerFromTexts(all);
   const shieldRe = /(?:creates?\s+(?:a\s+)?shield|shield\s+absorbs?|grants?\s+a\s+shield|gains?\s+a\s+shield|forms?\s+a\s+shield|generates?\s+a\s+shield)/i;
-  // v2.0.1.1: добавлены "gain an ATK Bonus", "ATK Bonus"
   const atkBuffRe = /(?:(?:increase[sd]?|boost[sd]?|grant[sd]?|gain[sd]?|receives?|obtains?|provides?)\s+[^.]{0,40}\b(?:atk|attack)\b|\b(?:atk|attack)\s+(?:bonus|increase|boost)\b)/i;
   const dmgBuffRe = /(?:increase[sd]?|boost[sd]?|grant[sd]?)\s+[^.]{0,40}\b(?:dmg|damage bonus)\b/i;
   const erBuffRe = /energy recharge/i;
@@ -1539,12 +1558,20 @@ function inferCharacterRolesV2(info, functional) {
   return out;
 }
 
-// v2.0.1.1: reB — без ведущей цифры ("based on her Max HP", "percentage of ... HP", "scales off ... HP")
+// v2.0.1.2: только damage-контекст. Исключаем Bond of Life, Inherited HP, cannot exceed.
 function inferScaling(normalDesc, skillDesc, burstDesc) {
-  const all = [normalDesc, skillDesc, burstDesc].join(' ');
+  const sentences = [];
+  for (const text of [normalDesc, skillDesc, burstDesc]) {
+    if (!text) continue;
+    const parts = text.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+    for (const s of parts) sentences.push(s);
+  }
+  const excludeRe = /(?:Bond\s+of\s+Life|Inherited\s+HP|cannot\s+exceed|\bhealth\s+of\s+(?:a\s+|an\s+|the\s+)?(?:summon|construct|taunt|object|character|ally)|absorb(?:s|ed|ing)?\s+DMG)/i;
+  const relevant = sentences.filter(s => !excludeRe.test(s));
+  const all = relevant.join(' . ');
 
   const scaleCount = (statPattern) => {
-    const reA = new RegExp(`\\d+(?:\\.\\d+)?%?\\s*(?:of|based\\s+on)\\s+(?:[\\w''\\-]+[''']?s?\\s+){0,3}(?:max\\s+|base\\s+)?${statPattern}\\b`, 'gi');
+    const reA = new RegExp(`\\d+(?:\\.\\d+)?%\\s*(?:of|based\\s+on)\\s+(?:[\\w''\\-]+[''']?s?\\s+){0,3}(?:max\\s+|base\\s+)?${statPattern}\\b`, 'gi');
     const reB = new RegExp(`(?:based\\s+on|scales?\\s+(?:off|on|with)|percentage\\s+of|percent\\s+of)\\s+(?:[\\w''\\-]+[''']?s?\\s+){0,3}(?:max\\s+|base\\s+)?${statPattern}\\b`, 'gi');
     return ((all.match(reA) || []).length) + ((all.match(reB) || []).length);
   };
@@ -1733,6 +1760,7 @@ function generateCharactersAndTalents(extIdx, gcsimData, overrides) {
   const combatProfiles = [];
   const locales = { ru: {}, en: {}, zh: {} };
   const sourcesCount = { genshin_db: 0, talents: 0, constellations: 0, enka: 0, gcsim: 0, overrides: 0 };
+  const nonAtkScaling = [];
 
   for (const c of rawCharacters) {
     try {
@@ -1904,6 +1932,11 @@ function generateCharactersAndTalents(extIdx, gcsimData, overrides) {
       combat.raw.genshinDbConstellations = constellationsRaw || null;
       combatProfiles.push(combat);
 
+      // v2.0.1.2: диагностика non-ATK scaling
+      if (combat.scaling && combat.scaling.main && combat.scaling.main !== 'ATK') {
+        nonAtkScaling.push({ id, name: englishName, main: combat.scaling.main, scores: combat.scaling.scores });
+      }
+
       for (const lang of LANGUAGES) {
         let locObj = null;
         try { locObj = genshin.characters(englishName, { resultLanguage: LANG_MAP[lang] }); } catch (e) {}
@@ -1925,6 +1958,7 @@ function generateCharactersAndTalents(extIdx, gcsimData, overrides) {
   for (const lang of LANGUAGES) writeIfChanged(`locales/${lang}/characters.json`, JSON.stringify(locales[lang], null, 2));
   console.log(`Персонажи: ${characters.length}, навыки: ${skills.length}, пассивки: ${passives.length}, созвездия: ${constellations.length}, бой: ${combatProfiles.length}`);
   console.log(`Источники: ${JSON.stringify(sourcesCount)}`);
+  console.log(`Non-ATK scaling персонажи (${nonAtkScaling.length}): ${nonAtkScaling.map(x => `${x.id}=${x.main}(${JSON.stringify(x.scores)})`).join(', ')}`);
   return { characters, skills, passives, constellations, combatProfiles };
 }
 
