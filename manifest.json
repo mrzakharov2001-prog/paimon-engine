@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-16T08:22:17.484Z",
+  "generatedAt": "2026-12-16T16:49:29.884Z",
   "version": "2.0.1",
   "gameVersion": {
     "version": null,
     "source": "none",
-    "fetchedAt": "2026-12-16T08:22:15.618Z",
+    "fetchedAt": "2026-12-16T16:49:27.179Z",
     "allCandidates": [],
     "debug": [
       {
@@ -56,7 +56,7 @@
     "yatta_reliquary_ru": 65,
     "yatta_weapon_en": 279,
     "yatta_character_en": 138,
-    "yatta_reliquary_en": 65,
+    "yatta_reliquary_en": 63,
     "enka_loc": 17,
     "enka_characters": 134,
     "enka_weapons": 0
@@ -83,12 +83,44 @@
       },
       {
         "url": "contents/store",
-        "status": 403,
-        "ok": false
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "contents/store/gi",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/weapons.json",
+        "status": 200,
+        "ok": true,
+        "isActual": false
       }
     ],
-    "storeFiles": null,
-    "giFiles": null,
+    "storeFiles": [
+      "affixes.json",
+      "characters.json",
+      "ef",
+      "gi",
+      "hsr",
+      "loc.json",
+      "namecards.json",
+      "pfps.json",
+      "weapon_skins.json",
+      "zzz"
+    ],
+    "giFiles": [
+      "affixes.json",
+      "avatars.json",
+      "curves.json",
+      "locs.json",
+      "namecards.json",
+      "pfps.json",
+      "relic_levels.json",
+      "relics.json",
+      "weapons.json"
+    ],
     "resolvedUrl": null
   },
   "gcsimStatus": {
@@ -122,7 +154,7 @@
   },
   "files": {
     "curves.json": {
-      "sha256": "012a49345c1844b4ccaa5e74790c0cdf255449f86accca19fd3f12b854f34fec",
+      "sha256": "69f3e32a2e08f06dced8857a366e267944bcf17d208541ab4fa4cffb28d23073",
       "size": 956740
     },
     "weapons.json": {
@@ -150,7 +182,7 @@
       "size": 749381
     },
     "character_combat.json": {
-      "sha256": "34acb2ed302a313b352710215f379cf16de70648ffb04e62d67dc6ace154537b",
+      "sha256": "626dac243a1f72cdd3924c6e58c02e2cab8af2973692391ee14f99757f6dcd4d",
       "size": 3755718
     },
     "artifacts.json": {
