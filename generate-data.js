@@ -65,7 +65,7 @@ const YATTA_LANG = { ru: 'ru', en: 'en', zh: 'zh-cn' };
 const OVERRIDES_PATH = path.join('overrides', 'combat.json');
 const OVERRIDE_MAX_AGE_DAYS = 90;
 
-const BUILD_VERSION = '2.0.1.4';
+const BUILD_VERSION = '2.0.1.5';
 const BUILD_TAG = '2.0';
 
 const CANONICAL_ROLES = ['mainDps', 'subDps', 'support', 'healer', 'shielder', 'driver'];
@@ -1568,9 +1568,9 @@ function inferCharacterRolesV2(info, functional) {
   return out;
 }
 
-// v2.0.1.4: passivesList читается, контекстный heal, Inherits? HP,
-// absor[bp](s|ed|ing|tion) в обе стороны, endurance (Ice Lotus),
-// passiveStackRe для Baizhu, tie-break DEF > HP > ATK > EM.
+// v2.0.1.5: жёсткий heal/HP-restored/regenerate/absorption в excludeRe (Bennett,
+// Dahlia, Ifa), HP-cost (Gaming), сохраняем passivesList/passiveStackRe/tie-break
+// из v2.0.1.4 (Baizhu, Citlali, Itto, Ganyu, Beidou).
 function inferScaling(normalDesc, skillDesc, burstDesc, passivesList = []) {
   const sentences = [];
   for (const text of [normalDesc, skillDesc, burstDesc]) {
@@ -1586,18 +1586,10 @@ function inferScaling(normalDesc, skillDesc, burstDesc, passivesList = []) {
     for (const s of parts) passiveSentences.push(s);
   }
 
-  const damageContextRe = /\b(?:DMG|damage|increase[sd]?|bonus|scales?|scaling)\b/i;
-  const healContextRe = /\b(?:heal(?:s|ed|ing)?|restores?\s+(?:HP|health)|HP\s+restor(?:ed|es|ing)|regenerat(?:e|es|ed|ion|ing))\b/i;
-  const excludeRe = /(?:Bond\s+of\s+Life|Inherit(?:ed|s)?\s+HP|cannot\s+exceed|\bhealth\s+of\s+(?:a\s+|an\s+|the\s+)?(?:summon|construct|taunt|object|character|ally)|absor[bp](?:s|ed|ing|tion)?\s+(?:DMG|damage)|(?:DMG|damage)\s+absor[bp](?:s|ed|ing|tion)?|\bshield\b|\bbarrier\b|\b(?:summon|taunt|construct|bunny|lotus|ushi|puppet|sprite|creation|spirit|entity|endurance)\b)/i;
+  const excludeRe = /(?:Bond\s+of\s+Life|Inherit(?:ed|s)?\s+HP|cannot\s+exceed|\bhealth\s+of\s+(?:a\s+|an\s+|the\s+)?(?:summon|construct|taunt|object|character|ally)|(?:DMG|damage)\s+absor[bp](?:s|ed|ing|tion)?|absor[bp](?:s|ed|ing|tion)?\s+(?:DMG|damage)|\babsorption\b|\bshield\b|\bbarrier\b|\b(?:summon|taunt|construct|bunny|lotus|ushi|puppet|sprite|creation|spirit|entity|endurance)\b|\bheal(?:s|ed|ing)?\b|\brestores?\s+(?:HP|health)\b|\bHP\s+restor(?:ed|es|ing)\b|\bregenerat(?:e|es|ed|ion|ing)\b|\bHP\s+Cost\b|\brestores?\b[^.]{0,40}\b(?:HP|health)\b|\b(?:lose[sd]?|los(?:ing|t)|consum\w*|sacrific\w*|drain\w*|cost\w*|spen(?:d|ds|t)|drops?\s+to|reduc\w*|decreas\w*)\b[^.]{0,40}?\b\d+(?:\.\d+)?%)/i;
 
-  const shouldExclude = (s) => {
-    if (excludeRe.test(s)) return true;
-    if (healContextRe.test(s) && !damageContextRe.test(s)) return true;
-    return false;
-  };
-
-  const relevant = sentences.filter(s => !shouldExclude(s));
-  const relevantPassive = passiveSentences.filter(s => !shouldExclude(s));
+  const relevant = sentences.filter(s => !excludeRe.test(s));
+  const relevantPassive = passiveSentences.filter(s => !excludeRe.test(s));
   const all = relevant.join(' . ');
   const allPassive = relevantPassive.join(' . ');
   const combined = allPassive ? (all ? all + ' . ' + allPassive : allPassive) : all;
