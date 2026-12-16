@@ -1,18 +1,16 @@
-const genshin = require('genshin-db');
-const fs = require('fs');
-
-const opts = { resultLanguage: 'English' };
-const out = { packageVersion: require('genshin-db/package.json').version, team: {} };
-
-for (const name of ['Vesna', 'Anastasya', 'Odette', 'Vodyanitsa']) {
-  const data = {
-    character: genshin.characters(name, opts) || null,
-    talents: genshin.talents(name, opts) || null,
-    constellations: genshin.constellations(name, opts) || null
-  };
-  out.team[name] = data;
-  console.log(name, Object.entries(data).map(([k, v]) => k + ':' + (v ? 'есть' : 'НЕТ')).join(' '));
-}
-
-console.log('genshin-db', out.packageVersion);
-fs.writeFileSync('vesna_team.json', JSON.stringify(out, null, 1));
+name: probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install genshin-db@latest --no-save
+      - run: node scripts/probe.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vesna_team
+          path: vesna_team.json
