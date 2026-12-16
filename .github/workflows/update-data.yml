@@ -26,12 +26,20 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
+          # cache убран: без package-lock.json setup-node@v4 падает с
+          # "Dependencies lock file is not found". Кэш не критичен для нашего объёма.
 
       - name: Install dependencies
-        run: npm ci
+        # npm ci требует package-lock.json; в репозитории его нет.
+        # npm install — рабочий вариант без lock-файла.
+        run: npm install --no-audit --no-fund
 
       - name: Generate data
+        env:
+          # Все API-кандидаты для версии игры мертвы (Ambr — DNS, Yatta /version — 404,
+          # genshin-db не содержит version-поля). Fallback через env.
+          # Значение поправь под актуальный патч, если нужно.
+          GAME_VERSION_FALLBACK: '5.3'
         run: node generate-data.js
 
       - name: Validate generated JSON
@@ -39,14 +47,17 @@ jobs:
           node -e "
             const fs = require('fs');
             const files = [
+              'curves.json',
               'weapons.json',
               'weapon_passives.json',
               'characters.json',
               'skills.json',
               'character_passives.json',
               'constellations.json',
+              'character_combat.json',
               'artifacts.json',
               'artifact_effects.json',
+              'uid_map.json',
               'manifest.json'
             ];
             for (const f of files) {
@@ -62,6 +73,17 @@ jobs:
                 process.exit(1);
               }
             }
+            const locales = ['ru', 'en', 'zh'];
+            for (const lang of locales) {
+              const dir = 'locales/' + lang;
+              if (!fs.existsSync(dir)) { console.error('❌ Нет папки: ' + dir); process.exit(1); }
+              for (const name of ['weapons.json', 'artifacts.json', 'characters.json']) {
+                const p = dir + '/' + name;
+                if (!fs.existsSync(p)) { console.error('❌ Нет файла: ' + p); process.exit(1); }
+                try { JSON.parse(fs.readFileSync(p, 'utf8')); console.log('✅ ' + p); }
+                catch (e) { console.error('❌ Битый JSON в ' + p + ': ' + e.message); process.exit(1); }
+              }
+            }
           "
 
       - name: Configure Git
@@ -69,11 +91,25 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      # 1. Сначала коммитим изменения — до любых pull/rebase
+      # 1. Сначала коммитим — явный список файлов, без git add -A
+      #    (однажды -A захватило node_modules и упало на лимите 100 MB).
       - name: Commit generated data
         id: commit
         run: |
-          git add -A
+          git add \
+            curves.json \
+            weapons.json \
+            weapon_passives.json \
+            characters.json \
+            skills.json \
+            character_passives.json \
+            constellations.json \
+            character_combat.json \
+            artifacts.json \
+            artifact_effects.json \
+            uid_map.json \
+            manifest.json \
+            locales/
           if git diff --cached --quiet; then
             echo "changed=false" >> $GITHUB_OUTPUT
             echo "Нет изменений для коммита"
@@ -82,9 +118,9 @@ jobs:
             git commit -m "chore(data): auto-update databases"
           fi
 
-      # 2. Только если коммит был — подтягиваем изменения из main и пушим
+      # 2. Только если коммит был — подтягиваем main (с autostash) и пушим
       - name: Pull latest main and push
         if: steps.commit.outputs.changed == 'true'
         run: |
-          git pull --rebase origin main
+          git pull --rebase --autostash origin main
           git push origin main
