@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-16T19:40:00.771Z",
-  "version": "2.0.1.2",
+  "generatedAt": "2026-12-16T19:54:53.803Z",
+  "version": "2.0.1.3",
   "gameVersion": {
     "version": "5.3",
     "source": "env-fallback",
     "url": null,
-    "fetchedAt": "2026-12-16T19:39:57.999Z",
+    "fetchedAt": "2026-12-16T19:54:50.557Z",
     "allCandidates": [],
     "debug": [
       {
@@ -60,7 +60,7 @@
     "yatta_reliquary_en": 63,
     "enka_loc": 17,
     "enka_characters": 134,
-    "enka_weapons": 0
+    "enka_weapons": 259
   },
   "enkaWeaponsDebug": {
     "tried": [
@@ -68,96 +68,38 @@
         "url": "https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/weapons.json",
         "status": 200,
         "ok": true,
-        "isActual": false
-      },
-      {
-        "url": "https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/weapon.json",
-        "status": 404,
-        "ok": false,
-        "isActual": false
-      },
-      {
-        "url": "https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/weapons_data.json",
-        "status": 404,
-        "ok": false,
-        "isActual": false
-      },
-      {
-        "url": "https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/w.json",
-        "status": 404,
-        "ok": false,
-        "isActual": false
-      },
-      {
-        "url": "https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/weapons.json",
-        "status": 404,
-        "ok": false,
-        "isActual": false
-      },
-      {
-        "url": "https://cdn.jsdelivr.net/gh/EnkaNetwork/API-docs@master/store/gi/weapons.json",
-        "status": 200,
-        "ok": true,
-        "isActual": false
-      },
-      {
-        "url": "https://cdn.jsdelivr.net/gh/EnkaNetwork/API-docs@master/store/gi/weapon.json",
-        "status": 404,
-        "ok": false,
-        "isActual": false
-      },
-      {
-        "url": "https://cdn.jsdelivr.net/gh/EnkaNetwork/API-docs@master/store/weapons.json",
-        "status": 404,
-        "ok": false,
-        "isActual": false
-      },
-      {
-        "url": "data.jsdelivr.com/v1/packages/gh/EnkaNetwork/API-docs@master",
-        "status": 403,
-        "ok": false
-      },
-      {
-        "url": "contents/store",
-        "status": 200,
-        "ok": true
-      },
-      {
-        "url": "contents/store/gi",
-        "status": 200,
-        "ok": true
-      },
-      {
-        "url": "https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/weapons.json",
-        "status": 200,
-        "ok": true,
-        "isActual": false
+        "entryCount": 259
       }
     ],
-    "storeFiles": [
-      "affixes.json",
-      "characters.json",
-      "ef",
-      "gi",
-      "hsr",
-      "loc.json",
-      "namecards.json",
-      "pfps.json",
-      "weapon_skins.json",
-      "zzz"
-    ],
-    "giFiles": [
-      "affixes.json",
-      "avatars.json",
-      "curves.json",
-      "locs.json",
-      "namecards.json",
-      "pfps.json",
-      "relic_levels.json",
-      "relics.json",
-      "weapons.json"
-    ],
-    "resolvedUrl": null
+    "storeFiles": null,
+    "giFiles": null,
+    "resolvedUrl": "https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/weapons.json",
+    "sampleEntries": [
+      {
+        "key": "11101",
+        "valueType": "object",
+        "valuePreview": [
+          "Rarity",
+          "WeaponType",
+          "Icon",
+          "AwakenIcon",
+          "NameTextMapHash",
+          "BaseProps"
+        ]
+      },
+      {
+        "key": "11201",
+        "valueType": "object",
+        "valuePreview": [
+          "Rarity",
+          "WeaponType",
+          "Icon",
+          "AwakenIcon",
+          "NameTextMapHash",
+          "BaseProps"
+        ]
+      }
+    ]
   },
   "gcsimStatus": {
     "tried": 0,
@@ -190,12 +132,12 @@
   },
   "files": {
     "curves.json": {
-      "sha256": "ab2924e51106900832f796190f604181a8889b9e678d59a8ca18ea518aefc5d7",
+      "sha256": "6f77a5e17bf59d6d1178227595fd4670d7097743e50af2f695866f13ea6037d8",
       "size": 956740
     },
     "weapons.json": {
-      "sha256": "4e5253ffc8c4c2de5b03777adb68478eab3145f9d815eaafd114f703f16c5de3",
-      "size": 3038200
+      "sha256": "42f4d027a8716d2312a77daa3ca11d667c67cd5632c67c4e5513e0e7e3d192c7",
+      "size": 3041742
     },
     "weapon_passives.json": {
       "sha256": "411da2599877056b73c65737ec6b1191a3eb6cb8899ac39b30f87f981ad4c9a5",
@@ -218,8 +160,8 @@
       "size": 749381
     },
     "character_combat.json": {
-      "sha256": "c46bb91b646ce355a9b9dbe92de6be58fc49990ff387137f876d1ccf9446d90a",
-      "size": 3756079
+      "sha256": "36bd1ac8166cbb5e8a3981e1221ab79f712a69bc04ec3d85e5db38711063560c",
+      "size": 3756094
     },
     "artifacts.json": {
       "sha256": "1863849cefb6c6fe6f9673cae525a14382cf772bef29b550bb7e6515cdb1b9d7",
