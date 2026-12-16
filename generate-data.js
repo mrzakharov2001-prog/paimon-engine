@@ -1,5 +1,9 @@
 /**
- * paimon-engine/generate-data.js — v2.0.1.4
+ * paimon-engine/generate-data.js — v2.0.1.7
+ *
+ * v2.0.1.7:
+ *  - scaling активных талантов из attributes.labels (inferScalingFromLabels).
+ *  - основа: 2.0.1.4; inferScaling не изменена (пассивки и fallback).
  *
  * v2.0.1.4:
  *  - inferScaling: принимает passivesList 4-м аргументом (Baizhu, Citlali).
@@ -65,7 +69,7 @@ const YATTA_LANG = { ru: 'ru', en: 'en', zh: 'zh-cn' };
 const OVERRIDES_PATH = path.join('overrides', 'combat.json');
 const OVERRIDE_MAX_AGE_DAYS = 90;
 
-const BUILD_VERSION = '2.0.1.5';
+const BUILD_VERSION = '2.0.1.7';
 const BUILD_TAG = '2.0';
 
 const CANONICAL_ROLES = ['mainDps', 'subDps', 'support', 'healer', 'shielder', 'driver'];
@@ -1568,9 +1572,9 @@ function inferCharacterRolesV2(info, functional) {
   return out;
 }
 
-// v2.0.1.5: жёсткий heal/HP-restored/regenerate/absorption в excludeRe (Bennett,
-// Dahlia, Ifa), HP-cost (Gaming), сохраняем passivesList/passiveStackRe/tie-break
-// из v2.0.1.4 (Baizhu, Citlali, Itto, Ganyu, Beidou).
+// v2.0.1.4: passivesList читается, контекстный heal, Inherits? HP,
+// absor[bp](s|ed|ing|tion) в обе стороны, endurance (Ice Lotus),
+// passiveStackRe для Baizhu, tie-break DEF > HP > ATK > EM.
 function inferScaling(normalDesc, skillDesc, burstDesc, passivesList = []) {
   const sentences = [];
   for (const text of [normalDesc, skillDesc, burstDesc]) {
@@ -1586,10 +1590,18 @@ function inferScaling(normalDesc, skillDesc, burstDesc, passivesList = []) {
     for (const s of parts) passiveSentences.push(s);
   }
 
-  const excludeRe = /(?:Bond\s+of\s+Life|Inherit(?:ed|s)?\s+HP|cannot\s+exceed|\bhealth\s+of\s+(?:a\s+|an\s+|the\s+)?(?:summon|construct|taunt|object|character|ally)|(?:DMG|damage)\s+absor[bp](?:s|ed|ing|tion)?|absor[bp](?:s|ed|ing|tion)?\s+(?:DMG|damage)|\babsorption\b|\bshield\b|\bbarrier\b|\b(?:summon|taunt|construct|bunny|lotus|ushi|puppet|sprite|creation|spirit|entity|endurance)\b|\bheal(?:s|ed|ing)?\b|\brestores?\s+(?:HP|health)\b|\bHP\s+restor(?:ed|es|ing)\b|\bregenerat(?:e|es|ed|ion|ing)\b|\bHP\s+Cost\b|\brestores?\b[^.]{0,40}\b(?:HP|health)\b|\b(?:lose[sd]?|los(?:ing|t)|consum\w*|sacrific\w*|drain\w*|cost\w*|spen(?:d|ds|t)|drops?\s+to|reduc\w*|decreas\w*)\b[^.]{0,40}?\b\d+(?:\.\d+)?%)/i;
+  const damageContextRe = /\b(?:DMG|damage|increase[sd]?|bonus|scales?|scaling)\b/i;
+  const healContextRe = /\b(?:heal(?:s|ed|ing)?|restores?\s+(?:HP|health)|HP\s+restor(?:ed|es|ing)|regenerat(?:e|es|ed|ion|ing))\b/i;
+  const excludeRe = /(?:Bond\s+of\s+Life|Inherit(?:ed|s)?\s+HP|cannot\s+exceed|\bhealth\s+of\s+(?:a\s+|an\s+|the\s+)?(?:summon|construct|taunt|object|character|ally)|absor[bp](?:s|ed|ing|tion)?\s+(?:DMG|damage)|(?:DMG|damage)\s+absor[bp](?:s|ed|ing|tion)?|\bshield\b|\bbarrier\b|\b(?:summon|taunt|construct|bunny|lotus|ushi|puppet|sprite|creation|spirit|entity|endurance)\b)/i;
 
-  const relevant = sentences.filter(s => !excludeRe.test(s));
-  const relevantPassive = passiveSentences.filter(s => !excludeRe.test(s));
+  const shouldExclude = (s) => {
+    if (excludeRe.test(s)) return true;
+    if (healContextRe.test(s) && !damageContextRe.test(s)) return true;
+    return false;
+  };
+
+  const relevant = sentences.filter(s => !shouldExclude(s));
+  const relevantPassive = passiveSentences.filter(s => !shouldExclude(s));
   const all = relevant.join(' . ');
   const allPassive = relevantPassive.join(' . ');
   const combined = allPassive ? (all ? all + ' . ' + allPassive : allPassive) : all;
@@ -1618,6 +1630,70 @@ function inferScaling(normalDesc, skillDesc, burstDesc, passivesList = []) {
   });
   const main = sorted[0][1] > 0 ? sorted[0][0] : 'ATK';
   const alt = sorted.slice(1).filter(([k, v]) => v > 0).map(([k]) => k);
+  return { main, alt, scores };
+}
+
+// v2.0.1.7: active talents (normal/skill/burst) читаются из attributes.labels.
+// Один голос за стат от таланта; normal учитывается, только если в skill/burst
+// нет ни одной подходящей метки или текстового совпадения.
+// Приоритет main: конвертация (ATK Increase/Bonus от HP/DEF/EM) > DMG-метка с
+// HP/DEF/EM > пассивка с HP/DEF/EM > подсчёт голосов.
+// Откат: в buildCombatProfile вернуть вызов inferScaling(...).
+function inferScalingFromLabels(talentMap, passivesList = []) {
+  const STATS = [['HP', /HP\b/], ['DEF', /\bDEF\b/], ['ATK', /\bATK\b/], ['EM', /Elemental Mastery/i]];
+  const scores = { HP: 0, ATK: 0, DEF: 0, EM: 0 };
+  const converted = new Set();
+  const explicit = new Set();
+
+  const readTalent = (cls) => {
+    const t = talentMap[cls];
+    const found = new Set();
+    const labels = (t && t.raw && t.raw.attributes && t.raw.attributes.labels) || [];
+    for (const label of labels) {
+      if (typeof label !== 'string') continue;
+      const [name, template = ''] = label.split('|');
+      if (/Absorption|Shield|Reduction|\bRES\b|Cost|Heal|Regeneration/i.test(name)) continue;
+      if (!/\{param\d+:[^}]*P\}/.test(template)) continue;
+      const stats = STATS.filter(([, re]) => re.test(template)).map(([k]) => k);
+      const other = stats.filter(k => k !== 'ATK');
+      if (/\bATK (?:Increase|Bonus)\b/i.test(name)) {
+        for (const k of other) { converted.add(k); found.add(k); }
+      } else if (/\bDMG\b/.test(name)) {
+        const isBonus = /Bonus|Increase/i.test(name);
+        if (isBonus && !other.length) continue;
+        for (const k of (stats.length ? stats : ['ATK'])) found.add(k);
+        if (!isBonus) for (const k of other) explicit.add(k);
+      }
+    }
+    // fallback на текст только для этого таланта
+    if (!found.size && t && t.description) {
+      const text = inferScaling(t.description, '', '').scores;
+      for (const k of Object.keys(text)) if (text[k] > 0) found.add(k);
+    }
+    return found;
+  };
+
+  let votes = [readTalent('skill'), readTalent('burst')];
+  if (!votes.some(v => v.size)) votes = [readTalent('normal')];
+  for (const v of votes) for (const k of v) scores[k] += 1;
+
+  // пассивки: прежний текстовый разбор, без предложений про ATK SPD / лечение / щиты
+  const passiveText = (passivesList || [])
+    .map(p => (p && p.description) || '')
+    .join('. ')
+    .split(/[.!?]+(?!\d)/)
+    .filter(x => !/ATK\s*SPD|\bheal|regenerat|\bshield\b/i.test(x))
+    .join('. ');
+  const passive = inferScaling('', '', '', [{ description: passiveText }]).scores;
+  for (const k of Object.keys(passive)) scores[k] += passive[k];
+
+  const tieOrder = { DEF: 3, HP: 2, ATK: 1, EM: 0 };
+  const byScore = (a, b) => (scores[b] - scores[a]) || (tieOrder[b] - tieOrder[a]);
+  const passiveStats = ['HP', 'DEF', 'EM'].filter(k => passive[k] > 0);
+  const pool = [[...converted], [...explicit], passiveStats].find(x => x.length);
+  const ranked = Object.keys(scores).sort(byScore);
+  const main = pool ? pool.sort(byScore)[0] : (scores[ranked[0]] > 0 ? ranked[0] : 'ATK');
+  const alt = ranked.filter(k => k !== main && scores[k] > 0);
   return { main, alt, scores };
 }
 
@@ -1669,7 +1745,7 @@ function buildCombatProfile(id, gameId, name, element, weaponType, talentMap, pa
   let roles = inferCharacterRolesV2(heuristicInfo, functional);
 
   // v2.0.1.4: scaling считается один раз (с passives), constraints переиспользует.
-  const scaling = inferScaling(normalDesc, skillDesc, burstDesc, passivesList);
+  const scaling = inferScalingFromLabels(talentMap, passivesList);
   const constraints = inferConstraints(skillDesc, burstDesc, passivesList, scaling);
   if (constraints.requiresLowHP && roles.healer) delete roles.healer;
 
