@@ -1,33 +1,36 @@
 /**
- * paimon-engine/generate-data.js — v2.0.1.2
+ * paimon-engine/generate-data.js — v2.0.1.3
+ *
+ * v2.0.1.3:
+ *  - fetchEnkaWeapons: accept store/gi/weapons.json by entry count (>= 50),
+ *    без isActualWeaponsStore. Добавлены sampleEntries в debug (2 примера).
+ *  - buildExternalIndexes: unwrap обёртки {data: {...}} / {response: {...}}
+ *    для enka weapons (если файл обёрнут).
+ *  - inferScaling: расширенный excludeRe — shield/barrier/summon/taunt/construct/
+ *    bunny/lotus/ushi/puppet/sprite/creation/spirit/entity/heal/restores HP/
+ *    HP restored/regenerate. Плюс уже работавшие Bond of Life/cannot exceed/
+ *    health of character/absorbs DMG. Решает Amber/Ganyu/Itto/Beidou/
+ *    Dahlia/Bennett/Diona.
+ *  - BUILD_VERSION 2.0.1.3.
  *
  * v2.0.1.2:
- *  - inferScaling: исключения для ложных HP-срабатываний —
- *    Bond of Life (Arlecchino/Clorinde), Inherited HP (Amber/Itto/Ganyu),
- *    health of a character, cannot exceed (ограничения Hu Tao).
- *    Считаем только damage-контекст (split по .!?, фильтр excludeRe).
- *  - isActualWeaponsStore: permissive — принимает и id->icon-string формат
- *    Enka store/gi/weapons.json, и объекты {rarity,type,icon}.
- *  - buildExternalIndexes: нормализация enka weapons (строка -> {icon}).
- *  - Логируем список персонажей с non-ATK scaling.main (диагностика).
- *  - BUILD_VERSION 2.0.1.2.
+ *  - inferScaling: исключения Bond of Life/Inherited HP/cannot exceed.
+ *  - isActualWeaponsStore permissive (id->string).
+ *  - buildExternalIndexes: нормализация строк.
+ *  - Лог non-ATK scaling персонажей.
  *
  * v2.0.1.1:
- *  - inferHealerFromTexts: Bennett-style паттерны (health of character ... regenerate,
- *    HP restored). Bennett больше не теряет healer.
- *  - buffer: "gain an ATK Bonus", "ATK Bonus". Bennett получает support.
- *  - inferScaling: "based on her Max HP", "percentage of ... Max HP", "scales off ... HP".
- *  - fetchEnkaWeapons: jsDelivr data API fallback + больше кандидатов.
+ *  - inferHealerFromTexts: Bennett-style паттерны.
+ *  - buffer: "gain an ATK Bonus".
+ *  - inferScaling: based on / percentage of / scales off без ведущей цифры.
+ *  - fetchEnkaWeapons: jsDelivr + больше кандидатов.
  *
  * v2.0.1:
- *  - parseTalentAttributes: attributes.labels + parameters из genshin-db.talents.
+ *  - parseTalentAttributes: attributes.labels + parameters.
  *  - inferHealerFromTexts: target (self vs team).
- *  - inferScaling: % of ... HP/ATK/DEF/EM.
- *  - fetchEnkaWeapons: store/gi/ + isActualWeaponsStore.
  *
  * v2.0:
- *  - character_combat v2 schema (roles map с fit, functional, abilities,
- *    scaling, playstyle, constraints, provenance object).
+ *  - character_combat v2 schema.
  *  - fetchGameVersion debug + GAME_VERSION_FALLBACK.
  *
  * v1.9:
@@ -35,7 +38,7 @@
  * v1.8:
  *  - gcsim отключён. parseWeaponExcel defensive. getGenshinDbVersion fallback.
  * v1.7:
- *  - AnimeGameData зеркала + jsDelivr. gameVersion: API -> genshin-db -> Yatta.
+ *  - AnimeGameData зеркала. gameVersion: API -> genshin-db -> Yatta.
  */
 
 const genshin = require('genshin-db');
@@ -50,7 +53,7 @@ const YATTA_LANG = { ru: 'ru', en: 'en', zh: 'zh-cn' };
 const OVERRIDES_PATH = path.join('overrides', 'combat.json');
 const OVERRIDE_MAX_AGE_DAYS = 90;
 
-const BUILD_VERSION = '2.0.1.2';
+const BUILD_VERSION = '2.0.1.3';
 const BUILD_TAG = '2.0';
 
 const CANONICAL_ROLES = ['mainDps', 'subDps', 'support', 'healer', 'shielder', 'driver'];
@@ -710,52 +713,35 @@ function extractYattaItems(x) {
   return null;
 }
 
-// v2.0.1.2: permissive — Enka store/gi/weapons.json может быть id -> icon string
-// (не объект {rarity,type,icon}). Принимаем оба формата, отклоняем skins-only.
-function isActualWeaponsStore(data) {
-  if (!data || typeof data !== 'object') return false;
-  const entries = Array.isArray(data) ? data.slice(0, 5) : Object.values(data).slice(0, 5);
-  if (!entries.length) return false;
-
-  let stringHits = 0; // id -> "UI_EquipIcon_..."
-  let objectHits = 0; // {rarity, type, icon}
-  for (const e of entries) {
-    if (typeof e === 'string') {
-      if (/^UI_/i.test(e) || /^[A-Za-z][A-Za-z0-9_]+$/.test(e)) stringHits++;
-    } else if (e && typeof e === 'object') {
-      const hasRarity = e.rarity !== undefined || e.Rank !== undefined || e.star !== undefined;
-      const hasType = e.type !== undefined || e.weaponType !== undefined || e.WeaponType !== undefined;
-      const hasIcon = e.icon !== undefined || e.Icon !== undefined || e.filename_icon !== undefined;
-      const isSkin = e.skin !== undefined && e.appearance !== undefined;
-      if (hasRarity && hasType && hasIcon && !isSkin) objectHits++;
-    }
-  }
-  // если объект — должен пройти objectHits>=2 (строгий)
-  // если плоский id->string — stringHits>=3 (permissive)
-  // skin-стор отклоняется: его значения обычно объекты без rarity/type (hasIcon но не hasType)
-  if (stringHits >= 3) return true;
-  if (objectHits >= 2) return true;
-  return false;
+function sampleEnkaWeapons(data) {
+  try {
+    let m = data;
+    const keys = Object.keys(m);
+    if (keys.length === 1 && !/^\d+$/.test(keys[0]) && m[keys[0]] && typeof m[keys[0]] === 'object') m = m[keys[0]];
+    const entries = Object.entries(m).slice(0, 2);
+    return entries.map(([k, v]) => ({
+      key: k,
+      valueType: typeof v,
+      valuePreview: typeof v === 'string' ? v.slice(0, 60) : (v && typeof v === 'object' ? Object.keys(v).slice(0, 6) : v)
+    }));
+  } catch (e) { return null; }
 }
 
+// v2.0.1.3: ultra-permissive — accept by entry count (>= 50).
 async function fetchEnkaWeapons() {
   const tried = [];
-  const candidates = [
+  const exact = [
     'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/weapons.json',
-    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/weapon.json',
-    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/weapons_data.json',
-    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/w.json',
-    'https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/weapons.json',
-    'https://cdn.jsdelivr.net/gh/EnkaNetwork/API-docs@master/store/gi/weapons.json',
-    'https://cdn.jsdelivr.net/gh/EnkaNetwork/API-docs@master/store/gi/weapon.json',
-    'https://cdn.jsdelivr.net/gh/EnkaNetwork/API-docs@master/store/weapons.json'
+    'https://cdn.jsdelivr.net/gh/EnkaNetwork/API-docs@master/store/gi/weapons.json'
   ];
 
-  for (const u of candidates) {
+  for (const u of exact) {
     const r = await fetchWithDebug(u, 15000);
-    tried.push({ url: u, status: r.status, ok: r.ok, isActual: r.ok ? isActualWeaponsStore(r.data) : false });
-    if (r.ok && r.data && countJsonEntries(r.data) > 0 && isActualWeaponsStore(r.data)) {
-      return { data: r.data, tried, storeFiles: null, giFiles: null, resolvedUrl: u };
+    const cnt = (r.ok && r.data) ? countJsonEntries(r.data) : 0;
+    tried.push({ url: u, status: r.status, ok: r.ok, entryCount: cnt });
+    if (r.ok && r.data && cnt >= 50) {
+      const sampleEntries = sampleEnkaWeapons(r.data);
+      return { data: r.data, tried, storeFiles: null, giFiles: null, resolvedUrl: u, sampleEntries };
     }
   }
 
@@ -763,7 +749,7 @@ async function fetchEnkaWeapons() {
 
   try {
     const r = await fetchWithDebug('https://data.jsdelivr.com/v1/packages/gh/EnkaNetwork/API-docs@master', 10000);
-    tried.push({ url: 'data.jsdelivr.com/v1/packages/gh/EnkaNetwork/API-docs@master', status: r.status, ok: r.ok });
+    tried.push({ url: 'data.jsdelivr.com', status: r.status, ok: r.ok });
     if (r.ok && r.data && Array.isArray(r.data.files)) {
       const flatten = (nodes, prefix = '') => {
         const out = [];
@@ -780,9 +766,11 @@ async function fetchEnkaWeapons() {
       if (weaponFile) {
         const url = `https://cdn.jsdelivr.net/gh/EnkaNetwork/API-docs@master/store/gi/${weaponFile}`;
         const r2 = await fetchWithDebug(url, 15000);
-        tried.push({ url, status: r2.status, ok: r2.ok, isActual: r2.ok ? isActualWeaponsStore(r2.data) : false });
-        if (r2.ok && r2.data && isActualWeaponsStore(r2.data)) {
-          return { data: r2.data, tried, storeFiles, giFiles, resolvedUrl: url };
+        const cnt = (r2.ok && r2.data) ? countJsonEntries(r2.data) : 0;
+        tried.push({ url, status: r2.status, ok: r2.ok, entryCount: cnt });
+        if (r2.ok && r2.data && cnt >= 50) {
+          const sampleEntries = sampleEnkaWeapons(r2.data);
+          return { data: r2.data, tried, storeFiles, giFiles, resolvedUrl: url, sampleEntries };
         }
       }
     }
@@ -803,16 +791,18 @@ async function fetchEnkaWeapons() {
           if (weaponFile) {
             const url = `https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/${weaponFile}`;
             const r3 = await fetchWithDebug(url, 15000);
-            tried.push({ url, status: r3.status, ok: r3.ok, isActual: r3.ok ? isActualWeaponsStore(r3.data) : false });
-            if (r3.ok && r3.data && isActualWeaponsStore(r3.data)) {
-              return { data: r3.data, tried, storeFiles, giFiles, resolvedUrl: url };
+            const cnt = (r3.ok && r3.data) ? countJsonEntries(r3.data) : 0;
+            tried.push({ url, status: r3.status, ok: r3.ok, entryCount: cnt });
+            if (r3.ok && r3.data && cnt >= 50) {
+              const sampleEntries = sampleEnkaWeapons(r3.data);
+              return { data: r3.data, tried, storeFiles, giFiles, resolvedUrl: url, sampleEntries };
             }
           }
         }
       }
     }
   } catch (e) {}
-  return { data: null, tried, storeFiles, giFiles, resolvedUrl: null };
+  return { data: null, tried, storeFiles, giFiles, resolvedUrl: null, sampleEntries: null };
 }
 
 async function fetchExternalData() {
@@ -865,7 +855,8 @@ async function fetchExternalData() {
     tried: enkaWeapons.tried,
     storeFiles: enkaWeapons.storeFiles,
     giFiles: enkaWeapons.giFiles,
-    resolvedUrl: enkaWeapons.resolvedUrl
+    resolvedUrl: enkaWeapons.resolvedUrl,
+    sampleEntries: enkaWeapons.sampleEntries || null
   };
   if (enkaWeapons.data === null) {
     console.warn(` ⚠ Enka weapons не найдены. storeFiles=${JSON.stringify(enkaWeapons.storeFiles)} giFiles=${JSON.stringify(enkaWeapons.giFiles)}`);
@@ -904,9 +895,17 @@ function buildExternalIndexes(ext) {
     idx.externalReliquaries[lang] = ext.yatta.reliquaries[lang] || {};
   }
   if (ext.enka.characters) for (const [id, item] of Object.entries(ext.enka.characters)) idx.enkaCharById[id] = item;
+
+  // v2.0.1.3: unwrap обёртки {data: {...}} / {response: {...}} для enka weapons
   if (ext.enka.weapons) {
-    for (const [id, item] of Object.entries(ext.enka.weapons)) {
-      // v2.0.1.2: нормализация — если строка (icon), оборачиваем в объект
+    let weaponMap = ext.enka.weapons;
+    try {
+      const wmKeys = Object.keys(weaponMap);
+      if (wmKeys.length === 1 && !/^\d+$/.test(wmKeys[0]) && weaponMap[wmKeys[0]] && typeof weaponMap[wmKeys[0]] === 'object' && !Array.isArray(weaponMap[wmKeys[0]])) {
+        weaponMap = weaponMap[wmKeys[0]];
+      }
+    } catch (e) {}
+    for (const [id, item] of Object.entries(weaponMap)) {
       if (typeof item === 'string') idx.enkaWeaponById[id] = { icon: item };
       else idx.enkaWeaponById[id] = item;
     }
@@ -915,7 +914,7 @@ function buildExternalIndexes(ext) {
 }
 
 // =============================================================================
-// gcsim — ОТКЛЮЧЁН (v2.1 — Go-парсер)
+// gcsim — ОТКЛЮЧЁН
 // =============================================================================
 async function fetchGcsimData() {
   console.log(' ⚠ gcsim отключён (v2.0): Go-парсер в v2.1.');
@@ -1197,7 +1196,6 @@ function generateWeaponsAndPassives(extIdx, overrides) {
       const gameId = yatta && yatta.id ? yatta.id : (wIdGuess !== undefined ? wIdGuess : null);
       const type = normWeaponType(safeGet(w, ['weaponType', 'type', 'weapon_type']) || (yatta && yatta.type));
       const rarity = Number(safeGet(w, ['rarity', 'stars', 'quality']) || (yatta && yatta.rank) || 0);
-      // v2.0.1.2: enkaWeapon может быть {icon: string} (нормализовано) или {icon}
       let enkaIcon = '';
       if (enkaWeapon) enkaIcon = enkaWeapon.icon || enkaWeapon.Icon || enkaWeapon.filename_icon || '';
       const iconName = safeGet(w, ['filename_icon', 'icon', 'iconName', 'filename']) || (yatta && yatta.icon) || enkaIcon || '';
@@ -1459,7 +1457,7 @@ function extractParticlesFromInfo(info) {
 }
 
 // =============================================================================
-// v2.0.1.1 — Healer inference (target-aware, Bennett-style patterns)
+// Healer inference
 // =============================================================================
 function inferHealerFromTexts(allText) {
   const t = allText || '';
@@ -1484,7 +1482,7 @@ function inferHealerFromTexts(allText) {
 }
 
 // =============================================================================
-// v2.0.1.1 — Capability inference
+// Capability inference
 // =============================================================================
 function inferFunctionalFromTexts(element, normalDesc, skillDesc, burstDesc, passivesList) {
   const all = [normalDesc, skillDesc, burstDesc, ...passivesList.map(p => p.description || '')].join(' ').toLowerCase();
@@ -1558,7 +1556,10 @@ function inferCharacterRolesV2(info, functional) {
   return out;
 }
 
-// v2.0.1.2: только damage-контекст. Исключаем Bond of Life, Inherited HP, cannot exceed.
+// v2.0.1.3: расширенный excludeRe — shield/barrier/summon/taunt/bunny/lotus/ushi/
+// puppet/sprite/creation/spirit/entity/heal/restor/regenerat.
+// Решает: Amber, Ganyu (Inherited HP у summon), Itto (Ushi HP — DEF:1 побеждает),
+// Beidou, Dahlia (shield HP), Bennett, Diona, Dori (heal HP).
 function inferScaling(normalDesc, skillDesc, burstDesc) {
   const sentences = [];
   for (const text of [normalDesc, skillDesc, burstDesc]) {
@@ -1566,7 +1567,7 @@ function inferScaling(normalDesc, skillDesc, burstDesc) {
     const parts = text.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
     for (const s of parts) sentences.push(s);
   }
-  const excludeRe = /(?:Bond\s+of\s+Life|Inherited\s+HP|cannot\s+exceed|\bhealth\s+of\s+(?:a\s+|an\s+|the\s+)?(?:summon|construct|taunt|object|character|ally)|absorb(?:s|ed|ing)?\s+DMG)/i;
+  const excludeRe = /(?:Bond\s+of\s+Life|Inherited\s+HP|cannot\s+exceed|\bhealth\s+of\s+(?:a\s+|an\s+|the\s+)?(?:summon|construct|taunt|object|character|ally)|absorb(?:s|ed|ing)?\s+DMG|\bshield\b|\bbarrier\b|\b(?:summon|taunt|construct|bunny|lotus|ushi|puppet|sprite|creation|spirit|entity)\b|\bheal(?:s|ed|ing)?\b|\brestores?\s+(?:HP|health)\b|\bHP\s+restor(?:ed|es|ing)\b|\bregenerat(?:e|es|ed|ion|ing)\b)/i;
   const relevant = sentences.filter(s => !excludeRe.test(s));
   const all = relevant.join(' . ');
 
@@ -1932,7 +1933,6 @@ function generateCharactersAndTalents(extIdx, gcsimData, overrides) {
       combat.raw.genshinDbConstellations = constellationsRaw || null;
       combatProfiles.push(combat);
 
-      // v2.0.1.2: диагностика non-ATK scaling
       if (combat.scaling && combat.scaling.main && combat.scaling.main !== 'ATK') {
         nonAtkScaling.push({ id, name: englishName, main: combat.scaling.main, scores: combat.scaling.scores });
       }
@@ -2041,6 +2041,9 @@ async function main() {
   if (ext.enkaWeaponsDebug) {
     console.log(`   Enka storeFiles: ${JSON.stringify(ext.enkaWeaponsDebug.storeFiles)}`);
     console.log(`   Enka giFiles: ${JSON.stringify(ext.enkaWeaponsDebug.giFiles)}`);
+    if (ext.enkaWeaponsDebug.sampleEntries) {
+      console.log(`   Enka sample: ${JSON.stringify(ext.enkaWeaponsDebug.sampleEntries)}`);
+    }
   }
   const extIdx = buildExternalIndexes(ext);
 
