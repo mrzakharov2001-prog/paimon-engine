@@ -1,5 +1,17 @@
 /**
- * paimon-engine/generate-data.js — v2.0.1.3
+ * paimon-engine/generate-data.js — v2.0.1.4
+ *
+ * v2.0.1.4:
+ *  - inferScaling: принимает passivesList 4-м аргументом (Baizhu, Citlali).
+ *  - excludeRe: Inherits? HP (было Inherited HP); absor[bp](?:s|ed|ing|tion)?
+ *    в обе стороны (Beidou DMG absorbed); endurance (Ganyu Ice Lotus);
+ *    heal/restores/HP restored/regenerate — теперь контекстные: исключают
+ *    предложение только если в нём нет DMG/damage/increase/bonus/scales.
+ *  - passiveStackRe: "N Max HP ... DMG/damage/increase" — Baizhu passive2.
+ *  - tie-break: DEF > HP > ATK > EM (Itto DEF vs HP).
+ *  - buildCombatProfile: scaling считается один раз (с passives), constraints
+ *    переиспользует scaling.
+ *  - BUILD_VERSION 2.0.1.4.
  *
  * v2.0.1.3:
  *  - fetchEnkaWeapons: accept store/gi/weapons.json by entry count (>= 50),
@@ -53,7 +65,7 @@ const YATTA_LANG = { ru: 'ru', en: 'en', zh: 'zh-cn' };
 const OVERRIDES_PATH = path.join('overrides', 'combat.json');
 const OVERRIDE_MAX_AGE_DAYS = 90;
 
-const BUILD_VERSION = '2.0.1.3';
+const BUILD_VERSION = '2.0.1.4';
 const BUILD_TAG = '2.0';
 
 const CANONICAL_ROLES = ['mainDps', 'subDps', 'support', 'healer', 'shielder', 'driver'];
@@ -1556,34 +1568,62 @@ function inferCharacterRolesV2(info, functional) {
   return out;
 }
 
-// v2.0.1.3: расширенный excludeRe — shield/barrier/summon/taunt/bunny/lotus/ushi/
-// puppet/sprite/creation/spirit/entity/heal/restor/regenerat.
-// Решает: Amber, Ganyu (Inherited HP у summon), Itto (Ushi HP — DEF:1 побеждает),
-// Beidou, Dahlia (shield HP), Bennett, Diona, Dori (heal HP).
-function inferScaling(normalDesc, skillDesc, burstDesc) {
+// v2.0.1.4: passivesList читается, контекстный heal, Inherits? HP,
+// absor[bp](s|ed|ing|tion) в обе стороны, endurance (Ice Lotus),
+// passiveStackRe для Baizhu, tie-break DEF > HP > ATK > EM.
+function inferScaling(normalDesc, skillDesc, burstDesc, passivesList = []) {
   const sentences = [];
   for (const text of [normalDesc, skillDesc, burstDesc]) {
     if (!text) continue;
     const parts = text.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
     for (const s of parts) sentences.push(s);
   }
-  const excludeRe = /(?:Bond\s+of\s+Life|Inherited\s+HP|cannot\s+exceed|\bhealth\s+of\s+(?:a\s+|an\s+|the\s+)?(?:summon|construct|taunt|object|character|ally)|absorb(?:s|ed|ing)?\s+DMG|\bshield\b|\bbarrier\b|\b(?:summon|taunt|construct|bunny|lotus|ushi|puppet|sprite|creation|spirit|entity)\b|\bheal(?:s|ed|ing)?\b|\brestores?\s+(?:HP|health)\b|\bHP\s+restor(?:ed|es|ing)\b|\bregenerat(?:e|es|ed|ion|ing)\b)/i;
-  const relevant = sentences.filter(s => !excludeRe.test(s));
+  const passiveSentences = [];
+  for (const p of (passivesList || [])) {
+    const text = (p && p.description) || (typeof p === 'string' ? p : '');
+    if (!text) continue;
+    const parts = text.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+    for (const s of parts) passiveSentences.push(s);
+  }
+
+  const damageContextRe = /\b(?:DMG|damage|increase[sd]?|bonus|scales?|scaling)\b/i;
+  const healContextRe = /\b(?:heal(?:s|ed|ing)?|restores?\s+(?:HP|health)|HP\s+restor(?:ed|es|ing)|regenerat(?:e|es|ed|ion|ing))\b/i;
+  const excludeRe = /(?:Bond\s+of\s+Life|Inherit(?:ed|s)?\s+HP|cannot\s+exceed|\bhealth\s+of\s+(?:a\s+|an\s+|the\s+)?(?:summon|construct|taunt|object|character|ally)|absor[bp](?:s|ed|ing|tion)?\s+(?:DMG|damage)|(?:DMG|damage)\s+absor[bp](?:s|ed|ing|tion)?|\bshield\b|\bbarrier\b|\b(?:summon|taunt|construct|bunny|lotus|ushi|puppet|sprite|creation|spirit|entity|endurance)\b)/i;
+
+  const shouldExclude = (s) => {
+    if (excludeRe.test(s)) return true;
+    if (healContextRe.test(s) && !damageContextRe.test(s)) return true;
+    return false;
+  };
+
+  const relevant = sentences.filter(s => !shouldExclude(s));
+  const relevantPassive = passiveSentences.filter(s => !shouldExclude(s));
   const all = relevant.join(' . ');
+  const allPassive = relevantPassive.join(' . ');
+  const combined = allPassive ? (all ? all + ' . ' + allPassive : allPassive) : all;
 
   const scaleCount = (statPattern) => {
     const reA = new RegExp(`\\d+(?:\\.\\d+)?%\\s*(?:of|based\\s+on)\\s+(?:[\\w''\\-]+[''']?s?\\s+){0,3}(?:max\\s+|base\\s+)?${statPattern}\\b`, 'gi');
     const reB = new RegExp(`(?:based\\s+on|scales?\\s+(?:off|on|with)|percentage\\s+of|percent\\s+of)\\s+(?:[\\w''\\-]+[''']?s?\\s+){0,3}(?:max\\s+|base\\s+)?${statPattern}\\b`, 'gi');
-    return ((all.match(reA) || []).length) + ((all.match(reB) || []).length);
+    return ((combined.match(reA) || []).length) + ((combined.match(reB) || []).length);
   };
 
-  const hp = scaleCount('hp');
-  const atk = scaleCount('atk');
-  const def = scaleCount('def');
-  const em = scaleCount('elemental\\s+mastery');
+  const passiveStackRe = (statPattern) => {
+    const re = new RegExp(`\\d[\\d,]*\\s+(?:Max\\s+)?${statPattern}\\b[^.]*?\\b(?:DMG|damage|increase)`, 'gi');
+    return (allPassive.match(re) || []).length;
+  };
+
+  const hp = scaleCount('hp') + passiveStackRe('hp');
+  const atk = scaleCount('atk') + passiveStackRe('atk');
+  const def = scaleCount('def') + passiveStackRe('def');
+  const em = scaleCount('elemental\\s+mastery') + passiveStackRe('elemental\\s+mastery');
 
   const scores = { HP: hp, ATK: atk, DEF: def, EM: em };
-  const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  const tieOrder = { DEF: 3, HP: 2, ATK: 1, EM: 0 };
+  const sorted = Object.entries(scores).sort((a, b) => {
+    if (b[1] !== a[1]) return b[1] - a[1];
+    return (tieOrder[b[0]] || 0) - (tieOrder[a[0]] || 0);
+  });
   const main = sorted[0][1] > 0 ? sorted[0][0] : 'ATK';
   const alt = sorted.slice(1).filter(([k, v]) => v > 0).map(([k]) => k);
   return { main, alt, scores };
@@ -1636,7 +1676,9 @@ function buildCombatProfile(id, gameId, name, element, weaponType, talentMap, pa
   };
   let roles = inferCharacterRolesV2(heuristicInfo, functional);
 
-  const constraints = inferConstraints(skillDesc, burstDesc, passivesList, inferScaling(normalDesc, skillDesc, burstDesc));
+  // v2.0.1.4: scaling считается один раз (с passives), constraints переиспользует.
+  const scaling = inferScaling(normalDesc, skillDesc, burstDesc, passivesList);
+  const constraints = inferConstraints(skillDesc, burstDesc, passivesList, scaling);
   if (constraints.requiresLowHP && roles.healer) delete roles.healer;
 
   const makeAbility = (cls) => {
@@ -1667,7 +1709,6 @@ function buildCombatProfile(id, gameId, name, element, weaponType, talentMap, pa
     if (gcsimProfile.frames) abilities.normal.hitlag = gcsimProfile.frames;
   }
 
-  const scaling = inferScaling(normalDesc, skillDesc, burstDesc);
   const playstyle = inferPlaystyle(abilities, functional, scaling);
 
   const energyCost = abilities.burst.cost !== null ? { burst: abilities.burst.cost } : null;
