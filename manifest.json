@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-16T17:29:43.587Z",
-  "version": "2.0.1.1",
+  "generatedAt": "2026-12-16T19:40:00.771Z",
+  "version": "2.0.1.2",
   "gameVersion": {
     "version": "5.3",
     "source": "env-fallback",
     "url": null,
-    "fetchedAt": "2026-12-16T17:29:40.677Z",
+    "fetchedAt": "2026-12-16T19:39:57.999Z",
     "allCandidates": [],
     "debug": [
       {
@@ -53,10 +53,10 @@
   },
   "sourcesStatus": {
     "yatta_weapon_ru": 282,
-    "yatta_character_ru": 140,
+    "yatta_character_ru": 138,
     "yatta_reliquary_ru": 65,
     "yatta_weapon_en": 279,
-    "yatta_character_en": 138,
+    "yatta_character_en": 140,
     "yatta_reliquary_en": 63,
     "enka_loc": 17,
     "enka_characters": 134,
@@ -130,7 +130,8 @@
       {
         "url": "https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/weapons.json",
         "status": 200,
-        "ok": true
+        "ok": true,
+        "isActual": false
       }
     ],
     "storeFiles": [
@@ -189,7 +190,7 @@
   },
   "files": {
     "curves.json": {
-      "sha256": "4ade621b31941399d50c84ee7ba5773451e445385c6db98c9c00f83f8976b9a0",
+      "sha256": "ab2924e51106900832f796190f604181a8889b9e678d59a8ca18ea518aefc5d7",
       "size": 956740
     },
     "weapons.json": {
@@ -217,8 +218,8 @@
       "size": 749381
     },
     "character_combat.json": {
-      "sha256": "a28a399c7be27bd9ce16f220fea088c3683a134fdaab06da0d2c1b16b8db411f",
-      "size": 3756140
+      "sha256": "c46bb91b646ce355a9b9dbe92de6be58fc49990ff387137f876d1ccf9446d90a",
+      "size": 3756079
     },
     "artifacts.json": {
       "sha256": "1863849cefb6c6fe6f9673cae525a14382cf772bef29b550bb7e6515cdb1b9d7",
