@@ -1,31 +1,18 @@
-name: Probe skills labels
+const genshin = require('genshin-db');
+const fs = require('fs');
 
-on:
-  push:
-    paths:
-      - '.github/workflows/probe.yml'
-  workflow_dispatch:
+const opts = { resultLanguage: 'English' };
+const out = { packageVersion: require('genshin-db/package.json').version, team: {} };
 
-jobs:
-  probe:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      - name: Probe
-        run: |
-          node << 'EOF'
-          const list = Object.values(require("./skills.json"));
-          const norm = s => String(s).toLowerCase().replace(/[^a-z]/g, "");
-          for (const want of ["gaming_skill","dahlia_burst","hutao_skill","ayato_skill","bennett_burst"]) {
-            const found = list.filter(s => norm(s.id).endsWith(norm(want)));
-            if (!found.length) console.log(want, "НЕ НАЙДЕН");
-            for (const s of found) {
-              const a = (s.raw && s.raw.attributes) || {};
-              const p = Object.fromEntries(Object.entries(a.parameters || {}).map(([k, v]) => [k, [].concat(v).slice(0, 2)]));
-              console.log(s.id, JSON.stringify({ labels: a.labels, parameters: p }));
-            }
-          }
-          EOF
+for (const name of ['Vesna', 'Anastasya', 'Odette', 'Vodyanitsa']) {
+  const data = {
+    character: genshin.characters(name, opts) || null,
+    talents: genshin.talents(name, opts) || null,
+    constellations: genshin.constellations(name, opts) || null
+  };
+  out.team[name] = data;
+  console.log(name, Object.entries(data).map(([k, v]) => k + ':' + (v ? 'есть' : 'НЕТ')).join(' '));
+}
+
+console.log('genshin-db', out.packageVersion);
+fs.writeFileSync('vesna_team.json', JSON.stringify(out, null, 1));
