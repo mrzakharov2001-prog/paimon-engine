@@ -1,10 +1,11 @@
 {
-  "generatedAt": "2026-12-16T16:49:29.884Z",
-  "version": "2.0.1",
+  "generatedAt": "2026-12-16T17:29:43.587Z",
+  "version": "2.0.1.1",
   "gameVersion": {
-    "version": null,
-    "source": "none",
-    "fetchedAt": "2026-12-16T16:49:27.179Z",
+    "version": "5.3",
+    "source": "env-fallback",
+    "url": null,
+    "fetchedAt": "2026-12-16T17:29:40.677Z",
     "allCandidates": [],
     "debug": [
       {
@@ -48,7 +49,7 @@
         "bodyPreview": "{\"code\":404,\"data\":\"Data Not Found!\"}"
       }
     ],
-    "warning": "all API candidates empty; consider setting GAME_VERSION_FALLBACK env"
+    "warning": "all API candidates empty"
   },
   "sourcesStatus": {
     "yatta_weapon_ru": 282,
@@ -76,10 +77,45 @@
         "isActual": false
       },
       {
+        "url": "https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/weapons_data.json",
+        "status": 404,
+        "ok": false,
+        "isActual": false
+      },
+      {
+        "url": "https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/w.json",
+        "status": 404,
+        "ok": false,
+        "isActual": false
+      },
+      {
         "url": "https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/weapons.json",
         "status": 404,
         "ok": false,
         "isActual": false
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/gh/EnkaNetwork/API-docs@master/store/gi/weapons.json",
+        "status": 200,
+        "ok": true,
+        "isActual": false
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/gh/EnkaNetwork/API-docs@master/store/gi/weapon.json",
+        "status": 404,
+        "ok": false,
+        "isActual": false
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/gh/EnkaNetwork/API-docs@master/store/weapons.json",
+        "status": 404,
+        "ok": false,
+        "isActual": false
+      },
+      {
+        "url": "data.jsdelivr.com/v1/packages/gh/EnkaNetwork/API-docs@master",
+        "status": 403,
+        "ok": false
       },
       {
         "url": "contents/store",
@@ -94,8 +130,7 @@
       {
         "url": "https://raw.githubusercontent.com/EnkaNetwork/API-docs/master/store/gi/weapons.json",
         "status": 200,
-        "ok": true,
-        "isActual": false
+        "ok": true
       }
     ],
     "storeFiles": [
@@ -154,7 +189,7 @@
   },
   "files": {
     "curves.json": {
-      "sha256": "69f3e32a2e08f06dced8857a366e267944bcf17d208541ab4fa4cffb28d23073",
+      "sha256": "4ade621b31941399d50c84ee7ba5773451e445385c6db98c9c00f83f8976b9a0",
       "size": 956740
     },
     "weapons.json": {
@@ -182,8 +217,8 @@
       "size": 749381
     },
     "character_combat.json": {
-      "sha256": "626dac243a1f72cdd3924c6e58c02e2cab8af2973692391ee14f99757f6dcd4d",
-      "size": 3755718
+      "sha256": "a28a399c7be27bd9ce16f220fea088c3683a134fdaab06da0d2c1b16b8db411f",
+      "size": 3756140
     },
     "artifacts.json": {
       "sha256": "1863849cefb6c6fe6f9673cae525a14382cf772bef29b550bb7e6515cdb1b9d7",
