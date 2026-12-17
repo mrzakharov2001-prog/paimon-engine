@@ -1120,6 +1120,429 @@
     "verified": false,
     "data_source": "genshin-db (текст таланта, разобран вручную)"
    }
+  ],
+  "collei": [
+   {
+    "source": "passive1",
+    "kind": "extra_hit",
+    "applies": "skill",
+    "from_stat": "ATK",
+    "value": 0.4,
+    "duration": 3,
+    "element": "dendro",
+    "trigger": "Dendro-реакция до возврата кольца",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "duration_extension",
+    "applies": "burst",
+    "value": 1,
+    "cap": 3,
+    "unit": "секунды",
+    "trigger": "Dendro-реакция в зоне",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "columbina": [
+   {
+    "source": "burst",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "lunar_charged",
+     "lunar_bloom",
+     "lunar_crystallize"
+    ],
+    "from_hit": "Lunar Reaction DMG Bonus",
+    "target": "in_field",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": 0.05,
+    "max_stacks": 3,
+    "duration": 10,
+    "target": "self",
+    "trigger": "Gravity Interference",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "reaction_extra",
+    "note": "доп. удары и Moonridge Dew в Lunar Domain",
+    "condition": "Lunar Domain",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive3",
+    "kind": "reaction_base_bonus",
+    "reaction": [
+     "lunar_charged",
+     "lunar_bloom",
+     "lunar_crystallize"
+    ],
+    "from_stat": "HP",
+    "per": 1000,
+    "value": 0.002,
+    "cap": 0.07,
+    "target": "party",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive3",
+    "kind": "moonsign_level",
+    "value": 1,
+    "target": "party",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "cyno": [
+   {
+    "source": "burst",
+    "kind": "infusion",
+    "element": "electro",
+    "target": "self",
+    "applies": [
+     "normal",
+     "charged",
+     "plunge"
+    ],
+    "condition": "burst",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "from_hit": "Elemental Mastery Bonus",
+    "target": "self",
+    "condition": "burst",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "dmg_bonus",
+    "applies": "Mortuary Rite",
+    "target": "self",
+    "value": 0.35,
+    "condition": "Endseer",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "extra_hit",
+    "applies": "skill",
+    "from_stat": "ATK",
+    "value": 1.0,
+    "count": 3,
+    "element": "electro",
+    "condition": "Endseer",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "flat_dmg_from_stat",
+    "applies": "normal",
+    "from_stat": "EM",
+    "value": 1.5,
+    "target": "self",
+    "condition": "burst",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "flat_dmg_from_stat",
+    "applies": "Duststalker Bolt",
+    "from_stat": "EM",
+    "value": 2.5,
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "dahlia": [
+   {
+    "source": "burst",
+    "kind": "shield",
+    "from_stat": "HP",
+    "target": "party",
+    "condition": "Favonian Favor",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "ATK_SPD",
+    "from_stat": "HP",
+    "per": 1000,
+    "value": 0.005,
+    "cap": 0.2,
+    "target": "active",
+    "condition": "Favonian Favor",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "dehya": [
+   {
+    "source": "skill",
+    "kind": "extra_hit",
+    "applies": "skill",
+    "note": "координированная атака поля (ATK и HP)",
+    "condition": "Fiery Sanctum",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "skill",
+    "kind": "dmg_share",
+    "from_hit": "Mitigation",
+    "target": "active",
+    "note": "часть урона принимает Dehya (Redmane's Blood)",
+    "condition": "Fiery Sanctum",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "dmg_reduction",
+    "value": 0.6,
+    "target": "self",
+    "applies": "Redmane's Blood",
+    "duration": 6,
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "heal_over_time",
+    "target": "self",
+    "from_stat": "HP",
+    "instant": 0.2,
+    "value": 0.06,
+    "interval": 2,
+    "duration": 10,
+    "condition": "HP < 40%",
+    "cooldown": 20,
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "diluc": [
+   {
+    "source": "burst",
+    "kind": "infusion",
+    "element": "pyro",
+    "target": "self",
+    "applies": [
+     "normal",
+     "charged",
+     "plunge"
+    ],
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "stamina_reduction",
+    "value": 0.5,
+    "applies": "charged",
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "duration_extension",
+    "applies": "burst infusion",
+    "value": 4,
+    "unit": "секунды",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "PYRO_DMG",
+    "value": 0.2,
+    "target": "self",
+    "condition": "Pyro infusion",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "diona": [
+   {
+    "source": "skill",
+    "kind": "shield",
+    "from_stat": "HP",
+    "target": "active",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "heal_over_time",
+    "from_stat": "HP",
+    "target": "in_field",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "stamina_reduction",
+    "value": 0.1,
+    "target": "shielded",
+    "condition": "щит навыка",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "enemy_atk_reduction",
+    "value": 0.1,
+    "duration": 15,
+    "condition": "враг вошёл в зону взрыва",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "dori": [
+   {
+    "source": "burst",
+    "kind": "heal_over_time",
+    "from_stat": "HP",
+    "target": "connected",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "energy_over_time",
+    "target": "connected",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "cooldown_reduction",
+    "applies": "skill",
+    "value": 1,
+    "unit": "секунды",
+    "cooldown": 3,
+    "trigger": "Electro-реакция подключённого",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "energy_restore",
+    "target": "self",
+    "from_stat": "ER",
+    "per": 1.0,
+    "value": 5,
+    "cap": 15,
+    "trigger": "попадание навыка",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "durin": [
+   {
+    "source": "passive1",
+    "kind": "res_shred",
+    "element": [
+     "pyro",
+     "reaction_element"
+    ],
+    "value": 0.2,
+    "duration": 6,
+    "target": "enemy",
+    "condition": "Dragon of White Flame",
+    "trigger": "Pyro-реакция или урон по горящему",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "vaporize",
+     "melt"
+    ],
+    "value": 0.4,
+    "target": "self",
+    "condition": "Dragon of Dark Decay",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "dmg_multiplier_bonus",
+    "applies": "периодические атаки дракона",
+    "from_stat": "ATK",
+    "per": 100,
+    "value": 0.03,
+    "cap": 0.75,
+    "stacks": 10,
+    "consume": "1 стак за удар",
+    "duration": 20,
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "emilie": [
+   {
+    "source": "passive1",
+    "kind": "extra_hit",
+    "applies": "skill",
+    "from_stat": "ATK",
+    "value": 6.0,
+    "element": "dendro",
+    "trigger": "2 Scents на Case 2 уровня",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "target": "self",
+    "from_stat": "ATK",
+    "per": 1000,
+    "value": 0.15,
+    "cap": 0.36,
+    "condition": "враг горит",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive3",
+    "kind": "stat_bonus",
+    "stat": "PYRO_RES",
+    "value": 0.85,
+    "target": "party",
+    "applies": "Burning DMG",
+    "condition": "Lumidouce Case на поле",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
   ]
  }
 }
