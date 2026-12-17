@@ -3428,6 +3428,702 @@
     "verified": false,
     "data_source": "genshin-db (текст таланта, разобран вручную)"
    }
+  ],
+  "mona": [
+   {
+    "source": "burst",
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "from_hit": "DMG Bonus",
+    "target": "party",
+    "condition": "Omen на враге",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "extra_unit",
+    "applies": "Phantom",
+    "value": 0.5,
+    "condition": "после 2s спринта",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_from_stat",
+    "stat": "HYDRO_DMG",
+    "from_stat": "ER",
+    "value": 0.2,
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "mualani": [
+   {
+    "source": "skill",
+    "kind": "state_change",
+    "condition": "Nightsoul's Blessing",
+    "note": "обычные атаки = Sharky's Bites от HP",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "skill",
+    "kind": "stacking_damage",
+    "applies": "Sharky's Bite",
+    "from_hit": "Wave Momentum DMG Bonus",
+    "max_stacks": 3,
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "skill",
+    "kind": "stacking_damage",
+    "applies": "Sharky's Surging Bite",
+    "from_hit": "Sharky's Surging Bite Additional DMG Bonus",
+    "target": "self",
+    "condition": "3 стака",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "energy_restore",
+    "resource": "Nightsoul",
+    "value": 20,
+    "target": "self",
+    "trigger": "подбор Puffer",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "flat_dmg_from_stat",
+    "applies": "burst",
+    "from_stat": "HP",
+    "by_count": {
+     "1": 0.15,
+     "2": 0.3,
+     "3": 0.45
+    },
+    "per": "стак Wavechaser",
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "nahida": [
+   {
+    "source": "burst",
+    "kind": "dmg_bonus",
+    "applies": "Tri-Karma Purification",
+    "from_hit": "Pyro: DMG Bonus",
+    "target": "self",
+    "condition": "Pyro в отряде, в зоне",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "interval_reduction",
+    "applies": "Tri-Karma Purification",
+    "target": "self",
+    "condition": "Electro в отряде",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "duration_extension",
+    "applies": "burst",
+    "condition": "Hydro в отряде",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "stat_from_stat",
+    "stat": "EM",
+    "from_stat": "PARTY_MAX_EM",
+    "value": 0.25,
+    "cap": 250,
+    "target": "active",
+    "condition": "в зоне",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "dmg_bonus",
+    "applies": "Tri-Karma Purification",
+    "from_stat": "EM",
+    "over": 200,
+    "per": 1,
+    "value": 0.001,
+    "cap": 0.8,
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "applies": "Tri-Karma Purification",
+    "from_stat": "EM",
+    "over": 200,
+    "per": 1,
+    "value": 0.0003,
+    "cap": 0.24,
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "navia": [
+   {
+    "source": "skill",
+    "kind": "stacking_damage",
+    "applies": "skill",
+    "max_stacks": 6,
+    "note": "урон растёт от стаков Crystal Shrapnel",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "infusion",
+    "element": "geo",
+    "target": "self",
+    "applies": [
+     "normal",
+     "charged",
+     "plunge"
+    ],
+    "duration": 4,
+    "trigger": "skill",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "charged",
+     "plunge"
+    ],
+    "value": 0.4,
+    "duration": 4,
+    "target": "self",
+    "trigger": "skill",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.2,
+    "per": "Pyro/Electro/Cryo/Hydro в отряде",
+    "max_stacks": 2,
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "nefer": [
+   {
+    "source": "burst",
+    "kind": "stacking_damage",
+    "applies": "burst",
+    "from_hit": "DMG Bonus",
+    "note": "за стак Veil of Falsehood",
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": 100,
+    "duration": 8,
+    "target": "self",
+    "condition": "moonsign:ascendant_gleam, 3 стака Veil",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "resource_gain_bonus",
+    "resource": "Verdant Dew",
+    "from_stat": "EM",
+    "over": 500,
+    "per": 100,
+    "value": 0.1,
+    "cap": 0.5,
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive3",
+    "kind": "reaction_base_bonus",
+    "reaction": [
+     "lunar_bloom"
+    ],
+    "from_stat": "EM",
+    "per": 1,
+    "value": 0.000175,
+    "cap": 0.14,
+    "target": "party",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive3",
+    "kind": "moonsign_level",
+    "value": 1,
+    "target": "party",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "neuvillette": [
+   {
+    "source": "passive1",
+    "kind": "dmg_multiplier",
+    "applies": "Charged Attack: Equitable Judgment",
+    "by_count": {
+     "1": 1.1,
+     "2": 1.25,
+     "3": 1.6
+    },
+    "per": "стак Past Draconic Glories",
+    "duration": 30,
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "HYDRO_DMG",
+    "from_stat": "CURRENT_HP_PERCENT",
+    "over": 30,
+    "per": 1,
+    "value": 0.006,
+    "cap": 0.3,
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "nicole": [
+   {
+    "source": "skill",
+    "kind": "stat_from_stat",
+    "stat": "ATK_flat",
+    "from_stat": "ATK",
+    "from_hit": "Grace of Kenosis ATK Bonus Ratio",
+    "cap_from_hit": "Grace of Kenosis Max ATK Bonus",
+    "target": "party",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "skill",
+    "kind": "shield",
+    "from_stat": "ATK",
+    "target": "active",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "extra_hit",
+    "from_stat": "ATK_OF_ACTIVE",
+    "element": "active_element",
+    "cooldown": 3,
+    "max_triggers": 4,
+    "condition": "Silent Contemplation",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "stat_bonus",
+    "stat": "ATK_flat",
+    "value": 300,
+    "target": "observed_active",
+    "condition": "Guidance of Theosis (3s на поле; Hexerei сразу)",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "ATK_flat",
+    "value": 300,
+    "target": "self",
+    "duration": 8,
+    "condition": "Guidance of Theosis",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "nilou": [
+   {
+    "source": "skill",
+    "kind": "infusion",
+    "element": "hydro",
+    "target": "self",
+    "applies": [
+     "normal"
+    ],
+    "condition": "Pirouette",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": 100,
+    "target": "party",
+    "duration": 10,
+    "condition": "только Dendro и Hydro",
+    "trigger": "получение Dendro-урона",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "reaction_change",
+    "reaction": [
+     "bloom"
+    ],
+    "note": "Bountiful Cores вместо Dendro Cores",
+    "condition": "только Dendro и Hydro",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "bountiful_core"
+    ],
+    "from_stat": "HP",
+    "over": 30000,
+    "per": 1000,
+    "value": 0.09,
+    "cap": 4.0,
+    "target": "party",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "ningguang": [
+   {
+    "source": "normal",
+    "kind": "stacking_damage",
+    "applies": "charged",
+    "from_hit": "DMG per Star Jade",
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "stacking_damage",
+    "applies": "burst",
+    "from_hit": "DMG Per Gem",
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "stamina_reduction",
+    "value": 1.0,
+    "applies": "charged",
+    "target": "self",
+    "condition": "есть Star Jade",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "GEO_DMG",
+    "value": 0.12,
+    "duration": 10,
+    "target": "party",
+    "trigger": "проход через Jade Screen",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "noelle": [
+   {
+    "source": "skill",
+    "kind": "shield",
+    "from_stat": "DEF",
+    "target": "active",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "skill",
+    "kind": "heal_on_event",
+    "from_stat": "DEF",
+    "target": "party",
+    "trigger": "попадание обычной или заряженной атаки",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "stat_from_stat",
+    "stat": "ATK_flat",
+    "from_stat": "DEF",
+    "from_hit": "ATK Bonus",
+    "target": "self",
+    "condition": "burst",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "infusion",
+    "element": "geo",
+    "target": "self",
+    "applies": [
+     "normal",
+     "charged",
+     "plunge"
+    ],
+    "condition": "burst",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "shield",
+    "from_stat": "DEF",
+    "value": 4.0,
+    "target": "active",
+    "duration": 20,
+    "cooldown": 60,
+    "condition": "вне поля, HP активного < 30%",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "cooldown_reduction",
+    "applies": "skill",
+    "value": 1,
+    "unit": "секунды",
+    "trigger": "каждые 4 попадания",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "ororon": [
+   {
+    "source": "passive1",
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": 1.6,
+    "element": "electro",
+    "cooldown": 1.8,
+    "condition": "есть 10 Nightsoul points",
+    "trigger": "Electro-Charged или Nightsoul-урон союзника",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "energy_restore",
+    "value": 3,
+    "target": "active",
+    "cooldown": 1,
+    "max_triggers": 3,
+    "duration": 15,
+    "trigger": "атака после попадания skill",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "prune": [
+   {
+    "source": "passive1",
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": 1.5,
+    "element": "absorbed",
+    "applies": "burst",
+    "trigger": "Swirl или Stellar Swirl от Bell",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "flat_multiplier_from_stat",
+    "from_stat": "ATK",
+    "over": 2000,
+    "per": 1,
+    "value": 0.00025,
+    "cap": 0.5,
+    "target": "party_except_self",
+    "duration": 5,
+    "note": "повышает урон удара",
+    "trigger": "конвертированный удар молотом",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "qiqi": [
+   {
+    "source": "skill",
+    "kind": "heal_over_time",
+    "from_stat": "ATK",
+    "target": "active",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "skill",
+    "kind": "heal_on_event",
+    "from_stat": "ATK",
+    "target": "party",
+    "trigger": "попадание обычной или заряженной атаки",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "heal_on_event",
+    "target": "attacker",
+    "trigger": "урон по цели с Talisman",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "healing_bonus",
+    "value": 0.2,
+    "target": "healed",
+    "duration": 8,
+    "trigger": "реакция под Herald of Frost",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "status_apply",
+    "applies": "Talisman",
+    "chance": 0.5,
+    "duration": 6,
+    "cooldown": 30,
+    "target": "enemy",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "raiden_shogun": [
+   {
+    "source": "skill",
+    "kind": "dmg_bonus",
+    "applies": "burst",
+    "from_hit": "Elemental Burst DMG Bonus",
+    "per": "энергия взрыва получателя",
+    "target": "party",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "skill",
+    "kind": "extra_hit",
+    "element": "electro",
+    "cooldown": 0.9,
+    "target": "party",
+    "trigger": "атаки союзников (Eye of Stormy Judgment)",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "infusion",
+    "element": "electro",
+    "target": "self",
+    "applies": [
+     "normal",
+     "charged",
+     "plunge"
+    ],
+    "condition": "Musou Isshin",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "stacking_damage",
+    "applies": "burst",
+    "from_hit": "Resolve Bonus",
+    "note": "за стак Resolve",
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "energy_restore",
+    "from_hit": "Musou Isshin Energy Restoration",
+    "target": "party",
+    "cooldown": 1,
+    "max_triggers": 5,
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "stacks",
+    "applies": "Resolve",
+    "value": 2,
+    "cooldown": 3,
+    "trigger": "отряд получил частицу",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_from_stat",
+    "stat": "ELECTRO_DMG",
+    "from_stat": "ER",
+    "over": 1.0,
+    "per": 0.01,
+    "value": 0.004,
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "resource_gain_bonus",
+    "resource": "Energy",
+    "from_stat": "ER",
+    "over": 1.0,
+    "per": 0.01,
+    "value": 0.006,
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
   ]
  }
 }
