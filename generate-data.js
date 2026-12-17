@@ -1,5 +1,9 @@
 /**
- * paimon-engine/generate-data.js — v2.0.1.7
+ * paimon-engine/generate-data.js — v2.0.1.8
+ *
+ * v2.0.1.8:
+ *  - все JSON пишутся в data/.
+ *  - пассивки: убран фильтр heal/shield (Baizhu снова HP).
  *
  * v2.0.1.7:
  *  - scaling активных талантов из attributes.labels (inferScalingFromLabels).
@@ -69,7 +73,8 @@ const YATTA_LANG = { ru: 'ru', en: 'en', zh: 'zh-cn' };
 const OVERRIDES_PATH = path.join('overrides', 'combat.json');
 const OVERRIDE_MAX_AGE_DAYS = 90;
 
-const BUILD_VERSION = '2.0.1.7';
+const BUILD_VERSION = '2.0.1.8';
+const DATA_DIR = 'data';
 const BUILD_TAG = '2.0';
 
 const CANONICAL_ROLES = ['mainDps', 'subDps', 'support', 'healer', 'shielder', 'driver'];
@@ -113,7 +118,8 @@ const repoTreeCache = new Map();
 // =============================================================================
 function ensureDir(dir) { if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true }); }
 
-function writeIfChanged(file, content) {
+function writeIfChanged(name, content) {
+  const file = path.join(DATA_DIR, name);
   ensureDir(path.dirname(file));
   if (fs.existsSync(file)) {
     const old = fs.readFileSync(file, 'utf8');
@@ -1677,12 +1683,12 @@ function inferScalingFromLabels(talentMap, passivesList = []) {
   if (!votes.some(v => v.size)) votes = [readTalent('normal')];
   for (const v of votes) for (const k of v) scores[k] += 1;
 
-  // пассивки: прежний текстовый разбор, без предложений про ATK SPD / лечение / щиты
+  // пассивки: прежний текстовый разбор, без предложений про ATK SPD
   const passiveText = (passivesList || [])
     .map(p => (p && p.description) || '')
     .join('. ')
     .split(/[.!?]+(?!\d)/)
-    .filter(x => !/ATK\s*SPD|\bheal|regenerat|\bshield\b/i.test(x))
+    .filter(x => !/ATK\s*SPD/i.test(x))
     .join('. ');
   const passive = inferScaling('', '', '', [{ description: passiveText }]).scores;
   for (const k of Object.keys(passive)) scores[k] += passive[k];
@@ -2129,8 +2135,9 @@ function generateManifest(context) {
     files: {}
   };
   for (const file of files) {
-    if (fs.existsSync(file)) {
-      const content = fs.readFileSync(file, 'utf8');
+    const full = path.join(DATA_DIR, file);
+    if (fs.existsSync(full)) {
+      const content = fs.readFileSync(full, 'utf8');
       manifest.files[file] = { sha256: sha256(content), size: content.length };
     }
   }

@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: '0 0 * * *'   # раз в сутки, в 00:00 UTC
   workflow_dispatch:      # ручной запуск из вкладки Actions
+  push:
+    branches: [main]
+    paths:
+      - 'generate-data.js'
 
 permissions:
   contents: write         # нужно для push в main
@@ -39,13 +43,14 @@ jobs:
           # Все API-кандидаты для версии игры мертвы (Ambr — DNS, Yatta /version — 404,
           # genshin-db не содержит version-поля). Fallback через env.
           # Значение поправь под актуальный патч, если нужно.
-          GAME_VERSION_FALLBACK: '5.3'
+          GAME_VERSION_FALLBACK: '7.3'
         run: node generate-data.js
 
       - name: Validate generated JSON
         run: |
           node -e "
             const fs = require('fs');
+            process.chdir('data');
             const files = [
               'curves.json',
               'weapons.json',
@@ -96,20 +101,7 @@ jobs:
       - name: Commit generated data
         id: commit
         run: |
-          git add \
-            curves.json \
-            weapons.json \
-            weapon_passives.json \
-            characters.json \
-            skills.json \
-            character_passives.json \
-            constellations.json \
-            character_combat.json \
-            artifacts.json \
-            artifact_effects.json \
-            uid_map.json \
-            manifest.json \
-            locales/
+          git add data/
           if git diff --cached --quiet; then
             echo "changed=false" >> $GITHUB_OUTPUT
             echo "Нет изменений для коммита"
