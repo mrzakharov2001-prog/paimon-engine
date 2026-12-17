@@ -137,3 +137,4 @@ console.log('combat_hits.json:', Object.keys(characters).length, 'персона
   console.log(`gear_effects: оружие ${Object.keys(weapons).length}, комплекты ${Object.keys(gear.artifacts).length}, без эффектов ${missing.length}`);
   if (errors.length) console.warn(errors.join('\n'));
 }
+require('./build-site-data.js');

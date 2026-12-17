@@ -1,1130 +1,267 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<title>Paimon's Choice — Тейват Оптимизатор</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1/dist/driver.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Paimon Choice</title>
 <style>
-:root{
-  --bg-deep:#05080f; --bg-panel:rgba(12,18,32,.82); --bg-panel-2:rgba(18,26,44,.9);
-  --gold:#f0c05a; --gold-bright:#ffd87a; --text:#e8ecf8; --muted:#8b93b0;
-  --green:#4ad98a; --red:#ff5c6c; --line:rgba(240,192,90,.18);
-  --pyro:#ff7a5c; --hydro:#4aa8ff; --anemo:#5ce6be; --electro:#bf82ff;
-  --dendro:#8ce668; --cryo:#8ce1ff; --geo:#ffd06e;
-  --radius:18px; --radius-sm:12px;
-  /* ↓ ЗАМЕНИ НА ПРЯМУЮ ССЫЛКУ НА СВОЙ ФОН ЗАГРУЗКИ ↓ */
-  --loading-bg: radial-gradient(circle at 50% 30%, #16203a 0%, #05080f 70%);
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{
-  font-family:'Outfit',system-ui,sans-serif; color:var(--text);
-  background:var(--bg-deep); min-height:100vh; overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-}
-body::before{
-  content:''; position:fixed; inset:0; z-index:-2; pointer-events:none;
-  background:
-    radial-gradient(900px 600px at 15% 10%, rgba(74,168,255,.10), transparent 60%),
-    radial-gradient(800px 500px at 85% 20%, rgba(240,192,90,.08), transparent 60%),
-    radial-gradient(700px 700px at 50% 110%, rgba(191,130,255,.08), transparent 60%),
-    var(--bg-deep);
-}
-body::after{
-  content:''; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5;
-  background-image:
-    radial-gradient(1.2px 1.2px at 12% 18%, #fff8 50%, transparent 51%),
-    radial-gradient(1px 1px at 28% 42%, #fff6 50%, transparent 51%),
-    radial-gradient(1.4px 1.4px at 44% 12%, #ffe9a8 50%, transparent 51%),
-    radial-gradient(1px 1px at 62% 28%, #fff5 50%, transparent 51%),
-    radial-gradient(1.2px 1.2px at 78% 58%, #fff7 50%, transparent 51%),
-    radial-gradient(1px 1px at 88% 16%, #ffe9a8 50%, transparent 51%),
-    radial-gradient(1px 1px at 52% 72%, #fff4 50%, transparent 51%),
-    radial-gradient(1.2px 1.2px at 22% 82%, #fff6 50%, transparent 51%);
-  background-size:auto;
-}
-button,input,select{font-family:inherit;color:inherit}
-button{cursor:pointer}
-img{max-width:100%;display:block}
-
-/* ===== ЗАГРУЗОЧНЫЙ ЭКРАН ===== */
-#loader{
-  position:fixed; inset:0; z-index:10000; display:flex; flex-direction:column;
-  align-items:center; justify-content:center; gap:22px; padding:24px;
-  background:var(--loading-bg); background-size:cover; background-position:center;
-  transition:opacity .6s ease, visibility .6s;
-}
-#loader::before{content:''; position:absolute; inset:0; background:radial-gradient(ellipse at center, transparent 30%, rgba(5,8,15,.75) 100%)}
-#loader.hidden{opacity:0; visibility:hidden; pointer-events:none}
-.loader-inner{position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; gap:18px; width:min(420px,90vw)}
-.loader-title{font-family:'Cinzel',serif; font-size:clamp(24px,6vw,38px); letter-spacing:.08em; font-weight:800;
-  background:linear-gradient(180deg,#fff6dc,var(--gold) 55%,#b8862f); -webkit-background-clip:text; background-clip:text; color:transparent; text-align:center}
-.loader-sub{color:var(--muted); font-size:14px; letter-spacing:.2em; text-transform:uppercase; text-align:center}
-.loader-bar{width:100%; height:8px; border-radius:999px; background:rgba(255,255,255,.08); overflow:hidden; border:1px solid var(--line)}
-.loader-bar-fill{height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#b8862f,var(--gold-bright),#fff1c9); transition:width .35s ease; box-shadow:0 0 18px rgba(240,192,90,.55)}
-.loader-stage{font-size:13px; color:var(--muted); min-height:18px; text-align:center}
-.paimon-float{width:74px; height:74px; filter:drop-shadow(0 0 18px rgba(240,192,90,.5)); animation:float 3.4s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-
-/* ===== ШАПКА ===== */
-.topbar{
-  position:sticky; top:0; z-index:900; display:flex; align-items:center; gap:12px;
-  padding:12px 18px; background:rgba(5,8,15,.78); backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
-}
-.hamburger{
-  width:42px; height:42px; border-radius:12px; border:1px solid var(--line);
-  background:rgba(240,192,90,.06); color:var(--gold); font-size:20px; display:grid; place-items:center;
-  transition:.2s;
-}
-.hamburger:hover{background:rgba(240,192,90,.16)}
-.brand{display:flex; align-items:center; gap:10px; margin-right:auto; min-width:0}
-.logo-emblem{
-  width:40px; height:40px; border-radius:50%; flex:0 0 auto;
-  background:radial-gradient(circle at 35% 30%, #fff3cf, var(--gold) 55%, #7a5520);
-  border:2px solid rgba(255,216,122,.85); box-shadow:0 0 18px rgba(240,192,90,.45);
-  display:grid; place-items:center; color:#2a1c08; font-weight:800; font-family:'Cinzel',serif; font-size:16px;
-}
-.brand-name{font-family:'Cinzel',serif; font-weight:800; font-size:clamp(16px,4vw,22px); letter-spacing:.06em;
-  background:linear-gradient(180deg,#fff6dc,var(--gold) 60%,#b8862f); -webkit-background-clip:text; background-clip:text; color:transparent;
-  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.brand-tag{font-size:11px; color:var(--muted); letter-spacing:.18em; text-transform:uppercase; display:none}
-@media(min-width:560px){.brand-tag{display:block}}
-.lang-btn{
-  border:1px solid var(--line); background:rgba(240,192,90,.06); color:var(--gold);
-  padding:9px 14px; border-radius:12px; font-weight:600; font-size:13px; letter-spacing:.06em; transition:.2s;
-}
-.lang-btn:hover{background:rgba(240,192,90,.16)}
-
-/* ===== САЙДБАР ===== */
-.sidebar{
-  position:fixed; inset:0 auto 0 0; width:min(300px,84vw); z-index:1000;
-  background:linear-gradient(180deg,rgba(10,15,28,.98),rgba(7,11,20,.98));
-  border-right:1px solid var(--line); transform:translateX(-102%); transition:transform .32s cubic-bezier(.4,0,.2,1);
-  display:flex; flex-direction:column; padding:18px 14px;
-}
-.sidebar.open{transform:translateX(0)}
-.sidebar-backdrop{position:fixed; inset:0; z-index:950; background:rgba(0,0,0,.55); opacity:0; visibility:hidden; transition:.3s}
-.sidebar-backdrop.open{opacity:1; visibility:visible}
-.sidebar-head{display:flex; align-items:center; justify-content:space-between; padding:4px 8px 18px; border-bottom:1px solid var(--line)}
-.sidebar-title{font-family:'Cinzel',serif; color:var(--gold); font-size:15px; letter-spacing:.1em}
-.sidebar-close{width:36px; height:36px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--muted); font-size:18px}
-.nav{margin-top:16px; display:flex; flex-direction:column; gap:4px}
-.nav-item{
-  display:flex; align-items:center; gap:12px; padding:13px 14px; border-radius:12px; border:1px solid transparent;
-  background:transparent; color:var(--muted); font-size:15px; font-weight:500; text-align:left; transition:.2s;
-}
-.nav-item:hover{background:rgba(240,192,90,.06); color:var(--text)}
-.nav-item.active{color:var(--gold-bright); background:rgba(240,192,90,.10); border-color:var(--line); box-shadow:inset 3px 0 0 var(--gold)}
-.nav-item .ico{font-size:18px; width:22px; text-align:center}
-.sidebar-foot{margin-top:auto; padding:14px 10px 4px; border-top:1px solid var(--line); display:flex; justify-content:space-between; font-size:12px; color:var(--muted)}
-.sidebar-foot b{color:var(--gold)}
-
-/* ===== ОСНОВНОЙ КОНТЕНТ ===== */
-main{padding:20px 16px 80px; max-width:1240px; margin:0 auto; display:flex; flex-direction:column; gap:22px}
-@media(min-width:900px){main{padding:28px 28px 80px}}
-.tab-panel{display:none; flex-direction:column; gap:22px}
-.tab-panel.active{display:flex}
-
-.card{
-  background:var(--bg-panel); border:1px solid var(--line); border-radius:var(--radius);
-  padding:20px; backdrop-filter:blur(10px); box-shadow:0 18px 50px rgba(0,0,0,.35);
-}
-.card-head{display:flex; align-items:center; gap:10px; margin-bottom:16px}
-.card-ico{
-  width:36px; height:36px; border-radius:10px; display:grid; place-items:center; font-size:17px;
-  background:rgba(240,192,90,.10); border:1px solid var(--line); color:var(--gold);
-}
-.card-title{font-family:'Cinzel',serif; font-size:clamp(17px,3.4vw,21px); font-weight:700; letter-spacing:.04em; margin:0}
-.card-sub{color:var(--muted); font-size:13px; margin:4px 0 0}
-.row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
-.row > *{min-width:0}
-.field{flex:1 1 220px; display:flex; flex-direction:column; gap:6px}
-.field label{font-size:12px; color:var(--muted); letter-spacing:.06em; text-transform:uppercase}
-input[type=text],input[type=number],select{
-  width:100%; background:rgba(255,255,255,.04); border:1px solid var(--line); border-radius:12px;
-  padding:12px 14px; color:var(--text); font-size:14px; outline:none; transition:.2s;
-}
-input:focus,select:focus{border-color:var(--gold); box-shadow:0 0 0 3px rgba(240,192,90,.12)}
-select{appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%); background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%; background-size:5px 5px,5px 5px; background-repeat:no-repeat; padding-right:36px}
-.btn{
-  border:1px solid var(--line); background:rgba(240,192,90,.10); color:var(--gold-bright);
-  padding:12px 18px; border-radius:12px; font-weight:600; font-size:14px; letter-spacing:.04em;
-  transition:.2s; white-space:nowrap;
-}
-.btn:hover{background:rgba(240,192,90,.22); transform:translateY(-1px)}
-.btn:active{transform:translateY(0)}
-.btn.primary{background:linear-gradient(180deg,#f6d488,var(--gold) 55%,#b8862f); color:#241a08; border-color:transparent; box-shadow:0 8px 24px rgba(240,192,90,.28)}
-.btn.primary:hover{filter:brightness(1.06)}
-.btn.ghost{background:transparent; color:var(--muted)}
-.btn.danger{color:var(--red); border-color:rgba(255,92,108,.3); background:rgba(255,92,108,.06)}
-.btn.danger:hover{background:rgba(255,92,108,.14)}
-.btn.sm{padding:8px 12px; font-size:13px; border-radius:10px}
-.btn:disabled{opacity:.45; cursor:not-allowed; transform:none}
-
-.chip{display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:999px; font-size:12px; font-weight:500; background:rgba(255,255,255,.05); border:1px solid var(--line); color:var(--muted)}
-.chip.gold{color:var(--gold-bright); border-color:rgba(240,192,90,.35); background:rgba(240,192,90,.08)}
-.chip.green{color:var(--green); border-color:rgba(74,217,138,.3); background:rgba(74,217,138,.08)}
-
-/* ===== КАРТОЧКА ПЕРСОНАЖА ===== */
-.roster-grid{display:grid; grid-template-columns:1fr; gap:14px}
-@media(min-width:760px){.roster-grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:1080px){.roster-grid{grid-template-columns:repeat(3,1fr)}}
-.char-card{
-  --el-color: var(--gold);
-  position:relative; background:var(--bg-panel-2); border:1px solid var(--line); border-radius:var(--radius);
-  padding:16px; display:flex; flex-direction:column; gap:12px; transition:.22s;
-}
-.char-card:hover{transform:translateY(-3px); border-color:var(--el-color); box-shadow:0 0 0 1px var(--el-color) inset, 0 14px 40px -12px var(--el-color)}
-.char-card.selected{border-color:var(--gold-bright); box-shadow:0 0 0 2px var(--gold) inset, 0 0 28px -6px var(--gold)}
-.char-top{display:flex; gap:12px; align-items:flex-start}
-.char-avatar{
-  position:relative; width:74px; height:74px; border-radius:50%; flex:0 0 auto; overflow:hidden;
-  border:2px solid var(--el-color); background:rgba(255,255,255,.04); box-shadow:0 0 16px -4px var(--el-color);
-}
-.char-avatar img{width:100%; height:100%; object-fit:cover}
-.char-avatar .el-dot{position:absolute; right:2px; bottom:2px; width:14px; height:14px; border-radius:50%; background:var(--el-color); border:2px solid #0b1220}
-.char-meta{flex:1; min-width:0}
-.char-name{font-weight:700; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.char-line{font-size:12px; color:var(--muted); margin-top:4px; display:flex; gap:8px; align-items:center; flex-wrap:wrap}
-.stars{color:var(--gold); font-size:12px; letter-spacing:1px}
-.char-actions{display:flex; gap:6px; margin-left:auto}
-.icon-btn{width:34px; height:34px; border-radius:10px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted); display:grid; place-items:center; font-size:15px; transition:.2s}
-.icon-btn:hover{color:var(--text); border-color:var(--gold)}
-.char-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
-.stat-box{background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); border-radius:10px; padding:8px 9px; min-width:0}
-.stat-box .k{font-size:10px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.stat-box .v{font-size:13px; font-weight:600; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.char-foot{display:flex; gap:8px; align-items:center}
-.char-foot select{flex:1; padding:9px 12px; font-size:13px}
-
-/* ===== КАРТОЧКА ОТРЯДА ===== */
-.team-card{
-  background:var(--bg-panel-2); border:1px solid var(--line); border-radius:var(--radius);
-  padding:16px; display:flex; flex-direction:column; gap:12px; transition:.2s;
-}
-.team-card:hover{border-color:var(--gold); box-shadow:0 14px 40px -14px rgba(240,192,90,.5)}
-.team-head{display:flex; align-items:center; justify-content:space-between; gap:10px}
-.team-dps{font-family:'Cinzel',serif; color:var(--gold-bright); font-weight:800; font-size:16px}
-.team-avatars{display:flex; gap:10px}
-.team-avatars .ta{width:56px; height:56px; border-radius:50%; border:2px solid var(--el,var(--gold)); overflow:hidden; background:rgba(255,255,255,.04)}
-.team-avatars .ta img{width:100%; height:100%; object-fit:cover}
-.dps-bar{height:10px; border-radius:999px; overflow:hidden; display:flex; background:rgba(255,255,255,.06)}
-.dps-bar span{height:100%}
-.team-res{display:flex; flex-wrap:wrap; gap:6px}
-.team-legend{display:flex; flex-wrap:wrap; gap:8px; font-size:11px; color:var(--muted)}
-
-/* ===== ТАЙМЛАЙН ===== */
-.timeline{position:relative; display:flex; flex-direction:column; gap:6px; padding:8px 0}
-.tl-row{display:grid; grid-template-columns:38px 1fr; align-items:center; gap:8px}
-.tl-avatar{width:34px; height:34px; border-radius:50%; border:1px solid var(--line); overflow:hidden; background:rgba(255,255,255,.04)}
-.tl-avatar img{width:100%; height:100%; object-fit:cover}
-.tl-track{position:relative; height:30px; border-radius:8px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.05)}
-.tl-block{position:absolute; top:3px; bottom:3px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; color:#0b1220; overflow:hidden; padding:0 3px; cursor:default}
-.tl-block:hover{filter:brightness(1.15)}
-.tl-grid{position:absolute; inset:0; pointer-events:none; background-image:linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px); background-size:10% 100%}
-
-/* ===== АРТЕФАКТЫ ===== */
-.relic-list{display:flex; flex-direction:column; gap:10px}
-.relic{background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); border-radius:12px; padding:12px}
-.relic-head{display:flex; align-items:center; gap:10px; margin-bottom:8px}
-.relic-head img{width:38px; height:38px; border-radius:8px; background:rgba(255,255,255,.05); object-fit:cover}
-.relic-name{font-weight:600; font-size:14px}
-.relic-grade{margin-left:auto; font-family:'Cinzel',serif; font-weight:800; color:var(--gold-bright)}
-.subs{display:flex; flex-wrap:wrap; gap:8px}
-.sub{display:flex; align-items:center; gap:6px; background:rgba(255,255,255,.03); border-radius:999px; padding:4px 10px 4px 4px; font-size:12px}
-.sub .ring{width:22px; height:22px}
-.sub .val{color:var(--muted)}
-
-/* ===== ДВИЖОК ===== */
-.diag-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px}
-.diag-box{background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); border-radius:12px; padding:12px}
-.diag-box .k{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em}
-.diag-box .v{font-size:15px; font-weight:600; margin-top:4px; word-break:break-word}
-
-/* ===== ПРОЧЕЕ ===== */
-.empty{color:var(--muted); font-size:14px; padding:18px; text-align:center; border:1px dashed rgba(255,255,255,.12); border-radius:14px}
-.toast{
-  position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(20px);
-  background:rgba(12,18,32,.95); border:1px solid var(--line); color:var(--text);
-  padding:12px 18px; border-radius:12px; font-size:14px; z-index:12000; opacity:0; transition:.3s; pointer-events:none;
-  box-shadow:0 10px 30px rgba(0,0,0,.5);
-}
-.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
-.hidden{display:none!important}
-::-webkit-scrollbar{width:8px; height:8px}
-::-webkit-scrollbar-thumb{background:rgba(240,192,90,.25); border-radius:999px}
-::-webkit-scrollbar-track{background:transparent}
+:root{--bg:#0b1030;--bg2:#1b2158;--panel:rgba(22,28,70,.78);--line:rgba(240,207,130,.35);--txt:#f4f1ff;--mut:#a9abd4;--acc:#f0cf82;--onacc:#231a05;--r:18px;--font:system-ui,-apple-system,"Segoe UI",sans-serif;--head:Georgia,"Times New Roman",serif}
+body[data-v="b"]{--bg:#efe4cc;--bg2:#d9c59c;--panel:rgba(255,250,236,.9);--line:rgba(122,86,40,.35);--txt:#3b2b18;--mut:#7d6a4c;--acc:#9a5b23;--onacc:#fff6e6;--r:8px}
+body[data-v="c"]{--bg:#06232c;--bg2:#0d5560;--panel:rgba(255,255,255,.09);--line:rgba(140,245,226,.28);--txt:#eafffb;--mut:#9fd0cb;--acc:#7ff0d6;--onacc:#04241f;--r:26px;--head:system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--txt);background:var(--bg);min-height:100vh;line-height:1.45}
+h1,h2,h3{font-family:var(--head);font-weight:600}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+#bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 80% at 70% 0,var(--bg2),var(--bg) 70%);overflow:hidden}
+#bg svg{position:absolute;bottom:0;width:100%;height:38vh;fill:var(--acc);opacity:.08}
+header{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:10px 16px;background:var(--panel);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header h2{flex:1;font-size:18px}
+.ib{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;flex:none}
+#variants{display:flex;gap:6px;padding:10px 16px 0;justify-content:center;flex-wrap:wrap}
+#variants button,.chip{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;background:var(--panel)}
+#variants button.on,.chip.on,.btn{background:var(--acc);color:var(--onacc);font-weight:600}
+main{max-width:820px;margin:0 auto;padding:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;backdrop-filter:blur(10px)}
+.btn{border-radius:12px;padding:11px 18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input{flex:1;min-width:150px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.12)}
+.mut{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
+.hero{border-radius:var(--r);border:1px solid var(--line);background:var(--panel);overflow:hidden;text-align:center;padding:0 0 7px}
+.ava{aspect-ratio:1;display:grid;place-items:center;font:600 34px var(--head);background:linear-gradient(160deg,var(--el),transparent);position:relative}
+.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero b{font-size:13px;display:block;padding-top:5px}
+body[data-v="b"] .hero{border-width:3px;border-style:double}
+body[data-v="c"] .ava{border-radius:50%;margin:8px 8px 0;overflow:hidden}
+#drawer{position:fixed;z-index:20;top:0;bottom:0;left:0;width:262px;padding:18px 12px;background:var(--bg);border-right:1px solid var(--line);transform:translateX(-102%);transition:.28s;overflow:auto}
+#drawer.open{transform:none}
+#drawer button{display:flex;gap:12px;width:100%;padding:12px;border-radius:12px;text-align:left}
+#drawer button.on{background:var(--acc);color:var(--onacc);font-weight:600}
+#shade{position:fixed;inset:0;z-index:19;background:#0008;display:none}
+#shade.open{display:block}
+.logo{display:flex;flex-direction:column;align-items:center;gap:6px}
+.logo svg{width:96px;height:96px}
+.logo b{font:600 27px var(--head);letter-spacing:.06em;color:var(--acc)}
+.art{position:relative;height:340px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);margin-bottom:12px;background:radial-gradient(90% 80% at 65% 30%,var(--el),transparent),var(--bg2)}
+.art img{position:absolute;top:0;left:50%;height:100%;transform:translateX(-50%)}
+.art .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:13px;padding:20px;text-align:center}
+.art h1{position:absolute;left:16px;bottom:10px;font-size:32px;text-shadow:0 2px 12px #000;color:#fff}
+.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.bar{height:9px;border-radius:9px;background:#0004;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--acc)}
+#load{position:fixed;inset:0;z-index:50;background:#070a22;color:#f4f1ff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .7s}
+#load canvas,#load>svg{position:absolute;left:0;bottom:0;width:100%}
+#load canvas{height:100%}
+#load>svg{height:42vh}
+#load .logo{position:relative;animation:up 1.4s ease both;margin-bottom:18vh}
+#load p{position:absolute;bottom:14px;padding:0 20px;font-size:11px;color:#c3c6ea;text-align:center}
+@keyframes up{from{opacity:0;transform:translateY(24px) scale(.94)}}
+#tour{position:fixed;inset:0;z-index:40;display:none}
+#spot{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px #000a,0 0 0 3px var(--acc);transition:.35s}
+#say{position:fixed;left:12px;right:12px;max-width:440px;margin:auto;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px}
+#say .arrow{position:absolute;font-size:30px;color:var(--acc);animation:bob 1s ease-in-out infinite alternate}
+@keyframes bob{to{translate:0 6px}}
+#paimon{width:64px;height:64px;flex:none;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center;font-size:30px;position:relative;overflow:hidden;transition:.35s}
+#paimon img{position:absolute;inset:0;width:100%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ttl{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.hero span{display:block}.hero.sel{outline:3px solid var(--acc)}
+.item{display:flex;gap:12px;align-items:flex-start}.item img{width:60px;height:60px;flex:none}
+.hit{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}.hit b{white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.stats label{font-size:12px;color:var(--mut)}.stats input{width:100%;min-width:0;padding:7px 10px}
+.err{color:#ff9a8a}
 </style>
 </head>
-<body>
+<body data-v="a">
+<div id="bg"><svg viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 100V70L45 48 80 66 130 20 148 34 165 26 215 74 260 52 300 68 340 38 400 62V100Z"/></svg></div>
 
-<!-- ===== ЗАГРУЗОЧНЫЙ ЭКРАН ===== -->
-<div id="loader">
-  <div class="loader-inner">
-    <svg class="paimon-float" viewBox="0 0 64 64" fill="none">
-      <circle cx="32" cy="32" r="26" stroke="#f0c05a" stroke-width="2" opacity=".5"/>
-      <path d="M20 36c0-7 5-12 12-12s12 5 12 12" stroke="#ffd87a" stroke-width="2.4" stroke-linecap="round"/>
-      <circle cx="26" cy="28" r="2.2" fill="#ffd87a"/><circle cx="38" cy="28" r="2.2" fill="#ffd87a"/>
-      <path d="M26 40c2 2 4 3 6 3s4-1 6-3" stroke="#f0c05a" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-    <div class="loader-title">Paimon's Choice</div>
-    <div class="loader-sub">Тейват · Оптимизатор</div>
-    <div class="loader-bar"><div class="loader-bar-fill" id="loaderFill"></div></div>
-    <div class="loader-stage" id="loaderStage">Инициализация…</div>
-  </div>
+<div id="load">
+  <canvas id="sky"></canvas>
+  <svg viewBox="0 0 400 100" preserveAspectRatio="none"><path fill="#141a48" d="M0 100V55L50 35 90 60 140 8 156 24 172 14 230 66 280 42 320 58 360 30 400 48V100Z"/><path fill="#0d1130" d="M0 100V78L70 62 130 80 210 58 290 82 350 66 400 76V100Z"/></svg>
+  <div class="logo" data-logo></div>
+  <p data-t="legal"></p>
 </div>
 
-<!-- ===== ШАПКА ===== -->
-<header class="topbar">
-  <button class="hamburger" id="btnMenu" data-tour="menu" aria-label="Меню">☰</button>
-  <div class="brand">
-    <div class="logo-emblem">✦</div>
-    <div>
-      <div class="brand-name">Paimon's Choice</div>
-      <div class="brand-tag">Тейват Оптимизатор</div>
-    </div>
-  </div>
-  <button class="lang-btn" id="btnLang" data-tour="lang">RU</button>
+<header>
+  <button class="ib" id="menu" aria-label="menu">☰</button>
+  <h2 id="title"></h2>
+  <button class="ib" id="lang">EN</button>
+  <button class="ib" id="help" aria-label="help">?</button>
 </header>
+<main id="view"></main>
+<div id="shade"></div>
+<nav id="drawer"></nav>
+<div id="tour"><div id="spot"></div><div id="say"><span class="arrow">▲</span><div id="paimon"></div><div><b>Паймон</b><p id="text" style="font-size:14px;margin:4px 0 10px"></p><div class="row"><button class="btn" id="next"></button><button class="chip" id="skip"></button></div></div></div></div>
 
-<!-- ===== САЙДБАР ===== -->
-<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-<aside class="sidebar" id="sidebar">
-  <div class="sidebar-head">
-    <div class="sidebar-title">Paimon's Choice</div>
-    <button class="sidebar-close" id="btnSidebarClose">✕</button>
-  </div>
-  <nav class="nav" id="nav">
-    <button class="nav-item active" data-tab="roster"><span class="ico">👥</span> Ростер</button>
-    <button class="nav-item" data-tab="teams"><span class="ico">⚔️</span> Отряды</button>
-    <button class="nav-item" data-tab="rotation"><span class="ico">⏱️</span> Ротация</button>
-    <button class="nav-item" data-tab="artifacts"><span class="ico">💎</span> Артефакты</button>
-    <button class="nav-item" data-tab="weapons"><span class="ico">🗡️</span> Оружие</button>
-    <button class="nav-item" data-tab="engine"><span class="ico">⚙️</span> Движок</button>
-  </nav>
-  <div class="sidebar-foot">
-    <span>v2.x</span>
-    <b id="schemaBadge">2.0.1.9</b>
-  </div>
-</aside>
-
-<!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
-<main>
-
-  <!-- РОСТЕР -->
-  <section class="tab-panel active" id="tab-roster">
-    <div class="card">
-      <div class="card-head"><div class="card-ico">✦</div><div><h2 class="card-title">Загрузка из Enka</h2><p class="card-sub">Введи UID и загрузи персонажей автоматически</p></div></div>
-      <div class="row">
-        <div class="field" data-tour="uid">
-          <label>UID</label>
-          <input type="text" id="uidInput" placeholder="Например, 700000000" inputmode="numeric" autocomplete="off">
-        </div>
-        <button class="btn primary" id="btnEnka">Загрузить</button>
-      </div>
-      <div class="row" style="margin-top:10px; justify-content:space-between">
-        <span class="chip" id="enkaStatus">● Ожидание</span>
-        <button class="btn ghost sm" id="btnEnkaDemo">Демо-данные</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head"><div class="card-ico">👥</div><div><h2 class="card-title">Ростер (<span id="rosterCount">0</span>)</h2><p class="card-sub">Добавляй персонажей вручную или из Enka</p></div></div>
-      <div class="row" style="margin-bottom:12px">
-        <div class="field" style="flex:0 0 150px">
-          <label>Фильтр</label>
-          <select id="rosterFilterElement">
-            <option value="">Все стихии</option>
-            <option value="pyro">Пиро</option><option value="hydro">Гидро</option><option value="anemo">Анемо</option>
-            <option value="electro">Электро</option><option value="dendro">Дендро</option><option value="cryo">Крио</option><option value="geo">Гео</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>Поиск</label>
-          <input type="text" id="rosterSearch" placeholder="Имя персонажа…">
-        </div>
-        <button class="btn" id="btnAddManual" data-tour="add">+ Добавить вручную</button>
-      </div>
-      <div class="roster-grid" id="rosterGrid"></div>
-      <div class="empty hidden" id="rosterEmpty">Ростер пуст. Добавь персонажа вручную или загрузи UID.</div>
-    </div>
-  </section>
-
-  <!-- ОТРЯДЫ -->
-  <section class="tab-panel" id="tab-teams">
-    <div class="card">
-      <div class="card-head"><div class="card-ico">⚔️</div><div><h2 class="card-title">Оптимальные отряды</h2><p class="card-sub">Подбор по DPS и резонансам</p></div></div>
-      <div class="row" style="margin-bottom:12px">
-        <div class="field" style="flex:0 0 190px">
-          <label>Уровень талантов</label>
-          <select id="talentLevel">
-            <option value="8">8</option><option value="9">9</option><option value="10" selected>10</option>
-            <option value="11">11</option><option value="12">12</option><option value="13">13</option>
-          </select>
-        </div>
-        <button class="btn primary" id="btnFindTeams">Подобрать отряды</button>
-      </div>
-      <div id="teamsList" class="roster-grid"></div>
-      <div class="empty hidden" id="teamsEmpty">Недостаточно персонажей. Добавь минимум 4.</div>
-    </div>
-  </section>
-
-  <!-- РОТАЦИЯ -->
-  <section class="tab-panel" id="tab-rotation">
-    <div class="card">
-      <div class="card-head"><div class="card-ico">⏱️</div><div><h2 class="card-title">Адаптивная симуляция</h2><p class="card-sub">Таймлайн ротации по персонажам</p></div></div>
-      <div class="row" style="margin-bottom:12px">
-        <div class="field" style="flex:1 1 220px">
-          <label>Команда</label>
-          <select id="rotTeamSelect"></select>
-        </div>
-        <div class="field" style="flex:1 1 200px">
-          <label>Шаблон</label>
-          <select id="rotTemplateSelect"></select>
-        </div>
-        <button class="btn primary" id="btnSimulate">Запустить симуляцию</button>
-      </div>
-      <div class="row" id="rotSummary" style="margin-bottom:10px"></div>
-      <div class="timeline" id="timeline"></div>
-      <div class="empty hidden" id="timelineEmpty">Выбери команду и запусти симуляцию.</div>
-    </div>
-  </section>
-
-  <!-- АРТЕФАКТЫ -->
-  <section class="tab-panel" id="tab-artifacts">
-    <div class="card">
-      <div class="card-head"><div class="card-ico">💎</div><div><h2 class="card-title">Оценка артефактов (KQM RV)</h2><p class="card-sub">Грейд по сабстатам под выбранную роль</p></div></div>
-      <div class="row" style="margin-bottom:12px">
-        <div class="field" style="flex:0 0 240px">
-          <label>Персонаж</label>
-          <select id="artifactCharSelect"></select>
-        </div>
-      </div>
-      <div id="artifactSummary" class="row" style="margin-bottom:10px"></div>
-      <div id="artifactList" class="relic-list"></div>
-      <div class="empty hidden" id="artifactEmpty">Нет реликвий у выбранного персонажа.</div>
-    </div>
-  </section>
-
-  <!-- ОРУЖИЕ -->
-  <section class="tab-panel" id="tab-weapons">
-    <div class="card">
-      <div class="card-head"><div class="card-ico">🗡️</div><div><h2 class="card-title">Оружие</h2><p class="card-sub">Сравнение базового ATK и сабстата под роль</p></div></div>
-      <div id="weaponList" class="relic-list"></div>
-      <div class="empty hidden" id="weaponEmpty">В ростре пока нет персонажей.</div>
-    </div>
-  </section>
-
-  <!-- ДВИЖОК -->
-  <section class="tab-panel" id="tab-engine">
-    <div class="card">
-      <div class="card-head"><div class="card-ico">⚙️</div><div><h2 class="card-title">Движок</h2><p class="card-sub">Диагностика и состояние данных</p></div></div>
-      <div class="diag-grid" id="diagGrid"></div>
-    </div>
-  </section>
-
-</main>
-
-<script src="https://cdn.jsdelivr.net/npm/driver.js@1/dist/driver.iife.js"></script>
 <script>
-/* ============================================================
-   PAIMON'S CHOICE — v2.x (UI + мок-движок)
-   ============================================================ */
-(function(){
-'use strict';
+const $=s=>document.querySelector(s);
+const PROXY='https://script.google.com/macros/s/AKfycbwJGhnaDSCVqqKQOD_rydQaRHRMusixGqh610-HlYV__NBhgeghHapgyng4xNEgGg6Nlw/exec';
+const UI='https://enka.network/ui/';
+const T={
+ru:{legal:'Неофициальный фан-проект. Genshin Impact, игровые материалы и изображения © HoYoverse. Дизайнерские материалы принадлежат их авторам.',
+tabs:['Профиль','Персонажи','Оружие','Артефакты','Отряды','Настройки'],uid:'Введите UID',load:'Загрузить',uidHint:'Откройте «Подробности о персонажах» в профиле игры, чтобы Enka их увидела.',mine:'Мои персонажи',empty:'Пока пусто. Введите UID выше.',search:'Поиск',all:'Все',back:'← Назад',skills:'Навыки и урон',arts:'Артефакты и оценка',weapon:'Оружие',score:'Оценка',noarts:'Артефакты появятся после загрузки по UID.',lvl:'ур.',talent:['Обычная атака','Элементальный навык','Взрыв стихии'],
+rough:'Черновой расчёт: цель 90 ур., сопротивление 10%, без реакций, баффов и созвездий.',demo:'Персонажа нет в вашем профиле: статы условные, их можно менять.',real:'Статы из вашего профиля.',bonus:'Бонус урона %',team:'Отряд',pick:'Нажмите на 4 персонажей или «Подобрать».',find:'Подобрать из моих',clear:'Очистить',res:'Резонансы',total:'Сумма урона навыка и взрыва',replay:'Запустить обучение заново',language:'Язык',design:'Оформление',next:'Дальше',done:'Готово',skip:'Пропустить',wait:'Загрузка…',fail:'Не удалось загрузить: ',uidBad:'UID — это 8–10 цифр',ok:'Загружено персонажей: ',zero:'Витрина пуста или скрыта',need:'Нужно хотя бы 4 персонажа в профиле',
+tour:['Привет! Это меню. Здесь все разделы.','Введи свой UID, и Паймон принесёт твоих персонажей!','Тут можно переключить язык.','Забыл что-то? Нажми «?», и Паймон всё повторит.']},
+en:{legal:'Unofficial fan project. Genshin Impact, game content and images © HoYoverse. Designer artwork belongs to its authors.',
+tabs:['Profile','Characters','Weapons','Artifacts','Teams','Settings'],uid:'Enter UID',load:'Load',uidHint:'Enable “Show Character Details” in your game profile so Enka can see them.',mine:'My characters',empty:'Nothing yet. Enter your UID above.',search:'Search',all:'All',back:'← Back',skills:'Talents and damage',arts:'Artifacts and rating',weapon:'Weapon',score:'Score',noarts:'Artifacts appear after loading by UID.',lvl:'lv.',talent:['Normal Attack','Elemental Skill','Elemental Burst'],
+rough:'Rough estimate: level 90 target, 10% resistance, no reactions, buffs or constellations.',demo:'Not in your profile: placeholder stats, you can edit them.',real:'Stats from your profile.',bonus:'DMG bonus %',team:'Team',pick:'Tap 4 characters or “Pick”.',find:'Pick from mine',clear:'Clear',res:'Resonances',total:'Skill + burst damage total',replay:'Replay tutorial',language:'Language',design:'Theme',next:'Next',done:'Done',skip:'Skip',wait:'Loading…',fail:'Failed to load: ',uidBad:'UID is 8–10 digits',ok:'Characters loaded: ',zero:'Showcase is empty or hidden',need:'You need at least 4 characters in your profile',
+tour:['Hi! This is the menu. All sections live here.','Enter your UID and Paimon will fetch your characters!','Switch the language here.','Forgot something? Tap “?” and Paimon will repeat it all.']}};
+const EL={pyro:['#c4452d','🔥',40],hydro:['#2f72c4','💧',42],cryo:['#4aa7c9','❄',46],electro:['#8456c4','⚡',41],dendro:['#5c9e35','🌿',43],anemo:['#2f9e86','🌪',44],geo:['#b8892b','🪨',45],element_none:['#777','✦',40]};
+const WT={sword:['Мечи','Swords'],claymore:['Двуручные','Claymores'],polearm:['Копья','Polearms'],catalyst:['Катализаторы','Catalysts'],bow:['Луки','Bows']};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get('pc_lang','ru'),roster=store.get('pc_roster',{}),nick=store.get('pc_nick',''),tab=0,hero=null,step=0,q='',flt='',team=[],msg='';
+let DB={characters:[],weapons:[],artifacts:[]},HITS={},RULES={},DEMO={atk:2000,hp:20000,def:1200,em:100,cr:60,cd:120,bonus:47};
+const t=()=>T[lang],li=()=>lang==='ru'?0:1,nm=x=>x?x.n[li()]:'?';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const img=(n,cls='')=>n?`<img class="${cls}" loading="lazy" alt="" src="${UI}${n}.png" onerror="this.remove()">`:'';
+const byId=id=>DB.characters.find(c=>c.id===id);
+const logo=`<svg viewBox="0 0 100 100" fill="none" stroke="#f0cf82" stroke-width="2"><ellipse cx="50" cy="50" rx="45" ry="17" transform="rotate(-24 50 50)" opacity=".6"/><path fill="#f0cf82" stroke="none" d="M50 6C54 36 64 46 94 50 64 54 54 64 50 94 46 64 36 54 6 50 36 46 46 36 50 6Z"/><circle cx="50" cy="50" r="8" fill="#171d52"/><circle cx="87" cy="33" r="4" fill="#fff" stroke="none"/></svg><b>Paimon Choice</b>`;
 
-/* ---------- ENKA PROXY ---------- */
-const ENKA_PROXY = window.ENKA_PROXY || 'https://script.google.com/macros/s/AKfycbwJGhnaDSCVqqKQOD_rydQaRHRMusixGqh610-HlYV__NBhgeghHapgyng4xNEgGg6Nlw/exec';
-window.ENKA_PROXY = ENKA_PROXY;
-const proxied = t => ENKA_PROXY + '?url=' + encodeURIComponent(t);
-
-/* ---------- УТИЛИТЫ ---------- */
-const $ = (s,r=document) => r.querySelector(s);
-const $$ = (s,r=document) => [...r.querySelectorAll(s)];
-const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
-const round = (v,n=1) => Math.round(v*10**n)/10**n;
-
-function toast(msg){
-  let el = $('#toast');
-  if(!el){ el = document.createElement('div'); el.id='toast'; el.className='toast'; document.body.appendChild(el); }
-  el.textContent = msg; el.classList.add('show');
-  clearTimeout(el._t); el._t = setTimeout(()=>el.classList.remove('show'), 2400);
+// ---------- расчёты (черновые) ----------
+const RU_HIT=[[/^(\d+)-Hit DMG$/,'Удар $1'],[/^Charged Attack DMG$/,'Заряженная атака'],[/^Plunge DMG$/,'Урон в падении'],[/^Low\/High Plunge DMG$/,'Низкое/высокое падение'],[/^Skill DMG$/,'Урон навыка'],[/^Aimed Shot$/,'Прицельный выстрел']];
+const hitName=n=>{if(lang==='ru')for(const[r,v]of RU_HIT)if(r.test(n))return n.replace(r,v);return n};
+function statsOf(id){const o=roster[id];return o?o.stats:DEMO}
+function hits(id,type){return ((HITS[id]||{talents:{}}).talents[type]||[]).filter(h=>/damage/.test(h.type))}
+function dmg(c,type,h,i){
+  const s=statsOf(c.id),o=roster[c.id],lv=Math.min(15,Math.max(1,(o&&o.talents[i])||9));
+  const base=h.terms.reduce((a,x)=>a+x.multiplier[lv-1]*(s[x.stat.toLowerCase()]||0),0)*(h.count||1);
+  const phys=type==='normal'&&c.w!=='catalyst';
+  const bonus=(o?(phys?s.phys:s.bonus):(phys?0:s.bonus))||0;
+  return base*(1+bonus/100)*(1+Math.min(s.cr,100)/100*s.cd/100)*0.5*0.9;
 }
+const burstSum=c=>['skill','burst'].reduce((a,ty,i)=>a+hits(c.id,ty).filter(h=>!h.replaces).reduce((b,h)=>b+dmg(c,ty,h,i+1),0),0);
+function mainStat(id){const n={ATK:0,HP:0,DEF:0,EM:0};['normal','skill','burst'].forEach(ty=>hits(id,ty).forEach(h=>h.terms.forEach(x=>n[x.stat]!==undefined&&n[x.stat]++)));return Object.keys(n).sort((a,b)=>n[b]-n[a])[0]}
+const SUB={FIGHT_PROP_CRITICAL:['CRIT Rate','Крит. шанс',3.89,'%'],FIGHT_PROP_CRITICAL_HURT:['CRIT DMG','Крит. урон',7.77,'%'],FIGHT_PROP_ATTACK_PERCENT:['ATK%','Атака%',5.83,'%'],FIGHT_PROP_HP_PERCENT:['HP%','HP%',5.83,'%'],FIGHT_PROP_DEFENSE_PERCENT:['DEF%','Защита%',7.29,'%'],FIGHT_PROP_CHARGE_EFFICIENCY:['ER','Восст. энергии',6.48,'%'],FIGHT_PROP_ELEMENT_MASTERY:['EM','Мастерство стихий',23.31,''],FIGHT_PROP_ATTACK:['ATK','Атака',19.45,''],FIGHT_PROP_HP:['HP','HP',298.75,''],FIGHT_PROP_DEFENSE:['DEF','Защита',23.15,'']};
+const subName=p=>SUB[p]?SUB[p][lang==='ru'?1:0]:p.replace('FIGHT_PROP_','').replace(/_/g,' ').toLowerCase();
+function weight(p,m){const M={ATK:'ATTACK',HP:'HP',DEF:'DEFENSE'}[m];
+  if(/CRITICAL/.test(p))return 1;if(M&&p===`FIGHT_PROP_${M}_PERCENT`)return .75;if(M&&p===`FIGHT_PROP_${M}`)return .25;
+  if(p==='FIGHT_PROP_ELEMENT_MASTERY')return m==='EM'?1:.25;if(p==='FIGHT_PROP_CHARGE_EFFICIENCY')return .5;return 0}
+function score(id){const o=roster[id],m=mainStat(id);
+  const v=o.arts.reduce((a,r)=>a+r.subs.reduce((b,[p,x])=>b+(SUB[p]?x/SUB[p][2]*weight(p,m):0),0),0);
+  const n=Math.min(100,Math.round(v/35*100));return [n>=75?'S':n>=60?'A':n>=45?'B':'C',n]}
 
-/* ---------- ЗАГРУЗКА ДАННЫХ ---------- */
-const DATA_BASES = ['./data/', 'https://mrzakharov2001-prog.github.io/paimon-engine/data/'];
-let DB = { manifest:null, uidMap:null, characters:[], weapons:[], artifacts:[], grading:null, rules:null };
-let STATE = {
-  roster: [],
-  selectedCharKey: null,
-  selectedTeamIdx: null,
-  teams: [],
-  rotResult: null,
-  lang: 'ru'
-};
-
-function setLoader(pct, stage){
-  const f = $('#loaderFill'), s = $('#loaderStage');
-  if(f) f.style.width = clamp(pct,0,100) + '%';
-  if(s && stage) s.textContent = stage;
+// ---------- Enka ----------
+function parseEnka(a){
+  const c=DB.characters.find(x=>x.g===a.avatarId);if(!c)return null;
+  const f=a.fightPropMap||{},r=(k,m=1)=>Math.round((f[k]||0)*m*10)/10;
+  const lv=a.skillLevelMap||{};let ids=Object.keys(lv).sort((x,y)=>x-y);if(a.avatarId===10000002)ids=['10024','10018','10019'];
+  let weapon=null;const arts=[];
+  for(const e of a.equipList||[]){const fl=e.flat||{};
+    if(e.weapon){const w=DB.weapons.find(x=>x.g===e.itemId);weapon={id:w&&w.id,lvl:e.weapon.level,ref:1+(Object.values(e.weapon.affixMap||{})[0]||0)}}
+    if(e.reliquary){const set=+(String(fl.icon||'').match(/UI_RelicIcon_(\d+)_/)||[])[1],main=fl.reliquaryMainstat||{};
+      arts.push({icon:fl.icon,set,lvl:(e.reliquary.level||1)-1,main:[main.mainPropId,main.statValue],subs:(fl.reliquarySubstats||[]).map(s=>[s.appendPropId,s.statValue])})}}
+  return {id:c.id,level:+((a.propMap||{})['4001']||{}).val||90,cons:(a.talentIdList||[]).length,talents:ids.map(k=>lv[k]),weapon,arts,
+    stats:{atk:r(2001),hp:r(2000),def:r(2002),em:r(28),cr:r(20,100),cd:r(22,100),er:r(23,100),bonus:r((EL[c.el]||EL.pyro)[2],100),phys:r(30,100)}};
 }
-async function fetchFirst(path){
-  for(const base of DATA_BASES){
-    try{
-      const res = await fetch(base + path, {cache:'no-store'});
-      if(res.ok) return await res.json();
-    }catch(_){}
-  }
-  return null;
-}
-async function loadAll(){
-  setLoader(5, 'Манифест…');
-  DB.manifest = await fetchFirst('manifest.json');
-  setLoader(15, 'Индекс UID…');
-  DB.uidMap = await fetchFirst('uid_map.json');
-  setLoader(30, 'Персонажи…');
-  DB.characters = (await fetchFirst('characters.json')) || [];
-  setLoader(45, 'Оружие…');
-  DB.weapons = (await fetchFirst('weapons.json')) || [];
-  setLoader(60, 'Артефакты…');
-  DB.artifacts = (await fetchFirst('artifacts.json')) || [];
-  setLoader(72, 'Грейдинг…');
-  DB.grading = await fetchFirst('grading.json');
-  setLoader(82, 'Правила…');
-  DB.rules = await fetchFirst('rules.json');
-  setLoader(92, 'Локали…');
+async function loadEnka(uid){
+  uid=String(uid).trim();if(!/^\d{8,10}$/.test(uid)){msg=t().uidBad;return render()}
+  msg=t().wait;render();
   try{
-    const [lc, lw, la] = await Promise.all([
-      fetchFirst(`locales/${STATE.lang}/characters.json`),
-      fetchFirst(`locales/${STATE.lang}/weapons.json`),
-      fetchFirst(`locales/${STATE.lang}/artifacts.json`)
-    ]);
-    DB.locChars = lc || {}; DB.locWeapons = lw || {}; DB.locArtifacts = la || {};
-  }catch(_){ DB.locChars = DB.locChars || {}; }
-  setLoader(100, 'Готово');
-  await new Promise(r=>setTimeout(r, 420));
-  $('#loader').classList.add('hidden');
+    const d=await(await fetch(`${PROXY}?url=${encodeURIComponent('https://enka.network/api/uid/'+uid+'/')}`)).json();
+    if(d.error)throw new Error(d.error);
+    const list=(d.avatarInfoList||[]).map(parseEnka).filter(Boolean);
+    if(!list.length)msg=t().zero;else{roster={};list.forEach(o=>roster[o.id]=o);store.set('pc_roster',roster);nick=(d.playerInfo||{}).nickname||uid;store.set('pc_nick',nick);store.set('pc_uid',uid);msg=t().ok+list.length}
+  }catch(e){msg=t().fail+e.message}
+  render();
 }
 
-/* ---------- ХЕЛПЕРЫ ДАННЫХ ---------- */
-const elColors = { pyro:'var(--pyro)', hydro:'var(--hydro)', anemo:'var(--anemo)', electro:'var(--electro)', dendro:'var(--dendro)', cryo:'var(--cryo)', geo:'var(--geo)', unknown:'var(--muted)' };
-const elRu = { pyro:'Пиро', hydro:'Гидро', anemo:'Анемо', electro:'Электро', dendro:'Дендро', cryo:'Крио', geo:'Гео', unknown:'—' };
-const weaponRu = { sword:'Одноручное', claymore:'Двуручное', polearm:'Древковое', bow:'Лук', catalyst:'Катализатор' };
-const RU_OVERRIDES = { "Anastasya":"Анастасия (Царица)", "Danica":"Даника", "Vesna":"Весна", "Vodyanitsa":"Водяница", "Mitya":"Мития", "Valery":"Валерий", "Odette":"Одетта" };
-
-function getChar(charId){
-  return DB.characters.find(c => c.id === charId || c.gameId == charId);
+// ---------- экраны ----------
+const card=(c,extra='',attr='data-hero')=>`<button class="hero ${team.includes(c.id)&&tab===4?'sel':''}" ${attr}="${c.id}"><div class="ava" style="--el:${(EL[c.el]||EL.pyro)[0]}">${esc(nm(c)[0])}${img(c.icon)}</div><b>${esc(nm(c))}</b><span class="mut">${extra||'★'.repeat(c.r)}</span></button>`;
+const grid=(list,attr)=>`<div class="grid">${list.map(c=>card(c,roster[c.id]?`${t().lvl} ${roster[c.id].level}`:'',attr)).join('')}</div>`;
+const found=list=>list.filter(x=>(x.n[0]+x.n[1]).toLowerCase().includes(q.toLowerCase()));
+const chips=(items)=>`<div class="card"><div class="row"><input id="q" placeholder="${t().search}" value="${esc(q)}"></div><div class="row" style="margin-top:10px"><button class="chip ${!flt?'on':''}" data-f="">${t().all}</button>${items.map(([k,v])=>`<button class="chip ${flt===k?'on':''}" data-f="${k}">${v}</button>`).join('')}</div></div>`;
+function listHTML(){
+  if(tab===1)return grid(found(DB.characters).filter(c=>!flt||c.el===flt).sort((a,b)=>!!roster[b.id]-!!roster[a.id]||nm(a).localeCompare(nm(b))));
+  if(tab===2)return found(DB.weapons).filter(w=>!flt||w.t===flt).sort((a,b)=>b.r-a.r||nm(a).localeCompare(nm(b))).map(w=>`<div class="card item">${img(w.icon)}<div><h3>${esc(nm(w))}</h3><p class="mut">${'★'.repeat(w.r)} · ${WT[w.t][li()]}</p><p style="font-size:13px">${esc((w.text[li()]||'').replace(/<[^>]+>/g,''))}</p></div></div>`).join('');
+  return found(DB.artifacts).sort((a,b)=>nm(a).localeCompare(nm(b))).map(a=>`<div class="card item">${img(a.icon)}<div><h3>${esc(nm(a))}</h3>${a.b.map((b,i)=>b[li()]?`<p style="font-size:13px;margin-top:6px"><b>${i?4:(a.b[1][li()]?2:1)}:</b> ${esc(b[li()])}</p>`:'').join('')}</div></div>`).join('');
 }
-function charName(c){
-  if(!c) return '—';
-  if(RU_OVERRIDES[c.name]) return RU_OVERRIDES[c.name];
-  const loc = DB.locChars?.[c.id];
-  return loc?.name || c.name || c.id;
+function heroHTML(){
+  const c=byId(hero),o=roster[c.id],s=statsOf(c.id),x=t();
+  const w=o&&o.weapon&&DB.weapons.find(v=>v.id===o.weapon.id);
+  let h=`<button class="chip" id="back" style="margin-bottom:10px">${x.back}</button>
+  <div class="art el-${c.el}" style="--el:${(EL[c.el]||EL.pyro)[0]}">${img(c.art)}<h1>${esc(nm(c))}</h1></div>`;
+  h+=`<div class="card"><p class="mut">${o?x.real+` ${x.lvl} ${o.level}, C${o.cons}`:x.demo}</p><div class="stats">${[['atk','ATK'],['hp','HP'],['def','DEF'],['em','EM'],['cr','CR %'],['cd','CD %'],['bonus',x.bonus]].map(([k,l])=>`<label>${l}<input type="number" data-stat="${k}" value="${s[k]}" ${o?'readonly':''}></label>`).join('')}</div></div>`;
+  if(w)h+=`<div class="card item">${img(w.icon)}<div><p class="mut">${x.weapon}</p><h3>${esc(nm(w))}</h3><p class="mut">${x.lvl} ${o.weapon.lvl} · R${o.weapon.ref}</p></div></div>`;
+  h+=`<div class="card"><h3>${x.skills}</h3><p class="mut">${x.rough}</p>${['normal','skill','burst'].map((ty,i)=>`<h3 style="margin-top:14px;font-size:15px">${x.talent[i]} <span class="mut">${x.lvl} ${(o&&o.talents[i])||9}</span></h3>${hits(c.id,ty).map(v=>`<div class="hit"><span>${esc(hitName(v.name))}${v.replaces?' *':''}</span><b>${Math.round(dmg(c,ty,v,i)).toLocaleString(lang)}</b></div>`).join('')||'<p class="mut">—</p>'}`).join('')}</div>`;
+  if(!o)return h+`<div class="card"><h3>${x.arts}</h3><p class="mut">${x.noarts}</p></div>`;
+  const[g,n]=score(c.id);
+  return h+`<div class="card"><h3 class="ttl">${x.arts}<span>${g} · ${n}</span></h3><div class="bar"><i style="width:${n}%"></i></div></div>`+o.arts.map(r=>{const a=DB.artifacts.find(v=>v.g===r.set);return `<div class="card item">${img(r.icon)}<div style="flex:1"><b>${esc(a?nm(a):'?')}</b> <span class="mut">+${r.lvl}</span><p>${subName(r.main[0]||'')}: <b>${r.main[1]}</b></p>${r.subs.map(([p,v])=>`<div class="hit"><span>${subName(p)}</span><b>${v}${SUB[p]?SUB[p][3]:''}</b></div>`).join('')}</div></div>`}).join('');
 }
-function weaponName(w){ return DB.locWeapons?.[w.weaponId]?.name || w.name || '—'; }
-function artifactName(setId){ return DB.locArtifacts?.[setId]?.name || setId; }
-function iconUrl(iconName){ return iconName ? `https://enka.network/ui/${iconName}.png` : ''; }
-function splashUrl(c){
-  if(!c?.iconName) return '';
-  const suffix = c.iconName.replace(/^UI_AvatarIcon_/, '');
-  return `https://enka.network/ui/UI_Gacha_AvatarImg_${suffix}.png`;
+function teamHTML(){
+  const x=t(),m=team.map(byId),cnt={};m.forEach(c=>cnt[c.el]=(cnt[c.el]||0)+1);
+  const res=Object.entries(cnt).filter(([,n])=>n>1).map(([e])=>`${EL[e][1]}×2`);if(m.length===4&&Object.keys(cnt).length===4)res.push('✦×4');
+  return `<div class="card"><h3>${x.team}</h3><p class="mut">${x.pick}</p><div class="grid" style="margin:12px 0">${[0,1,2,3].map(i=>m[i]?card(m[i],Math.round(burstSum(m[i])).toLocaleString(lang),'data-team'):'<div class="hero"><div class="ava" style="--el:#8884">+</div></div>').join('')}</div>
+  ${m.length?`<p>${x.res}: ${res.join(' ')||'—'}</p><p>${x.total}: <b>${Math.round(m.reduce((a,c)=>a+burstSum(c),0)).toLocaleString(lang)}</b></p><p class="mut">${x.rough}</p>`:''}
+  <div class="row" style="margin-top:10px"><button class="btn" id="find">${x.find}</button><button class="chip" id="clear">${x.clear}</button></div>${msg?`<p class="err">${esc(msg)}</p>`:''}</div>`+grid(DB.characters.filter(c=>roster[c.id]).concat(DB.characters.filter(c=>!roster[c.id])),'data-team');
 }
-function elColor(el){ return elColors[el] || 'var(--gold)'; }
-
-/* ---------- ФОНОВЫЙ SPLASH ПРИ ВЫБОРЕ ---------- */
-let splashEl = null;
-function setBackground(char){
-  if(!splashEl){
-    splashEl = document.createElement('div');
-    splashEl.id = 'splashBg';
-    Object.assign(splashEl.style, {
-      position:'fixed', inset:0, zIndex:-1, pointerEvents:'none',
-      backgroundSize:'cover', backgroundPosition:'center',
-      opacity:0, transition:'opacity .6s ease, filter .6s ease',
-      filter:'saturate(.9) brightness(.55)'
-    });
-    document.body.appendChild(splashEl);
-  }
-  if(!char){ splashEl.style.opacity = 0; return; }
-  const url = splashUrl(char);
-  if(!url){ splashEl.style.opacity = 0; return; }
-  splashEl.style.backgroundImage = `url("${url}")`;
-  splashEl.style.opacity = 1;
+function render(){
+  const x=t();document.documentElement.lang=lang;
+  $('#lang').textContent=lang==='ru'?'EN':'RU';
+  $('#title').textContent=hero?nm(byId(hero)):x.tabs[tab];
+  $('#drawer').innerHTML=`<div class="logo" style="margin-bottom:16px">${logo}</div>`+x.tabs.map((n,i)=>`<button data-tab="${i}" class="${i===tab?'on':''}"><span>${'◉♟⚔❖✦⚙'[i]}</span>${n}</button>`).join('')+`<p class="mut" style="margin-top:20px;font-size:11px">${x.legal}</p>`;
+  document.querySelectorAll('[data-t=legal]').forEach(e=>e.textContent=x.legal);
+  let h;
+  if(hero)h=heroHTML();
+  else if(tab===0){const mine=DB.characters.filter(c=>roster[c.id]);h=`<div class="card"><h3>UID</h3><p class="mut">${x.uidHint}</p><div class="row" style="margin-top:10px"><input id="uid" inputmode="numeric" maxlength="10" placeholder="${x.uid}" value="${esc(store.get('pc_uid',''))}"><button class="btn" id="go">${x.load}</button></div>${msg?`<p style="margin-top:8px">${esc(msg)}</p>`:''}</div><div class="card"><h3>${x.mine}${nick?' · '+esc(nick):''}</h3>${mine.length?'':`<p class="mut">${x.empty}</p>`}</div>${grid(mine)}`}
+  else if(tab===1)h=chips(Object.entries(EL).slice(0,7).map(([k,v])=>[k,v[1]]))+`<div id="list">${listHTML()}</div>`;
+  else if(tab===2)h=chips(Object.entries(WT).map(([k,v])=>[k,v[li()]]))+`<div id="list">${listHTML()}</div>`;
+  else if(tab===3)h=chips([])+`<div id="list">${listHTML()}</div>`;
+  else if(tab===4)h=teamHTML();
+  else h=`<div class="card"><h3>${x.language}</h3><div class="row" style="margin:10px 0"><button class="chip ${lang==='ru'?'on':''}" data-lang="ru">Русский</button><button class="chip ${lang==='en'?'on':''}" data-lang="en">English</button></div><h3>${x.design}</h3><div class="row" style="margin:10px 0">${['a','b','c'].map(v=>`<button class="chip ${document.body.dataset.v===v?'on':''}" data-v="${v}">${v.toUpperCase()}</button>`).join('')}</div><button class="btn" id="replay">${x.replay}</button></div>`;
+  $('#view').innerHTML=h;
 }
-
-/* ---------- РЕНДЕР РОСТЕРА ---------- */
-function rosterFiltered(){
-  const el = $('#rosterFilterElement').value;
-  const q = $('#rosterSearch').value.trim().toLowerCase();
-  return STATE.roster.filter(m => {
-    if(el && m.element !== el) return false;
-    if(q && !charName(getChar(m.charId)).toLowerCase().includes(q)) return false;
-    return true;
-  });
+const drawer=o=>{$('#drawer').classList.toggle('open',o);$('#shade').classList.toggle('open',o)};
+function tourShow(){
+  const el=[$('#menu'),$('#uid')||$('#menu'),$('#lang'),$('#help')][step];
+  $('#tour').style.display='block';
+  const r=el.getBoundingClientRect(),p=6;
+  Object.assign($('#spot').style,{left:r.left-p+'px',top:r.top-p+'px',width:r.width+2*p+'px',height:r.height+2*p+'px'});
+  const say=$('#say');say.style.top=r.bottom+40+'px';
+  const a=$('#say .arrow'),sr=say.getBoundingClientRect();
+  a.style.left=Math.max(8,Math.min(r.left+r.width/2-sr.left-14,sr.width-36))+'px';a.style.top='-34px';
+  $('#text').textContent=t().tour[step];$('#next').textContent=step===3?t().done:t().next;$('#skip').textContent=t().skip;
+  // три позы: дизайнер кладёт assets/paimon/1.png..3.png, пока — значок игры или звезда
+  const n=step%3+1,pm=$('#paimon');pm.style.transform=`rotate(${[-10,8,0][n-1]}deg)`;
+  pm.innerHTML=`✦<img alt="" src="assets/paimon/${n}.png" onerror="this.onerror=()=>this.remove();this.src='${UI}UI_AvatarIcon_Paimon.png'">`;
 }
-
-function renderRoster(){
-  const grid = $('#rosterGrid');
-  const list = rosterFiltered();
-  $('#rosterCount').textContent = STATE.roster.length;
-  $('#rosterEmpty').classList.toggle('hidden', STATE.roster.length > 0);
-  grid.innerHTML = list.map(m => {
-    const c = getChar(m.charId) || {};
-    const el = m.element || c.element || 'unknown';
-    const name = charName(c);
-    const stars = '★'.repeat(c.rarity || 5);
-    const wIcon = m.weapon?.iconName ? `<img src="${iconUrl(m.weapon.iconName)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">` : '';
-    const s = m.stats || {};
-    const sel = STATE.selectedCharKey === m.uidKey;
-    return `
-    <div class="char-card ${sel?'selected':''}" data-key="${esc(m.uidKey)}" style="--el-color:${elColor(el)}">
-      <div class="char-top">
-        <div class="char-avatar">
-          <img src="${iconUrl(m.iconName || c.iconName)}" alt="${esc(name)}" referrerpolicy="no-referrer" loading="lazy">
-          <span class="el-dot"></span>
-        </div>
-        <div class="char-meta">
-          <div class="char-name">${esc(name)}</div>
-          <div class="char-line">
-            <span class="stars">${stars}</span>
-            <span>Ур. ${m.level || 90}</span>
-            <span>· C${m.constellations ?? 0}</span>
-          </div>
-          <div class="char-line" style="margin-top:6px">
-            <span class="chip" style="border-color:${elColor(el)}; color:${elColor(el)}">${elRu[el]||'—'}</span>
-            <span class="chip">${weaponRu[c.weaponType]||'—'}</span>
-            ${wIcon}
-          </div>
-        </div>
-        <div class="char-actions">
-          <button class="icon-btn" data-act="remove" title="Удалить">✕</button>
-        </div>
-      </div>
-      <div class="char-stats">
-        <div class="stat-box"><div class="k">ATK</div><div class="v">${Math.round(s.atk||0)}</div></div>
-        <div class="stat-box"><div class="k">CR / CD</div><div class="v">${round(s.cr??0,1)}% / ${round(s.cd??0,1)}%</div></div>
-        <div class="stat-box"><div class="k">ER / EM</div><div class="v">${round(s.er??0,1)}% / ${Math.round(s.em??0)}</div></div>
-      </div>
-      <div class="char-foot">
-        <select data-act="role" aria-label="Роль">
-          ${roleOptions(m.role)}
-        </select>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-const ROLES = {
-  mainDps:'Главный DPS', subDps:'Саб-ДПС', support:'Поддержка', healer:'Хилер', shielder:'Щитовик',
-  emTrigger:'Триггер EM', hpScaler:'HP-скейлер', defScaler:'DEF-скейлер', stellarDps:'Звёздный DPS',
-  stellarSupport:'Звёздная поддержка', atkBuffer:'ATK-баффер'
-};
-function roleOptions(cur){
-  return Object.entries(ROLES).map(([k,v]) => `<option value="${k}" ${k===cur?'selected':''}>${v}</option>`).join('');
-}
-
-/* ---------- ENKA PARSING ---------- */
-function parseEnka(json){
-  const list = [];
-  const arr = json?.avatarInfoList || [];
-  for(const av of arr){
-    const cid = String(av.avatarId);
-    const charId = DB.uidMap?.characters?.byGameId?.[cid] || DB.uidMap?.characters?.byGameId?.[Number(cid)];
-    const c = getChar(charId);
-    if(!c) continue;
-    const fp = av.fightPropMap || {};
-    const stats = {
-      hp: fp['2000'] || c.baseStats?.hp || 0,
-      atk: fp['2001'] || c.baseStats?.atk || 0,
-      def: fp['2002'] || c.baseStats?.def || 0,
-      em: fp['28'] || 0,
-      er: (fp['23'] || 0) * 100,
-      cr: (fp['20'] || 0) * 100,
-      cd: (fp['22'] || 0) * 100,
-      elemBonus: 0
-    };
-    const elMap = { pyro:'40', electro:'41', hydro:'42', dendro:'43', anemo:'44', geo:'45', cryo:'46' };
-    const key = elMap[c.element];
-    if(key && fp[key]) stats.elemBonus = fp[key] * 100;
-    else if(c.element === 'unknown') stats.elemBonus = 0;
-
-    const w = av.equipList?.find(e => e.weapon);
-    let weapon = null;
-    if(w?.itemId){
-      const wid = DB.uidMap?.weapons?.byGameId?.[String(w.itemId)];
-      const wb = DB.weapons.find(x => x.id === wid);
-      if(wb){
-        weapon = {
-          weaponId: wb.id, gameId: w.itemId, name: wb.name, iconName: wb.iconName,
-          rarity: wb.rarity, refinement: w?.weapon?.affixMap?.[Object.keys(w.weapon.affixMap||{})[0]] ?? 1,
-          type: wb.type
-        };
-      }
-    }
-
-    const relics = [];
-    for(const e of (av.equipList || [])){
-      if(!e.reliquary) continue;
-      const slotMap = { EQUIP_BRACER:'flower', EQUIP_NECKLACE:'plume', EQUIP_SHOES:'sands', EQUIP_RING:'goblet', EQUIP_DRESS:'circlet' };
-      const slot = slotMap[e.equipType] || 'flower';
-      const setId = DB.uidMap?.artifacts?.byGameId?.[String(e.itemId)] || null;
-      relics.push({
-        slot, setId, iconName: e.flat?.icon || '', level: e.reliquary?.level ?? 0,
-        rarity: e.flat?.rankLevel ?? 5,
-        mainStat: e.flat?.reliquaryMainstat ? { propId: e.flat.reliquaryMainstat.mainPropId, value: e.flat.reliquaryMainstat.statValue } : null,
-        substats: (e.flat?.reliquarySubstats || []).map(s => ({ propId: s.appendPropId, value: s.statValue }))
-      });
-    }
-
-    list.push({
-      uidKey: `${charId}_${av.avatarId}_${Date.now()}_${Math.random().toString(36).slice(2,6)}`,
-      charId, gameId: c.gameId, name: c.name, iconName: c.iconName,
-      element: c.element, rarity: c.rarity, weaponType: c.weaponType,
-      level: av.propMap?.['4001']?.val || 90,
-      constellations: (av.talentIdList || []).length,
-      role: 'mainDps', source: 'enka', stats, weapon, relics
-    });
-  }
-  return list;
-}
-
-/* ---------- ENKA FETCH ---------- */
-async function loadFromEnka(uid){
-  const status = $('#enkaStatus');
-  status.textContent = '● Загрузка…'; status.className = 'chip';
-  try{
-    const url = proxied(`https://enka.network/api/uid/${encodeURIComponent(uid)}/?lang=en`);
-    const res = await fetch(url, {cache:'no-store'});
-    if(!res.ok) throw new Error('HTTP '+res.status);
-    const json = await res.json();
-    if(json.error) throw new Error(json.error);
-    const members = parseEnka(json);
-    if(!members.length) throw new Error('Нет персонажей в ответе');
-    STATE.roster = [...STATE.roster, ...members];
-    renderAll();
-    status.textContent = '● Загружено: ' + members.length; status.className = 'chip green';
-    toast(`Загружено ${members.length} персонажей`);
-  }catch(err){
-    console.error(err);
-    status.textContent = '● Ошибка: ' + err.message; status.className = 'chip';
-    toast('Ошибка загрузки: ' + err.message);
-  }
-}
-
-/* ---------- МОК-ДВИЖОК (EngineAdapter) ---------- */
-function fakeDps(m){
-  const s = m.stats || {};
-  const mult = { mainDps:3.5, subDps:2.5, support:1.2, healer:.8, shielder:.8, emTrigger:2.0, hpScaler:2.5, defScaler:2.0, stellarDps:3.0, stellarSupport:1.5, atkBuffer:1.0 }[m.role] || 2.0;
-  const cr = clamp(s.cr/100,0,1), cd = s.cd/100;
-  return (s.atk||1) * (1 + cr*cd) * (1 + (s.elemBonus||0)/100) * (1 + (s.em||0)/1000) * mult;
-}
-function detectResonances(team){
-  const cnt = {}; team.forEach(m => cnt[m.element] = (cnt[m.element]||0)+1);
-  const out = []; let diff = 0;
-  for(const [el,n] of Object.entries(cnt)){ if(n>=2) out.push(elRu[el]+' ×2'); if(n>0) diff++; }
-  if(diff>=4) out.push('Полный элементальный резонанс');
-  return out;
-}
-function mockFindTeams(roster, opts){
-  const out = [];
-  const n = roster.length;
-  for(let i=0;i<n && out.length<5;i++){
-    for(let j=i+1;j<n && out.length<5;j++){
-      for(let k=j+1;k<n && out.length<5;k++){
-        for(let l=k+1;l<n && out.length<5;l++){
-          const team = [roster[i],roster[j],roster[k],roster[l]];
-          const breakdown = team.map(m => ({ char:m, dps: fakeDps(m), reactionLabel:'—' }));
-          const totalDps = breakdown.reduce((a,b)=>a+b.dps,0);
-          out.push({ team, totalDps, score: totalDps, resonances: detectResonances(team), templateKey:'standard', breakdown, penalties:{penalty:0, notes:[]} });
-        }
-      }
-    }
-  }
-  return out.sort((a,b)=>b.totalDps-a.totalDps).slice(0,5);
-}
-function mockSimulate(team, templateKey, opts){
-  const seq = (DB.rules?.rotation?.templates?.[templateKey]?.sequenceString) || 'E Q N3 E N3 N3 E';
-  const tokens = seq.split(/\s+/);
-  let t = 0; const actions = [];
-  const charByTurn = i => team[i % team.length];
-  tokens.forEach((tk,i)=>{
-    const dur = tk==='Q'?1.5 : tk==='E'?0.8 : 0.6;
-    const mult = tk==='Q'?1.8 : tk==='E'?1.2 : 0.7;
-    const m = charByTurn(i);
-    actions.push({ time:t, duration:dur, hitlag:0, total:dur, type:tk.startsWith('N')?'N3':tk, label:`${tk} · ${charName(getChar(m.charId))}`, char:m });
-    t += dur;
-  });
-  const totalDmg = actions.reduce((sum,a)=> sum + fakeDps(a.char)*({Q:1.8,E:1.2,N3:.7}[a.type]||.7)*a.duration, 0);
-  return { templateName: DB.rules?.rotation?.templates?.[templateKey]?.name || templateKey, totalTime:t, totalDmg, rotDps: totalDmg/Math.max(t,1), finalHp:0, notes:[], actions };
-}
-function mockGradeRelic(relic, role){
-  const maxRoll = DB.grading?.substatMaxRollValues?.values || { critRate:3.89, critDmg:7.77, atkPercent:5.83, hpPercent:5.83, defPercent:7.29, energyRecharge:6.48, elementalMastery:23.31, flatAtk:19.45, flatDef:23.15, flatHp:298.75 };
-  const weights = DB.grading?.roleWeights?.roles?.[role] || {};
-  const propKey = { FIGHT_PROP_CRITICAL:'critRate', FIGHT_PROP_CRITICAL_HURT:'critDmg', FIGHT_PROP_ATTACK_PERCENT:'atkPercent', FIGHT_PROP_HP_PERCENT:'hpPercent', FIGHT_PROP_DEFENSE_PERCENT:'defPercent', FIGHT_PROP_CHARGE_EFFICIENCY:'energyRecharge', FIGHT_PROP_ELEMENT_MASTERY:'elementalMastery', FIGHT_PROP_ATTACK:'flatAtk', FIGHT_PROP_DEFENSE:'flatDef', FIGHT_PROP_HP:'flatHp' };
-  let wsum = 0; const details = [];
-  for(const s of (relic.substats||[])){
-    const key = propKey[s.propId] || s.propId;
-    const max = maxRoll[key] || 1;
-    const rv = (s.value || 0) / max;
-    const w = weights[key] ?? 0.2;
-    wsum += rv * w;
-    details.push({ key, val:s.value, rv, weight:w });
-  }
-  const score = clamp(wsum * 12, 0, 100);
-  const th = DB.grading?.gradeThresholds?.thresholds || { 'SS+':95,'SS':90,'S':80,'A':70,'B':55,'C':40,'D':0 };
-  let grade = 'D';
-  for(const [g,v] of Object.entries(th)){ if(score >= v){ grade = g; break; } }
-  return { score, grade, rvSum: details.reduce((a,b)=>a+b.rv,0), weightedRV: wsum, details };
-}
-
-/* ---------- ДВИЖОК: ОБЁРТКА ---------- */
-const EngineAdapter = {
-  hasReal(){ return !!(window.PaimonCore && typeof window.PaimonCore.findOptimalTeams === 'function'); },
-  findOptimalTeams(roster, opts){ return this.hasReal() ? window.PaimonCore.findOptimalTeams(roster, DB, opts) : mockFindTeams(roster, opts); },
-  simulateRotation(team, key, opts){ return this.hasReal() ? window.PaimonCore.simulateRotation(team, key, DB, opts) : mockSimulate(team, key, opts); },
-  gradeRelic(relic, role){ return this.hasReal() ? window.PaimonCore.gradeRelic(relic, role, DB) : mockGradeRelic(relic, role); }
-};
-
-/* ---------- РЕНДЕР ОТРЯДОВ ---------- */
-function renderTeams(){
-  const list = $('#teamsList');
-  $('#teamsEmpty').classList.toggle('hidden', STATE.teams.length > 0);
-  if(!STATE.teams.length){ list.innerHTML = ''; return; }
-  list.innerHTML = STATE.teams.map((t, idx) => {
-    const total = t.totalDps || 1;
-    const segs = t.breakdown.map(b => {
-      const el = b.char.element || 'unknown';
-      const pct = (b.dps/total)*100;
-      return `<span style="width:${pct}%;background:${elColor(el)}" title="${esc(charName(getChar(b.char.charId)))}: ${Math.round(b.dps)} DPS"></span>`;
-    }).join('');
-    const legend = t.breakdown.map(b => `<span style="display:inline-flex;align-items:center;gap:4px"><i style="width:8px;height:8px;border-radius:50%;background:${elColor(b.char.element)};display:inline-block"></i>${esc(charName(getChar(b.char.charId)))}</span>`).join('');
-    return `
-    <div class="team-card" data-team="${idx}">
-      <div class="team-head">
-        <div class="team-avatars">
-          ${t.team.map(m => `<div class="ta" style="--el:${elColor(m.element)}"><img src="${iconUrl(m.iconName)}" alt="" referrerpolicy="no-referrer" loading="lazy"></div>`).join('')}
-        </div>
-        <div class="team-dps">${Math.round(t.totalDps).toLocaleString('ru-RU')} DPS</div>
-      </div>
-      <div class="dps-bar">${segs}</div>
-      <div class="team-res">${(t.resonances||[]).map(r=>`<span class="chip gold">${esc(r)}</span>`).join('')}</div>
-      <div class="team-legend">${legend}</div>
-    </div>`;
-  }).join('');
-}
-
-/* ---------- РЕНДЕР ТАЙМЛАЙНА ---------- */
-function renderTimeline(){
-  const box = $('#timeline');
-  const res = STATE.rotResult;
-  $('#timelineEmpty').classList.toggle('hidden', !!res);
-  if(!res){ box.innerHTML = ''; return; }
-  const total = res.totalTime || 1;
-  const chars = [...new Set(res.actions.map(a => a.char.uidKey))];
-  const rows = chars.map(key => {
-    const m = res.actions.find(a => a.char.uidKey === key).char;
-    const blocks = res.actions.filter(a => a.char.uidKey === key).map(a => {
-      const left = (a.time/total)*100;
-      const w = (a.duration/total)*100;
-      return `<div class="tl-block" style="left:${left}%; width:${w}%; background:${elColor(m.element)}" title="${esc(a.label)} · ${a.duration.toFixed(1)}с">${esc(a.type)}</div>`;
-    }).join('');
-    return `
-    <div class="tl-row">
-      <div class="tl-avatar"><img src="${iconUrl(m.iconName)}" alt="" referrerpolicy="no-referrer"></div>
-      <div class="tl-track"><div class="tl-grid"></div>${blocks}</div>
-    </div>`;
-  }).join('');
-  box.innerHTML = rows;
-}
-
-/* ---------- РЕНДЕР АРТЕФАКТОВ ---------- */
-function renderArtifacts(){
-  const sel = $('#artifactCharSelect');
-  const cur = sel.value || STATE.selectedCharKey;
-  sel.innerHTML = STATE.roster.map(m => `<option value="${m.uidKey}">${esc(charName(getChar(m.charId)))}</option>`).join('');
-  if(cur) sel.value = cur;
-  const m = STATE.roster.find(x => x.uidKey === sel.value) || STATE.roster[0];
-  if(!m){ $('#artifactList').innerHTML=''; $('#artifactEmpty').classList.remove('hidden'); return; }
-  $('#artifactEmpty').classList.add('hidden');
-  const relics = m.relics || [];
-  let sum = 0, n = 0;
-  const grades = relics.map(r => { const g = EngineAdapter.gradeRelic(r, m.role); sum += g.score; n++; return g; });
-  const avg = n ? sum/n : 0;
-  $('#artifactSummary').innerHTML = `
-    <span class="chip gold">Средний балл: ${round(avg,1)}</span>
-    <span class="chip">Реликвий: ${relics.length}</span>
-    <span class="chip">Роль: ${ROLES[m.role]||m.role}</span>`;
-  $('#artifactList').innerHTML = relics.map((r, i) => {
-    const g = grades[i];
-    const subs = g.details.map(d => {
-      const pct = clamp(d.rv*100,0,100);
-      return `<span class="sub"><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="${pct>70?'var(--green)':pct>40?'var(--gold)':'var(--muted)'}" stroke-width="4" stroke-dasharray="${pct*0.94} 100" transform="rotate(-90 18 18)"/></svg><span>${esc(d.key)} <b class="val">${round(d.val,1)}</b></span></span>`;
-    }).join('');
-    return `
-    <div class="relic">
-      <div class="relic-head">
-        <img src="${iconUrl(r.iconName)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
-        <div>
-          <div class="relic-name">${esc(artifactName(r.setId))} · ${r.slot}</div>
-          <div class="relic-name" style="color:var(--muted); font-weight:400">${r.level ? 'Ур. '+r.level : ''}</div>
-        </div>
-        <div class="relic-grade">${esc(g.grade)}</div>
-      </div>
-      <div class="subs">${subs || '<span class="chip">Нет сабстатов</span>'}</div>
-    </div>`;
-  }).join('') || '<div class="empty">Нет реликвий</div>';
-}
-
-/* ---------- РЕНДЕР ОРУЖИЯ ---------- */
-function renderWeapons(){
-  const list = $('#weaponList');
-  $('#weaponEmpty').classList.toggle('hidden', STATE.roster.length > 0);
-  if(!STATE.roster.length){ list.innerHTML=''; return; }
-  list.innerHTML = STATE.roster.map(m => {
-    const w = m.weapon;
-    if(!w) return `<div class="relic"><div class="relic-head"><div><div class="relic-name">${esc(charName(getChar(m.charId)))}</div><div style="color:var(--muted)">Оружие не выбрано</div></div></div></div>`;
-    const wb = DB.weapons.find(x => x.id === w.weaponId);
-    return `
-    <div class="relic">
-      <div class="relic-head">
-        <img src="${iconUrl(w.iconName)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
-        <div>
-          <div class="relic-name">${esc(charName(getChar(m.charId)))}</div>
-          <div style="color:var(--muted); font-size:13px">${esc(w.name)} · R${w.refinement||1}</div>
-        </div>
-        <div class="relic-grade" style="font-size:14px">${wb ? 'База '+wb.baseAtk : ''}</div>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-/* ---------- ДИАГНОСТИКА ---------- */
-function renderDiag(){
-  const g = $('#diagGrid');
-  const real = EngineAdapter.hasReal();
-  const mf = DB.manifest || {};
-  const gameVer = mf?.gameVersion?.version || mf?.gameVersion || '?';
-  const schema = mf?.schemaVersion || mf?.version || '?';
-  g.innerHTML = `
-    <div class="diag-box"><div class="k">Схема</div><div class="v">${esc(String(schema))}</div></div>
-    <div class="diag-box"><div class="k">Игра</div><div class="v">${esc(String(gameVer))}</div></div>
-    <div class="diag-box"><div class="k">Персонажи</div><div class="v">${DB.characters.length}</div></div>
-    <div class="diag-box"><div class="k">Оружие</div><div class="v">${DB.weapons.length}</div></div>
-    <div class="diag-box"><div class="k">Артефакты</div><div class="v">${DB.artifacts.length}</div></div>
-    <div class="diag-box"><div class="k">Движок</div><div class="v" style="color:${real?'var(--green)':'var(--gold)'}">${real?'real':'mock'}</div></div>
-    <div class="diag-box"><div class="k">Прокси</div><div class="v">${ENKA_PROXY.includes('script.google.com')?'Google Apps Script':'—'}</div></div>`;
-  const badge = $('#schemaBadge');
-  if(badge) badge.textContent = String(schema);
-}
-
-/* ---------- ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ---------- */
-function switchTab(tab){
-  $$('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-'+tab));
-  $$('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-  closeSidebar();
-}
-function openSidebar(){ $('#sidebar').classList.add('open'); $('#sidebarBackdrop').classList.add('open'); }
-function closeSidebar(){ $('#sidebar').classList.remove('open'); $('#sidebarBackdrop').classList.remove('open'); }
-
-/* ---------- ОБЩИЙ РЕНДЕР ---------- */
-function renderAll(){
-  renderRoster();
-  renderTeams();
-  renderWeapons();
-  renderArtifacts();
-  renderDiag();
-  // селект команды для ротации
-  const rotSel = $('#rotTeamSelect');
-  const cur = rotSel.value;
-  rotSel.innerHTML = STATE.teams.map((t,i) => `<option value="${i}">${t.team.map(m=>charName(getChar(m.charId))).join(' · ')}</option>`).join('');
-  if(cur && cur < STATE.teams.length) rotSel.value = cur;
-  if(!STATE.teams.length) rotSel.innerHTML = '<option value="">Нет команд</option>';
-}
-
-/* ---------- СОБЫТИЯ ---------- */
-// сайдбар
-$('#btnMenu').onclick = openSidebar;
-$('#btnSidebarClose').onclick = closeSidebar;
-$('#sidebarBackdrop').onclick = closeSidebar;
-$('#nav').addEventListener('click', e => {
-  const b = e.target.closest('.nav-item'); if(b) switchTab(b.dataset.tab);
+const tourStart=()=>{tab=0;hero=null;step=0;drawer(false);render();scrollTo(0,0);tourShow()};
+const tourEnd=()=>{$('#tour').style.display='none';store.set('pc_tour',1)};
+const setLang=l=>{lang=l;msg='';store.set('pc_lang',l);render()};
+const setV=v=>{document.body.dataset.v=v;store.set('pc_variant',v)};
+document.addEventListener('click',e=>{
+  if(e.target.id==='shade')return drawer(false);
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(b.id==='menu')drawer(true);
+  else if(b.id==='lang')setLang(lang==='ru'?'en':'ru');
+  else if(b.id==='help'||b.id==='replay')tourStart();
+  else if(b.id==='next'){++step>3?tourEnd():tourShow()}
+  else if(b.id==='skip')tourEnd();
+  else if(b.id==='go')loadEnka($('#uid').value);
+  else if(b.id==='back'){hero=null;render()}
+  else if(b.id==='clear'){team=[];msg='';render()}
+  else if(b.id==='find'){const mine=Object.keys(roster).map(byId).filter(Boolean);if(mine.length<4)msg=t().need;else{msg='';team=mine.sort((a,b)=>burstSum(b)-burstSum(a)).slice(0,4).map(c=>c.id)}render()}
+  else if(d.v){setV(d.v);render()}
+  else if(d.lang)setLang(d.lang);
+  else if(d.tab){tab=+d.tab;hero=null;q=flt=msg='';drawer(false);render();scrollTo(0,0)}
+  else if(d.f!==undefined){flt=d.f;render()}
+  else if(d.team){team=team.includes(d.team)?team.filter(i=>i!==d.team):team.length<4?[...team,d.team]:team;render()}
+  else if(d.hero){hero=d.hero;DEMO={atk:2000,hp:20000,def:1200,em:100,cr:60,cd:120,bonus:47};render();scrollTo(0,0)}
 });
-
-// язык
-const LANGS = ['ru','en','zh'];
-$('#btnLang').onclick = () => {
-  const i = LANGS.indexOf(STATE.lang);
-  STATE.lang = LANGS[(i+1)%LANGS.length];
-  $('#btnLang').textContent = STATE.lang.toUpperCase();
-  toast('Язык интерфейса: ' + STATE.lang.toUpperCase());
-};
-
-// Enka
-$('#btnEnka').onclick = () => {
-  const uid = $('#uidInput').value.trim();
-  if(!/^\d{9,10}$/.test(uid)){ toast('Введи корректный UID (9–10 цифр)'); return; }
-  loadFromEnka(uid);
-};
-$('#btnEnkaDemo').onclick = () => {
-  const demo = parseEnka({ avatarInfoList: [] });
-  // если реальных данных нет — добавим пару мок-персонажей
-  if(!demo.length){
-    ['hu_tao','arlecchino','furina','xilonen'].forEach((id, idx) => {
-      const c = getChar(id);
-      if(!c) return;
-      STATE.roster.push({
-        uidKey: `${id}_demo_${idx}`, charId:id, gameId:c.gameId, name:c.name, iconName:c.iconName,
-        element:c.element, rarity:c.rarity, weaponType:c.weaponType, level:90, constellations:0,
-        role:'mainDps', source:'manual',
-        stats:{ hp:c.baseStats?.hp||0, atk:c.baseStats?.atk||0, def:c.baseStats?.def||0, em:100, er:130, cr:60, cd:130, elemBonus:20 },
-        weapon: null, relics:[]
-      });
-    });
-  }
-  renderAll(); toast('Демо-данные добавлены');
-};
-
-// добавить вручную
-$('#btnAddManual').onclick = () => {
-  const c = DB.characters[0];
-  if(!c){ toast('База персонажей не загружена'); return; }
-  const opts = DB.characters.slice(0, 12).map(x => `<option value="${x.id}">${esc(charName(x))}</option>`).join('');
-  const id = prompt('Введи ID персонажа (например, hu_tao):', 'hu_tao');
-  if(!id) return;
-  const ch = getChar(id) || c;
-  STATE.roster.push({
-    uidKey: `${id}_manual_${Date.now()}`, charId:ch.id, gameId:ch.gameId, name:ch.name, iconName:ch.iconName,
-    element:ch.element, rarity:ch.rarity, weaponType:ch.weaponType, level:90, constellations:0,
-    role:'mainDps', source:'manual',
-    stats:{ hp:ch.baseStats?.hp||0, atk:ch.baseStats?.atk||0, def:ch.baseStats?.def||0, em:0, er:100, cr:5, cd:50, elemBonus:0 },
-    weapon:null, relics:[]
-  });
-  renderAll(); toast('Персонаж добавлен: ' + charName(ch));
-};
-
-// клики по ростера
-$('#rosterGrid').addEventListener('click', e => {
-  const card = e.target.closest('.char-card'); if(!card) return;
-  const key = card.dataset.key;
-  if(e.target.closest('[data-act="remove"]')){
-    STATE.roster = STATE.roster.filter(m => m.uidKey !== key);
-    if(STATE.selectedCharKey === key) STATE.selectedCharKey = null;
-    renderAll(); return;
-  }
-  STATE.selectedCharKey = key;
-  const m = STATE.roster.find(x => x.uidKey === key);
-  setBackground(m ? getChar(m.charId) : null);
-  renderAll();
-});
-$('#rosterGrid').addEventListener('change', e => {
-  const card = e.target.closest('.char-card'); if(!card) return;
-  const key = card.dataset.key;
-  const m = STATE.roster.find(x => x.uidKey === key);
-  if(m && e.target.dataset.act === 'role'){
-    m.role = e.target.value; renderAll();
-  }
-});
-$('#rosterFilterElement').onchange = renderRoster;
-$('#rosterSearch').oninput = renderRoster;
-
-// подбор отрядов
-$('#btnFindTeams').onclick = () => {
-  if(STATE.roster.length < 4){ toast('Нужно минимум 4 персонажа'); return; }
-  const opts = { talentLevel: Number($('#talentLevel').value) };
-  STATE.teams = EngineAdapter.findOptimalTeams(STATE.roster, opts);
-  STATE.selectedTeamIdx = 0;
-  renderAll();
-  toast('Найдено команд: ' + STATE.teams.length);
-};
-
-// симуляция
-$('#btnSimulate').onclick = () => {
-  const idx = Number($('#rotTeamSelect').value);
-  const team = STATE.teams[idx]?.team;
-  if(!team){ toast('Сначала подбери отряды'); return; }
-  const key = $('#rotTemplateSelect').value || 'standard';
-  STATE.rotResult = EngineAdapter.simulateRotation(team, key, { talentLevel: Number($('#talentLevel').value) });
-  const r = STATE.rotResult;
-  $('#rotSummary').innerHTML = `
-    <span class="chip gold">DPS: ${Math.round(r.rotDps).toLocaleString('ru-RU')}</span>
-    <span class="chip">Урон: ${Math.round(r.totalDmg).toLocaleString('ru-RU')}</span>
-    <span class="chip">Время: ${round(r.totalTime,1)}с</span>`;
-  renderTimeline();
-};
-
-// селект персонажа для артефактов
-$('#artifactCharSelect').onchange = renderArtifacts;
-
-/* ---------- ШАБЛОНЫ РОТАЦИИ ---------- */
-function fillTemplates(){
-  const sel = $('#rotTemplateSelect');
-  const t = DB.rules?.rotation?.templates || { standard:{name:'Стандарт'} };
-  sel.innerHTML = Object.entries(t).map(([k,v]) => `<option value="${k}">${esc(v.name || k)}</option>`).join('');
-}
-
-/* ---------- ОБУЧАЛКА (DRIVER.JS) ---------- */
-function startTour(){
-  if(localStorage.getItem('paimon_onboarding_v2_done')) return;
-  if(!window.driver?.js?.driver) return;
-  const d = window.driver.js.driver({
-    showProgress: true,
-    nextBtnText: 'Далее', prevBtnText: 'Назад', doneBtnText: 'Готово',
-    overlayColor: 'rgba(5,8,15,.82)',
-    steps: [
-      { element: '[data-tour="menu"]', popover:{ title:'Меню', description:'Все разделы приложения здесь', side:'bottom' } },
-      { element: '[data-tour="lang"]', popover:{ title:'Язык', description:'Переключение RU → EN → ZH', side:'bottom' } },
-      { element: '[data-tour="uid"]', popover:{ title:'Загрузка из Enka', description:'Введи UID и нажми «Загрузить»', side:'bottom' } },
-      { element: '[data-tour="add"]', popover:{ title:'Ростер', description:'Добавляй персонажей вручную или из Enka', side:'bottom' } }
-    ],
-    onDestroyed: () => localStorage.setItem('paimon_onboarding_v2_done', '1')
-  });
-  d.drive();
-}
-
-/* ---------- ПРОКСИ ДЛЯ КАРТИНОК (fallback) ---------- */
-(function imageFallback(){
-  const SVG_PH = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#0b1224"/><text x="32" y="41" text-anchor="middle" font-family="Arial" font-size="26" fill="#f0c05a">?</text></svg>');
-  document.addEventListener('error', e => {
-    const img = e.target;
-    if(!(img instanceof HTMLImageElement)) return;
-    if(!/enka\.network\/ui\/|yatta\.moe\/ui\//.test(img.src)) return;
-    if(img.dataset.retried) { img.src = SVG_PH; return; }
-    img.dataset.retried = '1';
-    // пробуем через прокси
-    fetch(proxied(img.src)).then(r => r.text()).then(t => {
-      const m = t.match(/data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=\s]+/i);
-      if(m) img.src = m[0];
-      else img.src = SVG_PH;
-    }).catch(()=>{ img.src = SVG_PH; });
-  }, true);
-})();
-
-/* ---------- СТАРТ ---------- */
-(async function init(){
-  await loadAll();
-  fillTemplates();
-  renderAll();
-
-  // приветственный выбор: если ростер пуст — подсказка
-  if(!STATE.roster.length){
-    $('#rosterEmpty').classList.remove('hidden');
-  }
-
-  // обучалка
-  setTimeout(startTour, 600);
-
-  // принудительно обновить картинки с referrerpolicy
-  $$('img').forEach(img => img.referrerPolicy = 'no-referrer');
-})();
-
-})();
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('#list').innerHTML=listHTML()}});
+document.addEventListener('change',e=>{const k=e.target.dataset.stat;if(k&&hero&&!roster[hero]){DEMO[k]=+e.target.value||0;const y=scrollY;render();scrollTo(0,y)}});
+document.querySelectorAll('[data-logo]').forEach(e=>e.innerHTML=logo);
+setV(store.get('pc_variant','a'));
+const json=f=>fetch(`data/${f}.json`).then(r=>{if(!r.ok)throw new Error(f+' '+r.status);return r.json()});
+const ready=Promise.all([json('site'),json('combat_hits')]).then(([s,h])=>{DB=s;HITS=h.characters;render()}).catch(e=>{$('#view').innerHTML=`<div class="card err">${esc(t().fail+e.message)}</div>`});
+render();
+const cv=$('#sky'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+const stars=Array.from({length:170},()=>[Math.random()*cv.width,Math.random()*cv.height,Math.random()*1.5+.3,Math.random()*6]);
+(function draw(ms=0){if($('#load').hidden)return;x.clearRect(0,0,cv.width,cv.height);x.fillStyle='#fff';
+  for(const[a,b,r,f]of stars){x.globalAlpha=.45+.55*Math.sin(ms/400+f);x.beginPath();x.arc(a,b,r,0,7);x.fill()}
+  const k=(ms%2200)/700;if(k<1){x.globalAlpha=1-k;x.strokeStyle='#f0cf82';x.beginPath();const px=cv.width*(.9-k*.5),py=cv.height*(.08+k*.18);x.moveTo(px,py);x.lineTo(px+60,py-22);x.stroke()}
+  requestAnimationFrame(draw)})();
+setTimeout(()=>{$('#load').style.opacity=0;setTimeout(()=>{$('#load').hidden=true;$('#load').style.display='none';ready.then(()=>{if(!store.get('pc_tour',0))tourStart()})},700)},2600);
 </script>
 </body>
 </html>
