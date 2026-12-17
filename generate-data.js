@@ -1,5 +1,5 @@
 /**
- * paimon-engine/generate-data.js — v2.0.1.9
+ * paimon-engine/generate-data.js — v2.0.2.0
  *
  * v2.0.1.8:
  *  - все JSON пишутся в data/.
@@ -73,7 +73,7 @@ const YATTA_LANG = { ru: 'ru', en: 'en', zh: 'zh-cn' };
 const OVERRIDES_PATH = path.join('overrides', 'combat.json');
 const OVERRIDE_MAX_AGE_DAYS = 90;
 
-const BUILD_VERSION = '2.0.1.9';
+const BUILD_VERSION = '2.0.2.0';
 const DATA_DIR = 'data';
 const BUILD_TAG = '2.0';
 
@@ -1369,8 +1369,8 @@ function generateArtifacts(extIdx, overrides) {
       };
       const iconName = slots.flower || getIcon(['filename_icon', 'icon']) || (yatta && yatta.icon) || '';
       const effect2 = `${setId}_2pc`, effect4 = `${setId}_4pc`;
-      const bonus2 = safeGet(a, ['2pc', 'twoPiece', 'pc2']) || '';
-      const bonus4 = safeGet(a, ['4pc', 'fourPiece', 'pc4']) || '';
+      const bonus2 = safeGet(a, ['effect2Pc', '2pc', 'twoPiece', 'pc2']) || '';
+      const bonus4 = safeGet(a, ['effect4Pc', '4pc', 'fourPiece', 'pc4']) || '';
       const manual = MANUAL_ARTIFACT_SIM[setId] || null;
       const override = overrides.artifacts[setId] || null;
 
@@ -1395,8 +1395,8 @@ function generateArtifacts(extIdx, overrides) {
         if (yatta && extIdx.externalReliquaries[lang] && extIdx.externalReliquaries[lang][String(yatta.id)])
           yLoc = extIdx.externalReliquaries[lang][String(yatta.id)];
         const locName = (locObj && safeGet(locObj, ['name', 'englishName'])) || (yLoc && yLoc.name) || englishName;
-        const locB2 = (locObj && safeGet(locObj, ['2pc', 'twoPiece', 'pc2'])) || bonus2;
-        const locB4 = (locObj && safeGet(locObj, ['4pc', 'fourPiece', 'pc4'])) || bonus4;
+        const locB2 = (locObj && safeGet(locObj, ['effect2Pc', '2pc', 'twoPiece', 'pc2'])) || bonus2;
+        const locB4 = (locObj && safeGet(locObj, ['effect4Pc', '4pc', 'fourPiece', 'pc4'])) || bonus4;
         locales[lang][setId] = { name: locName, bonuses: { '2': locB2, '4': locB4 }, raw: dumpObject(locObj), yattaRaw: yLoc ? dumpObject(yLoc) : null };
       }
     } catch (e) { console.warn(` пропущен артефакт: ${e.message}`); }
