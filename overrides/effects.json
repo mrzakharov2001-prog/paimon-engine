@@ -678,6 +678,448 @@
     "verified": false,
     "data_source": "genshin-db (текст таланта, разобран вручную)"
    }
+  ],
+  "beidou": [
+   {
+    "source": "skill",
+    "kind": "dmg_bonus",
+    "applies": "skill",
+    "target": "self",
+    "from_hit": "DMG Bonus on Hit Taken",
+    "max_stacks": 2,
+    "note": "за каждый полученный удар",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "dmg_reduction",
+    "target": "active",
+    "from_hit": "DMG Reduction",
+    "condition": "burst",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "target": "self",
+    "value": 0.15,
+    "duration": 10,
+    "trigger": "skill с максимальным бонусом",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "ATK_SPD",
+    "value": 0.15,
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "target": "self",
+    "duration": 10,
+    "trigger": "skill с максимальным бонусом",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "bennett": [
+   {
+    "source": "burst",
+    "kind": "stat_from_stat",
+    "stat": "ATK_flat",
+    "from_stat": "BASE_ATK",
+    "from_hit": "ATK Bonus Ratio",
+    "target": "in_field",
+    "condition": "HP > 70%",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "infusion",
+    "element": "pyro",
+    "target": "in_field",
+    "applies": [
+     "normal",
+     "charged",
+     "plunge"
+    ],
+    "note": "для мечей, двуручников и копий перебивается не всегда; проверить",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "cooldown_reduction",
+    "applies": "skill",
+    "value": 0.2,
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "cooldown_reduction",
+    "applies": "skill",
+    "value": 0.5,
+    "condition": "внутри поля взрыва",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "candace": [
+   {
+    "source": "burst",
+    "kind": "dmg_bonus",
+    "applies": "normal_elemental",
+    "target": "party",
+    "from_hit": "DMG Bonus",
+    "condition": "burst",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "infusion",
+    "element": "hydro",
+    "target": "party",
+    "applies": [
+     "normal",
+     "charged",
+     "plunge"
+    ],
+    "weapons": [
+     "sword",
+     "claymore",
+     "polearm"
+    ],
+    "condition": "burst",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "dmg_bonus",
+    "applies": "normal_elemental",
+    "target": "party",
+    "from_stat": "HP",
+    "per": 1000,
+    "value": 0.005,
+    "condition": "burst",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "charlotte": [
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "HEALING",
+    "value": 0.05,
+    "per": "фонтейнец в отряде кроме неё",
+    "max_stacks": 3,
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "CRYO_DMG",
+    "value": 0.05,
+    "per": "не-фонтейнец в отряде",
+    "max_stacks": 3,
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "chasca": [
+   {
+    "source": "skill",
+    "kind": "state_change",
+    "condition": "Nightsoul's Blessing",
+    "note": "полёт, особая стрельба Shadowhunt",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "element_conversion",
+    "applies": "burst",
+    "condition": "персонажи Pyro/Hydro/Cryo/Electro в отряде",
+    "note": "по 2 снаряда на персонажа",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "dmg_bonus",
+    "applies": "Shining Shadowhunt Shell",
+    "target": "self",
+    "by_count": {
+     "1": 0.15,
+     "2": 0.35,
+     "3": 0.65
+    },
+    "per": "тип стихии Pyro/Hydro/Cryo/Electro в отряде",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "extra_hit",
+    "applies": "charged",
+    "value": 1.5,
+    "of": "Shadowhunt Shell",
+    "trigger": "Nightsoul Burst отряда",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "chevreuse": [
+   {
+    "source": "skill",
+    "kind": "heal_over_time",
+    "from_stat": "HP",
+    "target": "active",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "res_shred",
+    "element": [
+     "pyro",
+     "electro"
+    ],
+    "value": 0.4,
+    "duration": 6,
+    "target": "enemy",
+    "condition": "в отряде только Pyro и Electro, есть оба",
+    "trigger": "Overloaded",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "from_stat": "HP",
+    "per": 1000,
+    "value": 0.01,
+    "cap": 0.4,
+    "duration": 30,
+    "target": "party_pyro_electro",
+    "trigger": "выстрел Overcharged Ball",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "chiori": [
+   {
+    "source": "passive1",
+    "kind": "extra_hit",
+    "value": 1.0,
+    "of": "удар вверх навыка",
+    "applies": "skill",
+    "trigger": "атаки активного персонажа",
+    "duration": 8,
+    "interval": 2,
+    "max_triggers": 2,
+    "condition": "Tapestry",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "infusion",
+    "element": "geo",
+    "target": "self",
+    "applies": [
+     "normal",
+     "charged",
+     "plunge"
+    ],
+    "duration": 5,
+    "condition": "Tailoring",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "GEO_DMG",
+    "value": 0.2,
+    "target": "self",
+    "duration": 20,
+    "trigger": "создание Geo-конструкта",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "chongyun": [
+   {
+    "source": "skill",
+    "kind": "infusion",
+    "element": "cryo",
+    "target": "in_field",
+    "applies": [
+     "normal",
+     "charged",
+     "plunge"
+    ],
+    "weapons": [
+     "sword",
+     "claymore",
+     "polearm"
+    ],
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "stat_bonus",
+    "stat": "ATK_SPD",
+    "value": 0.08,
+    "applies": "normal",
+    "target": "in_field",
+    "weapons": [
+     "sword",
+     "claymore",
+     "polearm"
+    ],
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "extra_hit",
+    "value": 1.0,
+    "of": "skill",
+    "applies": "skill",
+    "trigger": "исчезновение поля",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "res_shred",
+    "element": [
+     "cryo"
+    ],
+    "value": 0.1,
+    "duration": 8,
+    "target": "enemy",
+    "trigger": "доп. клинок",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "citlali": [
+   {
+    "source": "skill",
+    "kind": "shield",
+    "from_stat": "EM",
+    "target": "active",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "res_shred",
+    "element": [
+     "pyro",
+     "hydro"
+    ],
+    "value": 0.2,
+    "duration": 12,
+    "target": "enemy",
+    "trigger": "Frozen или Melt, пока Itzpapa на поле",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "flat_dmg_from_stat",
+    "applies": "Frostfall Storm",
+    "from_stat": "EM",
+    "value": 0.9,
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "flat_dmg_from_stat",
+    "applies": "Ice Storm",
+    "from_stat": "EM",
+    "value": 12.0,
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "clorinde": [
+   {
+    "source": "skill",
+    "kind": "infusion",
+    "element": "electro",
+    "target": "self",
+    "applies": [
+     "normal"
+    ],
+    "condition": "Night Vigil",
+    "note": "заряженная атака недоступна",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "skill",
+    "kind": "healing_restriction",
+    "target": "self",
+    "condition": "Night Vigil",
+    "note": "лечение превращается в Bond of Life",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "flat_dmg_from_stat",
+    "applies": [
+     "normal",
+     "Last Lightfall"
+    ],
+    "from_stat": "ATK",
+    "value": 0.2,
+    "max_stacks": 3,
+    "cap_flat": 1800,
+    "duration": 15,
+    "target": "self",
+    "trigger": "Electro-реакция отряда",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": 0.1,
+    "max_stacks": 2,
+    "duration": 15,
+    "target": "self",
+    "condition": "Bond of Life >= 100% Max HP",
+    "trigger": "изменение Bond of Life",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
   ]
  }
 }
