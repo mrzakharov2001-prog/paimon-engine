@@ -105,3 +105,35 @@ fs.writeFileSync('data/coverage.json', JSON.stringify(coverage, null, 1) + '\n')
 const all = Object.values(characters).flatMap((c) => Object.values(c.talents).flat());
 const by = all.reduce((m, e) => ((m[e.type] = (m[e.type] || 0) + 1), m), {});
 console.log('combat_hits.json:', Object.keys(characters).length, 'персонажей', JSON.stringify(by));
+
+// --- эффекты оружия и комплектов артефактов: overrides -> data/gear_effects.json
+{
+  const fs = require('fs');
+  const gear = JSON.parse(fs.readFileSync('overrides/gear_effects.json', 'utf8'));
+  const passives = JSON.parse(fs.readFileSync('data/weapon_passives.json', 'utf8'));
+  const nums = t => ((t || "").match(/\d+(?:[.,]\d+)?/g) || []).map(x => Number(x.replace(',', '')) );
+  const errors = [], weapons = {};
+  for (const [id, list] of Object.entries(gear.weapons)) {
+    const p = passives.find(x => x.weaponId === id);
+    if (!p) { errors.push(`${id}: нет пассивки`); continue; }
+    const texts = p.refines.map(nums);
+    weapons[id] = list.map(e => {
+      const out = {};
+      for (const [k, v] of Object.entries(e)) {
+        if (typeof v !== 'string' || !/^[$~]/.test(v)) { out[k] = v; continue; }
+        out[k] = texts.map((t, r) => {
+          if (v[0] === '$') return (p.effects[r] || [])[Number(v.slice(1))];
+          const [n, nth = 1] = v.slice(1).split(':').map(Number);
+          const idx = texts[0].map((x, i) => x === n ? i : -1).filter(i => i >= 0)[nth - 1];
+          return t[idx];
+        });
+        if (out[k].some(x => x === undefined)) errors.push(`${id}.${k}: ${v} не найдено`);
+      }
+      return out;
+    });
+  }
+  const missing = passives.filter(p => p.effects && p.effects[0] && p.effects[0].length && !weapons[p.weaponId]).map(p => p.weaponId);
+  fs.writeFileSync('data/gear_effects.json', JSON.stringify({ unit: 'weapons: проценты в процентах, по R1..R5; artifacts: доли', weapons, artifacts: gear.artifacts, missingWeapons: missing }));
+  console.log(`gear_effects: оружие ${Object.keys(weapons).length}, комплекты ${Object.keys(gear.artifacts).length}, без эффектов ${missing.length}`);
+  if (errors.length) console.warn(errors.join('\n'));
+}

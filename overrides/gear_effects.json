@@ -1,0 +1,5541 @@
+{
+ "note": "Эффекты комплектов и пассивок оружия, разобраны вручную из текстов genshin-db. \"$0\" в значениях оружия = первое число пассивки для выбранной доработки. Значения оружия: \"$0\" — первое число из weapon_passives.effects, \"~16\" — число из текста, стоящее там же, где 16 на R1. Проценты записаны как в тексте (20 = 20%).",
+ "artifacts": {
+  "a_day_carved_from_rising_winds": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.18,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.25,
+    "duration": 6,
+    "trigger": "попадание normal/charged/skill/burst",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": 0.2,
+    "duration": 6,
+    "condition": "выполнен Witch's Homework",
+    "verified": false
+   }
+  ],
+  "adventurer": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "HP_flat",
+    "value": 1000,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "heal_over_time",
+    "from_stat": "HP",
+    "value": 0.3,
+    "duration": 5,
+    "trigger": "открытие сундука",
+    "verified": false
+   }
+  ],
+  "archaic_petra": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "GEO_DMG",
+    "value": 0.15,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": "crystallize_element",
+    "value": 0.35,
+    "duration": 10,
+    "target": "party",
+    "trigger": "осколок Crystallize или Lunar-Crystallize",
+    "verified": false
+   }
+  ],
+  "aubade_of_morningstar_and_moon": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": 80,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "lunar"
+    ],
+    "value": 0.2,
+    "condition": "вне поля",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "lunar"
+    ],
+    "value": 0.4,
+    "condition": "вне поля и moonsign:ascendant_gleam",
+    "verified": false
+   }
+  ],
+  "berserker": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": 0.12,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": 0.24,
+    "condition": "HP < 70%",
+    "verified": false
+   }
+  ],
+  "blizzard_strayer": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "CRYO_DMG",
+    "value": 0.15,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": 0.2,
+    "condition": "враг под Cryo",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": 0.2,
+    "condition": "враг Frozen",
+    "verified": false
+   }
+  ],
+  "bloodstained_chivalry": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "PHYSICAL_DMG",
+    "value": 0.25,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": "charged",
+    "value": 0.5,
+    "duration": 10,
+    "trigger": "убийство врага",
+    "verified": false
+   }
+  ],
+  "brave_heart": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.18,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": 0.3,
+    "condition": "HP врага > 50%",
+    "verified": false
+   }
+  ],
+  "celestial_gift": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ER",
+    "value": 0.2,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": "wearer_element",
+    "value": 0.2,
+    "duration": 20,
+    "target": "party",
+    "trigger": "skill",
+    "condition": "выполнен Witch's Homework",
+    "stack_group": "celestial_gift",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": "wearer_and_active_element",
+    "value": 0.4,
+    "duration": 20,
+    "target": "party",
+    "trigger": "skill",
+    "condition": "Homework и Hexerei: Secret Rite; заменяет 20%",
+    "stack_group": "celestial_gift",
+    "verified": false
+   }
+  ],
+  "crimson_witch_of_flames": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "PYRO_DMG",
+    "value": 0.15,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "overloaded",
+     "burning",
+     "burgeon"
+    ],
+    "value": 0.4,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "vaporize",
+     "melt"
+    ],
+    "value": 0.15,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "PYRO_DMG",
+    "value": 0.075,
+    "max_stacks": 3,
+    "duration": 10,
+    "trigger": "skill",
+    "verified": false
+   }
+  ],
+  "deepwood_memories": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "DENDRO_DMG",
+    "value": 0.15,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "res_shred",
+    "element": [
+     "dendro"
+    ],
+    "value": 0.3,
+    "duration": 8,
+    "target": "enemy",
+    "trigger": "попадание skill/burst",
+    "verified": false
+   }
+  ],
+  "defenders_will": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "DEF%",
+    "value": 0.3,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "ELEMENTAL_RES",
+    "value": 0.3,
+    "note": "к элементам, есть в отряде",
+    "verified": false
+   }
+  ],
+  "desert_pavilion_chronicle": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ANEMO_DMG",
+    "value": 0.15,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "NORMAL_ATK_SPD",
+    "value": 0.1,
+    "duration": 15,
+    "trigger": "попадание charged",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "charged",
+     "plunge"
+    ],
+    "value": 0.4,
+    "duration": 15,
+    "trigger": "попадание charged",
+    "verified": false
+   }
+  ],
+  "disenchantment_in_deep_shadow": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.18,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "superconduct"
+    ],
+    "value": 0.8,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "stellar_conduct"
+    ],
+    "value": 0.4,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": 0.16,
+    "condition": "враг под Superconduct или Stellar-Conduct",
+    "verified": false
+   }
+  ],
+  "echoes_of_an_offering": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.18,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "flat_dmg_from_stat",
+    "applies": "normal",
+    "from_stat": "ATK",
+    "value": 0.7,
+    "chance": 0.36,
+    "chance_step": 0.2,
+    "cooldown": 0.2,
+    "verified": false
+   }
+  ],
+  "emblem_of_severed_fate": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ER",
+    "value": 0.2,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": "burst",
+    "from_stat": "ER",
+    "value": 0.25,
+    "cap": 0.75,
+    "verified": false
+   }
+  ],
+  "finale_of_the_deep_galleries": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "CRYO_DMG",
+    "value": 0.15,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": "normal",
+    "value": 0.6,
+    "condition": "энергия 0; не действует 6s после урона burst",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": "burst",
+    "value": 0.6,
+    "condition": "энергия 0; не действует 6s после урона normal",
+    "verified": false
+   }
+  ],
+  "flower_of_paradise_lost": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": 80,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "bloom",
+     "hyperbloom",
+     "burgeon"
+    ],
+    "value": 0.4,
+    "per_stack": 0.1,
+    "max_stacks": 4,
+    "duration": 10,
+    "note": "со стаками 0.40 + 0.10 за стак (25% от базы)",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "lunar_bloom"
+    ],
+    "value": 0.1,
+    "per_stack": 0.025,
+    "max_stacks": 4,
+    "duration": 10,
+    "verified": false
+   }
+  ],
+  "fragment_of_harmonic_whimsy": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.18,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": 0.18,
+    "max_stacks": 3,
+    "duration": 6,
+    "trigger": "изменение Bond of Life",
+    "verified": false
+   }
+  ],
+  "gambler": [
+   {
+    "pc": "2",
+    "kind": "dmg_bonus",
+    "applies": "skill",
+    "value": 0.2,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "cooldown_reset",
+    "applies": "skill",
+    "cooldown": 15,
+    "trigger": "убийство врага",
+    "verified": false
+   }
+  ],
+  "gilded_dreams": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": 80,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.14,
+    "per": "другой участник того же элемента",
+    "max_stacks": 3,
+    "duration": 8,
+    "trigger": "реакция",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": 50,
+    "per": "участник другого элемента",
+    "max_stacks": 3,
+    "duration": 8,
+    "trigger": "реакция",
+    "verified": false
+   }
+  ],
+  "gladiators_finale": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.18,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": "normal",
+    "value": 0.35,
+    "condition": "меч, двуруч или копьё",
+    "verified": false
+   }
+  ],
+  "golden_troupe": [
+   {
+    "pc": "2",
+    "kind": "dmg_bonus",
+    "applies": "skill",
+    "value": 0.2,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": "skill",
+    "value": 0.25,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": "skill",
+    "value": 0.25,
+    "condition": "вне поля, спадает через 2s на поле",
+    "verified": false
+   }
+  ],
+  "heart_of_depth": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "HYDRO_DMG",
+    "value": 0.15,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "value": 0.3,
+    "duration": 15,
+    "trigger": "skill",
+    "verified": false
+   }
+  ],
+  "heart_of_the_furnace": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.18,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.12,
+    "duration": 12,
+    "trigger": "Stellar Glimmer реакция или урон",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "stellar_glimmer"
+    ],
+    "value": 0.5,
+    "target": "party",
+    "stack_group": "heart_of_the_furnace",
+    "verified": false
+   }
+  ],
+  "husk_of_opulent_dreams": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "DEF%",
+    "value": 0.3,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "DEF%",
+    "value": 0.06,
+    "max_stacks": 4,
+    "note": "стак: попадание Geo на поле (0.3s) или каждые 3s вне поля",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "GEO_DMG",
+    "value": 0.06,
+    "max_stacks": 4,
+    "verified": false
+   }
+  ],
+  "instructor": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": 80,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": 120,
+    "duration": 8,
+    "target": "party",
+    "trigger": "реакция",
+    "verified": false
+   }
+  ],
+  "lavawalker": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "PYRO_RES",
+    "value": 0.4,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": 0.35,
+    "condition": "враг под Pyro",
+    "verified": false
+   }
+  ],
+  "long_nights_oath": [
+   {
+    "pc": "2",
+    "kind": "dmg_bonus",
+    "applies": "plunge",
+    "value": 0.25,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": "plunge",
+    "value": 0.15,
+    "max_stacks": 5,
+    "duration": 6,
+    "note": "plunge даёт 1 стак, charged и skill по 2",
+    "verified": false
+   }
+  ],
+  "lucky_dog": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "DEF_flat",
+    "value": 100,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "heal_on_event",
+    "value_flat": 300,
+    "trigger": "подбор моры",
+    "verified": false
+   }
+  ],
+  "maiden_beloved": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "HEALING_BONUS",
+    "value": 0.15,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "healing_bonus",
+    "value": 0.2,
+    "duration": 10,
+    "target": "party",
+    "trigger": "skill или burst",
+    "note": "входящее лечение",
+    "verified": false
+   }
+  ],
+  "marechaussee_hunter": [
+   {
+    "pc": "2",
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "value": 0.15,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": 0.12,
+    "max_stacks": 3,
+    "duration": 5,
+    "trigger": "изменение HP",
+    "verified": false
+   }
+  ],
+  "martial_artist": [
+   {
+    "pc": "2",
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "value": 0.15,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "value": 0.25,
+    "duration": 8,
+    "trigger": "skill",
+    "verified": false
+   }
+  ],
+  "night_of_the_skys_unveiling": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": 80,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": 0.15,
+    "value_ascendant": 0.3,
+    "duration": 4,
+    "condition": "на поле, moonsign",
+    "trigger": "Lunar реакция",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "lunar"
+    ],
+    "value": 0.1,
+    "per": "разный эффект Gleaming Moon",
+    "target": "party",
+    "stack_group": "gleaming_moon",
+    "verified": false
+   }
+  ],
+  "nighttime_whispers_in_the_echoing_woods": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.18,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "GEO_DMG",
+    "value": 0.2,
+    "duration": 10,
+    "trigger": "skill",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "GEO_DMG",
+    "value": 0.3,
+    "condition": "под щитом Crystallize или рядом Moondrift",
+    "verified": false
+   }
+  ],
+  "noblesse_oblige": [
+   {
+    "pc": "2",
+    "kind": "dmg_bonus",
+    "applies": "burst",
+    "value": 0.2,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.2,
+    "duration": 12,
+    "target": "party",
+    "trigger": "burst",
+    "stack_group": "noblesse_oblige",
+    "verified": false
+   }
+  ],
+  "nymphs_dream": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "HYDRO_DMG",
+    "value": 0.15,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "by_count": {
+     "1": 0.07,
+     "2": 0.16,
+     "3": 0.25
+    },
+    "per": "стак Mirrored Nymph",
+    "duration": 8,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "HYDRO_DMG",
+    "by_count": {
+     "1": 0.04,
+     "2": 0.09,
+     "3": 0.15
+    },
+    "per": "стак Mirrored Nymph",
+    "duration": 8,
+    "verified": false
+   }
+  ],
+  "obsidian_codex": [
+   {
+    "pc": "2",
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": 0.15,
+    "condition": "Nightsoul's Blessing, на поле",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": 0.4,
+    "duration": 6,
+    "cooldown": 1,
+    "trigger": "трата Nightsoul на поле",
+    "verified": false
+   }
+  ],
+  "ocean_hued_clam": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "HEALING_BONUS",
+    "value": 0.15,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "extra_hit",
+    "from_stat": "HEALING_DONE",
+    "value": 0.9,
+    "cap_from": 30000,
+    "cooldown": 3.5,
+    "element": "physical",
+    "note": "не крит, без EM и бонусов",
+    "verified": false
+   }
+  ],
+  "pale_flame": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "PHYSICAL_DMG",
+    "value": 0.25,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.09,
+    "max_stacks": 2,
+    "duration": 7,
+    "cooldown": 0.3,
+    "trigger": "попадание skill",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "PHYSICAL_DMG",
+    "value": 0.25,
+    "condition": "2 стака",
+    "verified": false
+   }
+  ],
+  "prayers_for_destiny": [
+   {
+    "pc": "1",
+    "kind": "status_duration_reduction",
+    "element": "hydro",
+    "value": 0.4,
+    "verified": false
+   }
+  ],
+  "prayers_for_illumination": [
+   {
+    "pc": "1",
+    "kind": "status_duration_reduction",
+    "element": "pyro",
+    "value": 0.4,
+    "verified": false
+   }
+  ],
+  "prayers_for_wisdom": [
+   {
+    "pc": "1",
+    "kind": "status_duration_reduction",
+    "element": "electro",
+    "value": 0.4,
+    "verified": false
+   }
+  ],
+  "prayers_to_springtime": [
+   {
+    "pc": "1",
+    "kind": "status_duration_reduction",
+    "element": "cryo",
+    "value": 0.4,
+    "verified": false
+   }
+  ],
+  "resolution_of_sojourner": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.18,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "applies": "charged",
+    "value": 0.3,
+    "verified": false
+   }
+  ],
+  "retracing_bolide": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "SHIELD_STRENGTH",
+    "value": 0.35,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "value": 0.4,
+    "condition": "под щитом",
+    "verified": false
+   }
+  ],
+  "scarlet_proof": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.18,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": 0.16,
+    "duration": 10,
+    "trigger": "Stellar Swirl",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "stellar_swirl"
+    ],
+    "value": 0.4,
+    "duration": 10,
+    "trigger": "Stellar Swirl",
+    "verified": false
+   }
+  ],
+  "scholar": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ER",
+    "value": 0.2,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "energy_restore",
+    "value": 3,
+    "cooldown": 3,
+    "target": "party_bow_catalyst",
+    "trigger": "подбор частиц",
+    "verified": false
+   }
+  ],
+  "scroll_of_the_hero_of_cinder_city": [
+   {
+    "pc": "2",
+    "kind": "energy_restore",
+    "value": 6,
+    "trigger": "Nightsoul Burst",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": "reaction_elements",
+    "value": 0.12,
+    "duration": 15,
+    "target": "party",
+    "trigger": "реакция своего элемента",
+    "stack_group": "cinder_city",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": "reaction_elements",
+    "value": 0.28,
+    "duration": 20,
+    "target": "party",
+    "condition": "Nightsoul's Blessing, дополнительно к 12%",
+    "stack_group": "cinder_city",
+    "verified": false
+   }
+  ],
+  "shimenawas_reminiscence": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.18,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "charged",
+     "plunge"
+    ],
+    "value": 0.5,
+    "duration": 10,
+    "energy_cost": 15,
+    "condition": "энергия >= 15",
+    "trigger": "skill",
+    "verified": false
+   }
+  ],
+  "silken_moons_serenade": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ER",
+    "value": 0.2,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": 60,
+    "value_ascendant": 120,
+    "duration": 8,
+    "target": "party",
+    "trigger": "элементальный урон",
+    "stack_group": "gleaming_moon_devotion",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "lunar"
+    ],
+    "value": 0.1,
+    "per": "разный эффект Gleaming Moon",
+    "target": "party",
+    "stack_group": "gleaming_moon",
+    "verified": false
+   }
+  ],
+  "song_of_days_past": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "HEALING_BONUS",
+    "value": 0.15,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "flat_dmg_from_stat",
+    "applies": "all",
+    "from_stat": "HEALING_DONE",
+    "value": 0.08,
+    "cap_from": 15000,
+    "max_triggers": 5,
+    "duration": 10,
+    "target": "active",
+    "trigger": "лечение, через 6s",
+    "verified": false
+   }
+  ],
+  "tenacity_of_the_millelith": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "HP%",
+    "value": 0.2,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.2,
+    "duration": 3,
+    "cooldown": 0.5,
+    "target": "party",
+    "trigger": "попадание skill",
+    "stack_group": "millelith",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "SHIELD_STRENGTH",
+    "value": 0.3,
+    "duration": 3,
+    "target": "party",
+    "stack_group": "millelith",
+    "verified": false
+   }
+  ],
+  "the_exile": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ER",
+    "value": 0.2,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "energy_restore",
+    "value": 2,
+    "interval": 2,
+    "duration": 6,
+    "target": "party_except_self",
+    "trigger": "burst",
+    "stack_group": "exile",
+    "verified": false
+   }
+  ],
+  "thundering_fury": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ELECTRO_DMG",
+    "value": 0.15,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "overloaded",
+     "electro_charged",
+     "superconduct",
+     "hyperbloom"
+    ],
+    "value": 0.4,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "aggravate",
+     "lunar_charged",
+     "stellar_conduct"
+    ],
+    "value": 0.2,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "cooldown_reduction",
+    "applies": "skill",
+    "value": 1,
+    "unit": "секунды",
+    "cooldown": 0.8,
+    "trigger": "Quicken или эти реакции",
+    "verified": false
+   }
+  ],
+  "thundersoother": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ELECTRO_RES",
+    "value": 0.4,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": 0.35,
+    "condition": "враг под Electro",
+    "verified": false
+   }
+  ],
+  "tiny_miracle": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ELEMENTAL_RES",
+    "value": 0.2,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "ELEMENTAL_RES",
+    "value": 0.3,
+    "duration": 10,
+    "cooldown": 10,
+    "trigger": "получение элементального урона",
+    "verified": false
+   }
+  ],
+  "traveling_doctor": [
+   {
+    "pc": "2",
+    "kind": "healing_bonus",
+    "value": 0.2,
+    "note": "входящее лечение",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "heal_on_event",
+    "from_stat": "HP",
+    "value": 0.2,
+    "trigger": "burst",
+    "verified": false
+   }
+  ],
+  "unfinished_reverie": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.18,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": 0.5,
+    "condition": "рядом горящий враг; без него -10%/s после 6s",
+    "verified": false
+   }
+  ],
+  "vermillion_hereafter": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.18,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.08,
+    "per_stack": 0.1,
+    "max_stacks": 4,
+    "duration": 16,
+    "trigger": "burst; стаки при потере HP",
+    "verified": false
+   }
+  ],
+  "viridescent_venerer": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "ANEMO_DMG",
+    "value": 0.15,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "swirl"
+    ],
+    "value": 0.6,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "stellar_swirl"
+    ],
+    "value": 0.2,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "res_shred",
+    "element": [
+     "swirled"
+    ],
+    "value": 0.4,
+    "duration": 10,
+    "target": "enemy",
+    "trigger": "Swirl",
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "res_shred",
+    "element": [
+     "cryo"
+    ],
+    "value": 0.4,
+    "duration": 10,
+    "target": "enemy",
+    "trigger": "Stellar Swirl",
+    "verified": false
+   }
+  ],
+  "vourukashas_glow": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "HP%",
+    "value": 0.2,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": [
+     "skill",
+     "burst"
+    ],
+    "value": 0.1,
+    "per_stack": 0.08,
+    "max_stacks": 5,
+    "duration": 5,
+    "trigger": "получение урона",
+    "verified": false
+   }
+  ],
+  "wanderers_troupe": [
+   {
+    "pc": "2",
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": 80,
+    "verified": false
+   },
+   {
+    "pc": "4",
+    "kind": "dmg_bonus",
+    "applies": "charged",
+    "value": 0.35,
+    "condition": "катализатор или лук",
+    "verified": false
+   }
+  ]
+ },
+ "weapons": {
+  "a_teaspoon_of_transcendence": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "stellar_conduct",
+     "stellar_swirl"
+    ],
+    "value": "$1",
+    "max_stacks": 3,
+    "duration": 5,
+    "cooldown": 0.2,
+    "trigger": "попадание charged",
+    "verified": false
+   }
+  ],
+  "a_thousand_blazing_suns": [
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_DMG",
+    "value": "$0",
+    "duration": 6,
+    "cooldown": 10,
+    "trigger": "skill/burst",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$1",
+    "duration": 6,
+    "trigger": "skill/burst",
+    "note": "в Nightsoul's Blessing эффект +75%",
+    "verified": false
+   }
+  ],
+  "a_thousand_floating_dreams": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "per": "участник того же элемента",
+    "max_stacks": 3,
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ELEMENTAL_DMG",
+    "value": "$1",
+    "per": "участник другого элемента",
+    "max_stacks": 3,
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$2",
+    "target": "party_except_self",
+    "stacking": true,
+    "verified": false
+   }
+  ],
+  "absolution": [
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_DMG",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$1",
+    "max_stacks": 3,
+    "duration": 6,
+    "trigger": "рост Bond of Life",
+    "verified": false
+   }
+  ],
+  "akuoumaru": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "burst",
+    "value": "$0",
+    "per": "суммарная макс. энергия отряда",
+    "cap": "$1",
+    "verified": false
+   }
+  ],
+  "mouuns_moon": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "burst",
+    "value": "$0",
+    "per": "суммарная макс. энергия отряда",
+    "cap": "$1",
+    "verified": false
+   }
+  ],
+  "wavebreakers_fin": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "burst",
+    "value": "$0",
+    "per": "суммарная макс. энергия отряда",
+    "cap": "$1",
+    "verified": false
+   }
+  ],
+  "alley_hunter": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$0",
+    "per_second": true,
+    "cap": "$1",
+    "decay_after": "$2",
+    "condition": "растёт вне поля",
+    "verified": false
+   }
+  ],
+  "amenoma_kageuchi": [
+   {
+    "kind": "energy_restore",
+    "value": "$0",
+    "per": "Succession Seed",
+    "max_stacks": 3,
+    "trigger": "burst после skill",
+    "verified": false
+   }
+  ],
+  "amos_bow": [
+   {
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "value": "$1",
+    "max_stacks": 5,
+    "condition": "каждые 0.1s полёта стрелы",
+    "verified": false
+   }
+  ],
+  "angelos_heptades": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus_from_stat",
+    "applies": "all",
+    "from_stat": "ATK",
+    "per": 1000,
+    "value": "$1",
+    "cap": "$2",
+    "duration": 20,
+    "target": "active",
+    "trigger": "создание щита",
+    "verified": false
+   },
+   {
+    "kind": "energy_restore",
+    "value": "$3",
+    "cooldown": 14,
+    "verified": false
+   }
+  ],
+  "aqua_simulacra": [
+   {
+    "kind": "stat_bonus",
+    "stat": "HP%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$1",
+    "condition": "рядом враги",
+    "verified": false
+   }
+  ],
+  "aquila_favonia": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "heal_on_event",
+    "from_stat": "ATK",
+    "value": "$1",
+    "cooldown": 15,
+    "trigger": "получение урона",
+    "verified": false
+   },
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$2",
+    "cooldown": 15,
+    "trigger": "получение урона",
+    "verified": false
+   }
+  ],
+  "ash_graven_drinking_horn": [
+   {
+    "kind": "extra_hit",
+    "from_stat": "HP",
+    "value": "$0",
+    "cooldown": 15,
+    "trigger": "попадание",
+    "verified": false
+   }
+  ],
+  "sequence_of_solitude": [
+   {
+    "kind": "extra_hit",
+    "from_stat": "HP",
+    "value": "$0",
+    "cooldown": 15,
+    "trigger": "попадание",
+    "verified": false
+   }
+  ],
+  "astral_vultures_crimson_plumage": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 12,
+    "trigger": "Swirl/Stellar Swirl",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "charged",
+    "value": "~20",
+    "value_2": "~48",
+    "condition": "1 / 2+ участника другого элемента",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "burst",
+    "value": "~10",
+    "value_2": "~24:2",
+    "condition": "1 / 2+ участника другого элемента",
+    "verified": false
+   }
+  ],
+  "athame_artis": [
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_DMG",
+    "value": "$0",
+    "applies": "burst",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$1",
+    "duration": 3,
+    "trigger": "попадание burst",
+    "note": "Hexerei: +75%",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$2",
+    "target": "active_other",
+    "duration": 3,
+    "trigger": "попадание burst",
+    "verified": false
+   }
+  ],
+  "azurelight": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 12,
+    "trigger": "skill",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$1",
+    "duration": 12,
+    "condition": "энергия 0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_DMG",
+    "value": "$2",
+    "duration": 12,
+    "condition": "энергия 0",
+    "verified": false
+   }
+  ],
+  "ballad_of_the_boundless_blue": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "normal",
+    "value": "$0",
+    "max_stacks": 3,
+    "duration": 6,
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "charged",
+    "value": "$1",
+    "max_stacks": 3,
+    "duration": 6,
+    "trigger": "попадание normal/charged",
+    "verified": false
+   }
+  ],
+  "ballad_of_the_fjords": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "condition": "3+ элемента в отряде",
+    "verified": false
+   }
+  ],
+  "beacon_of_the_reed_sea": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 8,
+    "trigger": "попадание skill",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$1",
+    "duration": 8,
+    "trigger": "получение урона",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "HP%",
+    "value": "$2",
+    "condition": "без щита",
+    "verified": false
+   }
+  ],
+  "beyond_the_chrysalis": [
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_DMG",
+    "value": "$0",
+    "duration": 10,
+    "trigger": "1-е применение skill/burst",
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "stellar_swirl"
+    ],
+    "value": "$1",
+    "duration": 10,
+    "trigger": "2-е применение",
+    "verified": false
+   },
+   {
+    "kind": "energy_restore",
+    "value": "$2",
+    "cooldown": 4,
+    "trigger": "3-е применение",
+    "verified": false
+   }
+  ],
+  "black_tassel": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$0",
+    "condition": "против слаймов",
+    "verified": false
+   }
+  ],
+  "blackcliff_agate": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "max_stacks": 3,
+    "duration": 30,
+    "trigger": "убийство врага",
+    "verified": false
+   }
+  ],
+  "blackcliff_longsword": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "max_stacks": 3,
+    "duration": 30,
+    "trigger": "убийство врага",
+    "verified": false
+   }
+  ],
+  "blackcliff_pole": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "max_stacks": 3,
+    "duration": 30,
+    "trigger": "убийство врага",
+    "verified": false
+   }
+  ],
+  "blackcliff_slasher": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "max_stacks": 3,
+    "duration": 30,
+    "trigger": "убийство врага",
+    "verified": false
+   }
+  ],
+  "blackcliff_warbow": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "max_stacks": 3,
+    "duration": 30,
+    "trigger": "убийство врага",
+    "verified": false
+   }
+  ],
+  "blackmarrow_lantern": [
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "bloom"
+    ],
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "lunar_bloom"
+    ],
+    "value": "$1",
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "lunar_bloom"
+    ],
+    "value": "$2",
+    "condition": "moonsign:ascendant_gleam",
+    "verified": false
+   }
+  ],
+  "blade_of_atonement": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "duration": 12,
+    "trigger": "реакция",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$1",
+    "duration": 12,
+    "trigger": "Stellar Glimmer",
+    "verified": false
+   }
+  ],
+  "bloodsoaked_ruins": [
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "lunar_charged"
+    ],
+    "value": "$0",
+    "duration": 3.5,
+    "trigger": "burst",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_DMG",
+    "value": "$1",
+    "duration": 6,
+    "trigger": "Lunar-Charged",
+    "verified": false
+   },
+   {
+    "kind": "energy_restore",
+    "value": "$2",
+    "cooldown": 14,
+    "trigger": "Lunar-Charged",
+    "verified": false
+   }
+  ],
+  "bloodtainted_greatsword": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$0",
+    "condition": "враг под Pyro/Electro",
+    "verified": false
+   }
+  ],
+  "breezeborne_refrain": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ER",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "stellar_glimmer"
+    ],
+    "value": "$1",
+    "duration": 12,
+    "target": "party",
+    "trigger": "3 стака от skill/burst",
+    "verified": false
+   }
+  ],
+  "calamity_of_eshu": [
+   {
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "value": "$0",
+    "condition": "под щитом",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": "$1",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "condition": "под щитом",
+    "verified": false
+   }
+  ],
+  "calamity_queller": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ELEMENTAL_DMG",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$1",
+    "max_stacks": 6,
+    "per_second": true,
+    "duration": 20,
+    "trigger": "skill",
+    "note": "вне поля x2",
+    "verified": false
+   }
+  ],
+  "cashflow_supervision": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "normal",
+    "value": "$1",
+    "max_stacks": 3,
+    "duration": 4,
+    "trigger": "изменение HP",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "charged",
+    "value": "$2",
+    "max_stacks": 3,
+    "duration": 4,
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "stellar_conduct"
+    ],
+    "value": "$3",
+    "max_stacks": 3,
+    "duration": 4,
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK_SPD",
+    "value": "$4",
+    "condition": "3 стака",
+    "verified": false
+   }
+  ],
+  "chain_breaker": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "per": "участник из Натлана или другого элемента",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$1",
+    "condition": "3+ таких участника",
+    "verified": false
+   }
+  ],
+  "cinnabar_spindle": [
+   {
+    "kind": "flat_dmg_from_stat",
+    "applies": "skill",
+    "from_stat": "DEF",
+    "value": "$0",
+    "cooldown": 1.5,
+    "verified": false
+   }
+  ],
+  "clash_of_kings": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 6,
+    "cooldown": 12,
+    "trigger": "skill",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$1",
+    "duration": 6,
+    "trigger": "skill",
+    "verified": false
+   }
+  ],
+  "cloudforged": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "max_stacks": 2,
+    "duration": 18,
+    "trigger": "уменьшение энергии",
+    "verified": false
+   }
+  ],
+  "compound_bow": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "max_stacks": 4,
+    "duration": 6,
+    "trigger": "попадание normal/charged",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "NORMAL_ATK_SPD",
+    "value": "$1",
+    "max_stacks": 4,
+    "duration": 6,
+    "verified": false
+   }
+  ],
+  "cool_steel": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$0",
+    "condition": "враг под Hydro/Cryo",
+    "verified": false
+   }
+  ],
+  "covenant_of_frost_and_snow": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "duration": 12,
+    "trigger": "skill",
+    "verified": false
+   }
+  ],
+  "cranes_echoing_call": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "plunge",
+    "value": "$0",
+    "target": "party",
+    "duration": 20,
+    "trigger": "попадание plunge",
+    "verified": false
+   },
+   {
+    "kind": "energy_restore",
+    "value": "$1",
+    "cooldown": 0.7,
+    "trigger": "plunge союзника",
+    "verified": false
+   }
+  ],
+  "crescent_pike": [
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$0",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "duration": 5,
+    "trigger": "подбор частицы",
+    "verified": false
+   }
+  ],
+  "crimson_moons_semblance": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$0",
+    "condition": "есть Bond of Life",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$1",
+    "condition": "Bond of Life >= 30% HP",
+    "verified": false
+   }
+  ],
+  "dark_iron_sword": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 12,
+    "trigger": "Electro-реакция",
+    "verified": false
+   }
+  ],
+  "dawning_frost": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "duration": 10,
+    "trigger": "попадание charged",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$1",
+    "duration": 10,
+    "trigger": "попадание skill",
+    "verified": false
+   }
+  ],
+  "deathmatch": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "condition": "2+ врага",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "DEF%",
+    "value": "$1",
+    "condition": "2+ врага",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$2",
+    "condition": "меньше 2 врагов",
+    "verified": false
+   }
+  ],
+  "debate_club": [
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$0",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "duration": 15,
+    "cooldown": 3,
+    "trigger": "после skill",
+    "verified": false
+   }
+  ],
+  "dialogues_of_the_desert_sages": [
+   {
+    "kind": "energy_restore",
+    "value": "$0",
+    "cooldown": 10,
+    "trigger": "лечение",
+    "verified": false
+   }
+  ],
+  "disaster_and_remorse": [
+   {
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "value": "$0",
+    "duration": 3,
+    "cooldown": 18,
+    "trigger": "skill, продлевается",
+    "note": "Hexerei: +75%",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": [
+     "skill",
+     "burst"
+    ],
+    "value": "$1",
+    "duration": 3,
+    "cooldown": 18,
+    "trigger": "skill, продлевается",
+    "note": "Hexerei: +75%",
+    "verified": false
+   }
+  ],
+  "dodoco_tales": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "charged",
+    "value": "$0",
+    "duration": 6,
+    "trigger": "попадание normal",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$1",
+    "duration": 6,
+    "trigger": "попадание charged",
+    "verified": false
+   }
+  ],
+  "dragons_bane": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$0",
+    "condition": "враг под Hydro/Pyro",
+    "verified": false
+   }
+  ],
+  "dragonspine_spear": [
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$1",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "chance": "$0",
+    "value_cryo": "$2",
+    "cooldown": 10,
+    "verified": false
+   }
+  ],
+  "frostbearer": [
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$1",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "chance": "$0",
+    "value_cryo": "$2",
+    "cooldown": 10,
+    "verified": false
+   }
+  ],
+  "snow_tombed_starsilver": [
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$1",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "chance": "$0",
+    "value_cryo": "$2",
+    "cooldown": 10,
+    "verified": false
+   }
+  ],
+  "earth_shaker": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "skill",
+    "value": "$0",
+    "duration": 8,
+    "trigger": "Pyro-реакция отряда",
+    "verified": false
+   }
+  ],
+  "echoes_of_the_heart": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "duration": 12,
+    "trigger": "реакция",
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "stellar_glimmer"
+    ],
+    "value": "$1",
+    "duration": 12,
+    "trigger": "Stellar Glimmer",
+    "verified": false
+   }
+  ],
+  "elegy_for_the_end": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$1",
+    "target": "party",
+    "duration": 12,
+    "cooldown": 20,
+    "trigger": "4 сигила",
+    "stack_group": "millennial_em",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$2",
+    "target": "party",
+    "duration": 12,
+    "stack_group": "millennial_atk",
+    "verified": false
+   }
+  ],
+  "emberwell": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 12,
+    "trigger": "реакция",
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "stellar_glimmer"
+    ],
+    "value": "$1",
+    "duration": 12,
+    "trigger": "Stellar Glimmer",
+    "verified": false
+   }
+  ],
+  "emerald_orb": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 12,
+    "trigger": "Hydro-реакция",
+    "verified": false
+   }
+  ],
+  "end_of_the_line": [
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$0",
+    "max_triggers": 3,
+    "cooldown": 2,
+    "duration": 15,
+    "trigger": "после skill",
+    "verified": false
+   }
+  ],
+  "engulfing_lightning": [
+   {
+    "kind": "stat_from_stat",
+    "stat": "ATK%",
+    "from_stat": "ER",
+    "value": "$0",
+    "over": 1.0,
+    "cap": "$1",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ER",
+    "value": "$2",
+    "duration": 12,
+    "trigger": "burst",
+    "verified": false
+   }
+  ],
+  "etherlight_spindlelute": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "duration": 20,
+    "trigger": "skill",
+    "verified": false
+   }
+  ],
+  "everlasting_moonglow": [
+   {
+    "kind": "stat_bonus",
+    "stat": "HEALING_BONUS",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "flat_dmg_from_stat",
+    "applies": "normal",
+    "from_stat": "HP",
+    "value": "$1",
+    "verified": false
+   },
+   {
+    "kind": "energy_restore",
+    "value": 0.6,
+    "cooldown": 0.1,
+    "duration": 12,
+    "trigger": "burst + normal",
+    "verified": false
+   }
+  ],
+  "exaiphanes_blade": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 8,
+    "cooldown": 5,
+    "trigger": "попадание",
+    "verified": false
+   },
+   {
+    "kind": "energy_restore",
+    "value": "~3",
+    "cooldown": 5,
+    "condition": "только Путешественник",
+    "verified": false
+   }
+  ],
+  "eye_of_perception": [
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$0",
+    "chance": 0.5,
+    "cooldown": "$1",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "verified": false
+   }
+  ],
+  "fang_of_the_mountain_king": [
+   {
+    "kind": "dmg_bonus",
+    "applies": [
+     "skill",
+     "burst"
+    ],
+    "value": "$0",
+    "max_stacks": 6,
+    "duration": 6,
+    "trigger": "skill (1) или Burning/Burgeon отряда (3)",
+    "verified": false
+   }
+  ],
+  "favonius_codex": [
+   {
+    "kind": "particle_generation",
+    "chance": "$0",
+    "cooldown": "$1",
+    "energy": 6,
+    "trigger": "крит",
+    "verified": false
+   }
+  ],
+  "favonius_greatsword": [
+   {
+    "kind": "particle_generation",
+    "chance": "$0",
+    "cooldown": "$1",
+    "energy": 6,
+    "trigger": "крит",
+    "verified": false
+   }
+  ],
+  "favonius_lance": [
+   {
+    "kind": "particle_generation",
+    "chance": "$0",
+    "cooldown": "$1",
+    "energy": 6,
+    "trigger": "крит",
+    "verified": false
+   }
+  ],
+  "favonius_sword": [
+   {
+    "kind": "particle_generation",
+    "chance": "$0",
+    "cooldown": "$1",
+    "energy": 6,
+    "trigger": "крит",
+    "verified": false
+   }
+  ],
+  "favonius_warbow": [
+   {
+    "kind": "particle_generation",
+    "chance": "$0",
+    "cooldown": "$1",
+    "energy": 6,
+    "trigger": "крит",
+    "verified": false
+   }
+  ],
+  "ferrous_shadow": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "charged",
+    "value": "$1",
+    "condition": "HP < $0%",
+    "verified": false
+   }
+  ],
+  "festering_desire": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "skill",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": "$1",
+    "applies": "skill",
+    "verified": false
+   }
+  ],
+  "fillet_blade": [
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$0",
+    "chance": 0.5,
+    "cooldown": "$1",
+    "verified": false
+   }
+  ],
+  "finale_of_the_deep": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 15,
+    "cooldown": 10,
+    "trigger": "skill",
+    "verified": false
+   },
+   {
+    "kind": "stat_from_bond_of_life",
+    "stat": "ATK_flat",
+    "value": "$2",
+    "cap": "$1",
+    "duration": 15,
+    "trigger": "снятие Bond of Life",
+    "verified": false
+   }
+  ],
+  "flame_forged_insight": [
+   {
+    "kind": "energy_restore",
+    "value": "$0",
+    "cooldown": 15,
+    "trigger": "Electro-Charged/Bloom/Crystallize (и Lunar)",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$1",
+    "duration": 15,
+    "cooldown": 15,
+    "verified": false
+   }
+  ],
+  "fleuve_cendre_ferryman": [
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": "$0",
+    "applies": "skill",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ER",
+    "value": "$1",
+    "duration": 5,
+    "trigger": "skill",
+    "verified": false
+   }
+  ],
+  "flower_wreathed_feathers": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "charged",
+    "value": "$0",
+    "max_stacks": 6,
+    "condition": "прицеливание, каждые 0.5s",
+    "verified": false
+   }
+  ],
+  "flowing_purity": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ELEMENTAL_DMG",
+    "value": "$0",
+    "duration": 15,
+    "cooldown": 10,
+    "trigger": "skill",
+    "verified": false
+   },
+   {
+    "kind": "stat_from_bond_of_life",
+    "stat": "ELEMENTAL_DMG",
+    "value": "$1",
+    "cap": "$2",
+    "per": 1000,
+    "duration": 15,
+    "trigger": "снятие Bond of Life",
+    "verified": false
+   }
+  ],
+  "flute_of_ezpitzal": [
+   {
+    "kind": "stat_bonus",
+    "stat": "DEF%",
+    "value": "$0",
+    "duration": 15,
+    "trigger": "skill",
+    "verified": false
+   }
+  ],
+  "footprint_of_the_rainbow": [
+   {
+    "kind": "stat_bonus",
+    "stat": "DEF%",
+    "value": "$0",
+    "duration": 15,
+    "trigger": "skill",
+    "verified": false
+   }
+  ],
+  "forest_regalia": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "duration": 12,
+    "cooldown": 20,
+    "trigger": "Dendro-реакция, подбор листа",
+    "verified": false
+   }
+  ],
+  "sapwood_blade": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "duration": 12,
+    "cooldown": 20,
+    "trigger": "Dendro-реакция, подбор листа",
+    "verified": false
+   }
+  ],
+  "forged_by_the_golden_melody": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 10,
+    "note": "цикл: 1-й период",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$1",
+    "duration": 10,
+    "note": "цикл: 2-й период",
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "stellar_glimmer"
+    ],
+    "value": "$2",
+    "duration": 10,
+    "note": "цикл: 3-й период",
+    "verified": false
+   }
+  ],
+  "fractured_halo": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 20,
+    "trigger": "skill/burst",
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "lunar_charged"
+    ],
+    "value": "$1",
+    "target": "party",
+    "duration": 20,
+    "trigger": "щит во время эффекта",
+    "verified": false
+   }
+  ],
+  "freedom_sworn": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "charged",
+     "plunge"
+    ],
+    "value": "$1",
+    "target": "party",
+    "duration": 12,
+    "cooldown": 20,
+    "trigger": "2 сигила от реакций",
+    "stack_group": "millennial_dmg",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$2",
+    "target": "party",
+    "duration": 12,
+    "stack_group": "millennial_atk",
+    "verified": false
+   }
+  ],
+  "frostbreath": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 15,
+    "cooldown": 16,
+    "trigger": "Cryo/Hydro-реакция",
+    "verified": false
+   },
+   {
+    "kind": "energy_restore",
+    "value": "$1",
+    "target": "party_except_self",
+    "cooldown": 16,
+    "verified": false
+   }
+  ],
+  "fruit_of_fulfillment": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "max_stacks": 5,
+    "cooldown": 0.3,
+    "trigger": "реакция",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": -0.05,
+    "max_stacks": 5,
+    "verified": false
+   }
+  ],
+  "fruitful_hook": [
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": "$0",
+    "applies": "plunge",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "charged",
+     "plunge"
+    ],
+    "value": "$1",
+    "duration": 10,
+    "trigger": "попадание plunge",
+    "verified": false
+   }
+  ],
+  "gest_of_the_mighty_wolf": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK_SPD",
+    "value": "~10",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$0",
+    "max_stacks": 4,
+    "duration": 4,
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_DMG",
+    "value": "$1",
+    "max_stacks": 4,
+    "duration": 4,
+    "condition": "Hexerei: Secret Rite",
+    "verified": false
+   }
+  ],
+  "golden_frostbound_oath": [
+   {
+    "kind": "stat_bonus",
+    "stat": "DEF%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "GEO_DMG",
+    "value": "$1",
+    "duration": 6,
+    "trigger": "skill или Lunar-Crystallize",
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "lunar_crystallize"
+    ],
+    "value": "$2",
+    "duration": 6,
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "GEO_DMG",
+    "value": "$3",
+    "target": "party_except_self",
+    "condition": "рядом Moondrift",
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "lunar_crystallize"
+    ],
+    "value": "$4",
+    "target": "party_except_self",
+    "condition": "рядом Moondrift",
+    "verified": false
+   }
+  ],
+  "hakushin_ring": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ELEMENTAL_DMG",
+    "value": "$0",
+    "target": "party_reaction_elements",
+    "duration": 6,
+    "trigger": "Electro-реакция",
+    "stack_group": "hakushin",
+    "verified": false
+   }
+  ],
+  "halberd": [
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$0",
+    "applies": "normal",
+    "cooldown": 10,
+    "verified": false
+   }
+  ],
+  "hamayumi": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "normal",
+    "value": "$0",
+    "note": "x2 при полной энергии",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "charged",
+    "value": "$1",
+    "note": "x2 при полной энергии",
+    "verified": false
+   }
+  ],
+  "haran_geppaku_futsu": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ELEMENTAL_DMG",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "normal",
+    "value": "$1",
+    "max_stacks": 2,
+    "duration": 8,
+    "trigger": "skill после чужих skill",
+    "verified": false
+   }
+  ],
+  "harbinger_of_dawn": [
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": "$0",
+    "condition": "HP > 90%",
+    "verified": false
+   }
+  ],
+  "heretics_molten_blade": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "value_max": "$1",
+    "duration": 14,
+    "cooldown": 14,
+    "trigger": "skill; растёт от пройденного пути",
+    "verified": false
+   }
+  ],
+  "hunters_path": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ELEMENTAL_DMG",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "flat_dmg_from_stat",
+    "applies": "charged",
+    "from_stat": "EM",
+    "value": "$1",
+    "max_triggers": 12,
+    "duration": 10,
+    "cooldown": 12,
+    "trigger": "попадание charged",
+    "verified": false
+   }
+  ],
+  "hymn_of_the_maelstrom": [
+   {
+    "kind": "stat_bonus",
+    "stat": "HEALING_BONUS",
+    "value": "~4",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "HP%",
+    "value": "~4:2",
+    "max_stacks": 3,
+    "duration": 10,
+    "trigger": "лечение",
+    "verified": false
+   },
+   {
+    "kind": "stat_from_stat",
+    "stat": "ATK%",
+    "from_stat": "HP",
+    "value": "~0.4",
+    "over": 40000,
+    "per": 1000,
+    "cap": "~8",
+    "target": "active",
+    "note": "+75% после Frozen/Stellar Swirl",
+    "verified": false
+   }
+  ],
+  "ibis_piercer": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "max_stacks": 2,
+    "duration": 6,
+    "trigger": "попадание charged",
+    "verified": false
+   }
+  ],
+  "iron_sting": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$0",
+    "max_stacks": 2,
+    "duration": 6,
+    "cooldown": 1,
+    "trigger": "элементальный урон",
+    "verified": false
+   }
+  ],
+  "jade_vista": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "per": "участник того же элемента",
+    "max_stacks": 3,
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$1",
+    "per": "участник другого элемента",
+    "max_stacks": 3,
+    "note": "суммарно не больше 3 стаков",
+    "verified": false
+   }
+  ],
+  "jadefalls_splendor": [
+   {
+    "kind": "energy_restore",
+    "value": "$0",
+    "interval": 2.5,
+    "duration": 3,
+    "trigger": "burst или щит",
+    "verified": false
+   },
+   {
+    "kind": "stat_from_stat",
+    "stat": "ELEMENTAL_DMG",
+    "from_stat": "HP",
+    "value": "$1",
+    "per": 1000,
+    "cap": "$2",
+    "duration": 3,
+    "verified": false
+   }
+  ],
+  "kaguras_verity": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "skill",
+    "value": "$0",
+    "max_stacks": 3,
+    "duration": 24,
+    "trigger": "skill",
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "stellar_conduct"
+    ],
+    "value": "$1",
+    "max_stacks": 3,
+    "duration": 24,
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ELEMENTAL_DMG",
+    "value": "$2",
+    "condition": "3 стака",
+    "verified": false
+   }
+  ],
+  "katsuragikiri_nagamasa": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "skill",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "energy_restore",
+    "value": "~3",
+    "interval": 2,
+    "duration": 6,
+    "cooldown": 10,
+    "trigger": "попадание skill",
+    "note": "сначала тратит 3 энергии",
+    "verified": false
+   }
+  ],
+  "kitain_cross_spear": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "skill",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "energy_restore",
+    "value": "~3",
+    "interval": 2,
+    "duration": 6,
+    "cooldown": 10,
+    "trigger": "попадание skill",
+    "note": "сначала тратит 3 энергии",
+    "verified": false
+   }
+  ],
+  "key_of_khaj_nisut": [
+   {
+    "kind": "stat_bonus",
+    "stat": "HP%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_from_stat",
+    "stat": "EM",
+    "from_stat": "HP",
+    "value": "$1",
+    "max_stacks": 3,
+    "duration": 20,
+    "trigger": "попадание skill",
+    "verified": false
+   },
+   {
+    "kind": "stat_from_stat",
+    "stat": "EM",
+    "from_stat": "HP",
+    "value": "$2",
+    "target": "party",
+    "duration": 20,
+    "condition": "3 стака",
+    "verified": false
+   }
+  ],
+  "kings_squire": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "duration": 12,
+    "cooldown": 20,
+    "trigger": "skill/burst",
+    "verified": false
+   },
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$1",
+    "trigger": "конец эффекта",
+    "verified": false
+   }
+  ],
+  "light_of_foliar_incision": [
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "flat_dmg_from_stat",
+    "applies": [
+     "normal",
+     "skill"
+    ],
+    "from_stat": "EM",
+    "value": "$1",
+    "max_triggers": 28,
+    "duration": 12,
+    "cooldown": 12,
+    "trigger": "элементальная обычная атака",
+    "verified": false
+   }
+  ],
+  "lightbearing_moonshard": [
+   {
+    "kind": "stat_bonus",
+    "stat": "DEF%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "lunar_crystallize"
+    ],
+    "value": "$1",
+    "duration": 5,
+    "trigger": "skill",
+    "verified": false
+   }
+  ],
+  "lions_roar": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$0",
+    "condition": "враг под Pyro/Electro",
+    "verified": false
+   }
+  ],
+  "lithic_blade": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "per": "персонаж из Ли Юэ",
+    "max_stacks": 4,
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": "$1",
+    "per": "персонаж из Ли Юэ",
+    "max_stacks": 4,
+    "verified": false
+   }
+  ],
+  "lithic_spear": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "per": "персонаж из Ли Юэ",
+    "max_stacks": 4,
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": "$1",
+    "per": "персонаж из Ли Юэ",
+    "max_stacks": 4,
+    "verified": false
+   }
+  ],
+  "lost_prayer_to_the_sacred_winds": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ELEMENTAL_DMG",
+    "value": "$0",
+    "max_stacks": 4,
+    "interval": 4,
+    "verified": false
+   }
+  ],
+  "lumidouce_elegy": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$1",
+    "max_stacks": 2,
+    "duration": 8,
+    "trigger": "Burning",
+    "verified": false
+   },
+   {
+    "kind": "energy_restore",
+    "value": "$2",
+    "cooldown": 12,
+    "condition": "2 стака",
+    "verified": false
+   }
+  ],
+  "luxurious_sea_lord": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "burst",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$1",
+    "cooldown": 15,
+    "trigger": "попадание burst",
+    "verified": false
+   }
+  ],
+  "magic_guide": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$0",
+    "condition": "враг под Hydro/Electro",
+    "verified": false
+   }
+  ],
+  "mailed_flower": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 8,
+    "trigger": "реакция или skill",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$1",
+    "duration": 8,
+    "verified": false
+   }
+  ],
+  "missive_windspear": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 8,
+    "trigger": "реакция или skill",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$1",
+    "duration": 8,
+    "verified": false
+   }
+  ],
+  "makhaira_aquamarine": [
+   {
+    "kind": "stat_from_stat",
+    "stat": "ATK_flat",
+    "from_stat": "EM",
+    "value": "$0",
+    "interval": 10,
+    "duration": 12,
+    "party_share": 0.3,
+    "stacking": true,
+    "verified": false
+   }
+  ],
+  "wandering_evenstar": [
+   {
+    "kind": "stat_from_stat",
+    "stat": "ATK_flat",
+    "from_stat": "EM",
+    "value": "$0",
+    "interval": 10,
+    "duration": 12,
+    "party_share": 0.3,
+    "stacking": true,
+    "verified": false
+   }
+  ],
+  "mappa_mare": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ELEMENTAL_DMG",
+    "value": "$0",
+    "max_stacks": 2,
+    "duration": 10,
+    "trigger": "реакция",
+    "verified": false
+   }
+  ],
+  "master_key": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "duration": 12,
+    "trigger": "реакция",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$1",
+    "duration": 12,
+    "condition": "moonsign:ascendant_gleam",
+    "verified": false
+   }
+  ],
+  "snare_hook": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "duration": 12,
+    "trigger": "реакция",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$1",
+    "duration": 12,
+    "condition": "moonsign:ascendant_gleam",
+    "verified": false
+   }
+  ],
+  "memory_of_dust": [
+   {
+    "kind": "stat_bonus",
+    "stat": "SHIELD_STRENGTH",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$1",
+    "max_stacks": 5,
+    "duration": 8,
+    "cooldown": 0.3,
+    "trigger": "попадание",
+    "note": "под щитом x2",
+    "verified": false
+   }
+  ],
+  "summit_shaper": [
+   {
+    "kind": "stat_bonus",
+    "stat": "SHIELD_STRENGTH",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$1",
+    "max_stacks": 5,
+    "duration": 8,
+    "cooldown": 0.3,
+    "trigger": "попадание",
+    "note": "под щитом x2",
+    "verified": false
+   }
+  ],
+  "the_unforged": [
+   {
+    "kind": "stat_bonus",
+    "stat": "SHIELD_STRENGTH",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$1",
+    "max_stacks": 5,
+    "duration": 8,
+    "cooldown": 0.3,
+    "trigger": "попадание",
+    "note": "под щитом x2",
+    "verified": false
+   }
+  ],
+  "vortex_vanquisher": [
+   {
+    "kind": "stat_bonus",
+    "stat": "SHIELD_STRENGTH",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$1",
+    "max_stacks": 5,
+    "duration": 8,
+    "cooldown": 0.3,
+    "trigger": "попадание",
+    "note": "под щитом x2",
+    "verified": false
+   }
+  ],
+  "messenger": [
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$0",
+    "cooldown": 10,
+    "trigger": "charged в слабую точку",
+    "note": "всегда крит",
+    "verified": false
+   }
+  ],
+  "mistsplitter_reforged": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ELEMENTAL_DMG",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "OWN_ELEMENT_DMG",
+    "value": "~8",
+    "value_2": "~16",
+    "value_3": "~28",
+    "per": "стак Mistsplitter's Emblem",
+    "max_stacks": 3,
+    "verified": false
+   }
+  ],
+  "mitternachts_waltz": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "skill",
+    "value": "$0",
+    "duration": 5,
+    "trigger": "попадание normal",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "normal",
+    "value": "$1",
+    "duration": 5,
+    "trigger": "попадание skill",
+    "verified": false
+   }
+  ],
+  "moonpiercer": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 12,
+    "cooldown": 20,
+    "trigger": "Dendro-реакция, подбор листа",
+    "verified": false
+   }
+  ],
+  "moonweavers_dawn": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "burst",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "burst",
+    "value": "~16",
+    "value_2": "~28",
+    "condition": "макс. энергия <= 60 / <= 40",
+    "verified": false
+   }
+  ],
+  "mountain_bracing_bolt": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "skill",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "skill",
+    "value": "$1",
+    "duration": 8,
+    "trigger": "skill союзника",
+    "verified": false
+   }
+  ],
+  "new_bough": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "max_stacks": 3,
+    "duration": 6,
+    "trigger": "попадание после skill",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$1",
+    "max_stacks": 3,
+    "duration": 6,
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$2",
+    "max_stacks": 3,
+    "condition": "Stellar Glimmer; заменяет",
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "stellar_glimmer"
+    ],
+    "value": "$3",
+    "max_stacks": 3,
+    "condition": "Stellar Glimmer",
+    "verified": false
+   }
+  ],
+  "nightweavers_looking_glass": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "duration": 4.5,
+    "trigger": "skill Hydro/Dendro",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$1",
+    "duration": 10,
+    "trigger": "Lunar-Bloom отряда",
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "bloom"
+    ],
+    "value": "$2",
+    "target": "party",
+    "condition": "оба эффекта",
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "hyperbloom",
+     "burgeon"
+    ],
+    "value": "$3",
+    "target": "party",
+    "condition": "оба эффекта",
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "lunar_bloom"
+    ],
+    "value": "$4",
+    "target": "party",
+    "condition": "оба эффекта",
+    "verified": false
+   }
+  ],
+  "nocturnes_curtain_call": [
+   {
+    "kind": "stat_bonus",
+    "stat": "HP%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "energy_restore",
+    "value": "$1",
+    "cooldown": 18,
+    "trigger": "Lunar-реакция",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "HP%",
+    "value": "$2",
+    "duration": 12,
+    "trigger": "Lunar-реакция",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_DMG",
+    "value": "$3",
+    "applies": "lunar",
+    "duration": 12,
+    "verified": false
+   }
+  ],
+  "oathsworn_eye": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ER",
+    "value": "$0",
+    "duration": 10,
+    "trigger": "skill",
+    "verified": false
+   }
+  ],
+  "otherworldly_story": [
+   {
+    "kind": "heal_on_event",
+    "from_stat": "HP",
+    "value": "$0",
+    "trigger": "подбор частицы",
+    "verified": false
+   }
+  ],
+  "peak_patrol_song": [
+   {
+    "kind": "stat_bonus",
+    "stat": "DEF%",
+    "value": "$0",
+    "max_stacks": 2,
+    "duration": 6,
+    "trigger": "попадание normal/plunge",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ELEMENTAL_DMG",
+    "value": "$1",
+    "max_stacks": 2,
+    "duration": 6,
+    "verified": false
+   },
+   {
+    "kind": "stat_from_stat",
+    "stat": "ELEMENTAL_DMG",
+    "from_stat": "DEF",
+    "value": "$2",
+    "per": 1000,
+    "cap": "$3",
+    "target": "party",
+    "duration": 15,
+    "condition": "2 стака",
+    "verified": false
+   }
+  ],
+  "polar_star": [
+   {
+    "kind": "dmg_bonus",
+    "applies": [
+     "skill",
+     "burst"
+    ],
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "~10",
+    "value_2": "~20",
+    "value_3": "~30",
+    "value_4": "~48",
+    "per": "стак Ashen Nightstar",
+    "max_stacks": 4,
+    "duration": 12,
+    "verified": false
+   }
+  ],
+  "portable_power_saw": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "per": "символ",
+    "max_stacks": 3,
+    "duration": 10,
+    "cooldown": 15,
+    "trigger": "skill/burst после лечения",
+    "verified": false
+   },
+   {
+    "kind": "energy_restore",
+    "value": "$1",
+    "per": "символ",
+    "verified": false
+   }
+  ],
+  "the_dockhands_assistant": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "per": "символ",
+    "max_stacks": 3,
+    "duration": 10,
+    "cooldown": 15,
+    "trigger": "skill/burst после лечения",
+    "verified": false
+   },
+   {
+    "kind": "energy_restore",
+    "value": "$1",
+    "per": "символ",
+    "verified": false
+   }
+  ],
+  "primordial_jade_cutter": [
+   {
+    "kind": "stat_bonus",
+    "stat": "HP%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_from_stat",
+    "stat": "ATK_flat",
+    "from_stat": "HP",
+    "value": "$1",
+    "verified": false
+   }
+  ],
+  "primordial_jade_winged_spear": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "max_stacks": 7,
+    "duration": 6,
+    "cooldown": 0.3,
+    "trigger": "попадание",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$1",
+    "condition": "максимум стаков",
+    "verified": false
+   }
+  ],
+  "prospectors_drill": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "per": "символ",
+    "max_stacks": 3,
+    "duration": 10,
+    "cooldown": 15,
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ELEMENTAL_DMG",
+    "value": "$1",
+    "per": "символ",
+    "max_stacks": 3,
+    "duration": 10,
+    "trigger": "skill/burst после лечения",
+    "verified": false
+   }
+  ],
+  "range_gauge": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "per": "символ",
+    "max_stacks": 3,
+    "duration": 10,
+    "cooldown": 15,
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ELEMENTAL_DMG",
+    "value": "$1",
+    "per": "символ",
+    "max_stacks": 3,
+    "duration": 10,
+    "trigger": "skill/burst после лечения",
+    "verified": false
+   }
+  ],
+  "prospectors_shovel": [
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "electro_charged"
+    ],
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "lunar_charged"
+    ],
+    "value": "$1",
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "lunar_charged"
+    ],
+    "value": "$2",
+    "condition": "moonsign:ascendant_gleam",
+    "verified": false
+   }
+  ],
+  "prototype_amber": [
+   {
+    "kind": "energy_restore",
+    "value": "$0",
+    "interval": 2,
+    "duration": 6,
+    "trigger": "burst",
+    "verified": false
+   },
+   {
+    "kind": "heal_over_time",
+    "from_stat": "HP",
+    "value": "$1",
+    "interval": 2,
+    "duration": 6,
+    "target": "party",
+    "trigger": "burst",
+    "verified": false
+   }
+  ],
+  "prototype_archaic": [
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$0",
+    "chance": 0.5,
+    "cooldown": 15,
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "verified": false
+   }
+  ],
+  "prototype_crescent": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 10,
+    "trigger": "charged в слабую точку",
+    "verified": false
+   }
+  ],
+  "prototype_rancour": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "max_stacks": 4,
+    "duration": 6,
+    "trigger": "попадание normal/charged",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "DEF%",
+    "value": "$0",
+    "max_stacks": 4,
+    "duration": 6,
+    "verified": false
+   }
+  ],
+  "prototype_starglitter": [
+   {
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "value": "$0",
+    "max_stacks": 2,
+    "duration": 12,
+    "trigger": "skill",
+    "verified": false
+   }
+  ],
+  "rainbow_serpents_rain_bow": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 8,
+    "trigger": "попадание вне поля",
+    "verified": false
+   }
+  ],
+  "rainslasher": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$0",
+    "condition": "враг под Hydro/Electro",
+    "verified": false
+   }
+  ],
+  "raven_bow": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$0",
+    "condition": "враг под Hydro/Pyro",
+    "verified": false
+   }
+  ],
+  "recurve_bow": [
+   {
+    "kind": "heal_on_event",
+    "from_stat": "HP",
+    "value": "$0",
+    "trigger": "убийство врага",
+    "verified": false
+   }
+  ],
+  "white_iron_greatsword": [
+   {
+    "kind": "heal_on_event",
+    "from_stat": "HP",
+    "value": "$0",
+    "trigger": "убийство врага",
+    "verified": false
+   }
+  ],
+  "redhorn_stonethresher": [
+   {
+    "kind": "stat_bonus",
+    "stat": "DEF%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "flat_dmg_from_stat",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "from_stat": "DEF",
+    "value": "$1",
+    "verified": false
+   }
+  ],
+  "reliquary_of_truth": [
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$1",
+    "duration": 12,
+    "trigger": "skill",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_DMG",
+    "value": "$2",
+    "duration": 4,
+    "trigger": "урон Lunar-Bloom",
+    "note": "оба эффекта: +50% к обоим",
+    "verified": false
+   }
+  ],
+  "rightful_reward": [
+   {
+    "kind": "energy_restore",
+    "value": "$0",
+    "cooldown": 10,
+    "trigger": "получено лечение",
+    "verified": false
+   }
+  ],
+  "ring_of_yaxche": [
+   {
+    "kind": "stat_from_stat",
+    "stat": "NORMAL_DMG",
+    "from_stat": "HP",
+    "value": "$0",
+    "per": 1000,
+    "cap": "$1",
+    "duration": 10,
+    "trigger": "skill",
+    "verified": false
+   }
+  ],
+  "royal_bow": [
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": "$0",
+    "max_stacks": 5,
+    "trigger": "урон; крит снимает все",
+    "verified": false
+   }
+  ],
+  "royal_greatsword": [
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": "$0",
+    "max_stacks": 5,
+    "trigger": "урон; крит снимает все",
+    "verified": false
+   }
+  ],
+  "royal_grimoire": [
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": "$0",
+    "max_stacks": 5,
+    "trigger": "урон; крит снимает все",
+    "verified": false
+   }
+  ],
+  "royal_longsword": [
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": "$0",
+    "max_stacks": 5,
+    "trigger": "урон; крит снимает все",
+    "verified": false
+   }
+  ],
+  "royal_spear": [
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": "$0",
+    "max_stacks": 5,
+    "trigger": "урон; крит снимает все",
+    "verified": false
+   }
+  ],
+  "rust": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "normal",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "charged",
+    "value": -0.1,
+    "verified": false
+   }
+  ],
+  "sacrificers_staff": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "max_stacks": 3,
+    "duration": 6,
+    "trigger": "попадание skill",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ER",
+    "value": "$1",
+    "max_stacks": 3,
+    "duration": 6,
+    "verified": false
+   }
+  ],
+  "sacrificial_bow": [
+   {
+    "kind": "cooldown_reset",
+    "applies": "skill",
+    "chance": "$0",
+    "cooldown": "~30",
+    "trigger": "урон skill",
+    "verified": false
+   }
+  ],
+  "sacrificial_fragments": [
+   {
+    "kind": "cooldown_reset",
+    "applies": "skill",
+    "chance": "$0",
+    "cooldown": "~30",
+    "trigger": "урон skill",
+    "verified": false
+   }
+  ],
+  "sacrificial_greatsword": [
+   {
+    "kind": "cooldown_reset",
+    "applies": "skill",
+    "chance": "$0",
+    "cooldown": "~30",
+    "trigger": "урон skill",
+    "verified": false
+   }
+  ],
+  "sacrificial_sword": [
+   {
+    "kind": "cooldown_reset",
+    "applies": "skill",
+    "chance": "$0",
+    "cooldown": "~30",
+    "trigger": "урон skill",
+    "verified": false
+   }
+  ],
+  "sacrificial_jade": [
+   {
+    "kind": "stat_bonus",
+    "stat": "HP%",
+    "value": "$0",
+    "condition": "вне поля > 5s",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$1",
+    "condition": "вне поля > 5s",
+    "verified": false
+   }
+  ],
+  "scion_of_the_blazing_sun": [
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$0",
+    "cooldown": 10,
+    "trigger": "попадание charged",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "charged",
+    "value": "$1",
+    "duration": 10,
+    "condition": "по цели с Heartsearer",
+    "verified": false
+   }
+  ],
+  "serenitys_call": [
+   {
+    "kind": "stat_bonus",
+    "stat": "HP%",
+    "value": "$0",
+    "duration": 12,
+    "trigger": "реакция",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "HP%",
+    "value": "$1",
+    "duration": 12,
+    "condition": "moonsign:ascendant_gleam",
+    "verified": false
+   }
+  ],
+  "serpent_spine": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$0",
+    "max_stacks": 5,
+    "interval": 4,
+    "condition": "на поле",
+    "verified": false
+   },
+   {
+    "kind": "damage_taken_increase",
+    "value": "$1",
+    "max_stacks": 5,
+    "verified": false
+   }
+  ],
+  "sharpshooters_oath": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$0",
+    "condition": "по слабой точке",
+    "verified": false
+   }
+  ],
+  "silver_light": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "max_stacks": 2,
+    "duration": 12,
+    "trigger": "skill",
+    "verified": false
+   }
+  ],
+  "silvershower_heartstrings": [
+   {
+    "kind": "stat_bonus",
+    "stat": "HP%",
+    "value": "~12",
+    "value_2": "~24",
+    "value_3": "~40",
+    "per": "стак Remedy",
+    "max_stacks": 3,
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": "$0",
+    "applies": "burst",
+    "condition": "3 стака",
+    "verified": false
+   }
+  ],
+  "skyrider_greatsword": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "max_stacks": 4,
+    "duration": 6,
+    "cooldown": 0.5,
+    "trigger": "попадание normal/charged",
+    "verified": false
+   }
+  ],
+  "skyrider_sword": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 15,
+    "trigger": "burst",
+    "verified": false
+   }
+  ],
+  "skyward_atlas": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ELEMENTAL_DMG",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$1",
+    "chance": 0.5,
+    "duration": 15,
+    "cooldown": 30,
+    "trigger": "попадание normal",
+    "verified": false
+   }
+  ],
+  "skyward_blade": [
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK_SPD",
+    "value": "$2",
+    "duration": 12,
+    "trigger": "burst",
+    "verified": false
+   },
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$3",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "duration": 12,
+    "verified": false
+   }
+  ],
+  "skyward_harp": [
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_DMG",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "~125",
+    "chance": "$1",
+    "cooldown": "$2",
+    "element": "physical",
+    "verified": false
+   }
+  ],
+  "skyward_pride": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$1",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "max_triggers": 8,
+    "duration": 20,
+    "trigger": "после burst",
+    "verified": false
+   }
+  ],
+  "skyward_spine": [
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "NORMAL_ATK_SPD",
+    "value": "$1",
+    "verified": false
+   },
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$3",
+    "chance": "$2",
+    "cooldown": 2,
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "verified": false
+   }
+  ],
+  "slingshot": [
+   {
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "value": "$0",
+    "condition": "попадание за 0.3s, иначе -10%",
+    "verified": false
+   }
+  ],
+  "solar_pearl": [
+   {
+    "kind": "dmg_bonus",
+    "applies": [
+     "skill",
+     "burst"
+    ],
+    "value": "$0",
+    "duration": 6,
+    "trigger": "попадание normal",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "normal",
+    "value": "$1",
+    "duration": 6,
+    "trigger": "попадание skill/burst",
+    "verified": false
+   }
+  ],
+  "song_of_broken_pines": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "NORMAL_ATK_SPD",
+    "value": "$1",
+    "target": "party",
+    "duration": 12,
+    "cooldown": 20,
+    "trigger": "4 сигила",
+    "stack_group": "millennial_spd",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$2",
+    "target": "party",
+    "duration": 12,
+    "stack_group": "millennial_atk",
+    "verified": false
+   }
+  ],
+  "song_of_stillness": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$0",
+    "duration": 8,
+    "trigger": "получено лечение",
+    "verified": false
+   }
+  ],
+  "song_of_the_vigil": [
+   {
+    "kind": "energy_restore",
+    "value": "$0",
+    "cooldown": 9,
+    "trigger": "реакция",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$1",
+    "duration": 12,
+    "trigger": "Stellar Glimmer",
+    "verified": false
+   }
+  ],
+  "splendor_of_tranquil_waters": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "skill",
+    "value": "$0",
+    "max_stacks": 3,
+    "duration": 6,
+    "trigger": "изменение своего HP",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "HP%",
+    "value": "$1",
+    "max_stacks": 2,
+    "duration": 6,
+    "trigger": "изменение HP союзников",
+    "verified": false
+   }
+  ],
+  "staff_of_homa": [
+   {
+    "kind": "stat_bonus",
+    "stat": "HP%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_from_stat",
+    "stat": "ATK_flat",
+    "from_stat": "HP",
+    "value": "$1",
+    "verified": false
+   },
+   {
+    "kind": "stat_from_stat",
+    "stat": "ATK_flat",
+    "from_stat": "HP",
+    "value": "$2",
+    "condition": "HP < 50%",
+    "verified": false
+   }
+  ],
+  "staff_of_the_scarlet_sands": [
+   {
+    "kind": "stat_from_stat",
+    "stat": "ATK_flat",
+    "from_stat": "EM",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_from_stat",
+    "stat": "ATK_flat",
+    "from_stat": "EM",
+    "value": "$1",
+    "max_stacks": 3,
+    "duration": 10,
+    "trigger": "попадание skill",
+    "verified": false
+   }
+  ],
+  "starcallers_watch": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$1",
+    "target": "active",
+    "duration": 15,
+    "cooldown": 14,
+    "trigger": "создание щита",
+    "verified": false
+   }
+  ],
+  "starsealed_edict": [
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_DMG",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$1",
+    "duration": 20,
+    "trigger": "skill",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$2",
+    "max_stacks": 3,
+    "trigger": "реакция отряда",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_DMG",
+    "value": "$3",
+    "applies": "stellar_conduct",
+    "max_stacks": 3,
+    "condition": "Radiance: Stellar-Conduct",
+    "verified": false
+   }
+  ],
+  "sturdy_bone": [
+   {
+    "kind": "flat_dmg_from_stat",
+    "applies": "normal",
+    "from_stat": "ATK",
+    "value": "$0",
+    "max_triggers": 18,
+    "duration": 7,
+    "trigger": "рывок",
+    "verified": false
+   }
+  ],
+  "sunny_morning_sleep_in": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "duration": 6,
+    "trigger": "Swirl/Stellar Swirl",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$1",
+    "duration": 9,
+    "trigger": "попадание skill",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$2",
+    "duration": 30,
+    "trigger": "попадание burst",
+    "verified": false
+   }
+  ],
+  "surfs_up": [
+   {
+    "kind": "stat_bonus",
+    "stat": "HP%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "normal",
+    "value": "$1",
+    "max_stacks": 4,
+    "duration": 14,
+    "cooldown": 15,
+    "trigger": "skill",
+    "verified": false
+   }
+  ],
+  "sword_of_descension": [
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": 200,
+    "chance": 50,
+    "cooldown": 10,
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "condition": "только PlayStation",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK_flat",
+    "value": 66,
+    "condition": "только Путешественник, PlayStation",
+    "verified": false
+   }
+  ],
+  "sword_of_narzissenkreuz": [
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$0",
+    "cooldown": 12,
+    "applies": [
+     "normal",
+     "charged",
+     "plunge"
+    ],
+    "condition": "без Arkhe",
+    "verified": false
+   }
+  ],
+  "symphonist_of_scents": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$1",
+    "condition": "вне поля",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$2",
+    "duration": 3,
+    "target": "self_and_healed",
+    "trigger": "лечение",
+    "verified": false
+   }
+  ],
+  "talking_stick": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 15,
+    "cooldown": 12,
+    "trigger": "под Pyro",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ELEMENTAL_DMG",
+    "value": "$1",
+    "duration": 15,
+    "cooldown": 12,
+    "trigger": "под Hydro/Cryo/Electro/Dendro",
+    "verified": false
+   }
+  ],
+  "tamayuratei_no_ohanashi": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 10,
+    "trigger": "skill",
+    "verified": false
+   }
+  ],
+  "the_alley_flash": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$0",
+    "condition": "не получал урон 5s",
+    "verified": false
+   }
+  ],
+  "the_bell": [
+   {
+    "kind": "shield",
+    "from_stat": "HP",
+    "value": "$0",
+    "cooldown": "$1",
+    "duration": 10,
+    "trigger": "получение урона",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$2",
+    "condition": "под щитом",
+    "verified": false
+   }
+  ],
+  "the_black_sword": [
+   {
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "heal_on_event",
+    "from_stat": "ATK",
+    "value": "$1",
+    "cooldown": 5,
+    "trigger": "крит normal/charged",
+    "verified": false
+   }
+  ],
+  "the_catch": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "burst",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": "$1",
+    "applies": "burst",
+    "verified": false
+   }
+  ],
+  "the_daybreak_chronicles": [
+   {
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "skill",
+     "burst"
+    ],
+    "value": "$0",
+    "note": "-$1%/s в бою, восстанавливается ударами",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "skill",
+     "burst"
+    ],
+    "value": "$4",
+    "condition": "Hexerei: прирост за удар ко всем типам",
+    "verified": false
+   }
+  ],
+  "the_first_great_magic": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "charged",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "~16:2",
+    "value_2": "~32",
+    "value_3": "~48",
+    "per": "участник того же элемента (включая себя)",
+    "max_stacks": 3,
+    "verified": false
+   }
+  ],
+  "the_flute": [
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$0",
+    "trigger": "5 гармоник от normal/charged",
+    "verified": false
+   }
+  ],
+  "the_stringless": [
+   {
+    "kind": "dmg_bonus",
+    "applies": [
+     "skill",
+     "burst"
+    ],
+    "value": "$0",
+    "verified": false
+   }
+  ],
+  "the_viridescent_hunt": [
+   {
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": "$0",
+    "chance": 0.5,
+    "interval": 0.5,
+    "duration": 4,
+    "cooldown": "$1",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "verified": false
+   }
+  ],
+  "the_widsith": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 10,
+    "cooldown": 30,
+    "condition": "случайная тема 1 из 3",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ELEMENTAL_DMG",
+    "value": "$1",
+    "duration": 10,
+    "condition": "случайная тема 1 из 3",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$2",
+    "duration": 10,
+    "condition": "случайная тема 1 из 3",
+    "verified": false
+   }
+  ],
+  "thrilling_tales_of_dragon_slayers": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "target": "next_active",
+    "duration": 10,
+    "cooldown": 20,
+    "trigger": "смена персонажа",
+    "verified": false
+   }
+  ],
+  "thundering_pulse": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "normal",
+    "value": "~12",
+    "value_2": "~24",
+    "value_3": "~40",
+    "per": "стак Thunder Emblem",
+    "max_stacks": 3,
+    "verified": false
+   }
+  ],
+  "tidal_shadow": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 8,
+    "trigger": "получено лечение",
+    "verified": false
+   }
+  ],
+  "tome_of_the_eternal_flow": [
+   {
+    "kind": "stat_bonus",
+    "stat": "HP%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "charged",
+    "value": "$1",
+    "max_stacks": 3,
+    "duration": 4,
+    "trigger": "изменение HP",
+    "verified": false
+   },
+   {
+    "kind": "energy_restore",
+    "value": "$2",
+    "cooldown": 12,
+    "condition": "3 стака",
+    "verified": false
+   }
+  ],
+  "toukabou_shigure": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "all",
+    "value": "$0",
+    "duration": 10,
+    "cooldown": 15,
+    "condition": "по цели с Cursed Parasol",
+    "verified": false
+   }
+  ],
+  "travelers_handy_sword": [
+   {
+    "kind": "heal_on_event",
+    "from_stat": "HP",
+    "value": "$0",
+    "trigger": "подбор частицы",
+    "verified": false
+   }
+  ],
+  "tulaytullahs_remembrance": [
+   {
+    "kind": "stat_bonus",
+    "stat": "NORMAL_ATK_SPD",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "normal",
+    "value": "$1",
+    "per_second": true,
+    "cap": "$3",
+    "duration": 14,
+    "trigger": "skill",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "normal",
+    "value": "$2",
+    "cooldown": 0.3,
+    "cap": "$3",
+    "trigger": "попадание normal",
+    "verified": false
+   }
+  ],
+  "twin_nephrite": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 15,
+    "trigger": "убийство врага",
+    "verified": false
+   }
+  ],
+  "ultimate_overlords_mega_magic_sword": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$1",
+    "condition": "максимум помощи Мелюзинам",
+    "verified": false
+   }
+  ],
+  "uraku_misugiri": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "normal",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "skill",
+    "value": "$1",
+    "note": "оба x2 на 15s после Geo-урона",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "DEF%",
+    "value": "$2",
+    "verified": false
+   }
+  ],
+  "verdict": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "dmg_bonus",
+    "applies": "skill",
+    "value": "$1",
+    "max_stacks": 2,
+    "duration": 15,
+    "trigger": "осколок Crystallize",
+    "verified": false
+   }
+  ],
+  "vivid_notions": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_DMG",
+    "value": "$1",
+    "applies": "plunge",
+    "duration": 15,
+    "trigger": "plunge",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_DMG",
+    "value": "$2",
+    "applies": "plunge",
+    "duration": 15,
+    "trigger": "skill/burst",
+    "verified": false
+   }
+  ],
+  "waveriding_whirl": [
+   {
+    "kind": "stat_bonus",
+    "stat": "HP%",
+    "value": "$0",
+    "duration": 10,
+    "cooldown": 15,
+    "trigger": "skill",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "HP%",
+    "value": "$1",
+    "per": "Hydro в отряде",
+    "cap": "$2",
+    "duration": 10,
+    "verified": false
+   }
+  ],
+  "white_tassel": [
+   {
+    "kind": "dmg_bonus",
+    "applies": "normal",
+    "value": "$0",
+    "verified": false
+   }
+  ],
+  "whiteblind": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "max_stacks": 4,
+    "duration": 6,
+    "cooldown": 0.5,
+    "trigger": "попадание normal/charged",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "DEF%",
+    "value": "$0",
+    "max_stacks": 4,
+    "duration": 6,
+    "verified": false
+   }
+  ],
+  "whitelake_frostfeather": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "max_stacks": 3,
+    "duration": 8,
+    "trigger": "попадание skill",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_DMG",
+    "value": "$1",
+    "applies": "stellar_glimmer",
+    "condition": "3 стака",
+    "verified": false
+   },
+   {
+    "kind": "energy_restore",
+    "value": "$2",
+    "cooldown": 3.5,
+    "condition": "3 стака",
+    "verified": false
+   }
+  ],
+  "windblume_ode": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "duration": 6,
+    "trigger": "skill",
+    "verified": false
+   }
+  ],
+  "wine_and_song": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$1",
+    "duration": 5,
+    "trigger": "рывок",
+    "verified": false
+   }
+  ],
+  "winters_heavy_heart": [
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$0",
+    "per": "Cryo в отряде",
+    "max_stacks": 4,
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$1",
+    "per": "Electro в отряде",
+    "max_stacks": 4,
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": "$2",
+    "per": "Cryo или Electro",
+    "condition": "Radiance: Stellar Glimmer; заменяет",
+    "verified": false
+   },
+   {
+    "kind": "reaction_bonus",
+    "reaction": [
+     "stellar_glimmer"
+    ],
+    "value": "$3",
+    "per": "Cryo или Electro",
+    "condition": "Radiance: Stellar Glimmer",
+    "verified": false
+   }
+  ],
+  "wolf_fang": [
+   {
+    "kind": "dmg_bonus",
+    "applies": [
+     "skill",
+     "burst"
+    ],
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": "$1",
+    "applies": "skill",
+    "max_stacks": 4,
+    "duration": 10,
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": "$2",
+    "applies": "burst",
+    "max_stacks": 4,
+    "duration": 10,
+    "verified": false
+   }
+  ],
+  "wolfs_gravestone": [
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$0",
+    "verified": false
+   },
+   {
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": "$1",
+    "target": "party",
+    "duration": 12,
+    "cooldown": 30,
+    "condition": "HP врага < 30%",
+    "verified": false
+   }
+  ],
+  "xiphos_moonlight": [
+   {
+    "kind": "stat_from_stat",
+    "stat": "ER",
+    "from_stat": "EM",
+    "value": "$0",
+    "interval": 10,
+    "duration": 12,
+    "party_share": 0.3,
+    "stacking": true,
+    "verified": false
+   }
+  ]
+ }
+}
