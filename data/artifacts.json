@@ -18,12 +18,12 @@
       "4": "a_day_carved_from_rising_winds_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "ATK +18%.",
+      "4": "After a Normal Attack, Charged Attack, Elemental Skill, or Elemental Burst hits an opponent, gain the Blessing of Pastoral Winds effect for 6s: ATK is increased by 25%. If the equipping character has completed Witch's Homework, Blessing of Pastoral Winds will be upgraded to Resolve of Pastoral Winds, which additionally increases the CRIT Rate of the equipping character by 20%. This effect can be triggered even when the character is off-field."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "ATK +18%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -71,35 +71,41 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "After a Normal Attack, Charged Attack, Elemental Skill, or Elemental Burst hits an opponent, gain the Blessing of Pastoral Winds effect for 6s: ATK is increased by 25%. If the equipping character has completed Witch's Homework, Blessing of Pastoral Winds will be upgraded to Resolve of Pastoral Winds, which additionally increases the CRIT Rate of the equipping character by 20%. This effect can be triggered even when the character is off-field.",
         "teamBuff": false,
-        "offField": false,
+        "offField": true,
         "onFieldOnly": false,
         "hpCondition": false,
-        "energyCondition": false,
-        "critCondition": false,
+        "energyCondition": true,
+        "critCondition": true,
         "reactionCondition": false,
         "shieldCondition": false,
         "healingCondition": false,
-        "normalAttackTrigger": false,
-        "chargedAttackTrigger": false,
+        "normalAttackTrigger": true,
+        "chargedAttackTrigger": true,
         "plungingAttackTrigger": false,
-        "skillTrigger": false,
-        "burstTrigger": false,
+        "skillTrigger": true,
+        "burstTrigger": true,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 6,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "normalAttack",
+          "chargedAttack",
+          "elementalSkill",
+          "elementalBurst",
+          "crit"
+        ],
         "conditions": {
           "hpCondition": false,
-          "energyCondition": false,
-          "critCondition": false,
+          "energyCondition": true,
+          "critCondition": true,
           "reactionCondition": false,
           "shieldCondition": false,
           "healingCondition": false,
@@ -217,16 +223,16 @@
       "4": "adventurer_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Max HP increased by 1,000.",
+      "4": "Opening a chest regenerates 30% Max HP over 5s."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Max HP increased by 1,000.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
-        "hpCondition": false,
+        "hpCondition": true,
         "energyCondition": false,
         "critCondition": false,
         "reactionCondition": false,
@@ -246,9 +252,11 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "hpCondition"
+        ],
         "conditions": {
-          "hpCondition": false,
+          "hpCondition": true,
           "energyCondition": false,
           "critCondition": false,
           "reactionCondition": false,
@@ -270,11 +278,11 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "Opening a chest regenerates 30% Max HP over 5s.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
-        "hpCondition": false,
+        "hpCondition": true,
         "energyCondition": false,
         "critCondition": false,
         "reactionCondition": false,
@@ -294,9 +302,11 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "hpCondition"
+        ],
         "conditions": {
-          "hpCondition": false,
+          "hpCondition": true,
           "energyCondition": false,
           "critCondition": false,
           "reactionCondition": false,
@@ -423,12 +433,12 @@
       "4": "archaic_petra_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Gain a 15% Geo DMG Bonus.",
+      "4": "Upon obtaining an Elemental Shard created through Crystallize or triggering a Lunar-Crystallize reaction, all party members gain a 35% DMG Bonus for that particular element for 10s. Only one form of Elemental DMG Bonus can be gained in this manner at any one time."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Gain a 15% Geo DMG Bonus.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -476,14 +486,14 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
-        "teamBuff": false,
+        "textRaw": "Upon obtaining an Elemental Shard created through Crystallize or triggering a Lunar-Crystallize reaction, all party members gain a 35% DMG Bonus for that particular element for 10s. Only one form of Elemental DMG Bonus can be gained in this manner at any one time.",
+        "teamBuff": true,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
         "energyCondition": false,
         "critCondition": false,
-        "reactionCondition": false,
+        "reactionCondition": true,
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
@@ -494,7 +504,7 @@
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 10,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
@@ -505,7 +515,7 @@
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
-          "reactionCondition": false,
+          "reactionCondition": true,
           "shieldCondition": false,
           "healingCondition": false,
           "nightsoul": false,
@@ -627,12 +637,12 @@
       "4": "aubade_of_morningstar_and_moon_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Increases Elemental Mastery by 80.",
+      "4": "When the equipping character is off-field, Lunar Reaction DMG is increased by 20%. When the party's Moonsign Level is at least Ascendant Gleam, Lunar Reaction DMG will be further increased by 40%. This effect will disappear after the equipping character is active for 3s."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Increases Elemental Mastery by 80.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -675,19 +685,21 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "elementalMastery": 80
+        },
         "manual": null,
         "override": null
       },
       "4": {
-        "textRaw": null,
-        "teamBuff": false,
-        "offField": false,
+        "textRaw": "When the equipping character is off-field, Lunar Reaction DMG is increased by 20%. When the party's Moonsign Level is at least Ascendant Gleam, Lunar Reaction DMG will be further increased by 40%. This effect will disappear after the equipping character is active for 3s.",
+        "teamBuff": true,
+        "offField": true,
         "onFieldOnly": false,
         "hpCondition": false,
         "energyCondition": false,
         "critCondition": false,
-        "reactionCondition": false,
+        "reactionCondition": true,
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
@@ -698,7 +710,7 @@
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 3,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
@@ -709,7 +721,7 @@
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
-          "reactionCondition": false,
+          "reactionCondition": true,
           "shieldCondition": false,
           "healingCondition": false,
           "nightsoul": false,
@@ -826,18 +838,18 @@
       "4": "berserker_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "CRIT Rate +12%",
+      "4": "When HP is below 70%, CRIT Rate increases by an additional 24%."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "CRIT Rate +12%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
         "energyCondition": false,
-        "critCondition": false,
+        "critCondition": true,
         "reactionCondition": false,
         "shieldCondition": false,
         "healingCondition": false,
@@ -855,11 +867,13 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "crit"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
-          "critCondition": false,
+          "critCondition": true,
           "reactionCondition": false,
           "shieldCondition": false,
           "healingCondition": false,
@@ -879,13 +893,13 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "When HP is below 70%, CRIT Rate increases by an additional 24%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
         "energyCondition": false,
-        "critCondition": false,
+        "critCondition": true,
         "reactionCondition": false,
         "shieldCondition": false,
         "healingCondition": false,
@@ -903,11 +917,14 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "crit",
+          "hpCondition"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
-          "critCondition": false,
+          "critCondition": true,
           "reactionCondition": false,
           "shieldCondition": false,
           "healingCondition": false,
@@ -1030,12 +1047,12 @@
       "4": "blizzard_strayer_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Cryo DMG Bonus +15%",
+      "4": "When a character attacks an opponent affected by Cryo, their CRIT Rate is increased by 20%. If the opponent is Frozen, CRIT Rate is increased by an additional 20%."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Cryo DMG Bonus +15%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -1087,13 +1104,13 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "When a character attacks an opponent affected by Cryo, their CRIT Rate is increased by 20%. If the opponent is Frozen, CRIT Rate is increased by an additional 20%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
         "energyCondition": false,
-        "critCondition": false,
+        "critCondition": true,
         "reactionCondition": false,
         "shieldCondition": false,
         "healingCondition": false,
@@ -1111,11 +1128,13 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "crit"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
-          "critCondition": false,
+          "critCondition": true,
           "reactionCondition": false,
           "shieldCondition": false,
           "healingCondition": false,
@@ -1245,12 +1264,12 @@
       "4": "bloodstained_chivalry_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Physical DMG +25%",
+      "4": "After defeating an opponent, increases Charged Attack DMG by 50%, and reduces its Stamina cost to 0 for 10s."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Physical DMG +25%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -1298,7 +1317,7 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "After defeating an opponent, increases Charged Attack DMG by 50%, and reduces its Stamina cost to 0 for 10s.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -1309,20 +1328,22 @@
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
-        "chargedAttackTrigger": false,
+        "chargedAttackTrigger": true,
         "plungingAttackTrigger": false,
         "skillTrigger": false,
         "burstTrigger": false,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 10,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "chargedAttack"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -1341,7 +1362,9 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "chargedAttackDMG": 50
+        },
         "manual": null,
         "override": null
       }
@@ -1449,12 +1472,12 @@
       "4": "brave_heart_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "ATK +18%.",
+      "4": "Increases DMG by 30% against opponents with more than 50% HP."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "ATK +18%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -1502,7 +1525,7 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "Increases DMG by 30% against opponents with more than 50% HP.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -1526,7 +1549,9 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "hpCondition"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -1653,17 +1678,17 @@
       "4": "celestial_gift_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Energy Recharge +20%.",
+      "4": "If the equipping character has completed Witch's Homework, after they use an Elemental Skill, they gain \"Light's Guidance\" for 20s: All nearby party members gain a 20% Elemental DMG Bonus corresponding to the equipping character's Elemental Type. The equipping character can trigger this effect while off-field. DMG Bonuses provided by Artifact Sets with the same name do not stack.\n· When your party has the Hexerei: Secret Rite effect, Light's Guidance is upgraded to \"Mortal Hymn\": All nearby party members gain a 40% Elemental DMG Bonus corresponding to both the equipping character and the current active party member's Elemental Type instead. If both characters have the same Elemental Type, these bonuses will not stack."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Energy Recharge +20%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
-        "energyCondition": false,
+        "energyCondition": true,
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
@@ -1685,7 +1710,7 @@
         "triggerKeywords": [],
         "conditions": {
           "hpCondition": false,
-          "energyCondition": false,
+          "energyCondition": true,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
@@ -1706,9 +1731,9 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
-        "teamBuff": false,
-        "offField": false,
+        "textRaw": "If the equipping character has completed Witch's Homework, after they use an Elemental Skill, they gain \"Light's Guidance\" for 20s: All nearby party members gain a 20% Elemental DMG Bonus corresponding to the equipping character's Elemental Type. The equipping character can trigger this effect while off-field. DMG Bonuses provided by Artifact Sets with the same name do not stack.\n· When your party has the Hexerei: Secret Rite effect, Light's Guidance is upgraded to \"Mortal Hymn\": All nearby party members gain a 40% Elemental DMG Bonus corresponding to both the equipping character and the current active party member's Elemental Type instead. If both characters have the same Elemental Type, these bonuses will not stack.",
+        "teamBuff": true,
+        "offField": true,
         "onFieldOnly": false,
         "hpCondition": false,
         "energyCondition": false,
@@ -1719,18 +1744,20 @@
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
-        "skillTrigger": false,
+        "skillTrigger": true,
         "burstTrigger": false,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 20,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalSkill"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -1852,12 +1879,12 @@
       "4": "crimson_witch_of_flames_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Pyro DMG Bonus +15%",
+      "4": "Increases Overloaded, Burning, and Burgeon DMG by 40%. Increases Vaporize and Melt DMG by 15%. Using Elemental Skill increases the 2-Piece Set Bonus by 50% of its starting value for 10s. Max 3 stacks."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Pyro DMG Bonus +15%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -1909,36 +1936,38 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "Increases Overloaded, Burning, and Burgeon DMG by 40%. Increases Vaporize and Melt DMG by 15%. Using Elemental Skill increases the 2-Piece Set Bonus by 50% of its starting value for 10s. Max 3 stacks.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
         "energyCondition": false,
         "critCondition": false,
-        "reactionCondition": false,
+        "reactionCondition": true,
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
-        "skillTrigger": false,
+        "skillTrigger": true,
         "burstTrigger": false,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 10,
         "cooldownSeconds": null,
         "icdSeconds": null,
-        "maxStacks": null,
+        "maxStacks": 3,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalSkill"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
-          "reactionCondition": false,
+          "reactionCondition": true,
           "shieldCondition": false,
           "healingCondition": false,
           "nightsoul": false,
@@ -2075,12 +2104,12 @@
       "4": "deepwood_memories_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Dendro DMG Bonus +15%.",
+      "4": "After Elemental Skills or Bursts hit opponents, the targets' Dendro RES will be decreased by 30% for 8s. This effect can be triggered even if the equipping character is not on the field."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Dendro DMG Bonus +15%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -2132,10 +2161,10 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "After Elemental Skills or Bursts hit opponents, the targets' Dendro RES will be decreased by 30% for 8s. This effect can be triggered even if the equipping character is not on the field.",
         "teamBuff": false,
-        "offField": false,
-        "onFieldOnly": false,
+        "offField": true,
+        "onFieldOnly": true,
         "hpCondition": false,
         "energyCondition": false,
         "critCondition": false,
@@ -2145,18 +2174,20 @@
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
-        "skillTrigger": false,
-        "burstTrigger": false,
+        "skillTrigger": true,
+        "burstTrigger": true,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 8,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalSkill"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -2299,12 +2330,12 @@
       "4": "defenders_will_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "DEF +30%",
+      "4": "For each different element present in your own party, the wearer's Elemental RES to that corresponding element is increased by 30%."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "DEF +30%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -2352,8 +2383,8 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
-        "teamBuff": false,
+        "textRaw": "For each different element present in your own party, the wearer's Elemental RES to that corresponding element is increased by 30%.",
+        "teamBuff": true,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
@@ -2503,12 +2534,12 @@
       "4": "desert_pavilion_chronicle_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Anemo DMG Bonus +15%",
+      "4": "When Charged Attacks hit opponents, the equipping character's Normal Attack SPD will increase by 10% while Normal, Charged, and Plunging Attack DMG will increase by 40% for 15s."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Anemo DMG Bonus +15%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -2556,7 +2587,7 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "When Charged Attacks hit opponents, the equipping character's Normal Attack SPD will increase by 10% while Normal, Charged, and Plunging Attack DMG will increase by 40% for 15s.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -2566,21 +2597,25 @@
         "reactionCondition": false,
         "shieldCondition": false,
         "healingCondition": false,
-        "normalAttackTrigger": false,
-        "chargedAttackTrigger": false,
-        "plungingAttackTrigger": false,
+        "normalAttackTrigger": true,
+        "chargedAttackTrigger": true,
+        "plungingAttackTrigger": true,
         "skillTrigger": false,
         "burstTrigger": false,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 15,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "normalAttack",
+          "chargedAttack",
+          "plungingAttack"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -2707,12 +2742,12 @@
       "4": "disenchantment_in_deep_shadow_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "ATK +18%.",
+      "4": "Increases Superconduct Reaction DMG by 80% and Stellar-Conduct Reaction DMG by 40%. When the wielder attacks opponents affected by Superconduct or Stellar-Conduct, this attack's CRIT Rate is increased by 16%."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "ATK +18%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -2760,14 +2795,14 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "Increases Superconduct Reaction DMG by 80% and Stellar-Conduct Reaction DMG by 40%. When the wielder attacks opponents affected by Superconduct or Stellar-Conduct, this attack's CRIT Rate is increased by 16%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
         "energyCondition": false,
-        "critCondition": false,
-        "reactionCondition": false,
+        "critCondition": true,
+        "reactionCondition": true,
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
@@ -2784,12 +2819,14 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "crit"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
-          "critCondition": false,
-          "reactionCondition": false,
+          "critCondition": true,
+          "reactionCondition": true,
           "shieldCondition": false,
           "healingCondition": false,
           "nightsoul": false,
@@ -2906,12 +2943,12 @@
       "4": "echoes_of_an_offering_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "ATK +18%.",
+      "4": "When Normal Attacks hit opponents, there is a 36% chance that it will trigger Valley Rite, which will increase Normal Attack DMG by 70% of ATK. This effect will be dispelled 0.05s after a Normal Attack deals DMG. If a Normal Attack fails to trigger Valley Rite, the odds of it triggering the next time will increase by 20%. This trigger can occur once every 0.2s."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "ATK +18%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -2959,7 +2996,7 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "When Normal Attacks hit opponents, there is a 36% chance that it will trigger Valley Rite, which will increase Normal Attack DMG by 70% of ATK. This effect will be dispelled 0.05s after a Normal Attack deals DMG. If a Normal Attack fails to trigger Valley Rite, the odds of it triggering the next time will increase by 20%. This trigger can occur once every 0.2s.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -2969,7 +3006,7 @@
         "reactionCondition": false,
         "shieldCondition": false,
         "healingCondition": false,
-        "normalAttackTrigger": false,
+        "normalAttackTrigger": true,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
         "skillTrigger": false,
@@ -2978,12 +3015,14 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "cooldownSeconds": null,
-        "icdSeconds": null,
+        "cooldownSeconds": 0.2,
+        "icdSeconds": 0.2,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "normalAttack"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -3002,7 +3041,9 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "normalAttackDMG": 70
+        },
         "manual": null,
         "override": null
       }
@@ -3110,17 +3151,17 @@
       "4": "emblem_of_severed_fate_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Energy Recharge +20%",
+      "4": "Increases Elemental Burst DMG by 25% of Energy Recharge. A maximum of 75% bonus DMG can be obtained in this way."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Energy Recharge +20%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
-        "energyCondition": false,
+        "energyCondition": true,
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
@@ -3142,7 +3183,7 @@
         "triggerKeywords": [],
         "conditions": {
           "hpCondition": false,
-          "energyCondition": false,
+          "energyCondition": true,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
@@ -3167,12 +3208,12 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "Increases Elemental Burst DMG by 25% of Energy Recharge. A maximum of 75% bonus DMG can be obtained in this way.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
-        "energyCondition": false,
+        "energyCondition": true,
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
@@ -3181,7 +3222,7 @@
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
         "skillTrigger": false,
-        "burstTrigger": false,
+        "burstTrigger": true,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
@@ -3191,10 +3232,12 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalBurst"
+        ],
         "conditions": {
           "hpCondition": false,
-          "energyCondition": false,
+          "energyCondition": true,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
@@ -3210,7 +3253,9 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "elementalBurstDMG": 25
+        },
         "manual": {
           "stats": {},
           "scaling": {
@@ -3325,12 +3370,12 @@
       "4": "finale_of_the_deep_galleries_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Cryo DMG Bonus +15%",
+      "4": "When the equipping character has 0 Elemental Energy, Normal Attack DMG is increased by 60% and Elemental Burst DMG is increased by 60%. After the equipping character deals Normal Attack DMG, the aforementioned Elemental Burst effect will stop applying for 6s. After the equipping character deals Elemental Burst DMG, the aforementioned Normal Attack effect will stop applying for 6s. This effect can trigger even if the equipping character is off the field."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Cryo DMG Bonus +15%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -3378,34 +3423,37 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "When the equipping character has 0 Elemental Energy, Normal Attack DMG is increased by 60% and Elemental Burst DMG is increased by 60%. After the equipping character deals Normal Attack DMG, the aforementioned Elemental Burst effect will stop applying for 6s. After the equipping character deals Elemental Burst DMG, the aforementioned Normal Attack effect will stop applying for 6s. This effect can trigger even if the equipping character is off the field.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
-        "energyCondition": false,
+        "energyCondition": true,
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
         "healingCondition": false,
-        "normalAttackTrigger": false,
+        "normalAttackTrigger": true,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
         "skillTrigger": false,
-        "burstTrigger": false,
+        "burstTrigger": true,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 6,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "normalAttack",
+          "elementalBurst"
+        ],
         "conditions": {
           "hpCondition": false,
-          "energyCondition": false,
+          "energyCondition": true,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
@@ -3524,12 +3572,12 @@
       "4": "flower_of_paradise_lost_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Increases Elemental Mastery by 80.",
+      "4": "The equipping character's Bloom, Hyperbloom, and Burgeon reaction DMG are increased by 40%, and their Lunar-Bloom reaction DMG is increased by 10%. Additionally, after the equipping character triggers Bloom, Hyperbloom, Lunar-Bloom, or Burgeon, they will gain another 25% bonus to the effects mentioned prior. Each stack of this lasts 10s. Max 4 stacks simultaneously. This effect can only be triggered once per second. The character who equips this can still trigger its effects when not on the field."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Increases Elemental Mastery by 80.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -3572,19 +3620,21 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "elementalMastery": 80
+        },
         "manual": null,
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "The equipping character's Bloom, Hyperbloom, and Burgeon reaction DMG are increased by 40%, and their Lunar-Bloom reaction DMG is increased by 10%. Additionally, after the equipping character triggers Bloom, Hyperbloom, Lunar-Bloom, or Burgeon, they will gain another 25% bonus to the effects mentioned prior. Each stack of this lasts 10s. Max 4 stacks simultaneously. This effect can only be triggered once per second. The character who equips this can still trigger its effects when not on the field.",
         "teamBuff": false,
-        "offField": false,
-        "onFieldOnly": false,
+        "offField": true,
+        "onFieldOnly": true,
         "hpCondition": false,
         "energyCondition": false,
         "critCondition": false,
-        "reactionCondition": false,
+        "reactionCondition": true,
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
@@ -3595,10 +3645,10 @@
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 10,
         "cooldownSeconds": null,
         "icdSeconds": null,
-        "maxStacks": null,
+        "maxStacks": 4,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
@@ -3606,7 +3656,7 @@
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
-          "reactionCondition": false,
+          "reactionCondition": true,
           "shieldCondition": false,
           "healingCondition": false,
           "nightsoul": false,
@@ -3728,12 +3778,12 @@
       "4": "fragment_of_harmonic_whimsy_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "ATK +18%.",
+      "4": "When the value of a Bond of Life increases or decreases, this character deals 18% increased DMG for 6s. Max 3 stacks."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "ATK +18%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -3781,7 +3831,7 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "When the value of a Bond of Life increases or decreases, this character deals 18% increased DMG for 6s. Max 3 stacks.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -3798,11 +3848,11 @@
         "burstTrigger": false,
         "switchTrigger": false,
         "nightsoul": false,
-        "bondOfLife": false,
-        "durationSeconds": null,
+        "bondOfLife": true,
+        "durationSeconds": 6,
         "cooldownSeconds": null,
         "icdSeconds": null,
-        "maxStacks": null,
+        "maxStacks": 3,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
@@ -3814,7 +3864,7 @@
           "shieldCondition": false,
           "healingCondition": false,
           "nightsoul": false,
-          "bondOfLife": false
+          "bondOfLife": true
         },
         "firstNumericValues": [],
         "numericValuesByRefine": [
@@ -3927,12 +3977,12 @@
       "4": "gambler_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Increases Elemental Skill DMG by 20%.",
+      "4": "Defeating an opponent has a 100% chance to remove Elemental Skill CD. Can only occur once every 15s."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Increases Elemental Skill DMG by 20%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -3945,7 +3995,7 @@
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
-        "skillTrigger": false,
+        "skillTrigger": true,
         "burstTrigger": false,
         "switchTrigger": false,
         "nightsoul": false,
@@ -3956,7 +4006,9 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalSkill"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -3975,12 +4027,14 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "elementalSkillDMG": 20
+        },
         "manual": null,
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "Defeating an opponent has a 100% chance to remove Elemental Skill CD. Can only occur once every 15s.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -3993,18 +4047,20 @@
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
-        "skillTrigger": false,
+        "skillTrigger": true,
         "burstTrigger": false,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "cooldownSeconds": null,
-        "icdSeconds": null,
+        "cooldownSeconds": 15,
+        "icdSeconds": 15,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalSkill"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -4131,12 +4187,12 @@
       "4": "gilded_dreams_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Increases Elemental Mastery by 80.",
+      "4": "Within 8s of triggering an Elemental Reaction, the character equipping this will obtain buffs based on the Elemental Type of the other party members. ATK is increased by 14% for each party member whose Elemental Type is the same as the equipping character, and Elemental Mastery is increased by 50 for every party member with a different Elemental Type. Each of the aforementioned buffs will count up to 3 characters. This effect can be triggered once every 8s. The character who equips this can still trigger its effects when not on the field."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Increases Elemental Mastery by 80.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -4179,7 +4235,9 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "elementalMastery": 80
+        },
         "manual": {
           "stats": {
             "elementalMastery": 80
@@ -4188,14 +4246,14 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
-        "teamBuff": false,
-        "offField": false,
-        "onFieldOnly": false,
+        "textRaw": "Within 8s of triggering an Elemental Reaction, the character equipping this will obtain buffs based on the Elemental Type of the other party members. ATK is increased by 14% for each party member whose Elemental Type is the same as the equipping character, and Elemental Mastery is increased by 50 for every party member with a different Elemental Type. Each of the aforementioned buffs will count up to 3 characters. This effect can be triggered once every 8s. The character who equips this can still trigger its effects when not on the field.",
+        "teamBuff": true,
+        "offField": true,
+        "onFieldOnly": true,
         "hpCondition": false,
         "energyCondition": false,
         "critCondition": false,
-        "reactionCondition": false,
+        "reactionCondition": true,
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
@@ -4207,17 +4265,19 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "cooldownSeconds": null,
-        "icdSeconds": null,
+        "cooldownSeconds": 8,
+        "icdSeconds": 8,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalReaction"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
-          "reactionCondition": false,
+          "reactionCondition": true,
           "shieldCondition": false,
           "healingCondition": false,
           "nightsoul": false,
@@ -4350,12 +4410,12 @@
       "4": "gladiators_finale_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "ATK +18%.",
+      "4": "If the wielder of this artifact set uses a Sword, Claymore or Polearm, increases their Normal Attack DMG by 35%."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "ATK +18%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -4403,7 +4463,7 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "If the wielder of this artifact set uses a Sword, Claymore or Polearm, increases their Normal Attack DMG by 35%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -4413,7 +4473,7 @@
         "reactionCondition": false,
         "shieldCondition": false,
         "healingCondition": false,
-        "normalAttackTrigger": false,
+        "normalAttackTrigger": true,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
         "skillTrigger": false,
@@ -4427,7 +4487,9 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "normalAttack"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -4446,7 +4508,9 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "normalAttackDMG": 35
+        },
         "manual": null,
         "override": null
       }
@@ -4554,12 +4618,12 @@
       "4": "golden_troupe_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Increases Elemental Skill DMG by 20%.",
+      "4": "Increases Elemental Skill DMG by 25%. Additionally, when not on the field, Elemental Skill DMG will be further increased by 25%. This effect will be cleared 2s after taking the field."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Increases Elemental Skill DMG by 20%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -4572,7 +4636,7 @@
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
-        "skillTrigger": false,
+        "skillTrigger": true,
         "burstTrigger": false,
         "switchTrigger": false,
         "nightsoul": false,
@@ -4583,7 +4647,9 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalSkill"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -4602,7 +4668,9 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "elementalSkillDMG": 20
+        },
         "manual": {
           "stats": {
             "elementalSkillDMG": 20
@@ -4611,10 +4679,10 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "Increases Elemental Skill DMG by 25%. Additionally, when not on the field, Elemental Skill DMG will be further increased by 25%. This effect will be cleared 2s after taking the field.",
         "teamBuff": false,
-        "offField": false,
-        "onFieldOnly": false,
+        "offField": true,
+        "onFieldOnly": true,
         "hpCondition": false,
         "energyCondition": false,
         "critCondition": false,
@@ -4624,7 +4692,7 @@
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
-        "skillTrigger": false,
+        "skillTrigger": true,
         "burstTrigger": false,
         "switchTrigger": false,
         "nightsoul": false,
@@ -4635,7 +4703,9 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalSkill"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -4654,7 +4724,9 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "elementalSkillDMG": 25
+        },
         "manual": {
           "stats": {
             "elementalSkillDMG": 25
@@ -4773,12 +4845,12 @@
       "4": "heart_of_depth_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Hydro DMG Bonus +15%",
+      "4": "After using Elemental Skill, increases Normal Attack and Charged Attack DMG by 30% for 15s."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Hydro DMG Bonus +15%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -4826,7 +4898,7 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "After using Elemental Skill, increases Normal Attack and Charged Attack DMG by 30% for 15s.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -4836,21 +4908,25 @@
         "reactionCondition": false,
         "shieldCondition": false,
         "healingCondition": false,
-        "normalAttackTrigger": false,
-        "chargedAttackTrigger": false,
+        "normalAttackTrigger": true,
+        "chargedAttackTrigger": true,
         "plungingAttackTrigger": false,
-        "skillTrigger": false,
+        "skillTrigger": true,
         "burstTrigger": false,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 15,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "normalAttack",
+          "chargedAttack",
+          "elementalSkill"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -4869,7 +4945,9 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "chargedAttackDMG": 30
+        },
         "manual": null,
         "override": null
       }
@@ -4977,12 +5055,12 @@
       "4": "heart_of_the_furnace_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "ATK +18%.",
+      "4": "Increases the equipping character's ATK by 12% for 12s when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG. Also increases Stellar Glimmer reaction DMG dealt by all nearby party members by 50%. The above effects can trigger even when the equipping character is not on the field, and the DMG bonus from multiple Artifact Sets with the same name do not stack."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "ATK +18%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -5030,10 +5108,10 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
-        "teamBuff": false,
-        "offField": false,
-        "onFieldOnly": false,
+        "textRaw": "Increases the equipping character's ATK by 12% for 12s when they trigger a Stellar Glimmer reaction or deal Stellar Glimmer reaction DMG. Also increases Stellar Glimmer reaction DMG dealt by all nearby party members by 50%. The above effects can trigger even when the equipping character is not on the field, and the DMG bonus from multiple Artifact Sets with the same name do not stack.",
+        "teamBuff": true,
+        "offField": true,
+        "onFieldOnly": true,
         "hpCondition": false,
         "energyCondition": false,
         "critCondition": false,
@@ -5048,7 +5126,7 @@
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 12,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
@@ -5073,7 +5151,9 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "atkPercent": 12
+        },
         "manual": null,
         "override": null
       }
@@ -5176,12 +5256,12 @@
       "4": "husk_of_opulent_dreams_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "DEF +30%",
+      "4": "A character equipped with this Artifact set will obtain the Curiosity effect in the following conditions: When on the field, the character gains 1 stack after hitting an opponent with a Geo attack, triggering a maximum of once every 0.3s. When off the field, the character gains 1 stack every 3s. Curiosity can stack up to 4 times, each providing 6% DEF and a 6% Geo DMG Bonus. When 6 seconds pass without gaining a Curiosity stack, 1 stack is lost."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "DEF +30%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -5229,10 +5309,10 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "A character equipped with this Artifact set will obtain the Curiosity effect in the following conditions: When on the field, the character gains 1 stack after hitting an opponent with a Geo attack, triggering a maximum of once every 0.3s. When off the field, the character gains 1 stack every 3s. Curiosity can stack up to 4 times, each providing 6% DEF and a 6% Geo DMG Bonus. When 6 seconds pass without gaining a Curiosity stack, 1 stack is lost.",
         "teamBuff": false,
         "offField": false,
-        "onFieldOnly": false,
+        "onFieldOnly": true,
         "hpCondition": false,
         "energyCondition": false,
         "critCondition": false,
@@ -5247,10 +5327,10 @@
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
-        "cooldownSeconds": null,
-        "icdSeconds": null,
-        "maxStacks": null,
+        "durationSeconds": 6,
+        "cooldownSeconds": 0.3,
+        "icdSeconds": 0.3,
+        "maxStacks": 1,
         "stackDurationSeconds": null,
         "particleGeneration": false,
         "triggerKeywords": [],
@@ -5380,12 +5460,12 @@
       "4": "instructor_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Increases Elemental Mastery by 80.",
+      "4": "Upon triggering an Elemental Reaction, increases all party members' Elemental Mastery by 120 for 8s."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Increases Elemental Mastery by 80.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -5428,19 +5508,21 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "elementalMastery": 80
+        },
         "manual": null,
         "override": null
       },
       "4": {
-        "textRaw": null,
-        "teamBuff": false,
+        "textRaw": "Upon triggering an Elemental Reaction, increases all party members' Elemental Mastery by 120 for 8s.",
+        "teamBuff": true,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
         "energyCondition": false,
         "critCondition": false,
-        "reactionCondition": false,
+        "reactionCondition": true,
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
@@ -5451,18 +5533,20 @@
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 8,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalReaction"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
-          "reactionCondition": false,
+          "reactionCondition": true,
           "shieldCondition": false,
           "healingCondition": false,
           "nightsoul": false,
@@ -5476,7 +5560,9 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "elementalMastery": 120
+        },
         "manual": null,
         "override": null
       }
@@ -5584,12 +5670,12 @@
       "4": "lavawalker_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Pyro RES increased by 40%.",
+      "4": "Increases DMG against opponents affected by Pyro by 35%."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Pyro RES increased by 40%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -5637,7 +5723,7 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "Increases DMG against opponents affected by Pyro by 35%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -5788,12 +5874,12 @@
       "4": "long_nights_oath_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Plunging Attack DMG increased by 25%.",
+      "4": "After the equipping character's Plunging Attack/Charged Attack/Elemental Skill hits an opponent, they will gain 1/2/2 stack(s) of \"Radiance Everlasting.\" Plunging Attacks, Charged Attacks, or Elemental Skills can each trigger this effect once every 1s. Radiance Everlasting: Plunging Attacks deal 15% increased DMG for 6s. Max 5 stacks. Each stack's duration is counted independently."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Plunging Attack DMG increased by 25%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -5805,7 +5891,7 @@
         "healingCondition": false,
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
-        "plungingAttackTrigger": false,
+        "plungingAttackTrigger": true,
         "skillTrigger": false,
         "burstTrigger": false,
         "switchTrigger": false,
@@ -5817,7 +5903,9 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "plungingAttack"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -5836,12 +5924,14 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "plungingAttackDMG": 25
+        },
         "manual": null,
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "After the equipping character's Plunging Attack/Charged Attack/Elemental Skill hits an opponent, they will gain 1/2/2 stack(s) of \"Radiance Everlasting.\" Plunging Attacks, Charged Attacks, or Elemental Skills can each trigger this effect once every 1s. Radiance Everlasting: Plunging Attacks deal 15% increased DMG for 6s. Max 5 stacks. Each stack's duration is counted independently.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -5852,20 +5942,24 @@
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
-        "chargedAttackTrigger": false,
-        "plungingAttackTrigger": false,
-        "skillTrigger": false,
+        "chargedAttackTrigger": true,
+        "plungingAttackTrigger": true,
+        "skillTrigger": true,
         "burstTrigger": false,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
-        "cooldownSeconds": null,
-        "icdSeconds": null,
-        "maxStacks": null,
+        "durationSeconds": 6,
+        "cooldownSeconds": 1,
+        "icdSeconds": 1,
+        "maxStacks": 5,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "chargedAttack",
+          "plungingAttack",
+          "elementalSkill"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -5987,12 +6081,12 @@
       "4": "lucky_dog_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "DEF increased by 100.",
+      "4": "Picking up Mora restores 300 HP."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "DEF increased by 100.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -6040,7 +6134,7 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "Picking up Mora restores 300 HP.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -6064,7 +6158,9 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "hpCondition"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -6193,12 +6289,12 @@
       "4": "maiden_beloved_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Character Healing Effectiveness +15%",
+      "4": "Using an Elemental Skill or Burst increases healing received by all party members by 20% for 10s."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Character Healing Effectiveness +15%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -6207,7 +6303,7 @@
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
-        "healingCondition": false,
+        "healingCondition": true,
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
@@ -6222,14 +6318,16 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "healing"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
-          "healingCondition": false,
+          "healingCondition": true,
           "nightsoul": false,
           "bondOfLife": false
         },
@@ -6246,8 +6344,8 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
-        "teamBuff": false,
+        "textRaw": "Using an Elemental Skill or Burst increases healing received by all party members by 20% for 10s.",
+        "teamBuff": true,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
@@ -6255,29 +6353,32 @@
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
-        "healingCondition": false,
+        "healingCondition": true,
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
-        "skillTrigger": false,
-        "burstTrigger": false,
+        "skillTrigger": true,
+        "burstTrigger": true,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 10,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalSkill",
+          "healing"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
-          "healingCondition": false,
+          "healingCondition": true,
           "nightsoul": false,
           "bondOfLife": false
         },
@@ -6397,12 +6498,12 @@
       "4": "marechaussee_hunter_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Normal and Charged Attack DMG +15%",
+      "4": "When current HP increases or decreases, CRIT Rate will be increased by 12% for 5s. Max 3 stacks."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Normal and Charged Attack DMG +15%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -6413,7 +6514,7 @@
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
-        "chargedAttackTrigger": false,
+        "chargedAttackTrigger": true,
         "plungingAttackTrigger": false,
         "skillTrigger": false,
         "burstTrigger": false,
@@ -6426,7 +6527,9 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "chargedAttack"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -6455,13 +6558,13 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "When current HP increases or decreases, CRIT Rate will be increased by 12% for 5s. Max 3 stacks.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
         "energyCondition": false,
-        "critCondition": false,
+        "critCondition": true,
         "reactionCondition": false,
         "shieldCondition": false,
         "healingCondition": false,
@@ -6473,17 +6576,20 @@
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 5,
         "cooldownSeconds": null,
         "icdSeconds": null,
-        "maxStacks": null,
+        "maxStacks": 3,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "crit",
+          "hpCondition"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
-          "critCondition": false,
+          "critCondition": true,
           "reactionCondition": false,
           "shieldCondition": false,
           "healingCondition": false,
@@ -6617,12 +6723,12 @@
       "4": "martial_artist_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Normal and Charged Attack DMG +15%",
+      "4": "After using Elemental Skill, increases Normal Attack and Charged Attack DMG by 25% for 8s."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Normal and Charged Attack DMG +15%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -6633,7 +6739,7 @@
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
-        "chargedAttackTrigger": false,
+        "chargedAttackTrigger": true,
         "plungingAttackTrigger": false,
         "skillTrigger": false,
         "burstTrigger": false,
@@ -6646,7 +6752,9 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "chargedAttack"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -6670,7 +6778,7 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "After using Elemental Skill, increases Normal Attack and Charged Attack DMG by 25% for 8s.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -6680,21 +6788,25 @@
         "reactionCondition": false,
         "shieldCondition": false,
         "healingCondition": false,
-        "normalAttackTrigger": false,
-        "chargedAttackTrigger": false,
+        "normalAttackTrigger": true,
+        "chargedAttackTrigger": true,
         "plungingAttackTrigger": false,
-        "skillTrigger": false,
+        "skillTrigger": true,
         "burstTrigger": false,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 8,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "normalAttack",
+          "chargedAttack",
+          "elementalSkill"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -6713,7 +6825,9 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "chargedAttackDMG": 25
+        },
         "manual": null,
         "override": null
       }
@@ -6821,12 +6935,12 @@
       "4": "night_of_the_skys_unveiling_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Increases Elemental Mastery by 80.",
+      "4": "When nearby party members trigger Lunar Reactions, if the equipping character is on the field, gain the Gleaming Moon: Intent effect for 4s: Increases CRIT Rate by 15%/30% when the party's Moonsign is Nascent Gleam/Ascendant Gleam. All party members' Lunar Reaction DMG is increased by 10% for each different Gleaming Moon effect that party members have. Effects from Gleaming Moon cannot stack."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Increases Elemental Mastery by 80.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -6869,19 +6983,21 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "elementalMastery": 80
+        },
         "manual": null,
         "override": null
       },
       "4": {
-        "textRaw": null,
-        "teamBuff": false,
+        "textRaw": "When nearby party members trigger Lunar Reactions, if the equipping character is on the field, gain the Gleaming Moon: Intent effect for 4s: Increases CRIT Rate by 15%/30% when the party's Moonsign is Nascent Gleam/Ascendant Gleam. All party members' Lunar Reaction DMG is increased by 10% for each different Gleaming Moon effect that party members have. Effects from Gleaming Moon cannot stack.",
+        "teamBuff": true,
         "offField": false,
-        "onFieldOnly": false,
+        "onFieldOnly": true,
         "hpCondition": false,
         "energyCondition": false,
-        "critCondition": false,
-        "reactionCondition": false,
+        "critCondition": true,
+        "reactionCondition": true,
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
@@ -6892,18 +7008,20 @@
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 4,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "crit"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
-          "critCondition": false,
-          "reactionCondition": false,
+          "critCondition": true,
+          "reactionCondition": true,
           "shieldCondition": false,
           "healingCondition": false,
           "nightsoul": false,
@@ -6917,7 +7035,9 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "critRate": 15
+        },
         "manual": null,
         "override": null
       }
@@ -7020,12 +7140,12 @@
       "4": "nighttime_whispers_in_the_echoing_woods_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "ATK +18%.",
+      "4": "After using an Elemental Skill, gain a 20% Geo DMG Bonus for 10s. When under a shield granted by the Crystallize reaction, or when Moondrifts formed by Lunar-Crystallize reactions are nearby, the above effect is increased by 150%. When these conditions are no longer met, this additional increase disappears after 1s."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "ATK +18%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -7073,37 +7193,40 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "After using an Elemental Skill, gain a 20% Geo DMG Bonus for 10s. When under a shield granted by the Crystallize reaction, or when Moondrifts formed by Lunar-Crystallize reactions are nearby, the above effect is increased by 150%. When these conditions are no longer met, this additional increase disappears after 1s.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
         "energyCondition": false,
         "critCondition": false,
-        "reactionCondition": false,
-        "shieldCondition": false,
+        "reactionCondition": true,
+        "shieldCondition": true,
         "healingCondition": false,
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
-        "skillTrigger": false,
+        "skillTrigger": true,
         "burstTrigger": false,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 10,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalSkill",
+          "shield"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
-          "reactionCondition": false,
-          "shieldCondition": false,
+          "reactionCondition": true,
+          "shieldCondition": true,
           "healingCondition": false,
           "nightsoul": false,
           "bondOfLife": false
@@ -7219,17 +7342,17 @@
       "4": "noblesse_oblige_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Elemental Burst DMG +20%",
+      "4": "Using an Elemental Burst increases all party members' ATK by 20% for 12s. This effect cannot stack."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Elemental Burst DMG +20%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
-        "energyCondition": false,
+        "energyCondition": true,
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
@@ -7238,7 +7361,7 @@
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
         "skillTrigger": false,
-        "burstTrigger": false,
+        "burstTrigger": true,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
@@ -7248,10 +7371,12 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalBurst"
+        ],
         "conditions": {
           "hpCondition": false,
-          "energyCondition": false,
+          "energyCondition": true,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
@@ -7276,12 +7401,12 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
-        "teamBuff": false,
+        "textRaw": "Using an Elemental Burst increases all party members' ATK by 20% for 12s. This effect cannot stack.",
+        "teamBuff": true,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
-        "energyCondition": false,
+        "energyCondition": true,
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
@@ -7290,20 +7415,22 @@
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
         "skillTrigger": false,
-        "burstTrigger": false,
+        "burstTrigger": true,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 12,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalBurst"
+        ],
         "conditions": {
           "hpCondition": false,
-          "energyCondition": false,
+          "energyCondition": true,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
@@ -7319,7 +7446,9 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "atkPercent": 20
+        },
         "manual": {
           "stats": {
             "atkPercent": 20
@@ -7438,12 +7567,12 @@
       "4": "nymphs_dream_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Hydro DMG Bonus +15%",
+      "4": "After Normal, Charged, and Plunging Attacks, Elemental Skills, and Elemental Bursts hit opponents, 1 stack of Mirrored Nymph will be triggered, lasting 8s. When under the effect of 1, 2, or 3 or more Mirrored Nymph stacks, ATK will be increased by 7%/16%/25%, and Hydro DMG Bonus will be increased by 4%/9%/15%. Mirrored Nymph stacks created by Normal, Charged, and Plunging Attacks, Elemental Skills, and Elemental Bursts exist independently."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Hydro DMG Bonus +15%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -7491,34 +7620,38 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "After Normal, Charged, and Plunging Attacks, Elemental Skills, and Elemental Bursts hit opponents, 1 stack of Mirrored Nymph will be triggered, lasting 8s. When under the effect of 1, 2, or 3 or more Mirrored Nymph stacks, ATK will be increased by 7%/16%/25%, and Hydro DMG Bonus will be increased by 4%/9%/15%. Mirrored Nymph stacks created by Normal, Charged, and Plunging Attacks, Elemental Skills, and Elemental Bursts exist independently.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
-        "energyCondition": false,
+        "energyCondition": true,
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
-        "plungingAttackTrigger": false,
-        "skillTrigger": false,
-        "burstTrigger": false,
+        "plungingAttackTrigger": true,
+        "skillTrigger": true,
+        "burstTrigger": true,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
         "cooldownSeconds": null,
         "icdSeconds": null,
-        "maxStacks": null,
+        "maxStacks": 1,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "plungingAttack",
+          "elementalSkill",
+          "elementalBurst"
+        ],
         "conditions": {
           "hpCondition": false,
-          "energyCondition": false,
+          "energyCondition": true,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
@@ -7642,15 +7775,15 @@
       "4": "obsidian_codex_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "While the equipping character is in Nightsoul's Blessing and is on the field, their DMG dealt is increased by 15%.",
+      "4": "After the equipping character consumes 1 Nightsoul point while on the field, CRIT Rate increases by 40% for 6s. This effect can trigger once every second."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "While the equipping character is in Nightsoul's Blessing and is on the field, their DMG dealt is increased by 15%.",
         "teamBuff": false,
         "offField": false,
-        "onFieldOnly": false,
+        "onFieldOnly": true,
         "hpCondition": false,
         "energyCondition": false,
         "critCondition": false,
@@ -7663,7 +7796,7 @@
         "skillTrigger": false,
         "burstTrigger": false,
         "switchTrigger": false,
-        "nightsoul": false,
+        "nightsoul": true,
         "bondOfLife": false,
         "durationSeconds": null,
         "cooldownSeconds": null,
@@ -7679,7 +7812,7 @@
           "reactionCondition": false,
           "shieldCondition": false,
           "healingCondition": false,
-          "nightsoul": false,
+          "nightsoul": true,
           "bondOfLife": false
         },
         "firstNumericValues": [],
@@ -7699,13 +7832,13 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "After the equipping character consumes 1 Nightsoul point while on the field, CRIT Rate increases by 40% for 6s. This effect can trigger once every second.",
         "teamBuff": false,
         "offField": false,
-        "onFieldOnly": false,
+        "onFieldOnly": true,
         "hpCondition": false,
         "energyCondition": false,
-        "critCondition": false,
+        "critCondition": true,
         "reactionCondition": false,
         "shieldCondition": false,
         "healingCondition": false,
@@ -7715,23 +7848,25 @@
         "skillTrigger": false,
         "burstTrigger": false,
         "switchTrigger": false,
-        "nightsoul": false,
+        "nightsoul": true,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 6,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "crit"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
-          "critCondition": false,
+          "critCondition": true,
           "reactionCondition": false,
           "shieldCondition": false,
           "healingCondition": false,
-          "nightsoul": false,
+          "nightsoul": true,
           "bondOfLife": false
         },
         "firstNumericValues": [],
@@ -7855,12 +7990,12 @@
       "4": "ocean_hued_clam_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Healing Bonus +15%.",
+      "4": "When the character equipping this artifact set heals a character in the party, a Sea-Dyed Foam will appear for 3 seconds, accumulating the amount of HP recovered from healing (including overflow healing). At the end of the duration, the Sea-Dyed Foam will explode, dealing DMG to nearby opponents based on 90% of the accumulated healing. (This DMG is calculated similarly to Reactions such as Electro-Charged, and Superconduct, but is not affected by Elemental Mastery, Character Levels, or Reaction DMG Bonuses). Only one Sea-Dyed Foam can be produced every 3.5 seconds. Each Sea-Dyed Foam can accumulate up to 30,000 HP (including overflow healing). There can be no more than one Sea-Dyed Foam active at any given time. This effect can still be triggered even when the character who is using this artifact set is not on the field."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Healing Bonus +15%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -7869,7 +8004,7 @@
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
-        "healingCondition": false,
+        "healingCondition": true,
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
@@ -7884,14 +8019,16 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "healing"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
-          "healingCondition": false,
+          "healingCondition": true,
           "nightsoul": false,
           "bondOfLife": false
         },
@@ -7908,16 +8045,16 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
-        "teamBuff": false,
-        "offField": false,
-        "onFieldOnly": false,
+        "textRaw": "When the character equipping this artifact set heals a character in the party, a Sea-Dyed Foam will appear for 3 seconds, accumulating the amount of HP recovered from healing (including overflow healing). At the end of the duration, the Sea-Dyed Foam will explode, dealing DMG to nearby opponents based on 90% of the accumulated healing. (This DMG is calculated similarly to Reactions such as Electro-Charged, and Superconduct, but is not affected by Elemental Mastery, Character Levels, or Reaction DMG Bonuses). Only one Sea-Dyed Foam can be produced every 3.5 seconds. Each Sea-Dyed Foam can accumulate up to 30,000 HP (including overflow healing). There can be no more than one Sea-Dyed Foam active at any given time. This effect can still be triggered even when the character who is using this artifact set is not on the field.",
+        "teamBuff": true,
+        "offField": true,
+        "onFieldOnly": true,
         "hpCondition": false,
         "energyCondition": false,
         "critCondition": false,
-        "reactionCondition": false,
+        "reactionCondition": true,
         "shieldCondition": false,
-        "healingCondition": false,
+        "healingCondition": true,
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
@@ -7926,20 +8063,23 @@
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 3,
         "cooldownSeconds": null,
-        "icdSeconds": null,
+        "icdSeconds": 3.5,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "healing",
+          "hpCondition"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
-          "reactionCondition": false,
+          "reactionCondition": true,
           "shieldCondition": false,
-          "healingCondition": false,
+          "healingCondition": true,
           "nightsoul": false,
           "bondOfLife": false
         },
@@ -8059,12 +8199,12 @@
       "4": "pale_flame_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Physical DMG is increased by 25%.",
+      "4": "When an Elemental Skill hits an opponent, ATK is increased by 9% for 7s. This effect stacks up to 2 times and can be triggered once every 0.3s. Once 2 stacks are reached, the 2-set effect is increased by 100%."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Physical DMG is increased by 25%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -8112,7 +8252,7 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "When an Elemental Skill hits an opponent, ATK is increased by 9% for 7s. This effect stacks up to 2 times and can be triggered once every 0.3s. Once 2 stacks are reached, the 2-set effect is increased by 100%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -8125,18 +8265,20 @@
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
-        "skillTrigger": false,
+        "skillTrigger": true,
         "burstTrigger": false,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
-        "cooldownSeconds": null,
-        "icdSeconds": null,
-        "maxStacks": null,
+        "durationSeconds": 7,
+        "cooldownSeconds": 0.3,
+        "icdSeconds": 0.3,
+        "maxStacks": 2,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalSkill"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -8911,12 +9053,12 @@
       "4": "resolution_of_sojourner_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "ATK +18%.",
+      "4": "Increases Charged Attack CRIT Rate by 30%."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "ATK +18%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -8964,18 +9106,18 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "Increases Charged Attack CRIT Rate by 30%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
         "energyCondition": false,
-        "critCondition": false,
+        "critCondition": true,
         "reactionCondition": false,
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
-        "chargedAttackTrigger": false,
+        "chargedAttackTrigger": true,
         "plungingAttackTrigger": false,
         "skillTrigger": false,
         "burstTrigger": false,
@@ -8988,11 +9130,14 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "chargedAttack",
+          "crit"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
-          "critCondition": false,
+          "critCondition": true,
           "reactionCondition": false,
           "shieldCondition": false,
           "healingCondition": false,
@@ -9007,7 +9152,9 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "critRate": 30
+        },
         "manual": null,
         "override": null
       }
@@ -9115,12 +9262,12 @@
       "4": "retracing_bolide_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Increases Shield Strength by 35%.",
+      "4": "While protected by a shield, gain an additional 40% Normal and Charged Attack DMG."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Increases Shield Strength by 35%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -9128,7 +9275,7 @@
         "energyCondition": false,
         "critCondition": false,
         "reactionCondition": false,
-        "shieldCondition": false,
+        "shieldCondition": true,
         "healingCondition": false,
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
@@ -9144,13 +9291,15 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "shield"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
           "reactionCondition": false,
-          "shieldCondition": false,
+          "shieldCondition": true,
           "healingCondition": false,
           "nightsoul": false,
           "bondOfLife": false
@@ -9163,12 +9312,14 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "shieldStrength": 35
+        },
         "manual": null,
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "While protected by a shield, gain an additional 40% Normal and Charged Attack DMG.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -9176,10 +9327,10 @@
         "energyCondition": false,
         "critCondition": false,
         "reactionCondition": false,
-        "shieldCondition": false,
+        "shieldCondition": true,
         "healingCondition": false,
         "normalAttackTrigger": false,
-        "chargedAttackTrigger": false,
+        "chargedAttackTrigger": true,
         "plungingAttackTrigger": false,
         "skillTrigger": false,
         "burstTrigger": false,
@@ -9192,13 +9343,16 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "chargedAttack",
+          "shield"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
           "reactionCondition": false,
-          "shieldCondition": false,
+          "shieldCondition": true,
           "healingCondition": false,
           "nightsoul": false,
           "bondOfLife": false
@@ -9319,12 +9473,12 @@
       "4": "scarlet_proof_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "ATK +18%.",
+      "4": "Increases the equipping character's CRIT Rate by 16%, and their Stellar Swirl reaction DMG dealt by 40%, for 10s after they trigger a Stellar Swirl reaction."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "ATK +18%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -9372,14 +9526,14 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "Increases the equipping character's CRIT Rate by 16%, and their Stellar Swirl reaction DMG dealt by 40%, for 10s after they trigger a Stellar Swirl reaction.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
         "energyCondition": false,
-        "critCondition": false,
-        "reactionCondition": false,
+        "critCondition": true,
+        "reactionCondition": true,
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
@@ -9390,18 +9544,20 @@
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 10,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "crit"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
-          "critCondition": false,
-          "reactionCondition": false,
+          "critCondition": true,
+          "reactionCondition": true,
           "shieldCondition": false,
           "healingCondition": false,
           "nightsoul": false,
@@ -9415,7 +9571,10 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "critRate": 16,
+          "dmgBonus": 40
+        },
         "manual": null,
         "override": null
       }
@@ -9518,17 +9677,17 @@
       "4": "scholar_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Energy Recharge +20%",
+      "4": "Gaining Elemental Particles or Orbs gives 3 Energy to all party members who have a bow or a catalyst equipped. Can only occur once every 3s."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Energy Recharge +20%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
-        "energyCondition": false,
+        "energyCondition": true,
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
@@ -9550,7 +9709,7 @@
         "triggerKeywords": [],
         "conditions": {
           "hpCondition": false,
-          "energyCondition": false,
+          "energyCondition": true,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
@@ -9571,12 +9730,12 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
-        "teamBuff": false,
+        "textRaw": "Gaining Elemental Particles or Orbs gives 3 Energy to all party members who have a bow or a catalyst equipped. Can only occur once every 3s.",
+        "teamBuff": true,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
-        "energyCondition": false,
+        "energyCondition": true,
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
@@ -9590,15 +9749,15 @@
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "cooldownSeconds": null,
-        "icdSeconds": null,
+        "cooldownSeconds": 3,
+        "icdSeconds": 3,
         "maxStacks": null,
         "stackDurationSeconds": null,
-        "particleGeneration": false,
+        "particleGeneration": true,
         "triggerKeywords": [],
         "conditions": {
           "hpCondition": false,
-          "energyCondition": false,
+          "energyCondition": true,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
@@ -9722,17 +9881,17 @@
       "4": "scroll_of_the_hero_of_cinder_city_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "When a nearby party member triggers a Nightsoul Burst, the equipping character regenerates 6 Elemental Energy.",
+      "4": "After the equipping character triggers a reaction related to their Elemental Type, all nearby party members gain a 12% Elemental DMG Bonus for the Elemental Types involved in the elemental reaction for 15s. If the equipping character is in the Nightsoul's Blessing state when triggering this effect, all nearby party members gain an additional 28% Elemental DMG Bonus for the Elemental Types involved in the elemental reaction for 20s. The equipping character can trigger this effect while off-field, and the DMG bonus from Artifact Sets with the same name do not stack."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
-        "teamBuff": false,
+        "textRaw": "When a nearby party member triggers a Nightsoul Burst, the equipping character regenerates 6 Elemental Energy.",
+        "teamBuff": true,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
-        "energyCondition": false,
+        "energyCondition": true,
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
@@ -9741,9 +9900,9 @@
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
         "skillTrigger": false,
-        "burstTrigger": false,
+        "burstTrigger": true,
         "switchTrigger": false,
-        "nightsoul": false,
+        "nightsoul": true,
         "bondOfLife": false,
         "durationSeconds": null,
         "cooldownSeconds": null,
@@ -9754,12 +9913,12 @@
         "triggerKeywords": [],
         "conditions": {
           "hpCondition": false,
-          "energyCondition": false,
+          "energyCondition": true,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
           "healingCondition": false,
-          "nightsoul": false,
+          "nightsoul": true,
           "bondOfLife": false
         },
         "firstNumericValues": [],
@@ -9779,14 +9938,14 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
-        "teamBuff": false,
-        "offField": false,
+        "textRaw": "After the equipping character triggers a reaction related to their Elemental Type, all nearby party members gain a 12% Elemental DMG Bonus for the Elemental Types involved in the elemental reaction for 15s. If the equipping character is in the Nightsoul's Blessing state when triggering this effect, all nearby party members gain an additional 28% Elemental DMG Bonus for the Elemental Types involved in the elemental reaction for 20s. The equipping character can trigger this effect while off-field, and the DMG bonus from Artifact Sets with the same name do not stack.",
+        "teamBuff": true,
+        "offField": true,
         "onFieldOnly": false,
         "hpCondition": false,
         "energyCondition": false,
         "critCondition": false,
-        "reactionCondition": false,
+        "reactionCondition": true,
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
@@ -9795,23 +9954,25 @@
         "skillTrigger": false,
         "burstTrigger": false,
         "switchTrigger": false,
-        "nightsoul": false,
+        "nightsoul": true,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 15,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalReaction"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
-          "reactionCondition": false,
+          "reactionCondition": true,
           "shieldCondition": false,
           "healingCondition": false,
-          "nightsoul": false,
+          "nightsoul": true,
           "bondOfLife": false
         },
         "firstNumericValues": [],
@@ -9938,12 +10099,12 @@
       "4": "shimenawas_reminiscence_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "ATK +18%.",
+      "4": "When casting an Elemental Skill, if the character has 15 or more Energy, they lose 15 Energy and Normal/Charged/Plunging Attack DMG is increased by 50% for 10s. This effect will not trigger again during that duration."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "ATK +18%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -9991,34 +10152,37 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "When casting an Elemental Skill, if the character has 15 or more Energy, they lose 15 Energy and Normal/Charged/Plunging Attack DMG is increased by 50% for 10s. This effect will not trigger again during that duration.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
-        "energyCondition": false,
+        "energyCondition": true,
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
-        "plungingAttackTrigger": false,
-        "skillTrigger": false,
+        "plungingAttackTrigger": true,
+        "skillTrigger": true,
         "burstTrigger": false,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 10,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "plungingAttack",
+          "elementalSkill"
+        ],
         "conditions": {
           "hpCondition": false,
-          "energyCondition": false,
+          "energyCondition": true,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
@@ -10142,17 +10306,17 @@
       "4": "silken_moons_serenade_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Energy Recharge +20%.",
+      "4": "When dealing Elemental DMG, gain the Gleaming Moon: Devotion effect for 8s: Increases all party members' Elemental Mastery by 60/120 when the party's Moonsign is Nascent Gleam/Ascendant Gleam. The equipping character can trigger this effect while off-field. All party members' Lunar Reaction DMG is increased by 10% for each different Gleaming Moon effect that party members have. Effects from Gleaming Moon cannot stack."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Energy Recharge +20%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
-        "energyCondition": false,
+        "energyCondition": true,
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
@@ -10174,7 +10338,7 @@
         "triggerKeywords": [],
         "conditions": {
           "hpCondition": false,
-          "energyCondition": false,
+          "energyCondition": true,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
@@ -10195,14 +10359,14 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
-        "teamBuff": false,
-        "offField": false,
+        "textRaw": "When dealing Elemental DMG, gain the Gleaming Moon: Devotion effect for 8s: Increases all party members' Elemental Mastery by 60/120 when the party's Moonsign is Nascent Gleam/Ascendant Gleam. The equipping character can trigger this effect while off-field. All party members' Lunar Reaction DMG is increased by 10% for each different Gleaming Moon effect that party members have. Effects from Gleaming Moon cannot stack.",
+        "teamBuff": true,
+        "offField": true,
         "onFieldOnly": false,
         "hpCondition": false,
         "energyCondition": false,
         "critCondition": false,
-        "reactionCondition": false,
+        "reactionCondition": true,
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
@@ -10213,7 +10377,7 @@
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 8,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
@@ -10224,7 +10388,7 @@
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
-          "reactionCondition": false,
+          "reactionCondition": true,
           "shieldCondition": false,
           "healingCondition": false,
           "nightsoul": false,
@@ -10238,7 +10402,9 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "elementalMastery": 60
+        },
         "manual": null,
         "override": null
       }
@@ -10341,12 +10507,12 @@
       "4": "song_of_days_past_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Healing Bonus +15%.",
+      "4": "When the equipping character heals a party member, the Yearning effect will be created for 6s, which records the total amount of healing provided (including overflow healing). When the duration expires, the Yearning effect will be transformed into the \"Waves of Days Past\" effect: When your active party member hits an opponent with a Normal Attack, Charged Attack, Plunging Attack, Elemental Skill, or Elemental Burst, the DMG dealt will be increased by 8% of the total healing amount recorded by the Yearning effect. The \"Waves of Days Past\" effect is removed after it has taken effect 5 times or after 10s. A single instance of the Yearning effect can record up to 15,000 healing, and only a single instance can exist at once, but it can record the healing from multiple equipping characters. Equipping characters on standby can still trigger this effect."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Healing Bonus +15%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -10355,7 +10521,7 @@
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
-        "healingCondition": false,
+        "healingCondition": true,
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
@@ -10370,14 +10536,16 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "healing"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
-          "healingCondition": false,
+          "healingCondition": true,
           "nightsoul": false,
           "bondOfLife": false
         },
@@ -10394,38 +10562,45 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
-        "teamBuff": false,
+        "textRaw": "When the equipping character heals a party member, the Yearning effect will be created for 6s, which records the total amount of healing provided (including overflow healing). When the duration expires, the Yearning effect will be transformed into the \"Waves of Days Past\" effect: When your active party member hits an opponent with a Normal Attack, Charged Attack, Plunging Attack, Elemental Skill, or Elemental Burst, the DMG dealt will be increased by 8% of the total healing amount recorded by the Yearning effect. The \"Waves of Days Past\" effect is removed after it has taken effect 5 times or after 10s. A single instance of the Yearning effect can record up to 15,000 healing, and only a single instance can exist at once, but it can record the healing from multiple equipping characters. Equipping characters on standby can still trigger this effect.",
+        "teamBuff": true,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
-        "energyCondition": false,
+        "energyCondition": true,
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
-        "healingCondition": false,
-        "normalAttackTrigger": false,
-        "chargedAttackTrigger": false,
-        "plungingAttackTrigger": false,
-        "skillTrigger": false,
-        "burstTrigger": false,
+        "healingCondition": true,
+        "normalAttackTrigger": true,
+        "chargedAttackTrigger": true,
+        "plungingAttackTrigger": true,
+        "skillTrigger": true,
+        "burstTrigger": true,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 6,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "normalAttack",
+          "chargedAttack",
+          "plungingAttack",
+          "elementalSkill",
+          "elementalBurst",
+          "healing"
+        ],
         "conditions": {
           "hpCondition": false,
-          "energyCondition": false,
+          "energyCondition": true,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
-          "healingCondition": false,
+          "healingCondition": true,
           "nightsoul": false,
           "bondOfLife": false
         },
@@ -10540,12 +10715,12 @@
       "4": "tenacity_of_the_millelith_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "HP +20%",
+      "4": "When an Elemental Skill hits an opponent, the ATK of all nearby party members is increased by 20% and their Shield Strength is increased by 30% for 3s. This effect can be triggered once every 0.5s. This effect can still be triggered even when the character who is using this artifact set is not on the field."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "HP +20%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -10569,7 +10744,9 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "hpCondition"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -10597,37 +10774,40 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
-        "teamBuff": false,
-        "offField": false,
-        "onFieldOnly": false,
+        "textRaw": "When an Elemental Skill hits an opponent, the ATK of all nearby party members is increased by 20% and their Shield Strength is increased by 30% for 3s. This effect can be triggered once every 0.5s. This effect can still be triggered even when the character who is using this artifact set is not on the field.",
+        "teamBuff": true,
+        "offField": true,
+        "onFieldOnly": true,
         "hpCondition": false,
         "energyCondition": false,
         "critCondition": false,
         "reactionCondition": false,
-        "shieldCondition": false,
+        "shieldCondition": true,
         "healingCondition": false,
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
-        "skillTrigger": false,
+        "skillTrigger": true,
         "burstTrigger": false,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
-        "cooldownSeconds": null,
-        "icdSeconds": null,
+        "durationSeconds": 3,
+        "cooldownSeconds": 0.5,
+        "icdSeconds": 0.5,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalSkill",
+          "shield"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
           "reactionCondition": false,
-          "shieldCondition": false,
+          "shieldCondition": true,
           "healingCondition": false,
           "nightsoul": false,
           "bondOfLife": false
@@ -10761,17 +10941,17 @@
       "4": "the_exile_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Energy Recharge +20%",
+      "4": "Using an Elemental Burst regenerates 2 Energy for all party members (excluding the wearer) every 2s for 6s. This effect cannot stack."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Energy Recharge +20%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
-        "energyCondition": false,
+        "energyCondition": true,
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
@@ -10793,7 +10973,7 @@
         "triggerKeywords": [],
         "conditions": {
           "hpCondition": false,
-          "energyCondition": false,
+          "energyCondition": true,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
@@ -10814,12 +10994,12 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
-        "teamBuff": false,
+        "textRaw": "Using an Elemental Burst regenerates 2 Energy for all party members (excluding the wearer) every 2s for 6s. This effect cannot stack.",
+        "teamBuff": true,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
-        "energyCondition": false,
+        "energyCondition": true,
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
@@ -10828,20 +11008,22 @@
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
         "skillTrigger": false,
-        "burstTrigger": false,
+        "burstTrigger": true,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 6,
         "cooldownSeconds": null,
-        "icdSeconds": null,
+        "icdSeconds": 2,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalBurst"
+        ],
         "conditions": {
           "hpCondition": false,
-          "energyCondition": false,
+          "energyCondition": true,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
@@ -10965,12 +11147,12 @@
       "4": "thundering_fury_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Electro DMG Bonus +15%",
+      "4": "Increases the DMG caused by Overloaded, Electro-Charged, Superconduct, and Hyperbloom by 40%, the DMG Bonus conferred by Aggravate by 20%, and the DMG caused by Lunar-Charged and Stellar-Conduct by 20%. When Quicken or the aforementioned Elemental Reactions are triggered, Elemental Skill CD is decreased by 1s. Can only occur once every 0.8s."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Electro DMG Bonus +15%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -11018,36 +11200,39 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "Increases the DMG caused by Overloaded, Electro-Charged, Superconduct, and Hyperbloom by 40%, the DMG Bonus conferred by Aggravate by 20%, and the DMG caused by Lunar-Charged and Stellar-Conduct by 20%. When Quicken or the aforementioned Elemental Reactions are triggered, Elemental Skill CD is decreased by 1s. Can only occur once every 0.8s.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
         "energyCondition": false,
         "critCondition": false,
-        "reactionCondition": false,
+        "reactionCondition": true,
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
-        "skillTrigger": false,
+        "skillTrigger": true,
         "burstTrigger": false,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
         "durationSeconds": null,
-        "cooldownSeconds": null,
-        "icdSeconds": null,
+        "cooldownSeconds": 0.8,
+        "icdSeconds": 0.8,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalSkill",
+          "elementalReaction"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
-          "reactionCondition": false,
+          "reactionCondition": true,
           "shieldCondition": false,
           "healingCondition": false,
           "nightsoul": false,
@@ -11169,12 +11354,12 @@
       "4": "thundersoother_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Electro RES increased by 40%.",
+      "4": "Increases DMG against opponents affected by Electro by 35%."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Electro RES increased by 40%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -11222,7 +11407,7 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "Increases DMG against opponents affected by Electro by 35%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -11373,12 +11558,12 @@
       "4": "tiny_miracle_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "All Elemental RES increased by 20%.",
+      "4": "Incoming elemental DMG increases corresponding Elemental RES by 30% for 10s. Can only occur once every 10s."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "All Elemental RES increased by 20%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -11426,7 +11611,7 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "Incoming elemental DMG increases corresponding Elemental RES by 30% for 10s. Can only occur once every 10s.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -11444,9 +11629,9 @@
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
-        "cooldownSeconds": null,
-        "icdSeconds": null,
+        "durationSeconds": 10,
+        "cooldownSeconds": 10,
+        "icdSeconds": 10,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
@@ -11577,12 +11762,12 @@
       "4": "traveling_doctor_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Increases incoming healing by 20%.",
+      "4": "Using Elemental Burst restores 20% HP."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Increases incoming healing by 20%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -11591,7 +11776,7 @@
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
-        "healingCondition": false,
+        "healingCondition": true,
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
@@ -11606,14 +11791,16 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "healing"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
-          "healingCondition": false,
+          "healingCondition": true,
           "nightsoul": false,
           "bondOfLife": false
         },
@@ -11630,12 +11817,12 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "Using Elemental Burst restores 20% HP.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
-        "energyCondition": false,
+        "energyCondition": true,
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
@@ -11644,7 +11831,7 @@
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
         "skillTrigger": false,
-        "burstTrigger": false,
+        "burstTrigger": true,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
@@ -11654,10 +11841,13 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalBurst",
+          "hpCondition"
+        ],
         "conditions": {
           "hpCondition": false,
-          "energyCondition": false,
+          "energyCondition": true,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
@@ -11783,12 +11973,12 @@
       "4": "unfinished_reverie_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "ATK +18%.",
+      "4": "After leaving combat for 3s, DMG dealt increased by 50%. In combat, if no Burning opponents are nearby for more than 6s, this DMG Bonus will decrease by 10% per second until it reaches 0%. When a Burning opponent exists, it will increase by 10% instead until it reaches 50%. This effect still triggers if the equipping character is off-field."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "ATK +18%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -11836,14 +12026,14 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "After leaving combat for 3s, DMG dealt increased by 50%. In combat, if no Burning opponents are nearby for more than 6s, this DMG Bonus will decrease by 10% per second until it reaches 0%. When a Burning opponent exists, it will increase by 10% instead until it reaches 50%. This effect still triggers if the equipping character is off-field.",
         "teamBuff": false,
-        "offField": false,
+        "offField": true,
         "onFieldOnly": false,
         "hpCondition": false,
         "energyCondition": false,
         "critCondition": false,
-        "reactionCondition": false,
+        "reactionCondition": true,
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
@@ -11854,7 +12044,7 @@
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 3,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
@@ -11865,7 +12055,7 @@
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
-          "reactionCondition": false,
+          "reactionCondition": true,
           "shieldCondition": false,
           "healingCondition": false,
           "nightsoul": false,
@@ -11879,7 +12069,9 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "dmgBonus": 50
+        },
         "manual": null,
         "override": null
       }
@@ -11982,12 +12174,12 @@
       "4": "vermillion_hereafter_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "ATK +18%.",
+      "4": "After using an Elemental Burst, this character will gain the Nascent Light effect, increasing their ATK by 8% for 16s. When the character's HP decreases, their ATK will further increase by 10%. This further increase can occur this way a maximum of 4 times. This effect can be triggered once every 0.8s. Nascent Light will be dispelled when the character leaves the field. If an Elemental Burst is used again during the duration of Nascent Light, the original Nascent Light will be dispelled."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "ATK +18%.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -12035,12 +12227,12 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "After using an Elemental Burst, this character will gain the Nascent Light effect, increasing their ATK by 8% for 16s. When the character's HP decreases, their ATK will further increase by 10%. This further increase can occur this way a maximum of 4 times. This effect can be triggered once every 0.8s. Nascent Light will be dispelled when the character leaves the field. If an Elemental Burst is used again during the duration of Nascent Light, the original Nascent Light will be dispelled.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
-        "energyCondition": false,
+        "energyCondition": true,
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
@@ -12049,20 +12241,23 @@
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
         "skillTrigger": false,
-        "burstTrigger": false,
-        "switchTrigger": false,
+        "burstTrigger": true,
+        "switchTrigger": true,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
-        "cooldownSeconds": null,
-        "icdSeconds": null,
+        "durationSeconds": 16,
+        "cooldownSeconds": 0.8,
+        "icdSeconds": 0.8,
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalBurst",
+          "hpCondition"
+        ],
         "conditions": {
           "hpCondition": false,
-          "energyCondition": false,
+          "energyCondition": true,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
@@ -12078,7 +12273,9 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "atkPercent": 8
+        },
         "manual": null,
         "override": null
       }
@@ -12186,12 +12383,12 @@
       "4": "viridescent_venerer_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Anemo DMG Bonus +15%",
+      "4": "Increases Swirl reaction DMG dealt by 60%, and Stellar Swirl reaction DMG dealt by 20%. Decreases opponent's Elemental RES to the element infused in the Swirl by 40% for 10s. Upon triggering a Stellar Swirl in the opponent, will also decrease their Cryo RES by 40%. RES debuffs of the same elemental type do not stack."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Anemo DMG Bonus +15%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -12243,14 +12440,14 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "Increases Swirl reaction DMG dealt by 60%, and Stellar Swirl reaction DMG dealt by 20%. Decreases opponent's Elemental RES to the element infused in the Swirl by 40% for 10s. Upon triggering a Stellar Swirl in the opponent, will also decrease their Cryo RES by 40%. RES debuffs of the same elemental type do not stack.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
         "hpCondition": false,
         "energyCondition": false,
         "critCondition": false,
-        "reactionCondition": false,
+        "reactionCondition": true,
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
@@ -12261,7 +12458,7 @@
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 10,
         "cooldownSeconds": null,
         "icdSeconds": null,
         "maxStacks": null,
@@ -12272,7 +12469,7 @@
           "hpCondition": false,
           "energyCondition": false,
           "critCondition": false,
-          "reactionCondition": false,
+          "reactionCondition": true,
           "shieldCondition": false,
           "healingCondition": false,
           "nightsoul": false,
@@ -12286,7 +12483,9 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "dmgBonus": 60
+        },
         "manual": {
           "stats": {},
           "trigger": [
@@ -12408,12 +12607,12 @@
       "4": "vourukashas_glow_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "HP +20%",
+      "4": "Elemental Skill and Elemental Burst DMG will be increased by 10%. After the equipping character takes DMG, the aforementioned DMG Bonus is increased by 80% for 5s. This effect increase can have 5 stacks. The duration of each stack is counted independently. These effects can be triggered even when the equipping character is not on the field."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "HP +20%",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -12437,7 +12636,9 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "hpCondition"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -12461,12 +12662,12 @@
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "Elemental Skill and Elemental Burst DMG will be increased by 10%. After the equipping character takes DMG, the aforementioned DMG Bonus is increased by 80% for 5s. This effect increase can have 5 stacks. The duration of each stack is counted independently. These effects can be triggered even when the equipping character is not on the field.",
         "teamBuff": false,
-        "offField": false,
-        "onFieldOnly": false,
+        "offField": true,
+        "onFieldOnly": true,
         "hpCondition": false,
-        "energyCondition": false,
+        "energyCondition": true,
         "critCondition": false,
         "reactionCondition": false,
         "shieldCondition": false,
@@ -12474,21 +12675,24 @@
         "normalAttackTrigger": false,
         "chargedAttackTrigger": false,
         "plungingAttackTrigger": false,
-        "skillTrigger": false,
-        "burstTrigger": false,
+        "skillTrigger": true,
+        "burstTrigger": true,
         "switchTrigger": false,
         "nightsoul": false,
         "bondOfLife": false,
-        "durationSeconds": null,
+        "durationSeconds": 5,
         "cooldownSeconds": null,
         "icdSeconds": null,
-        "maxStacks": null,
+        "maxStacks": 5,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "elementalSkill",
+          "elementalBurst"
+        ],
         "conditions": {
           "hpCondition": false,
-          "energyCondition": false,
+          "energyCondition": true,
           "critCondition": false,
           "reactionCondition": false,
           "shieldCondition": false,
@@ -12612,12 +12816,12 @@
       "4": "wanderers_troupe_4pc"
     },
     "bonuses": {
-      "2": "",
-      "4": ""
+      "2": "Increases Elemental Mastery by 80.",
+      "4": "Increases Charged Attack DMG by 35% if the character uses a Catalyst or a Bow."
     },
     "simulation": {
       "2": {
-        "textRaw": null,
+        "textRaw": "Increases Elemental Mastery by 80.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -12660,12 +12864,14 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "elementalMastery": 80
+        },
         "manual": null,
         "override": null
       },
       "4": {
-        "textRaw": null,
+        "textRaw": "Increases Charged Attack DMG by 35% if the character uses a Catalyst or a Bow.",
         "teamBuff": false,
         "offField": false,
         "onFieldOnly": false,
@@ -12676,7 +12882,7 @@
         "shieldCondition": false,
         "healingCondition": false,
         "normalAttackTrigger": false,
-        "chargedAttackTrigger": false,
+        "chargedAttackTrigger": true,
         "plungingAttackTrigger": false,
         "skillTrigger": false,
         "burstTrigger": false,
@@ -12689,7 +12895,9 @@
         "maxStacks": null,
         "stackDurationSeconds": null,
         "particleGeneration": false,
-        "triggerKeywords": [],
+        "triggerKeywords": [
+          "chargedAttack"
+        ],
         "conditions": {
           "hpCondition": false,
           "energyCondition": false,
@@ -12708,7 +12916,9 @@
           [],
           []
         ],
-        "stats": {},
+        "stats": {
+          "chargedAttackDMG": 35
+        },
         "manual": null,
         "override": null
       }
