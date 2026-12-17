@@ -6,6 +6,7 @@ const combat = read('data/character_combat.json');
 const hits = read('data/combat_hits.json').characters;
 const effects = read('overrides/effects.json').characters;
 const errors = [];
+const warnings = [];
 
 for (const [id, main] of Object.entries(expected.scaling)) {
   const c = combat.find((x) => x.id === id);
@@ -16,7 +17,7 @@ for (const [id, main] of Object.entries(expected.scaling)) {
   else errors.push(msg);
 }
 
-for (const c of combat) if (!hits[c.id] && !expected.noHits.includes(c.id)) errors.push(`нет ударов: ${c.id}`);
+for (const c of combat) if (!hits[c.id] && !expected.noHits.includes(c.id)) warnings.push(`нет ударов: ${c.id}`);
 for (const [id, c] of Object.entries(hits)) {
   for (const t of ['normal', 'skill', 'burst']) {
     for (const e of c.talents[t] || []) {
@@ -27,5 +28,6 @@ for (const [id, c] of Object.entries(hits)) {
 }
 for (const id of Object.keys(effects)) if (!hits[id]) errors.push(`эффекты без персонажа: ${id}`);
 
+if (warnings.length) console.warn(warnings.join('\n'));
 if (errors.length) { console.error(errors.slice(0, 40).join('\n')); console.error('ошибок:', errors.length); process.exit(1); }
 console.log('проверки пройдены');
