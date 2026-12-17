@@ -27,6 +27,11 @@ for (const [id, c] of Object.entries(hits)) {
   }
 }
 for (const id of Object.keys(effects)) if (!hits[id]) errors.push(`эффекты без персонажа: ${id}`);
+// from_hit должен указывать на существующую строку таланта
+for (const [id, list] of Object.entries(effects)) {
+  const names = new Set(Object.values((hits[id] || { talents: {} }).talents).flat().map((e) => e.name));
+  for (const e of list) if (e.from_hit && !names.has(e.from_hit)) errors.push(`${id}: нет строки "${e.from_hit}"`);
+}
 
 if (warnings.length) console.warn(warnings.join('\n'));
 if (errors.length) { console.error(errors.slice(0, 40).join('\n')); console.error('ошибок:', errors.length); process.exit(1); }
