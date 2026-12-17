@@ -1,0 +1,27 @@
+{
+ "note": "Эталон main-стата. Значения заданы по знанию игры, владельцем проекта ещё не подтверждены.",
+ "scaling": {
+  "arataki_itto": "DEF",
+  "baizhu": "HP",
+  "beidou": "ATK",
+  "bennett": "ATK",
+  "citlali": "EM",
+  "ganyu": "ATK",
+  "hu_tao": "HP",
+  "kamisato_ayato": "ATK",
+  "sangonomiya_kokomi": "HP",
+  "odette": "ATK",
+  "vesna": "ATK",
+  "vodyanitsa": "HP",
+  "gaming": "ATK"
+ },
+ "knownFailures": [
+  "gaming"
+ ],
+ "noHits": [
+  "aether",
+  "lumine",
+  "manekin",
+  "manekina"
+ ]
+}
