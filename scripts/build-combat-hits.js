@@ -90,6 +90,18 @@ const body = Object.keys(characters).sort()
   .map((id) => `  ${JSON.stringify(id)}: ${JSON.stringify(characters[id])}`).join(',\n');
 fs.writeFileSync('data/combat_hits.json', `{"schema":1,"levels":"индекс 0 = 1 уровень таланта","characters":{\n${body}\n}}\n`);
 
+// чего не хватает по каждому персонажу
+const timing = fs.existsSync('data/combat_timing.json') ? read('data/combat_timing.json').characters : {};
+const effects = fs.existsSync('overrides/effects.json') ? read('overrides/effects.json').characters : {};
+const ids = [...new Set([...read('data/characters.json').map((c) => c.id), ...Object.keys(characters)])].sort();
+const coverage = {
+  total: ids.length,
+  noHits: ids.filter((id) => !characters[id]),
+  noTiming: ids.filter((id) => !timing[id]),
+  noEffects: ids.filter((id) => !effects[id])
+};
+fs.writeFileSync('data/coverage.json', JSON.stringify(coverage, null, 1) + '\n');
+
 const all = Object.values(characters).flatMap((c) => Object.values(c.talents).flat());
 const by = all.reduce((m, e) => ((m[e.type] = (m[e.type] || 0) + 1), m), {});
 console.log('combat_hits.json:', Object.keys(characters).length, 'персонажей', JSON.stringify(by));
