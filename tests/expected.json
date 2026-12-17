@@ -15,9 +15,7 @@
   "vodyanitsa": "HP",
   "gaming": "ATK"
  },
- "knownFailures": [
-  "gaming"
- ],
+ "knownFailures": [],
  "noHits": [
   "aether",
   "lumine",
