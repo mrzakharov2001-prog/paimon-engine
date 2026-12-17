@@ -1,0 +1,31 @@
+'use strict';
+const fs = require('fs');
+const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const expected = read('tests/expected.json');
+const combat = read('data/character_combat.json');
+const hits = read('data/combat_hits.json').characters;
+const effects = read('overrides/effects.json').characters;
+const errors = [];
+
+for (const [id, main] of Object.entries(expected.scaling)) {
+  const c = combat.find((x) => x.id === id);
+  const got = c && c.scaling.main;
+  if (got === main) continue;
+  const msg = `scaling ${id}: ожидалось ${main}, получено ${got}`;
+  if (expected.knownFailures.includes(id)) console.warn('известная ошибка:', msg);
+  else errors.push(msg);
+}
+
+for (const c of combat) if (!hits[c.id] && !expected.noHits.includes(c.id)) errors.push(`нет ударов: ${c.id}`);
+for (const [id, c] of Object.entries(hits)) {
+  for (const t of ['normal', 'skill', 'burst']) {
+    for (const e of c.talents[t] || []) {
+      if (['damage', 'reaction_damage'].includes(e.type) && !e.terms.length && !e.flat) errors.push(`${id} ${t}: пустой удар "${e.name}"`);
+      for (const term of e.terms) if (!term.multiplier || term.multiplier.length !== 15) errors.push(`${id} ${t}: не 15 уровней "${e.name}"`);
+    }
+  }
+}
+for (const id of Object.keys(effects)) if (!hits[id]) errors.push(`эффекты без персонажа: ${id}`);
+
+if (errors.length) { console.error(errors.slice(0, 40).join('\n')); console.error('ошибок:', errors.length); process.exit(1); }
+console.log('проверки пройдены');

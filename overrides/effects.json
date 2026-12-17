@@ -1,0 +1,226 @@
+{
+ "note": "Баффы и дебаффы, разобранные вручную. Созвездия не включены (C0).",
+ "characters": {
+  "vesna": [
+   {
+    "source": "passive1",
+    "kind": "damage_multiplier",
+    "applies": "Spirit Blades",
+    "per_stack": 0.1,
+    "max_stacks": 6,
+    "duration": 20,
+    "trigger": "Windborne Sword или Burst",
+    "clear": "повторный Skill или уход с поля",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "ATK%",
+    "value": 0.06,
+    "per": "персонаж Cryo/Anemo в отряде",
+    "condition": "radiance:stellar_swirl",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": 25,
+    "per": "персонаж другого элемента",
+    "condition": "radiance:stellar_swirl",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive3",
+    "kind": "reaction_base_bonus",
+    "reaction": "stellar_swirl",
+    "target": "party",
+    "from_stat": "ATK",
+    "per": 100,
+    "value": 0.007,
+    "cap": 0.14,
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "anastasya": [
+   {
+    "source": "passive1",
+    "kind": "stat_bonus",
+    "stat": "CRIT_DMG",
+    "value": 0.12,
+    "target": "party",
+    "duration": 20,
+    "trigger": "Skill",
+    "todo": "распределение Почестей при Печати",
+    "verified": false,
+    "data_source": "wotpack / genshin.guru / prydwen"
+   },
+   {
+    "source": "passive2",
+    "kind": "reaction_multiplier_bonus",
+    "reaction": "stellar_swirl",
+    "value": 0.1,
+    "target": "party",
+    "todo": "уточнить: множитель к базе или прибавка",
+    "verified": false,
+    "data_source": "wotpack / genshin.guru / prydwen"
+   },
+   {
+    "source": "passive3",
+    "kind": "reaction_base_bonus",
+    "reaction": [
+     "stellar_conduct",
+     "stellar_swirl"
+    ],
+    "target": "party",
+    "from_stat": "ATK",
+    "per": 100,
+    "value": 0.007,
+    "cap": 0.14,
+    "verified": false,
+    "data_source": "wotpack / genshin.guru / prydwen"
+   },
+   {
+    "source": "burst",
+    "kind": "reaction_bonus",
+    "reaction": "stellar_glimmer",
+    "value_by_level": {
+     "1": 0.165,
+     "10": 0.3,
+     "15": 0.39
+    },
+    "verified": false,
+    "data_source": "wotpack / genshin.guru / prydwen"
+   }
+  ],
+  "odette": [
+   {
+    "source": "passive2",
+    "kind": "reaction_bonus",
+    "reaction": "stellar_glimmer",
+    "target": "self",
+    "from_stat": "ATK",
+    "over": 1000,
+    "per": 100,
+    "value": 0.015,
+    "cap": 0.3,
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive3",
+    "kind": "reaction_base_bonus",
+    "reaction": [
+     "stellar_conduct",
+     "stellar_swirl"
+    ],
+    "target": "party",
+    "from_stat": "ATK",
+    "per": 100,
+    "value": 0.007,
+    "cap": 0.14,
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "reaction_bonus",
+    "reaction": "stellar_glimmer",
+    "target": "self",
+    "value_by_level": "other: Snow Swan's Dream",
+    "duration": 20,
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "vodyanitsa": [
+   {
+    "source": "skill",
+    "kind": "res_shred",
+    "element": [
+     "Hydro",
+     "Cryo"
+    ],
+    "value_by_level": "other: Hydro/Cryo RES Reduction",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "res_shred",
+    "element": [
+     "Anemo"
+    ],
+    "value": 0.35,
+    "duration": 6,
+    "condition": "Wandering Vortex",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "data_source": "https://library.keqingmains.com/characters/hydro/vodyanitsa",
+    "verified": false,
+    "kind": "flat_damage_bonus",
+    "from_stat": "HP",
+    "over": 40000,
+    "per": 1000,
+    "duration": 30,
+    "values": {
+     "stellar_swirl": {
+      "value": 260,
+      "cap": 6500
+     },
+     "hydro_cryo": {
+      "value": 140,
+      "cap": 3500
+     }
+    },
+    "condition": "при Wandering Vortex и 5s после взрыва: только Stellar Swirl",
+    "name": "Lead Vocal",
+    "stacks": 25,
+    "applies": "активный персонаж",
+    "consume": "1 стак за нанесение Hydro/Cryo урона"
+   },
+   {
+    "source": "passive2",
+    "data_source": "https://library.keqingmains.com/characters/hydro/vodyanitsa",
+    "verified": false,
+    "kind": "flat_damage_bonus",
+    "from_stat": "HP",
+    "over": 40000,
+    "per": 1000,
+    "duration": 30,
+    "values": {
+     "stellar_swirl": {
+      "value": 260,
+      "cap": 6500
+     },
+     "hydro_cryo": {
+      "value": 140,
+      "cap": 3500
+     }
+    },
+    "condition": "при Wandering Vortex и 5s после взрыва: только Stellar Swirl",
+    "name": "Chorus",
+    "stacks": 10,
+    "applies": "персонажи вне поля и другие рядом",
+    "todo": "расход стаков не описан явно"
+   },
+   {
+    "source": "burst",
+    "kind": "damage_bonus",
+    "value_by_level": "other: Song of Ages Past DMG Bonus",
+    "condition": "Song of Ages Past",
+    "todo": "уточнить, множитель или бонус",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ]
+ }
+}

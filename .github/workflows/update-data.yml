@@ -8,6 +8,9 @@ on:
     branches: [main]
     paths:
       - 'generate-data.js'
+      - 'scripts/**'
+      - 'overrides/**'
+      - 'tests/**'
 
 permissions:
   contents: write         # нужно для push в main
@@ -45,6 +48,12 @@ jobs:
           # Значение поправь под актуальный патч, если нужно.
           GAME_VERSION_FALLBACK: '7.3'
         run: node generate-data.js
+
+      - name: Build combat database
+        run: node scripts/build-combat-hits.js
+
+      - name: Check expectations
+        run: node tests/check.js
 
       - name: Validate generated JSON
         run: |
