@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-17T06:04:34.919Z",
+  "generatedAt": "2026-12-17T10:37:19.481Z",
   "version": "2.0.1.9",
   "gameVersion": {
     "version": "7.3",
     "source": "env-fallback",
     "url": null,
-    "fetchedAt": "2026-12-17T06:04:32.075Z",
+    "fetchedAt": "2026-12-17T10:37:16.846Z",
     "allCandidates": [],
     "debug": [
       {
@@ -132,7 +132,7 @@
   },
   "files": {
     "curves.json": {
-      "sha256": "8f84892abae7d0082f87eb0b5845a96cd1b1554922fa4a216713707d21b15600",
+      "sha256": "38d022a861ee67f166eb819c194e3fc294200f57847731c791aa34517ecb7cfa",
       "size": 956740
     },
     "weapons.json": {
@@ -160,7 +160,7 @@
       "size": 749381
     },
     "character_combat.json": {
-      "sha256": "3206f3cf4698e6b3f6a3c991a4411f748f1129e5f329fa34bf50b4497b0a6b5d",
+      "sha256": "f9c3892468999be2f5013862c64eb893b63f22b019ac4cdaf998eef0c833fb0c",
       "size": 3756646
     },
     "artifacts.json": {
