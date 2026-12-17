@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-17T06:00:14.732Z",
+  "generatedAt": "2026-12-17T06:04:34.919Z",
   "version": "2.0.1.9",
   "gameVersion": {
     "version": "7.3",
     "source": "env-fallback",
     "url": null,
-    "fetchedAt": "2026-12-17T06:00:13.154Z",
+    "fetchedAt": "2026-12-17T06:04:32.075Z",
     "allCandidates": [],
     "debug": [
       {
@@ -52,7 +52,7 @@
     "warning": "all API candidates empty"
   },
   "sourcesStatus": {
-    "yatta_weapon_ru": 282,
+    "yatta_weapon_ru": 279,
     "yatta_character_ru": 138,
     "yatta_reliquary_ru": 65,
     "yatta_weapon_en": 279,
@@ -132,7 +132,7 @@
   },
   "files": {
     "curves.json": {
-      "sha256": "a1226a127338ebcb0840db1bc37dc3d53f831504ba7d2aaad5873c81b2a25636",
+      "sha256": "8f84892abae7d0082f87eb0b5845a96cd1b1554922fa4a216713707d21b15600",
       "size": 956740
     },
     "weapons.json": {
@@ -160,7 +160,7 @@
       "size": 749381
     },
     "character_combat.json": {
-      "sha256": "8c57debc5364f61dc5aa3f13dd3e7ef3f342f161c6adbedfb5cb61520c66e4ae",
+      "sha256": "3206f3cf4698e6b3f6a3c991a4411f748f1129e5f329fa34bf50b4497b0a6b5d",
       "size": 3756646
     },
     "artifacts.json": {
