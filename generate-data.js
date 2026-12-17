@@ -1,5 +1,5 @@
 /**
- * paimon-engine/generate-data.js — v2.0.1.8
+ * paimon-engine/generate-data.js — v2.0.1.9
  *
  * v2.0.1.8:
  *  - все JSON пишутся в data/.
@@ -73,7 +73,7 @@ const YATTA_LANG = { ru: 'ru', en: 'en', zh: 'zh-cn' };
 const OVERRIDES_PATH = path.join('overrides', 'combat.json');
 const OVERRIDE_MAX_AGE_DAYS = 90;
 
-const BUILD_VERSION = '2.0.1.8';
+const BUILD_VERSION = '2.0.1.9';
 const DATA_DIR = 'data';
 const BUILD_TAG = '2.0';
 
@@ -1683,12 +1683,12 @@ function inferScalingFromLabels(talentMap, passivesList = []) {
   if (!votes.some(v => v.size)) votes = [readTalent('normal')];
   for (const v of votes) for (const k of v) scores[k] += 1;
 
-  // пассивки: прежний текстовый разбор, без предложений про ATK SPD
+  // пассивки: прежний текстовый разбор, без предложений про ATK SPD и восстановление HP
   const passiveText = (passivesList || [])
     .map(p => (p && p.description) || '')
     .join('. ')
     .split(/[.!?]+(?!\d)/)
-    .filter(x => !/ATK\s*SPD/i.test(x))
+    .filter(x => !/ATK\s*SPD|\bregains?\b.*\bHP\b/i.test(x))
     .join('. ');
   const passive = inferScaling('', '', '', [{ description: passiveText }]).scores;
   for (const k of Object.keys(passive)) scores[k] += passive[k];
