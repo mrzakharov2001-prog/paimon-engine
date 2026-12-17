@@ -2084,6 +2084,625 @@
     "verified": false,
     "data_source": "genshin-db (текст таланта, разобран вручную)"
    }
+  ],
+  "ifa": [
+   {
+    "source": "passive1",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "swirl",
+     "stellar_swirl",
+     "electro_charged",
+     "lunar_charged"
+    ],
+    "from_stat": "PARTY_NIGHTSOUL",
+    "target": "party",
+    "todo": "коэффициент за очко не указан в genshin-db",
+    "condition": "Nightsoul's Blessing",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": 80,
+    "target": "self",
+    "duration": 10,
+    "trigger": "Nightsoul Burst",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "skill",
+    "kind": "heal_on_event",
+    "target": "party",
+    "trigger": "Tonicshot",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "illuga": [
+   {
+    "source": "burst",
+    "kind": "flat_dmg_from_stat",
+    "from_stat": "EM",
+    "element": "geo",
+    "target": "active",
+    "stacks": 21,
+    "consume": "1 стак за попадание",
+    "duration": 20,
+    "from_hit": "Geo DMG Bonus",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "flat_dmg_from_stat",
+    "from_stat": "EM",
+    "reaction": "lunar_crystallize",
+    "target": "active",
+    "from_hit": "Lunar-Crystallize Reaction DMG Bonus",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": 0.05,
+    "applies": "geo",
+    "target": "party_except_self",
+    "duration": 20,
+    "trigger": "skill или burst",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "stat_bonus",
+    "stat": "CRIT_DMG",
+    "value": 0.1,
+    "applies": "geo",
+    "target": "party_except_self",
+    "duration": 20,
+    "trigger": "skill или burst",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": 50,
+    "target": "party_except_self",
+    "duration": 20,
+    "condition": "moonsign:ascendant_gleam",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "flat_dmg_from_stat",
+    "from_stat": "EM",
+    "by_count": {
+     "1": 0.07,
+     "2": 0.14,
+     "3": 0.24
+    },
+    "per": "Hydro или Geo в отряде",
+    "applies": "Nightingale's Song",
+    "element": "geo",
+    "target": "active",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "flat_dmg_from_stat",
+    "from_stat": "EM",
+    "by_count": {
+     "1": 0.48,
+     "2": 0.96,
+     "3": 1.6
+    },
+    "per": "Hydro или Geo в отряде",
+    "applies": "Nightingale's Song",
+    "reaction": "lunar_crystallize",
+    "target": "active",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive3",
+    "kind": "moonsign_level",
+    "value": 1,
+    "target": "party",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "ineffa": [
+   {
+    "source": "skill",
+    "kind": "shield",
+    "from_stat": "ATK",
+    "target": "active",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "extra_hit",
+    "from_stat": "ATK",
+    "value": 0.65,
+    "reaction": "lunar_charged",
+    "condition": "есть грозовые тучи",
+    "trigger": "Discharge Birgitta",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_from_stat",
+    "stat": "EM",
+    "from_stat": "ATK",
+    "value": 0.06,
+    "target": "self_and_active",
+    "duration": 20,
+    "trigger": "burst",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive3",
+    "kind": "reaction_base_bonus",
+    "reaction": [
+     "lunar_charged"
+    ],
+    "from_stat": "ATK",
+    "per": 100,
+    "value": 0.007,
+    "cap": 0.14,
+    "target": "party",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive3",
+    "kind": "moonsign_level",
+    "value": 1,
+    "target": "party",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "jahoda": [
+   {
+    "source": "passive1",
+    "kind": "dmg_multiplier",
+    "applies": "burst robots",
+    "value": 1.3,
+    "condition": "больше всего Pyro",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "healing_bonus",
+    "applies": "burst robots",
+    "value": 0.2,
+    "condition": "больше всего Hydro",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "extra_unit",
+    "applies": "burst robots",
+    "value": 1,
+    "condition": "больше всего Electro",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "interval_reduction",
+    "applies": "burst robots",
+    "value": 0.1,
+    "condition": "больше всего Cryo",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": 100,
+    "target": "active",
+    "duration": 6,
+    "condition": "HP > 70%",
+    "trigger": "лечение роботом",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive3",
+    "kind": "moonsign_level",
+    "value": 1,
+    "target": "party",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "jean": [
+   {
+    "source": "burst",
+    "kind": "heal",
+    "from_stat": "ATK",
+    "target": "party",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "element_application",
+    "element": "anemo",
+    "target": "in_field",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "heal_on_event",
+    "from_stat": "ATK",
+    "value": 0.15,
+    "chance": 0.5,
+    "target": "party",
+    "trigger": "попадание обычной атаки",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "energy_restore",
+    "value": 0.2,
+    "of": "burst cost",
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "kachina": [
+   {
+    "source": "passive1",
+    "kind": "stat_bonus",
+    "stat": "GEO_DMG",
+    "value": 0.2,
+    "target": "self",
+    "duration": 12,
+    "trigger": "Nightsoul Burst",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "flat_dmg_from_stat",
+    "applies": "Turbo Twirly",
+    "from_stat": "DEF",
+    "value": 0.2,
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "kaedehara_kazuha": [
+   {
+    "source": "skill",
+    "kind": "element_conversion",
+    "applies": "plunge",
+    "element": "anemo",
+    "target": "self",
+    "condition": "после skill",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "extra_hit",
+    "applies": "plunge",
+    "from_stat": "ATK",
+    "value": 2.0,
+    "element": "absorbed",
+    "condition": "skill поглотил стихию",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "ELEMENTAL_DMG",
+    "element": "absorbed",
+    "from_stat": "EM",
+    "per": 1,
+    "value": 0.0004,
+    "target": "party",
+    "duration": 8,
+    "trigger": "Swirl или Stellar Swirl",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "kaeya": [
+   {
+    "source": "passive1",
+    "kind": "heal_on_event",
+    "from_stat": "ATK",
+    "value": 0.15,
+    "target": "self",
+    "trigger": "попадание skill",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "extra_particles",
+    "max": 2,
+    "target": "party",
+    "trigger": "заморозка skill",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "kamisato_ayaka": [
+   {
+    "source": "passive1",
+    "kind": "dmg_bonus",
+    "applies": [
+     "normal",
+     "charged"
+    ],
+    "value": 0.3,
+    "duration": 6,
+    "target": "self",
+    "trigger": "skill",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "CRYO_DMG",
+    "value": 0.18,
+    "duration": 10,
+    "target": "self",
+    "trigger": "Cryo от спринта",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stamina_restore",
+    "value": 10,
+    "target": "self",
+    "trigger": "Cryo от спринта",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "kamisato_ayato": [
+   {
+    "source": "skill",
+    "kind": "infusion",
+    "element": "hydro",
+    "target": "self",
+    "applies": [
+     "normal"
+    ],
+    "condition": "Takimeguri Kanka",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "skill",
+    "kind": "flat_dmg_from_stat",
+    "applies": "Shunsuiken",
+    "from_stat": "HP",
+    "from_hit": "Namisen DMG Bonus",
+    "max_stacks": 4,
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "dmg_bonus",
+    "applies": "normal",
+    "from_hit": "Normal Attack DMG Bonus",
+    "target": "in_field",
+    "condition": "в зоне взрыва",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "stacks",
+    "applies": "Namisen",
+    "value": 2,
+    "target": "self",
+    "trigger": "skill",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "energy_restore",
+    "value": 2,
+    "interval": 1,
+    "target": "self",
+    "condition": "вне поля и энергия < 40",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "kaveh": [
+   {
+    "source": "burst",
+    "kind": "infusion",
+    "element": "dendro",
+    "target": "self",
+    "applies": [
+     "normal",
+     "charged",
+     "plunge"
+    ],
+    "condition": "burst",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "burst",
+    "kind": "reaction_bonus",
+    "reaction": [
+     "bloom",
+     "lunar_bloom"
+    ],
+    "from_hit": "Dendro Core Burst DMG Bonus",
+    "target": "party",
+    "condition": "burst",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "heal_on_event",
+    "from_stat": "EM",
+    "value": 3.0,
+    "target": "self",
+    "trigger": "урон от Dendro Core по себе",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "EM",
+    "value": 25,
+    "max_stacks": 4,
+    "target": "self",
+    "condition": "burst",
+    "trigger": "попадание атакой",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "keqing": [
+   {
+    "source": "passive1",
+    "kind": "infusion",
+    "element": "electro",
+    "target": "self",
+    "applies": [
+     "normal",
+     "charged",
+     "plunge"
+    ],
+    "duration": 5,
+    "trigger": "повторный skill",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "CRIT_RATE",
+    "value": 0.15,
+    "duration": 8,
+    "target": "self",
+    "trigger": "burst",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "stat_bonus",
+    "stat": "ER",
+    "value": 0.15,
+    "duration": 8,
+    "target": "self",
+    "trigger": "burst",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "kinich": [
+   {
+    "source": "passive1",
+    "kind": "energy_restore",
+    "resource": "Nightsoul",
+    "value": 7,
+    "target": "self",
+    "cooldown": 0.8,
+    "condition": "враг в Desolation",
+    "trigger": "урон Burning или Burgeon",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "flat_dmg_from_stat",
+    "applies": "Scalespiker Cannon",
+    "from_stat": "ATK",
+    "value": 3.2,
+    "max_stacks": 2,
+    "duration": 15,
+    "target": "self",
+    "trigger": "Nightsoul Burst отряда",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
+  ],
+  "kirara": [
+   {
+    "source": "skill",
+    "kind": "shield",
+    "from_stat": "HP",
+    "target": "active",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive1",
+    "kind": "shield",
+    "value": 0.2,
+    "of": "щит взрывного прыжка",
+    "max_stacks": 3,
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "dmg_bonus",
+    "applies": "skill",
+    "from_stat": "HP",
+    "per": 1000,
+    "value": 0.004,
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   },
+   {
+    "source": "passive2",
+    "kind": "dmg_bonus",
+    "applies": "burst",
+    "from_stat": "HP",
+    "per": 1000,
+    "value": 0.003,
+    "target": "self",
+    "verified": false,
+    "data_source": "genshin-db (текст таланта, разобран вручную)"
+   }
   ]
  }
 }
