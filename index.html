@@ -186,7 +186,7 @@ async function loadAll() {
   try {
     const files = ['engine','rules','grading','characters','weapons','artifacts'];
     const res = await Promise.all(files.map(async k => {
-      const r = await fetch(BASE+k+'.json?v='+Date.now());
+      const r = await fetch(BASE+'data/'+k+'.json?v='+Date.now());
       if (!r.ok) throw new Error(k+' HTTP '+r.status);
       return [k, await r.json()];
     }));
