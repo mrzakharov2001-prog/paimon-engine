@@ -64,7 +64,7 @@ jobs:
       - name: Check expectations
         run: |
           node tests/check.js
-          node --test tests/calc.test.js
+          node --test tests/calc.test.js tests/ticks.test.js
 
       - name: Validate generated JSON
         run: |
