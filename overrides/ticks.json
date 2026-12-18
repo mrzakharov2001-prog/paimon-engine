@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "Время ударов навыков и взрывов вручную по исходникам gcsim v2.47.2 (internal/characters). Кадры 60/с от начала нажатия. fixed — точные кадры; periodic — hit в кадре first + interval*k, пока (кадр - window_start) < window (или <= при inclusive); triggered — удары вызываются действиями игрока, а не временем. Расширения (lib/ticks.js их пока не считает, только читает fixed/periodic): triggered с полями start_frame, window_frames, hit_delay, min_gap_frames, by; fixed_by_param — кадр зависит от параметра (hold); window — окно действия эффекта/длительности без собственного удара.",
+  "note": "Время ударов навыков и взрывов вручную по исходникам gcsim v2.47.2 (internal/characters). Кадры 60/с от начала нажатия. fixed — точные кадры; periodic — hit в кадре first + interval*k, пока (кадр - window_start) < window (или <= при inclusive); triggered — удары вызываются действиями игрока, а не временем. Расширения (lib/ticks.js их пока не считает, только читает fixed/periodic): triggered с полями start_frame, window_frames, hit_delay, min_gap_frames, by; fixed_by_param — кадр зависит от параметра (hold); window — окно действия эффекта/длительности без собственного удара; variants — другие кадры того же удара (hold, hp_le_50); hit_index — какой по счёту удар с таким же именем в talents (Чжунли); check_interval_frames/max_checks/hits_per_trigger/hit_interval_frames — поглощение стихии (Венти); timeout_hit_frame — принудительный удар по таймеру (Мона).",
   "characters": {
     "xiangling": {
       "source": "gcsim internal/characters/xiangling/{skill,guoba,burst}.go",
@@ -126,6 +126,141 @@
           "start_frame": 76, "window_frames": [{ "fromC": 0, "frames": 900 }], "min_gap_frames": 60,
           "hits_per_trigger": 3, "hit_delays": [20, 26, 32],
           "note": "Кости через механику minazuki (обычная атака) с общим ICD 60 кадров; плюс срабатывают, когда попадает навык, пока взрыв активен (без этого ICD). Задержка полёта 20 кадров (параметр travel), три кости с шагом 6. C2: дополнительный удар (14% макс. HP) через 17 кадров, не чаще раза в 108 кадров"
+        }
+      ]
+    },
+    "zhongli": {
+      "source": "gcsim internal/characters/zhongli/{skill,stele,burst}.go",
+      "skill": [
+        { "hit": "Stone Stele/Resonance DMG", "hit_index": 0, "kind": "fixed", "frames": [24], "note": "Нажатие: колонна и её первый удар в кадре 24. Удержание: колонна создаётся в кадре 48 (если колонн меньше максимума: 1, с C1 — 2), и её первый удар тоже в кадре 48" },
+        { "hit": "Stone Stele/Resonance DMG", "hit_index": 1, "kind": "periodic", "first": 144, "interval": 120, "window_start": 24, "window": [{ "fromC": 0, "frames": 1860 }], "inclusive": false, "note": "Резонанс раз в 120 кадров, 15 ударов за жизнь колонны (1860 кадров). Для удержания сдвиг на +24 кадра (first 168, window_start 48). Дополнительные удары резонанса от других конструктов в радиусе 8 не учтены. Новая колонна заменяет старую" },
+        { "hit": "Hold DMG", "kind": "fixed", "frames": [48], "note": "Только при удержании (hold)" }
+      ],
+      "burst": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [101] }
+      ]
+    },
+    "ganyu": {
+      "source": "gcsim internal/characters/ganyu/{skill,burst}.go",
+      "skill": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [13, 373], "note": "Ледяной цветок: удар сразу в кадре 13 и взрыв через 6 секунд в кадре 373, оба по одному снимку статов" }
+      ],
+      "burst": [
+        { "hit": "Ice Shard DMG", "kind": "periodic", "first": 130, "interval": 18, "window_start": 130, "window": [{ "fromC": 0, "frames": 900 }], "inclusive": false, "note": "Тик раз в 0.3 с с кадра 122, удар через 8 кадров; 50 ударов. Цель: случайный враг в зоне, один враг не выбирается повторно 1.45 с. Все удары по снимку в момент каста" }
+      ]
+    },
+    "venti": {
+      "source": "gcsim internal/characters/venti/{skill,burst}.go",
+      "skill": [
+        { "hit": "Press DMG", "kind": "fixed", "frames": [51], "note": "Нажатие: по основной цели" },
+        { "hit": "Hold DMG", "kind": "fixed", "frames": [74], "note": "Удержание: вокруг игрока, радиус больше" }
+      ],
+      "burst": [
+        { "hit": "DoT", "kind": "periodic", "first": 106, "interval": 24, "window_start": 106, "window": [{ "fromC": 0, "frames": 480 }], "inclusive": false, "note": "20 ударов анемо раз в 24 кадра, снимок статов в кадре 104" },
+        {
+          "hit": "Additional Elemental DMG", "kind": "triggered", "by": "absorb_pyro_hydro_electro_cryo",
+          "start_frame": 178, "check_interval_frames": 18, "max_checks": 21, "hits_per_trigger": 15, "hit_interval_frames": 24,
+          "note": "Проверка поглощения стихии начинается в кадре 178 (после 4 тиков) и повторяется каждые 18 кадров до 21 раза; при поглощении 15 ударов раз в 24 кадра от момента поглощения. Только одна стихия за каст"
+        }
+      ]
+    },
+    "kamisato_ayaka": {
+      "source": "gcsim internal/characters/ayaka/{skill,burst}.go",
+      "skill": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [33] }
+      ],
+      "burst": [
+        { "hit": "Cutting DMG", "kind": "fixed", "frames": [104, 119, 134, 149, 164, 179, 194, 209, 224, 239, 254, 269, 284, 299, 314, 329, 344, 359, 374], "note": "19 ударов раз в 15 кадров с кадра 104. C2: к каждому удару ещё два мини-снежинки по 20% урона (не записаны отдельно)" },
+        { "hit": "Bloom DMG", "kind": "fixed", "frames": [404], "note": "Цветение через 300 кадров после первого удара. C2: две мини-снежинки по 20%" }
+      ]
+    },
+    "kuki_shinobu": {
+      "source": "gcsim internal/characters/kuki/{skill,burst}.go",
+      "skill": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [11], "note": "Первый удар; списывает 30% текущего HP, но не ниже 20% от максимума" },
+        {
+          "hit": "Grass Ring of Sanctification DMG", "kind": "periodic", "first": 115, "interval": 90, "window_start": 25,
+          "window": [{ "fromC": 0, "frames": 720 }, { "fromC": 2, "frames": 900 }], "inclusive": true,
+          "note": "Кольцо появляется в кадре 23, тики раз в 90 кадров с кадра 113, удар через 2 кадра; последний тик попадает в конец статуса (8 ударов, с C2 — 10). Лечение (Grass Ring of Sanctification Healing) на тех же тиках, лечит активного персонажа. Длительность не растягивается хитлагом"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Single Instance DMG", "kind": "fixed", "frames": [50, 67, 84, 101, 118, 135, 152],
+          "variants": { "hp_le_50": [50, 67, 84, 101, 118, 135, 152, 169, 186, 203, 220, 237] },
+          "note": "7 ударов с шагом 17 кадров начиная с кадра 50; при HP не выше 50% — 12 ударов. Урон от макс. HP, по снимку на касте. Цель: основная"
+        }
+      ]
+    },
+    "tartaglia": {
+      "source": "gcsim internal/characters/tartaglia/{skill,burst,riptide}.go",
+      "skill": [
+        { "hit": "Stance Change DMG", "kind": "fixed", "frames": [16], "note": "Вход в ближнюю стойку: удар в кадре 16 (после ходьбы или рывка — кадр 3). Повторное нажатие выходит из стойки без урона. Стойка живёт 1800 кадров или до смены персонажа" },
+        {
+          "hit": "Riptide Slash", "kind": "triggered", "by": "melee_hit_on_riptide_target",
+          "start_frame": 0, "window_frames": [{ "fromC": 0, "frames": 1800 }], "hit_delay": 1, "min_gap_frames": 90, "icd_scope": "per_enemy",
+          "note": "Только в ближней стойке, цель с Riptide. Не чаще раза в 90 кадров на врага. C4: дополнительно раз в 234 кадра на врага с Riptide, без ICD (в дальней стойке вместо Slash срабатывает Flash)"
+        }
+      ],
+      "normal": [
+        {
+          "hit": "Riptide Flash DMG", "kind": "triggered", "by": "fully_charged_hydro_aimed_shot_on_riptide_target",
+          "hit_delay": 1, "min_gap_frames": 42, "icd_scope": "per_enemy", "hits_per_trigger": 3,
+          "note": "Три удара подряд на каждое срабатывание, не чаще раза в 42 кадра на врага. Riptide накладывается полностью заряженным выстрелом, взрывом в дальней стойке и физическим выстрелом в ближней стойке; длительность Riptide 600 кадров (+480 с A1)"
+        }
+      ],
+      "burst": [
+        { "hit": "Skill DMG: Melee", "kind": "fixed", "frames": [69], "note": "Только в ближней стойке" },
+        { "hit": "Skill DMG: Ranged", "kind": "fixed", "frames": [70], "note": "Только в дальней стойке; накладывает Riptide, возвращает 20 энергии" },
+        { "hit": "Riptide Blast DMG", "kind": "fixed", "frames": [70], "note": "Только после ближнего взрыва по врагу с Riptide: кадр 69 + 1; Riptide с врага снимается. Не срабатывает, пока на враге ICD Riptide Slash" }
+      ]
+    },
+    "furina": {
+      "source": "gcsim internal/characters/furina/{skill,burst}.go",
+      "skill": [
+        { "hit": "Ousia Bubble DMG", "kind": "fixed", "frames": [18], "note": "Только в состоянии Ousia (Salon Solitaire); в Pneuma навык не наносит урона (Singer of Many Waters лечит раз в 120 кадров с кадра 73)" },
+        {
+          "hit": "Surintendante Chevalmarin DMG", "kind": "periodic", "first": 110, "interval": 98, "window_start": 0, "window": [{ "fromC": 0, "frames": 1754 }], "inclusive": false,
+          "note": "Только Ousia. Среднее: появление в кадре 18, первый тик +72.3, интервал 97.59, полёт 20 кадров; ~17 ударов. В gcsim момент каждого тика случайный (смещение до ±7 кадров). Каждый тик списывает 1.6% HP у союзников выше 50% и даёт +10% урона за каждого такого союзника"
+        },
+        {
+          "hit": "Gentilhomme Usher DMG", "kind": "periodic", "first": 133, "interval": 202, "window_start": 0, "window": [{ "fromC": 0, "frames": 1754 }], "inclusive": false,
+          "note": "Только Ousia. Первый тик +74.5, интервал 202.14, полёт 40 кадров; ~9 ударов. Списание 2.4% HP, те же правила множителя"
+        },
+        {
+          "hit": "Mademoiselle Crabaletta DMG", "kind": "periodic", "first": 131, "interval": 314, "window_start": 0, "window": [{ "fromC": 0, "frames": 1754 }], "inclusive": false,
+          "note": "Только Ousia. Первый тик +71.6, интервал 313.86, полёт 41 кадр; ~6 ударов. Списание 3.6% HP, те же правила множителя"
+        }
+      ],
+      "burst": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [98], "note": "Урон от макс. HP" },
+        { "hit": "Duration", "kind": "window", "start_frame": 95, "frames": 1092, "note": "Статус Fanfare (18.2 с) с кадра 95, до удара; Fanfare копится от списания и лечения HP в течение окна" }
+      ]
+    },
+    "kaedehara_kazuha": {
+      "source": "gcsim internal/characters/kazuha/{skill,burst}.go",
+      "skill": [
+        { "hit": "Press Skill DMG", "kind": "fixed", "frames": [10] },
+        { "hit": "Hold Skill DMG", "kind": "fixed", "frames": [33] }
+      ],
+      "burst": [
+        { "hit": "Slashing DMG", "kind": "fixed", "frames": [82] },
+        { "hit": "DoT", "kind": "fixed", "frames": [140, 257, 374, 491, 608], "note": "5 тиков: первый в кадре 140, дальше каждые 117; снимок статов в кадре 81" },
+        { "hit": "Additional Elemental DMG", "kind": "fixed", "frames": [140, 257, 374, 491, 608], "note": "Те же тики, только если стихия поглощена: проверка начинается в кадре 81 и повторяется каждые 18 кадров до 17 раз, берётся первая найденная (pyro, hydro, electro, cryo)" }
+      ]
+    },
+    "mona": {
+      "source": "gcsim internal/characters/mona/{skill,burst}.go",
+      "skill": [
+        { "hit": "DoT", "kind": "fixed", "frames": [86, 145, 204, 263], "variants": { "hold": [101, 160, 219, 278] }, "note": "4 тика раз в 59 кадра; снимок статов на касте. Для удержания (hold) — кадры из variants" },
+        { "hit": "Explosion DMG", "kind": "fixed", "frames": [329], "variants": { "hold": [344] }, "note": "Взрыв через 243 кадра после первого тика" }
+      ],
+      "burst": [
+        {
+          "hit": "Illusory Bubble Explosion DMG", "kind": "triggered", "by": "any_damage_to_bubbled_enemy",
+          "start_frame": 107, "window_frames": [{ "fromC": 0, "frames": 481 }], "hit_delay": 1,
+          "timeout_hit_frame": 588,
+          "note": "Пузырь накладывается на каждого врага в кадре 107 и лопается от любого урона с импульсом (взрыв через 1 кадр) либо принудительно в кадре 587 (взрыв в 588). Лопнув, ставит Omen"
         }
       ]
     }
