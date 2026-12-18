@@ -26,11 +26,15 @@ test('Син Цю: волны мечей', () => {
   assert.deepStrictEqual(t.triggeredWaves('xingqiu', 'burst', 6, [0, 60, 120, 180]).map((x) => x.count), [2, 3, 5, 2]);
 });
 
-test('названия ударов есть в combat_hits', () => {
-  for (const id of ['xiangling', 'fischl', 'xingqiu']) for (const talent of ['skill', 'burst']) {
-    if (!t.has(id, talent)) continue;
-    const names = new Set(db.hits[id].talents[talent].map((e) => e.name));
-    const parts = t.has(id, talent) && require('../overrides/ticks.json').characters[id][talent];
-    for (const p of parts) assert.ok(names.has(p.hit), `${id} ${talent}: ${p.hit}`);
+test('названия ударов и кадры корректны у всех размеченных', () => {
+  const all = require('../overrides/ticks.json').characters;
+  for (const [id, c] of Object.entries(all)) for (const talent of ['skill', 'burst']) {
+    if (!c[talent]) continue;
+    const names = new Set(db.hits[id].talents[talent].filter((e) => e.type === 'damage').map((e) => e.name));
+    for (const p of c[talent]) assert.ok(names.has(p.hit), `${id} ${talent}: нет удара ${p.hit}`);
+    if (c[talent].every((p) => p.kind !== 'triggered')) {
+      const frames = t.schedule(id, talent, 0).map((x) => x.frame);
+      assert.ok(frames.length > 0 && frames.every((f) => f > 0 && f < 2000), `${id} ${talent}: кадры`);
+    }
   }
 });

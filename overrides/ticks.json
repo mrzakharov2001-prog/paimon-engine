@@ -5,30 +5,224 @@
     "xiangling": {
       "source": "gcsim internal/characters/xiangling/{skill,guoba,burst}.go",
       "skill": [
-        { "hit": "Flame DMG", "kind": "fixed", "frames": [126, 226, 326, 426], "note": "Гоба появляется на 13-м кадре, 4 выдоха раз в 100 кадров, живёт 438 кадров" }
+        {
+          "hit": "Flame DMG",
+          "kind": "fixed",
+          "frames": [
+            126,
+            226,
+            326,
+            426
+          ],
+          "note": "Гоба появляется на 13-м кадре, 4 выдоха раз в 100 кадров, живёт 438 кадров"
+        }
       ],
       "burst": [
-        { "hit": "1-Hit Swing DMG", "kind": "fixed", "frames": [18] },
-        { "hit": "2-Hit Swing DMG", "kind": "fixed", "frames": [33] },
-        { "hit": "3-Hit Swing DMG", "kind": "fixed", "frames": [57] },
-        { "hit": "Pyronado DMG", "kind": "periodic", "first": 56, "interval": 73, "window_start": 56, "window": [{ "fromC": 0, "frames": 600 }, { "fromC": 4, "frames": 840 }], "inclusive": true }
+        {
+          "hit": "1-Hit Swing DMG",
+          "kind": "fixed",
+          "frames": [
+            18
+          ]
+        },
+        {
+          "hit": "2-Hit Swing DMG",
+          "kind": "fixed",
+          "frames": [
+            33
+          ]
+        },
+        {
+          "hit": "3-Hit Swing DMG",
+          "kind": "fixed",
+          "frames": [
+            57
+          ]
+        },
+        {
+          "hit": "Pyronado DMG",
+          "kind": "periodic",
+          "first": 56,
+          "interval": 73,
+          "window_start": 56,
+          "window": [
+            {
+              "fromC": 0,
+              "frames": 600
+            },
+            {
+              "fromC": 4,
+              "frames": 840
+            }
+          ],
+          "inclusive": true
+        }
       ]
     },
     "fischl": {
       "source": "gcsim internal/characters/fischl/{skill,burst}.go",
       "skill": [
-        { "hit": "Summoning DMG", "kind": "fixed", "frames": [38] },
-        { "hit": "Oz's ATK DMG", "kind": "periodic", "first": 82, "interval": 59, "window_start": 18, "window": [{ "fromC": 0, "frames": 600 }, { "fromC": 6, "frames": 720 }], "inclusive": false, "note": "Тики на границе длительности могут отличаться на 1 удар" }
+        {
+          "hit": "Summoning DMG",
+          "kind": "fixed",
+          "frames": [
+            38
+          ]
+        },
+        {
+          "hit": "Oz's ATK DMG",
+          "kind": "periodic",
+          "first": 82,
+          "interval": 59,
+          "window_start": 18,
+          "window": [
+            {
+              "fromC": 0,
+              "frames": 600
+            },
+            {
+              "fromC": 6,
+              "frames": 720
+            }
+          ],
+          "inclusive": false,
+          "note": "Тики на границе длительности могут отличаться на 1 удар"
+        }
       ]
     },
     "xingqiu": {
       "source": "gcsim internal/characters/xingqiu/burst.go",
       "burst": [
         {
-          "hit": "Sword Rain DMG", "kind": "triggered", "by": "normal_attack", "min_gap_frames": 60,
-          "duration_frames": [{ "fromC": 0, "frames": 900 }, { "fromC": 2, "frames": 1080 }],
-          "swords_per_wave": { "default": [2, 3], "c6": [2, 3, 5] },
+          "hit": "Sword Rain DMG",
+          "kind": "triggered",
+          "by": "normal_attack",
+          "min_gap_frames": 60,
+          "duration_frames": [
+            {
+              "fromC": 0,
+              "frames": 900
+            },
+            {
+              "fromC": 2,
+              "frames": 1080
+            }
+          ],
+          "swords_per_wave": {
+            "default": [
+              2,
+              3
+            ],
+            "c6": [
+              2,
+              3,
+              5
+            ]
+          },
           "note": "Волны мечей чередуются по кругу; не чаще раза в секунду"
+        }
+      ]
+    },
+    "raiden_shogun": {
+      "source": "gcsim internal/characters/raiden/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            51
+          ],
+          "note": "Coordinated ATK DMG зависит от чужих взрывов: не размечено"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Musou no Hitotachi Base DMG",
+          "kind": "fixed",
+          "frames": [
+            98
+          ],
+          "note": "Удары мечом после взрыва зависят от ротации: не размечено"
+        }
+      ]
+    },
+    "albedo": {
+      "source": "gcsim internal/characters/albedo/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            25
+          ],
+          "note": "Только первый удар; остальные зависят от условий (см. README)"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Burst DMG",
+          "kind": "fixed",
+          "frames": [
+            75
+          ],
+          "note": "Fatal Blossom (до 7 ударов с кадра 145 через 5) зависит от числа цветков: не размечено"
+        }
+      ]
+    },
+    "yelan": {
+      "source": "gcsim internal/characters/yelan/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            35
+          ]
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            76
+          ],
+          "note": "Exquisite Throw зависит от обычных атак: не размечено"
+        }
+      ]
+    },
+    "yae_miko": {
+      "source": "gcsim internal/characters/yaemiko/burst.go",
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            100
+          ],
+          "note": "Tenko Thunderbolt зависит от числа лисьих алтарей: не размечено"
+        }
+      ]
+    },
+    "sangonomiya_kokomi": {
+      "source": "gcsim internal/characters/kokomi/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Ripple DMG",
+          "kind": "fixed",
+          "frames": [
+            24
+          ],
+          "note": "Тики медузы (каждые 126 и далее 120 кадров, 12.5 с) не размечены"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            49
+          ]
         }
       ]
     }
