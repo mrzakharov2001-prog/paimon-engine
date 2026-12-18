@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "note": "Время ударов навыков и взрывов вручную по исходникам gcsim v2.47.2 (internal/characters). Кадры 60/с от начала нажатия. fixed — точные кадры; periodic — hit в кадре first + interval*k, пока (кадр - window_start) < window (или <= при inclusive); triggered — удары вызываются действиями игрока, а не временем.",
+  "characters": {
+    "xiangling": {
+      "source": "gcsim internal/characters/xiangling/{skill,guoba,burst}.go",
+      "skill": [
+        { "hit": "Flame DMG", "kind": "fixed", "frames": [126, 226, 326, 426], "note": "Гоба появляется на 13-м кадре, 4 выдоха раз в 100 кадров, живёт 438 кадров" }
+      ],
+      "burst": [
+        { "hit": "1-Hit Swing DMG", "kind": "fixed", "frames": [18] },
+        { "hit": "2-Hit Swing DMG", "kind": "fixed", "frames": [33] },
+        { "hit": "3-Hit Swing DMG", "kind": "fixed", "frames": [57] },
+        { "hit": "Pyronado DMG", "kind": "periodic", "first": 56, "interval": 73, "window_start": 56, "window": [{ "fromC": 0, "frames": 600 }, { "fromC": 4, "frames": 840 }], "inclusive": true }
+      ]
+    },
+    "fischl": {
+      "source": "gcsim internal/characters/fischl/{skill,burst}.go",
+      "skill": [
+        { "hit": "Summoning DMG", "kind": "fixed", "frames": [38] },
+        { "hit": "Oz's ATK DMG", "kind": "periodic", "first": 82, "interval": 59, "window_start": 18, "window": [{ "fromC": 0, "frames": 600 }, { "fromC": 6, "frames": 720 }], "inclusive": false, "note": "Тики на границе длительности могут отличаться на 1 удар" }
+      ]
+    },
+    "xingqiu": {
+      "source": "gcsim internal/characters/xingqiu/burst.go",
+      "burst": [
+        {
+          "hit": "Sword Rain DMG", "kind": "triggered", "by": "normal_attack", "min_gap_frames": 60,
+          "duration_frames": [{ "fromC": 0, "frames": 900 }, { "fromC": 2, "frames": 1080 }],
+          "swords_per_wave": { "default": [2, 3], "c6": [2, 3, 5] },
+          "note": "Волны мечей чередуются по кругу; не чаще раза в секунду"
+        }
+      ]
+    }
+  }
+}
