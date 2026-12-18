@@ -1855,30 +1855,6 @@
    }
   },
   {
-   "id": "chimericcrocohoof",
-   "gameId": 26310701,
-   "type": "COMMON",
-   "category": "CODEX_SUBTYPE_BEAST",
-   "resistance": {
-    "pyro": 0.1,
-    "hydro": 0.2,
-    "anemo": 0.1,
-    "electro": 0.1,
-    "dendro": 0.1,
-    "cryo": 0.1,
-    "geo": 0.1,
-    "physical": 0.1
-   },
-   "hp": {
-    "base": 27.168,
-    "curve": "GROW_CURVE_HP_2"
-   },
-   "atk": {
-    "base": 30.144,
-    "curve": "GROW_CURVE_ATTACK_2"
-   }
-  },
-  {
    "id": "chimerichornedbear",
    "gameId": 26310401,
    "type": "COMMON",
@@ -1899,30 +1875,6 @@
    },
    "atk": {
     "base": 60.288,
-    "curve": "GROW_CURVE_ATTACK_2"
-   }
-  },
-  {
-   "id": "chimericskorp",
-   "gameId": 26310801,
-   "type": "COMMON",
-   "category": "CODEX_SUBTYPE_BEAST",
-   "resistance": {
-    "pyro": 0.1,
-    "hydro": 0.1,
-    "anemo": 0.1,
-    "electro": 0.1,
-    "dendro": 0.3,
-    "cryo": 0.1,
-    "geo": 0.1,
-    "physical": 0.1
-   },
-   "hp": {
-    "base": 114.1056,
-    "curve": "GROW_CURVE_HP_2"
-   },
-   "atk": {
-    "base": 55.264,
     "curve": "GROW_CURVE_ATTACK_2"
    }
   },
@@ -4851,30 +4803,6 @@
    },
    "atk": {
     "base": 125.6,
-    "curve": "GROW_CURVE_ATTACK_2"
-   }
-  },
-  {
-   "id": "iceboundreflection",
-   "gameId": 20090101,
-   "type": "ELITE",
-   "category": "CODEX_SUBTYPE_ELEMENTAL",
-   "resistance": {
-    "pyro": 0.1,
-    "hydro": 0.1,
-    "anemo": 0.1,
-    "electro": 0.1,
-    "dendro": 0.1,
-    "cryo": 0.3,
-    "geo": 0.1,
-    "physical": 0.1
-   },
-   "hp": {
-    "base": 122.256,
-    "curve": "GROW_CURVE_HP_2"
-   },
-   "atk": {
-    "base": 62.8,
     "curve": "GROW_CURVE_ATTACK_2"
    }
   },
@@ -8903,30 +8831,6 @@
    },
    "hp": {
     "base": 326.016,
-    "curve": "GROW_CURVE_HP_2"
-   },
-   "atk": {
-    "base": 100.48,
-    "curve": "GROW_CURVE_ATTACK_2"
-   }
-  },
-  {
-   "id": "wavebinder",
-   "gameId": 25134601,
-   "type": "BOSS",
-   "category": "CODEX_SUBTYPE_BEAST",
-   "resistance": {
-    "pyro": 0.1,
-    "hydro": 0.7,
-    "anemo": 0.1,
-    "electro": -0.1,
-    "dendro": 0.1,
-    "cryo": 0.1,
-    "geo": 0.1,
-    "physical": 0.1
-   },
-   "hp": {
-    "base": 393.936,
     "curve": "GROW_CURVE_HP_2"
    },
    "atk": {

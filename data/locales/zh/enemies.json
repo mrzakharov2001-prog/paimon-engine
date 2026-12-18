@@ -139,16 +139,8 @@
   "name": "嵌合梭地兽",
   "category": "异种魔兽"
  },
- "chimericcrocohoof": {
-  "name": "嵌合鳄蹄兽",
-  "category": "异种魔兽"
- },
  "chimerichornedbear": {
   "name": "嵌合角熊",
-  "category": "异种魔兽"
- },
- "chimericskorp": {
-  "name": "嵌合蝎尾怪",
   "category": "异种魔兽"
  },
  "chimericwingedelephant": {
@@ -637,10 +629,6 @@
  },
  "hydrotulpa": {
   "name": "水形幻人",
-  "category": "元素生命"
- },
- "iceboundreflection": {
-  "name": "冰结镜映体",
   "category": "元素生命"
  },
  "iceshieldhilichurlguard": {
@@ -1314,10 +1302,6 @@
  "watcherfallenvigil": {
   "name": "守望者·堕天",
   "category": "自律机关"
- },
- "wavebinder": {
-  "name": "浪涛锚定者",
-  "category": "异种魔兽"
  },
  "waywardhermeticspiritspeaker": {
   "name": "灵觉隐修的迷者",

@@ -139,16 +139,8 @@
   "name": "Химера-землерой",
   "category": "Мистические звери"
  },
- "chimericcrocohoof": {
-  "name": "Копытная химера-крокодил",
-  "category": "Мистические звери"
- },
  "chimerichornedbear": {
   "name": "Рогатая химера-медведь",
-  "category": "Мистические звери"
- },
- "chimericskorp": {
-  "name": "Химера-скорпион",
   "category": "Мистические звери"
  },
  "chimericwingedelephant": {
@@ -637,10 +629,6 @@
  },
  "hydrotulpa": {
   "name": "Гидротульпа",
-  "category": "Элементальные существа"
- },
- "iceboundreflection": {
-  "name": "Ледяное отражение",
   "category": "Элементальные существа"
  },
  "iceshieldhilichurlguard": {
@@ -1314,10 +1302,6 @@
  "watcherfallenvigil": {
   "name": "Созерцатель: Падший страж",
   "category": "Автоматоны"
- },
- "wavebinder": {
-  "name": "Удерживающий волны",
-  "category": "Мистические звери"
  },
  "waywardhermeticspiritspeaker": {
   "name": "Говорящая с духами отшельница",

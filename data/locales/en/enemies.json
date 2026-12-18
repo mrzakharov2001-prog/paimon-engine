@@ -139,16 +139,8 @@
   "name": "Chimeric Burrowbeast",
   "category": "Mystical Beasts"
  },
- "chimericcrocohoof": {
-  "name": "Chimeric Crocohoof",
-  "category": "Mystical Beasts"
- },
  "chimerichornedbear": {
   "name": "Chimeric Horned Bear",
-  "category": "Mystical Beasts"
- },
- "chimericskorp": {
-  "name": "Chimeric Skorp",
   "category": "Mystical Beasts"
  },
  "chimericwingedelephant": {
@@ -637,10 +629,6 @@
  },
  "hydrotulpa": {
   "name": "Hydro Tulpa",
-  "category": "Elemental Lifeforms"
- },
- "iceboundreflection": {
-  "name": "Icebound Reflection",
   "category": "Elemental Lifeforms"
  },
  "iceshieldhilichurlguard": {
@@ -1314,10 +1302,6 @@
  "watcherfallenvigil": {
   "name": "Watcher: Fallen Vigil",
   "category": "Automatons"
- },
- "wavebinder": {
-  "name": "Wavebinder",
-  "category": "Mystical Beasts"
  },
  "waywardhermeticspiritspeaker": {
   "name": "Wayward Hermetic Spiritspeaker",
