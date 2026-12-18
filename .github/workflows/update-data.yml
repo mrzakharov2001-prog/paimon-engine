@@ -11,6 +11,7 @@ on:
       - 'scripts/**'
       - 'overrides/**'
       - 'tests/**'
+      - 'lib/**'
 
 permissions:
   contents: write         # нужно для push в main
@@ -55,8 +56,15 @@ jobs:
       - name: Build enemy database
         run: node scripts/build-enemies.js
 
+      - name: Build constellations and action frames
+        run: |
+          node scripts/build-constellations.js
+          node scripts/build-action-frames.js
+
       - name: Check expectations
-        run: node tests/check.js
+        run: |
+          node tests/check.js
+          node --test tests/calc.test.js
 
       - name: Validate generated JSON
         run: |
