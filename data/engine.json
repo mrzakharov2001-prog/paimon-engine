@@ -124,10 +124,10 @@
         "types": ["overloaded", "swirl", "superconduct", "electroCharged", "shatter", "bloom", "hyperbloom", "burgeon", "burning"],
         "formula": "transformativeBase * reactionMult * (1 + 16 * EM / (EM + 2000) + transformativeReactionBonus)",
         "reactionMults": {
-          "overloaded": 2.0,
+          "overloaded": 2.75,
           "swirl": 0.6,
           "superconduct": 1.5,
-          "electroCharged": 1.2,
+          "electroCharged": 2.0,
           "shatter": 3.0,
           "bloom": 2.0,
           "hyperbloom": 3.0,
