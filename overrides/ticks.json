@@ -263,6 +263,167 @@
           "note": "Пузырь накладывается на каждого врага в кадре 107 и лопается от любого урона с импульсом (взрыв через 1 кадр) либо принудительно в кадре 587 (взрыв в 588). Лопнув, ставит Omen"
         }
       ]
+    },
+    "xiao": {
+      "source": "gcsim internal/characters/xiao/{skill,burst}.go",
+      "skill": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [4], "note": "Рывок (2-3 заряда), каждый удар в кадре 4 после нажатия" }
+      ],
+      "burst": [
+        { "hit": "Normal/Charged/Plunging Attack DMG Bonus", "kind": "window", "start_frame": 0, "frames": 957, "note": "Статус 900 кадров, плюс 57 до начала; бонус урона от НА/CA/Plunge действует всё окно" },
+        { "hit": "Life Drain", "kind": "periodic", "first": 117, "interval": 60, "window_start": 117, "window": [{ "fromC": 0, "frames": 840 }], "inclusive": false, "note": "Снятие HP (не урон): 14 раз раз в 60 кадров с кадра 117" }
+      ]
+    },
+    "hu_tao": {
+      "source": "gcsim internal/characters/hutao/{skill,burst,charge}.go",
+      "skill": [
+        { "hit": "ATK Increase", "kind": "window", "start_frame": 0, "frames": 554, "note": "Paramita Papilio: 540 кадров, +14 к началу; списывает 30% текущего HP. Собственного урона нет" },
+        {
+          "hit": "Blood Blossom DMG", "kind": "triggered", "by": "charged_attack_hit_during_paramita",
+          "first_tick_after_apply": 240, "interval_frames": 240, "debuff_frames": 570, "hit_delay": 0,
+          "note": "Метка вешается попаданием заряженной атаки (с C2 — и взрывом); первый тик через 240 кадров, затем каждые 240, пока метка активна (570 кадров, обновляется при повторном нанесении): 2 тика на одно нанесение. C2: +10% макс. HP плоско"
+        }
+      ],
+      "burst": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [66], "note": "При HP ≤ 50% наносится Low HP Skill DMG в тот же кадр" },
+        { "hit": "Low HP Skill DMG", "kind": "fixed", "frames": [66], "note": "Вместо Skill DMG при HP ≤ 50%" }
+      ]
+    },
+    "diluc": {
+      "source": "gcsim internal/characters/diluc/{skill,burst}.go",
+      "skill": [
+        { "hit": "1-Hit DMG", "kind": "fixed", "frames": [24] },
+        { "hit": "2-Hit DMG", "kind": "fixed", "frames": [28], "note": "Нажатие в окне 240 кадров после первого удара (eWindow)" },
+        { "hit": "3-Hit DMG", "kind": "fixed", "frames": [46], "note": "Нажатие в окне 240 кадров после второго; счётчик сбрасывается после третьего или по истечении окна" }
+      ],
+      "burst": [
+        { "hit": "Slashing DMG", "kind": "fixed", "frames": [101], "note": "Dawn (Strike): задача в кадре 100, удар +1" },
+        { "hit": "DoT", "kind": "fixed", "frames": [112, 124, 136, 148, 160, 172, 184, 196], "note": "8 тиков по 12 кадров после первого удара" },
+        { "hit": "Explosion DMG", "kind": "fixed", "frames": [202], "note": "Взрыв Феникса через 102 кадра после кадра 100" },
+        { "hit": "Infusion Duration", "kind": "window", "start_frame": 0, "frames": 480, "extend_by": "A4 +240 кадров (итого 720)", "note": "Пиро-зачарование оружия" }
+      ]
+    },
+    "keqing": {
+      "source": "gcsim internal/characters/keqing/{skill,burst}.go",
+      "skill": [
+        { "hit": "Lightning Stiletto DMG", "kind": "fixed", "frames": [25], "note": "Первое нажатие; стилет живёт 320 кадров, повторное нажатие в это окно телепортирует" },
+        { "hit": "Slashing DMG", "kind": "fixed", "frames": [16], "note": "Повторное нажатие (recast) в окне стилета: кадр 16 от этого нажатия. C1: ещё по удару в кадрах 3 и 16 (Stellar Restoration C1). Thunderclap Slash DMG относится к заряженной атаке после телепорта и тут не считается" }
+      ],
+      "burst": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [56] },
+        { "hit": "Consecutive Slash DMG", "kind": "fixed", "frames": [82, 93, 104, 115, 126, 137, 148, 159], "note": "8 ударов раз в 11 кадров" },
+        { "hit": "Last Attack DMG", "kind": "fixed", "frames": [197] }
+      ]
+    },
+    "klee": {
+      "source": "gcsim internal/characters/klee/{skill,burst}.go",
+      "skill": [
+        { "hit": "Jumpy Dumpty DMG", "kind": "fixed", "frames": [71, 111, 140], "note": "Три отскока; в gcsim по умолчанию учитывается 1 отскок (параметр bounce, 1..3), поэтому в расчёте брать первые N кадров" },
+        { "hit": "Mine DMG", "kind": "fixed", "frames": [240, 240], "note": "Мины взрываются через 240 кадров после нажатия; по умолчанию 2 попадания в один кадр (параметры mine, mine_delay)" }
+      ],
+      "burst": [
+        {
+          "hit": "Sparks 'n' Splash DMG", "kind": "fixed", "frames": [186, 198, 210, 294, 306, 318, 401, 413, 425, 503, 515, 527, 610, 622, 634, 718, 730, 742],
+          "random_extra": [{ "offset": 12, "chance": 0.3 }, { "offset": 24, "chance": 0.5 }],
+          "note": "6 волн с кадров 186/294/401/503/610/718; в каждой три гарантированных удара (+0, +12, +24) и случайные добавки: +12 с шансом 30%, +24 с шансом 50% (в среднем 3.8 за волну). Статус 746 кадров; снимок статов в кадре 100. C4: взрыв при уходе с поля"
+        }
+      ]
+    },
+    "eula": {
+      "source": "gcsim internal/characters/eula/{skill,burst}.go",
+      "skill": [
+        { "hit": "Press DMG", "kind": "fixed", "frames": [20], "note": "Каждое попадание (не чаще раза в 18 кадров) даёт стак Grimheart, максимум 2, на 1080 кадров" },
+        { "hit": "Hold DMG", "kind": "fixed", "frames": [49] },
+        { "hit": "Icewhirl Brand DMG", "kind": "fixed", "frames": [79, 92], "note": "Только после удержания и только по числу стаков Grimheart: 1 стак — кадр 79, 2 стака — кадры 79 и 92; стаки сгорают" }
+      ],
+      "burst": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [100] },
+        { "hit": "Lightfall Sword Base DMG", "kind": "fixed", "frames": [600], "note": "Меч падает через 600 кадров от каста (565 + 35) либо через 35 кадров после ухода Эолы с поля. DMG Per Stack: стак даёт каждое её попадание (не чаще раза в 6 кадров), максимум 30; с C6 шанс 50% на двойной стак" }
+      ]
+    },
+    "yoimiya": {
+      "source": "gcsim internal/characters/yoimiya/{skill,burst}.go",
+      "skill": [
+        { "hit": "Blazing Arrow DMG", "kind": "window", "start_frame": 0, "frames": 611, "note": "Niwabi Fire-Dance: собственного урона нет, 611 кадров от каста (600 + 11). Стрелы Kindling Arrow — это обычные атаки в окне, их кадры в action_frames. Статус снимается при смене персонажа" }
+      ],
+      "burst": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [75], "note": "Накладывает Aurous Blaze на первого поражённого врага (600 кадров, с C1 — 840)" },
+        {
+          "hit": "Aurous Blaze Explosion DMG", "kind": "triggered", "by": "other_character_damage_to_marked_enemy",
+          "start_frame": 75, "window_frames": [{ "fromC": 0, "frames": 600 }, { "fromC": 1, "frames": 840 }], "hit_delay": 1, "min_gap_frames": 120, "icd_scope": "per_enemy",
+          "note": "Срабатывает на урон НА, CA, плунжа, навыка и взрыва любого союзника, кроме самой Ёимии; не чаще раза в 120 кадров на врага. C4: каждое срабатывание уменьшает КД навыка на 72 кадра"
+        }
+      ]
+    },
+    "kamisato_ayato": {
+      "source": "gcsim internal/characters/ayato/{skill,burst}.go",
+      "skill": [
+        { "hit": "Water Illusion DMG", "kind": "fixed_by_param", "param": "illusion_delay", "min": 35, "max": 360, "offset": 0, "default": 35, "note": "Взрыв клона в кадре illusion_delay (по умолчанию 35, максимум 360)" },
+        { "hit": "Takimeguri Kanka Duration", "kind": "window", "start_frame": 0, "frames": 360, "note": "Стойка Shunsuiken: 360 кадров (удары Shunsuiken 1/2/3-Hit — обычные атаки в окне, их кадры в action_frames); сбрасывается при смене персонажа" }
+      ],
+      "burst": [
+        { "hit": "Bloomwater Blade DMG", "kind": "periodic", "first": 139, "interval": 30, "window_start": 139, "window": [{ "fromC": 0, "frames": 1080 }], "inclusive": false, "note": "36 ударов: тик раз в 30 кадров с кадра 101, удар через 38 кадров; цель: случайный враг в зоне, один враг не выбирается повторно 1.45 с. Снимок статов в кадре 101" },
+        { "hit": "Normal Attack DMG Bonus", "kind": "window", "start_frame": 101, "frames": 1170, "note": "Бонус к НА активному персонажу в зоне, обновляется каждым тиком (90 кадров)" }
+      ]
+    },
+    "bennett": {
+      "source": "gcsim internal/characters/bennett/{skill,burst}.go",
+      "skill": [
+        { "hit": "Press DMG", "kind": "fixed", "frames": [16] },
+        { "hit": "Charge Level 1 DMG", "kind": "fixed", "frames": [45, 57], "note": "Удержание уровня 1: два удара. C4: дополнительный удар в кадре 94" },
+        { "hit": "Charge Level 2 DMG", "kind": "fixed", "frames": [112, 121], "note": "Удержание уровня 2: два удара" },
+        { "hit": "Explosion DMG", "kind": "fixed", "frames": [166], "note": "Только удержание уровня 2" }
+      ],
+      "burst": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [37] },
+        { "hit": "ATK Bonus Ratio", "kind": "window", "start_frame": 34, "frames": 846, "note": "Поле 720 кадров с кадра 34; бонус атаки (по базовой атаке Беннета) обновляется каждые 60 кадров и держится 126 кадров, действует на активного персонажа в зоне с HP больше 70%; пиро-зачарование — всем в зоне" },
+        { "hit": "Continuous Regeneration Per Sec", "kind": "periodic", "first": 94, "interval": 60, "window_start": 94, "window": [{ "fromC": 0, "frames": 660 }], "inclusive": true, "note": "12 тиков лечения, только если HP активного персонажа ниже 70%; первый тик в кадре 34 не лечит" }
+      ]
+    },
+    "jean": {
+      "source": "gcsim internal/characters/jean/{skill,burst}.go",
+      "skill": [
+        { "hit": "Skill DMG", "kind": "fixed_by_param", "param": "hold", "min": 0, "max": 300, "offset": 21, "default": 0, "note": "Кадр удара = 21 + hold (hold в кадрах, 0..300)" }
+      ],
+      "burst": [
+        { "hit": "Burst DMG", "kind": "fixed", "frames": [55] },
+        { "hit": "Field Entering/Exiting DMG", "kind": "fixed", "frames": [40, 640], "note": "По умолчанию вход в поле в кадре 40 и выход в кадре 640 (параметры enter и enter_delay добавляют входы с шагом 600/enter)" },
+        { "hit": "Field Activation Healing", "kind": "fixed", "frames": [40], "note": "Лечение, не урон" },
+        { "hit": "Continuous Regeneration", "kind": "periodic", "first": 100, "interval": 60, "window_start": 100, "window": [{ "fromC": 0, "frames": 540 }], "inclusive": true, "note": "10 тиков лечения активного персонажа в зоне; поле живёт 640 кадров" }
+      ]
+    },
+    "sucrose": {
+      "source": "gcsim internal/characters/sucrose/{skill,burst}.go",
+      "skill": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [42], "note": "2 заряда навыка" }
+      ],
+      "burst": [
+        {
+          "hit": "DoT", "kind": "periodic", "first": 137, "interval": 113, "window_start": 137, "window": [{ "fromC": 0, "frames": 228 }, { "fromC": 2, "frames": 348 }], "inclusive": true,
+          "note": "3 удара (с C2 — 4): кадры 137, 250, 363 (476)"
+        },
+        {
+          "hit": "Additional Elemental DMG", "kind": "periodic", "first": 137, "interval": 113, "window_start": 137, "window": [{ "fromC": 0, "frames": 228 }, { "fromC": 2, "frames": 348 }], "inclusive": true,
+          "note": "Те же кадры, но только после поглощения стихии (pyro, hydro, electro, cryo): проверка с кадра 136 каждые 18 кадров, пока взрыв активен (360 кадров, с C2 — 480)"
+        }
+      ]
+    },
+    "shenhe": {
+      "source": "gcsim internal/characters/shenhe/{skill,burst}.go",
+      "skill": [
+        { "hit": "Press Skill DMG", "kind": "fixed", "frames": [4] },
+        { "hit": "Hold Skill DMG", "kind": "fixed", "frames": [33] },
+        { "hit": "Press/Hold Duration", "kind": "window", "start_frame": 3, "frames": 600, "variants": { "hold": { "start_frame": 32, "frames": 900 } }, "note": "Статус Quill всем союзникам: нажатие — 5 стаков на 600 кадров, удержание — 7 стаков на 900. Стак тратится на каждый криоудар (НА и CA — не тратятся с C6)" }
+      ],
+      "burst": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [78] },
+        {
+          "hit": "DoT", "kind": "fixed", "frames": [129, 159, 246, 278, 363, 397, 480, 510, 597, 629, 714, 748],
+          "variants": { "c2": [129, 159, 246, 278, 363, 397, 480, 510, 597, 629, 714, 748, 831, 861, 948, 980, 1065, 1099] },
+          "note": "6 циклов по 2 удара (с C2 — 9 циклов); цикл раз в 117 кадров, два удара внутри цикла с шагом 30-34. Снимок статов в кадре 47"
+        },
+        { "hit": "RES Decrease", "kind": "window", "start_frame": 47, "frames": 756, "note": "Окно действия шреда: 720 кадров с кадра 47 (с C2 — 1080) плюс 36 кадров задержки обновления; враги в зоне радиуса 8" }
+      ]
     }
   }
 }
