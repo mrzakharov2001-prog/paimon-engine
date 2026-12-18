@@ -92,21 +92,21 @@ const ANIMEGAME_FILES = {
 
 const FALLBACK_TRANSFORMATIVE_BASE = {
   '1': 17.165606, '10': 34.143342, '20': 80.584775, '30': 136.29291,
-  '40': 207.38205, '50': 323.60175, '60': 492.38005, '70': 765.64005,
-  '80': 1077.44385, '90': 1446.853458, '91': 1503.00881, '92': 1560.20754,
-  '93': 1618.47156, '94': 1677.82305, '95': 1738.28445, '96': 1799.87844,
-  '97': 1862.62803, '98': 1926.55651, '99': 1991.68746, '100': 2030.071808
+  '40': 207.38205, '50': 323.60175, '60': 492.8849, '70': 765.64005,
+  '80': 1077.44385, '90': 1446.853458, '91': 1462.788, '92': 1475.6956,
+  '93': 1497.9644, '94': 1516.9423, '95': 1561.468, '96': 1593.5062,
+  '97': 1621.0258, '98': 1643.8679, '99': 1662.1382, '100': 1674.8092
 };
 
 const FALLBACK_CATALYZE = {
   aggravateMult: 1.15,
   spreadMult: 1.25,
   level90Base: 1446.853458,
-  level100Base: 2030.071808,
+  level100Base: 1674.8092,
   level90Aggravate: 1663.881477,
   level90Spread: 1808.566822,
-  level100Aggravate: 2334.582579,
-  level100Spread: 2537.58976,
+  level100Aggravate: 1926.03058,
+  level100Spread: 2093.5115,
   notes: 'Fallback constants; calibrate from curves if available.'
 };
 
@@ -612,6 +612,19 @@ async function generateCurves() {
     catalyze: FALLBACK_CATALYZE,
     reactionDataRaw: reactionRes.data ? dumpObject(reactionRes.data) : null
   };
+
+  // Источник не скачался — оставляем прежние значения, а не пустые поверх хороших
+  const prevFile = path.join(DATA_DIR, 'curves.json');
+  const prev = fs.existsSync(prevFile) ? JSON.parse(fs.readFileSync(prevFile, 'utf8')) : null;
+  const sources = {
+    avatarCurve: avatarCurveRes.data, weaponCurve: weaponCurveRes.data,
+    artifactMainStats: reliquaryLevelRes.data, artifactSubstats: reliquaryAffixRes.data,
+    ascensionByGameId: avatarExcelRes.data && avatarPromoteRes.data,
+    weaponCurveTypeByGameId: weaponExcelRes.data
+  };
+  for (const [key, ok] of Object.entries(sources)) {
+    if (!ok && prev && prev[key]) { curves[key] = prev[key]; console.warn(` ${key}: источник недоступен, оставлены прежние данные`); }
+  }
 
   writeIfChanged('curves.json', JSON.stringify(curves, null, 2));
   console.log(`curves.json: avatarCurve levels=${Object.keys(avatarCurve.byLevel).length}, weaponCurve levels=${Object.keys(weaponCurve.byLevel).length}, artifactMain rarities=${Object.keys(artifactMainStats).length}, ascension gameIds=${Object.keys(ascensionByGameId).length}, weaponCurveTypes=${Object.keys(weaponCurveTypeByGameId).length}, artifactSubstats props=${Object.keys(artifactSubstats).length}`);
