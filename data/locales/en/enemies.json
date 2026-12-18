@@ -1,0 +1,1406 @@
+{
+ "abyssheraldfrostfall": {
+  "name": "Abyss Herald: Frost Fall",
+  "category": "The Abyss"
+ },
+ "abyssheraldwickedtorrents": {
+  "name": "Abyss Herald: Wicked Torrents",
+  "category": "The Abyss"
+ },
+ "abysslectorfathomlessflames": {
+  "name": "Abyss Lector: Fathomless Flames",
+  "category": "The Abyss"
+ },
+ "abysslectorvioletlightning": {
+  "name": "Abyss Lector: Violet Lightning",
+  "category": "The Abyss"
+ },
+ "aeonblightdrake": {
+  "name": "Aeonblight Drake",
+  "category": "Automatons"
+ },
+ "algorithmofsemiintransientmatrixofoverseernetwork": {
+  "name": "Algorithm of Semi-Intransient Matrix of Overseer Network",
+  "category": "Automatons"
+ },
+ "alldevouringnarwhal": {
+  "name": "All-Devouring Narwhal",
+  "category": "Enemies of Note"
+ },
+ "anemohilichurlrogue": {
+  "name": "Anemo Hilichurl Rogue",
+  "category": "Hilichurls"
+ },
+ "anemohypostasis": {
+  "name": "Anemo Hypostasis",
+  "category": "Elemental Lifeforms"
+ },
+ "anemosamachurl": {
+  "name": "Anemo Samachurl",
+  "category": "Hilichurls"
+ },
+ "anemoslime": {
+  "name": "Anemo Slime",
+  "category": "Elemental Lifeforms"
+ },
+ "anemospecter": {
+  "name": "Anemo Specter",
+  "category": "Elemental Lifeforms"
+ },
+ "angelicseahare": {
+  "name": "Angelic Sea Hare",
+  "category": "Mystical Beasts"
+ },
+ "annihilationspecialistmek": {
+  "name": "Annihilation Specialist Mek",
+  "category": "Automatons"
+ },
+ "areaalertmek": {
+  "name": "Area Alert Mek",
+  "category": "Automatons"
+ },
+ "arithmeticenhancermek": {
+  "name": "Arithmetic Enhancer Mek",
+  "category": "Automatons"
+ },
+ "armoredcrab": {
+  "name": "Armored Crab",
+  "category": "Mystical Beasts"
+ },
+ "assaultspecialistmek": {
+  "name": "Assault Specialist Mek",
+  "category": "Automatons"
+ },
+ "azhdaha": {
+  "name": "Azhdaha",
+  "category": "Enemies of Note"
+ },
+ "balloctopus": {
+  "name": "Ball Octopus",
+  "category": "Mystical Beasts"
+ },
+ "bitingcoldwayobmanifestation": {
+  "name": "Biting-Cold Wayob Manifestation",
+  "category": "Mystical Beasts"
+ },
+ "blackserpentknightrockbreakerax": {
+  "name": "Black Serpent Knight: Rockbreaker Ax",
+  "category": "The Abyss"
+ },
+ "blackserpentknightwindcutter": {
+  "name": "Black Serpent Knight: Windcutter",
+  "category": "The Abyss"
+ },
+ "blazingaxemitachurl": {
+  "name": "Blazing Axe Mitachurl",
+  "category": "Hilichurls"
+ },
+ "blazingbrilliancefrostnightscion": {
+  "name": "Blazing Brilliance: Frostnight Scion",
+  "category": "Elemental Lifeforms"
+ },
+ "blubberbeast": {
+  "name": "Blubberbeast",
+  "category": "Mystical Beasts"
+ },
+ "bolteaterbathysmalvishap": {
+  "name": "Bolteater Bathysmal Vishap",
+  "category": "Mystical Beasts"
+ },
+ "bubblerseahorse": {
+  "name": "Bubbler Seahorse",
+  "category": "Mystical Beasts"
+ },
+ "bubblyseahorse": {
+  "name": "Bubbly Seahorse",
+  "category": "Mystical Beasts"
+ },
+ "burningaflamewayobmanifestation": {
+  "name": "Burning-Aflame Wayob Manifestation",
+  "category": "Mystical Beasts"
+ },
+ "channelcontact": {
+  "name": "Channel Contact",
+  "category": "Mystical Beasts"
+ },
+ "cherubicseahare": {
+  "name": "Cherubic Sea Hare",
+  "category": "Mystical Beasts"
+ },
+ "childe": {
+  "name": "Childe",
+  "category": "Enemies of Note"
+ },
+ "chimericarmoredbeast": {
+  "name": "Chimeric Armored Beast",
+  "category": "Mystical Beasts"
+ },
+ "chimericburrowbeast": {
+  "name": "Chimeric Burrowbeast",
+  "category": "Mystical Beasts"
+ },
+ "chimericcrocohoof": {
+  "name": "Chimeric Crocohoof",
+  "category": "Mystical Beasts"
+ },
+ "chimerichornedbear": {
+  "name": "Chimeric Horned Bear",
+  "category": "Mystical Beasts"
+ },
+ "chimericskorp": {
+  "name": "Chimeric Skorp",
+  "category": "Mystical Beasts"
+ },
+ "chimericwingedelephant": {
+  "name": "Chimeric Winged Elephant",
+  "category": "Mystical Beasts"
+ },
+ "chimericwingedlion": {
+  "name": "Chimeric Winged Lion",
+  "category": "Mystical Beasts"
+ },
+ "closecombatscoutlandcruiser": {
+  "name": "Close Combat Scout Landcruiser",
+  "category": "Fatui"
+ },
+ "closecombatstormlandcruiser": {
+  "name": "Close Combat Storm Landcruiser",
+  "category": "Fatui"
+ },
+ "consecratedfangedbeast": {
+  "name": "Consecrated Fanged Beast",
+  "category": "Mystical Beasts"
+ },
+ "consecratedflyingserpent": {
+  "name": "Consecrated Flying Serpent",
+  "category": "Mystical Beasts"
+ },
+ "consecratedhornedcrocodile": {
+  "name": "Consecrated Horned Crocodile",
+  "category": "Mystical Beasts"
+ },
+ "consecratedredvulture": {
+  "name": "Consecrated Red Vulture",
+  "category": "Mystical Beasts"
+ },
+ "consecratedscorpion": {
+  "name": "Consecrated Scorpion",
+  "category": "Mystical Beasts"
+ },
+ "constructionspecialistmek": {
+  "name": "Construction Specialist Mek",
+  "category": "Automatons"
+ },
+ "cracklingaxemitachurl": {
+  "name": "Crackling Axe Mitachurl",
+  "category": "Hilichurls"
+ },
+ "cryoabyssmage": {
+  "name": "Cryo Abyss Mage",
+  "category": "The Abyss"
+ },
+ "cryocicin": {
+  "name": "Cryo Cicin",
+  "category": "Mystical Beasts"
+ },
+ "cryohilichurlgrenadier": {
+  "name": "Cryo Hilichurl Grenadier",
+  "category": "Hilichurls"
+ },
+ "cryohilichurlshooter": {
+  "name": "Cryo Hilichurl Shooter",
+  "category": "Hilichurls"
+ },
+ "cryohypostasis": {
+  "name": "Cryo Hypostasis",
+  "category": "Elemental Lifeforms"
+ },
+ "cryoregisvine": {
+  "name": "Cryo Regisvine",
+  "category": "Mystical Beasts"
+ },
+ "cryosamachurl": {
+  "name": "Cryo Samachurl",
+  "category": "Hilichurls"
+ },
+ "cryoslime": {
+  "name": "Cryo Slime",
+  "category": "Elemental Lifeforms"
+ },
+ "cryospecter": {
+  "name": "Cryo Specter",
+  "category": "Elemental Lifeforms"
+ },
+ "cryowhopperflower": {
+  "name": "Cryo Whopperflower",
+  "category": "Mystical Beasts"
+ },
+ "cuttingedgeallpurposescoutlandcruiser": {
+  "name": "Cutting Edge All-Purpose Scout Landcruiser",
+  "category": "Fatui"
+ },
+ "cuttingedgeallpurposestormlandcruiser": {
+  "name": "Cutting Edge All-Purpose Storm Landcruiser",
+  "category": "Fatui"
+ },
+ "cuttingedgefiresupportgroundeffectlandcruiser": {
+  "name": "Cutting Edge Fire Support Ground Effect Landcruiser",
+  "category": "Fatui"
+ },
+ "deepwaterassaultmek": {
+  "name": "Deepwater Assault Mek",
+  "category": "Automatons"
+ },
+ "dendrohypostasis": {
+  "name": "Dendro Hypostasis",
+  "category": "Elemental Lifeforms"
+ },
+ "dendrosamachurl": {
+  "name": "Dendro Samachurl",
+  "category": "Hilichurls"
+ },
+ "dendroslime": {
+  "name": "Dendro Slime",
+  "category": "Elemental Lifeforms"
+ },
+ "dendrospecter": {
+  "name": "Dendro Specter",
+  "category": "Elemental Lifeforms"
+ },
+ "domainkeeper": {
+  "name": "Domain Keeper",
+  "category": "Automatons"
+ },
+ "electroabyssmage": {
+  "name": "Electro Abyss Mage",
+  "category": "The Abyss"
+ },
+ "electrocicin": {
+  "name": "Electro Cicin",
+  "category": "Mystical Beasts"
+ },
+ "electrohilichurlgrenadier": {
+  "name": "Electro Hilichurl Grenadier",
+  "category": "Hilichurls"
+ },
+ "electrohilichurlshooter": {
+  "name": "Electro Hilichurl Shooter",
+  "category": "Hilichurls"
+ },
+ "electrohypostasis": {
+  "name": "Electro Hypostasis",
+  "category": "Elemental Lifeforms"
+ },
+ "electroregisvine": {
+  "name": "Electro Regisvine",
+  "category": "Mystical Beasts"
+ },
+ "electrosamachurl": {
+  "name": "Electro Samachurl",
+  "category": "Hilichurls"
+ },
+ "electroslime": {
+  "name": "Electro Slime",
+  "category": "Elemental Lifeforms"
+ },
+ "electrospecter": {
+  "name": "Electro Specter",
+  "category": "Elemental Lifeforms"
+ },
+ "electrowhopperflower": {
+  "name": "Electro Whopperflower",
+  "category": "Mystical Beasts"
+ },
+ "emperoroffireandiron": {
+  "name": "Emperor of Fire and Iron",
+  "category": "Mystical Beasts"
+ },
+ "eremiteaxevanguard": {
+  "name": "Eremite Axe Vanguard",
+  "category": "Other Human Factions"
+ },
+ "eremitecrossbow": {
+  "name": "Eremite Crossbow",
+  "category": "Other Human Factions"
+ },
+ "eremitedaythunder": {
+  "name": "Eremite Daythunder",
+  "category": "Other Human Factions"
+ },
+ "eremitedesertclearwater": {
+  "name": "Eremite Desert Clearwater",
+  "category": "Other Human Factions"
+ },
+ "eremitefloralringdancer": {
+  "name": "Eremite Floral Ring-Dancer",
+  "category": "Other Human Factions"
+ },
+ "eremitegalehunter": {
+  "name": "Eremite Galehunter",
+  "category": "Other Human Factions"
+ },
+ "eremitelinebreaker": {
+  "name": "Eremite Linebreaker",
+  "category": "Other Human Factions"
+ },
+ "eremiteravenbeakhalberdier": {
+  "name": "Eremite Ravenbeak Halberdier",
+  "category": "Other Human Factions"
+ },
+ "eremitescorchingloremaster": {
+  "name": "Eremite Scorching Loremaster",
+  "category": "Other Human Factions"
+ },
+ "eremitestoneenchanter": {
+  "name": "Eremite Stone Enchanter",
+  "category": "Other Human Factions"
+ },
+ "eremitesunfrost": {
+  "name": "Eremite Sunfrost",
+  "category": "Other Human Factions"
+ },
+ "eremitesworddancer": {
+  "name": "Eremite Sword-Dancer",
+  "category": "Other Human Factions"
+ },
+ "erodingavataroflava": {
+  "name": "Eroding Avatar of Lava",
+  "category": "Mystical Beasts"
+ },
+ "experimentalfieldgenerator": {
+  "name": "Experimental Field Generator",
+  "category": "Automatons"
+ },
+ "eyeofthestorm": {
+  "name": "Eye of the Storm",
+  "category": "Elemental Lifeforms"
+ },
+ "fangedzealot": {
+  "name": "Fanged Zealot",
+  "category": "Mystical Beasts"
+ },
+ "fatuicryocicinmage": {
+  "name": "Fatui Cryo Cicin Mage",
+  "category": "Fatui"
+ },
+ "fatuielectrocicinmage": {
+  "name": "Fatui Electro Cicin Mage",
+  "category": "Fatui"
+ },
+ "fatuipyroagent": {
+  "name": "Fatui Pyro Agent",
+  "category": "Fatui"
+ },
+ "fatuiskirmisheranemoboxervanguard": {
+  "name": "Fatui Skirmisher - Anemoboxer Vanguard",
+  "category": "Fatui"
+ },
+ "fatuiskirmishercryogunnerlegionnaire": {
+  "name": "Fatui Skirmisher - Cryogunner Legionnaire",
+  "category": "Fatui"
+ },
+ "fatuiskirmisherelectrohammervanguard": {
+  "name": "Fatui Skirmisher - Electrohammer Vanguard",
+  "category": "Fatui"
+ },
+ "fatuiskirmishergeochanterbracer": {
+  "name": "Fatui Skirmisher - Geochanter Bracer",
+  "category": "Fatui"
+ },
+ "fatuiskirmisherhydrogunnerlegionnaire": {
+  "name": "Fatui Skirmisher - Hydrogunner Legionnaire",
+  "category": "Fatui"
+ },
+ "fatuiskirmisherpyroslingerbracer": {
+  "name": "Fatui Skirmisher - Pyroslinger Bracer",
+  "category": "Fatui"
+ },
+ "ferociouswarriorgrappler": {
+  "name": "Ferocious Warrior: Grappler",
+  "category": "Other Human Factions"
+ },
+ "ferociouswarriorhumanram": {
+  "name": "Ferocious Warrior: Human Ram",
+  "category": "Other Human Factions"
+ },
+ "ferociouswarriorwrestler": {
+  "name": "Ferocious Warrior: Wrestler",
+  "category": "Other Human Factions"
+ },
+ "fisherofhiddendepths": {
+  "name": "Fisher of Hidden Depths",
+  "category": "The Abyss"
+ },
+ "floatinganemofungus": {
+  "name": "Floating Anemo Fungus",
+  "category": "Mystical Beasts"
+ },
+ "floatingdendrofungus": {
+  "name": "Floating Dendro Fungus",
+  "category": "Mystical Beasts"
+ },
+ "floatinghydrofungus": {
+  "name": "Floating Hydro Fungus",
+  "category": "Mystical Beasts"
+ },
+ "flowingbladegreasesaw": {
+  "name": "Flowing Blade Grease-Saw",
+  "category": "Other Human Factions"
+ },
+ "flowingbladeharpoonthrower": {
+  "name": "Flowing Blade Harpoon-Thrower",
+  "category": "Other Human Factions"
+ },
+ "flowingbladeskirmisher": {
+  "name": "Flowing Blade Skirmisher",
+  "category": "Other Human Factions"
+ },
+ "flowinvertedwayobmanifestation": {
+  "name": "Flow-Inverted Wayob Manifestation",
+  "category": "Mystical Beasts"
+ },
+ "fluidavataroflava": {
+  "name": "Fluid Avatar of Lava",
+  "category": "Mystical Beasts"
+ },
+ "foliarswiftwayobmanifestation": {
+  "name": "Foliar-Swift Wayob Manifestation",
+  "category": "Mystical Beasts"
+ },
+ "forcerecongroundeffectlandcruiser": {
+  "name": "Force Recon Ground Effect Landcruiser",
+  "category": "Fatui"
+ },
+ "forcereconscoutlandcruiser": {
+  "name": "Force Recon Scout Landcruiser",
+  "category": "Fatui"
+ },
+ "forcereconstormlandcruiser": {
+  "name": "Force Recon Storm Landcruiser",
+  "category": "Fatui"
+ },
+ "forgedsandinterrogator": {
+  "name": "Forged Sand Interrogator",
+  "category": "Other Human Factions"
+ },
+ "forgedsandjavelineer": {
+  "name": "Forged Sand Javelineer",
+  "category": "Other Human Factions"
+ },
+ "forgedsandshieldbreaker": {
+  "name": "Forged Sand Shieldbreaker",
+  "category": "Other Human Factions"
+ },
+ "frostarmlawachurl": {
+  "name": "Frostarm Lawachurl",
+  "category": "Hilichurls"
+ },
+ "frostnightherra": {
+  "name": "Frostnight Herra",
+  "category": "Elemental Lifeforms"
+ },
+ "frostoperative": {
+  "name": "Frost Operative",
+  "category": "Fatui"
+ },
+ "furnaceshellmountainweasel": {
+  "name": "Furnace Shell Mountain Weasel",
+  "category": "Mystical Beasts"
+ },
+ "geohypostasis": {
+  "name": "Geo Hypostasis",
+  "category": "Elemental Lifeforms"
+ },
+ "geologicalsurveymek": {
+  "name": "Geological Survey Mek",
+  "category": "Automatons"
+ },
+ "geosamachurl": {
+  "name": "Geo Samachurl",
+  "category": "Hilichurls"
+ },
+ "geoslime": {
+  "name": "Geo Slime",
+  "category": "Elemental Lifeforms"
+ },
+ "geospecter": {
+  "name": "Geo Specter",
+  "category": "Elemental Lifeforms"
+ },
+ "geovishap": {
+  "name": "Geovishap",
+  "category": "Mystical Beasts"
+ },
+ "geovishaphatchling": {
+  "name": "Geovishap Hatchling",
+  "category": "Mystical Beasts"
+ },
+ "gildedsunshardfrostnightscion": {
+  "name": "Gilded Sunshard: Frostnight Scion",
+  "category": "Elemental Lifeforms"
+ },
+ "glacialwarden": {
+  "name": "Glacial Warden",
+  "category": "Mystical Beasts"
+ },
+ "glaciomancer": {
+  "name": "Glaciomancer",
+  "category": "Mystical Beasts"
+ },
+ "gleamingchargefrostnightscion": {
+  "name": "Gleaming Charge: Frostnight Scion",
+  "category": "Elemental Lifeforms"
+ },
+ "gluttonousyumkasaurmountainking": {
+  "name": "Gluttonous Yumkasaur Mountain King",
+  "category": "Mystical Beasts"
+ },
+ "goldenwolflord": {
+  "name": "Golden Wolflord",
+  "category": "The Abyss"
+ },
+ "goldflamequcusaurtyrant": {
+  "name": "Goldflame Qucusaur Tyrant",
+  "category": "Mystical Beasts"
+ },
+ "groundedgeoshroom": {
+  "name": "Grounded Geoshroom",
+  "category": "Mystical Beasts"
+ },
+ "groundedhydroshroom": {
+  "name": "Grounded Hydroshroom",
+  "category": "Mystical Beasts"
+ },
+ "guardianbladeofdriftingsnow": {
+  "name": "Guardian Blade of Drifting Snow",
+  "category": "Mystical Beasts"
+ },
+ "guardianofapepsoasis": {
+  "name": "Guardian of Apep's Oasis",
+  "category": "Enemies of Note"
+ },
+ "hatjellyfish": {
+  "name": "Hat Jellyfish",
+  "category": "Mystical Beasts"
+ },
+ "hilichurl": {
+  "name": "Hilichurl",
+  "category": "Hilichurls"
+ },
+ "hilichurlberserker": {
+  "name": "Hilichurl Berserker",
+  "category": "Hilichurls"
+ },
+ "hilichurlfighter": {
+  "name": "Hilichurl Fighter",
+  "category": "Hilichurls"
+ },
+ "hilichurlgrenadier": {
+  "name": "Hilichurl Grenadier",
+  "category": "Hilichurls"
+ },
+ "hilichurlshooter": {
+  "name": "Hilichurl Shooter",
+  "category": "Hilichurls"
+ },
+ "huntersray": {
+  "name": "Hunter's Ray",
+  "category": "Mystical Beasts"
+ },
+ "hydroabyssmage": {
+  "name": "Hydro Abyss Mage",
+  "category": "The Abyss"
+ },
+ "hydrocicin": {
+  "name": "Hydro Cicin",
+  "category": "Mystical Beasts"
+ },
+ "hydrohilichurlrogue": {
+  "name": "Hydro Hilichurl Rogue",
+  "category": "Hilichurls"
+ },
+ "hydrohypostasis": {
+  "name": "Hydro Hypostasis",
+  "category": "Elemental Lifeforms"
+ },
+ "hydrosamachurl": {
+  "name": "Hydro Samachurl",
+  "category": "Hilichurls"
+ },
+ "hydroslime": {
+  "name": "Hydro Slime",
+  "category": "Elemental Lifeforms"
+ },
+ "hydrospecter": {
+  "name": "Hydro Specter",
+  "category": "Elemental Lifeforms"
+ },
+ "hydrotulpa": {
+  "name": "Hydro Tulpa",
+  "category": "Elemental Lifeforms"
+ },
+ "iceboundreflection": {
+  "name": "Icebound Reflection",
+  "category": "Elemental Lifeforms"
+ },
+ "iceshieldhilichurlguard": {
+  "name": "Ice Shield Hilichurl Guard",
+  "category": "Hilichurls"
+ },
+ "iceshieldwallmitachurl": {
+  "name": "Ice Shieldwall Mitachurl",
+  "category": "Hilichurls"
+ },
+ "icewindsuite": {
+  "name": "Icewind Suite",
+  "category": "Automatons"
+ },
+ "icycrystalfrostnightscion": {
+  "name": "Icy Crystal: Frostnight Scion",
+  "category": "Elemental Lifeforms"
+ },
+ "iktomisaurus": {
+  "name": "Iktomisaurus",
+  "category": "Mystical Beasts"
+ },
+ "iktomisauruschick": {
+  "name": "Iktomisaurus Chick",
+  "category": "Mystical Beasts"
+ },
+ "iktomisauruswarriorcryocrystalcannon": {
+  "name": "Iktomisaurus Warrior: Cryocrystal Cannon",
+  "category": "Other Human Factions"
+ },
+ "iktomisauruswarrioricytidebearer": {
+  "name": "Iktomisaurus Warrior: Icy Tidebearer",
+  "category": "Other Human Factions"
+ },
+ "ildottore": {
+  "name": "Il Dottore",
+  "category": "Enemies of Note"
+ },
+ "immortalconstruct": {
+  "name": "Immortal Construct",
+  "category": "Mystical Beasts"
+ },
+ "iniquitousbaptist": {
+  "name": "Iniquitous Baptist",
+  "category": "The Abyss"
+ },
+ "jadeplumeterrorshroom": {
+  "name": "Jadeplume Terrorshroom",
+  "category": "Mystical Beasts"
+ },
+ "juveniletreesegment": {
+  "name": "Juvenile Tree Segment",
+  "category": "Mystical Beasts"
+ },
+ "kairagidancingthunder": {
+  "name": "Kairagi: Dancing Thunder",
+  "category": "Other Human Factions"
+ },
+ "kairagifierymight": {
+  "name": "Kairagi: Fiery Might",
+  "category": "Other Human Factions"
+ },
+ "knuckleduckle": {
+  "name": "Knuckle Duckle",
+  "category": "Automatons"
+ },
+ "koholasaurus": {
+  "name": "Koholasaurus",
+  "category": "Mystical Beasts"
+ },
+ "koholasauruswarriorreefsplitter": {
+  "name": "Koholasaurus Warrior: Reefsplitter",
+  "category": "Other Human Factions"
+ },
+ "koholasauruswarriorwaveshuttler": {
+  "name": "Koholasaurus Warrior: Waveshuttler",
+  "category": "Other Human Factions"
+ },
+ "koholasaurwhelp": {
+  "name": "Koholasaur Whelp",
+  "category": "Mystical Beasts"
+ },
+ "largeanemoslime": {
+  "name": "Large Anemo Slime",
+  "category": "Elemental Lifeforms"
+ },
+ "largecryoslime": {
+  "name": "Large Cryo Slime",
+  "category": "Elemental Lifeforms"
+ },
+ "largedendroslime": {
+  "name": "Large Dendro Slime",
+  "category": "Elemental Lifeforms"
+ },
+ "largeelectroslime": {
+  "name": "Large Electro Slime",
+  "category": "Elemental Lifeforms"
+ },
+ "largegeoslime": {
+  "name": "Large Geo Slime",
+  "category": "Elemental Lifeforms"
+ },
+ "largehydroslime": {
+  "name": "Large Hydro Slime",
+  "category": "Elemental Lifeforms"
+ },
+ "largeovergrownbreacherprimus": {
+  "name": "Large Overgrown Breacher Primus",
+  "category": "The Abyss"
+ },
+ "largepyroslime": {
+  "name": "Large Pyro Slime",
+  "category": "Elemental Lifeforms"
+ },
+ "largeshatterstonebreacherprimus": {
+  "name": "Large Shatterstone Breacher Primus",
+  "category": "The Abyss"
+ },
+ "lasignora": {
+  "name": "La Signora",
+  "category": "Enemies of Note"
+ },
+ "lavadragonstatue": {
+  "name": "Lava Dragon Statue",
+  "category": "Mystical Beasts"
+ },
+ "legatusgolem": {
+  "name": "Legatus Golem",
+  "category": "Mystical Beasts"
+ },
+ "leomastiffguard": {
+  "name": "Leomastiff Guard",
+  "category": "Mystical Beasts"
+ },
+ "longearedstriker": {
+  "name": "Long-Eared Striker",
+  "category": "Mystical Beasts"
+ },
+ "lordoferodedprimalfire": {
+  "name": "Lord of Eroded Primal Fire",
+  "category": "Enemies of Note"
+ },
+ "lordofthehiddendepthswhispererofnightmares": {
+  "name": "Lord of the Hidden Depths: Whisperer of Nightmares",
+  "category": "The Abyss"
+ },
+ "lupusboreasdominatorofwolves": {
+  "name": "Lupus Boreas, Dominator of Wolves",
+  "category": "Enemies of Note"
+ },
+ "magatsumitakenarukaminomikoto": {
+  "name": "Magatsu Mitake Narukami no Mikoto",
+  "category": "Enemies of Note"
+ },
+ "maguukenki": {
+  "name": "Maguu Kenki",
+  "category": "Automatons"
+ },
+ "millennialpearlseahorse": {
+  "name": "Millennial Pearl Seahorse",
+  "category": "Mystical Beasts"
+ },
+ "mirrormaiden": {
+  "name": "Mirror Maiden",
+  "category": "Fatui"
+ },
+ "mutantelectroslime": {
+  "name": "Mutant Electro Slime",
+  "category": "Elemental Lifeforms"
+ },
+ "nimbleharvestermek": {
+  "name": "Nimble Harvester Mek",
+  "category": "Automatons"
+ },
+ "nobushihitsukeban": {
+  "name": "Nobushi: Hitsukeban",
+  "category": "Other Human Factions"
+ },
+ "nobushijintouban": {
+  "name": "Nobushi: Jintouban",
+  "category": "Other Human Factions"
+ },
+ "nobushikikouban": {
+  "name": "Nobushi: Kikouban",
+  "category": "Other Human Factions"
+ },
+ "oceanid": {
+  "name": "Oceanid",
+  "category": "Elemental Lifeforms"
+ },
+ "oprichnikibombardier": {
+  "name": "Oprichniki Bombardier",
+  "category": "Fatui"
+ },
+ "oprichnikifirebladeshocktrooper": {
+  "name": "Oprichniki Fireblade Shock Trooper",
+  "category": "Fatui"
+ },
+ "oprichnikigrenadier": {
+  "name": "Oprichniki Grenadier",
+  "category": "Fatui"
+ },
+ "oprichnikihailstormcannoneer": {
+  "name": "Oprichniki Hailstorm Cannoneer",
+  "category": "Fatui"
+ },
+ "oprichnikilinetrooper": {
+  "name": "Oprichniki Line Trooper",
+  "category": "Fatui"
+ },
+ "oprichnikimedic": {
+  "name": "Oprichniki Medic",
+  "category": "Fatui"
+ },
+ "oprichnikisupporttrooper": {
+  "name": "Oprichniki Support Trooper",
+  "category": "Fatui"
+ },
+ "oprichnikithunderblitzgvardiya": {
+  "name": "Oprichniki Thunderblitz Gvardiya",
+  "category": "Fatui"
+ },
+ "oprichnikivanguard": {
+  "name": "Oprichniki Vanguard",
+  "category": "Fatui"
+ },
+ "overgrownbreacherprimus": {
+  "name": "Overgrown Breacher Primus",
+  "category": "The Abyss"
+ },
+ "perpetualmechanicalarray": {
+  "name": "Perpetual Mechanical Array",
+  "category": "Automatons"
+ },
+ "praetoriangolem": {
+  "name": "Praetorian Golem",
+  "category": "Mystical Beasts"
+ },
+ "precursorssecretsourcematrixofoverseernetwork": {
+  "name": "Precursor's Secret Source Matrix of Overseer Network",
+  "category": "Automatons"
+ },
+ "primalconstructprospector": {
+  "name": "Primal Construct: Prospector",
+  "category": "Automatons"
+ },
+ "primalconstructrepulsor": {
+  "name": "Primal Construct: Repulsor",
+  "category": "Automatons"
+ },
+ "primalconstructreshaper": {
+  "name": "Primal Construct: Reshaper",
+  "category": "Automatons"
+ },
+ "primogeovishap": {
+  "name": "Primo Geovishap",
+  "category": "Mystical Beasts"
+ },
+ "primordialbathysmalvishap": {
+  "name": "Primordial Bathysmal Vishap",
+  "category": "Mystical Beasts"
+ },
+ "pyroabyssmage": {
+  "name": "Pyro Abyss Mage",
+  "category": "The Abyss"
+ },
+ "pyrohilichurlshooter": {
+  "name": "Pyro Hilichurl Shooter",
+  "category": "Hilichurls"
+ },
+ "pyrohypostasis": {
+  "name": "Pyro Hypostasis",
+  "category": "Elemental Lifeforms"
+ },
+ "pyroregisvine": {
+  "name": "Pyro Regisvine",
+  "category": "Mystical Beasts"
+ },
+ "pyroslime": {
+  "name": "Pyro Slime",
+  "category": "Elemental Lifeforms"
+ },
+ "pyrospecter": {
+  "name": "Pyro Specter",
+  "category": "Elemental Lifeforms"
+ },
+ "pyrowhopperflower": {
+  "name": "Pyro Whopperflower",
+  "category": "Mystical Beasts"
+ },
+ "qucusaurus": {
+  "name": "Qucusaurus",
+  "category": "Mystical Beasts"
+ },
+ "qucusauruschick": {
+  "name": "Qucusaurus Chick",
+  "category": "Mystical Beasts"
+ },
+ "qucusauruswarriorblazingsky": {
+  "name": "Qucusaurus Warrior: Blazing Sky",
+  "category": "Other Human Factions"
+ },
+ "qucusauruswarriorheartstarhammer": {
+  "name": "Qucusaurus Warrior: Heartstar Hammer",
+  "category": "Other Human Factions"
+ },
+ "radiantantelope": {
+  "name": "Radiant Antelope",
+  "category": "Mystical Beasts"
+ },
+ "radiantbladehorn": {
+  "name": "Radiant Bladehorn",
+  "category": "Mystical Beasts"
+ },
+ "radiantglacialwolf": {
+  "name": "Radiant Glacial Wolf",
+  "category": "Mystical Beasts"
+ },
+ "radiantlunapod": {
+  "name": "Radiant Lunapod",
+  "category": "Mystical Beasts"
+ },
+ "radiantmoonfly": {
+  "name": "Radiant Moonfly",
+  "category": "Mystical Beasts"
+ },
+ "radiantmoongecko": {
+  "name": "Radiant Moongecko",
+  "category": "Mystical Beasts"
+ },
+ "reconlogmek": {
+  "name": "Recon Log Mek",
+  "category": "Automatons"
+ },
+ "rimebiterbathysmalvishap": {
+  "name": "Rimebiter Bathysmal Vishap",
+  "category": "Mystical Beasts"
+ },
+ "rockcavernouswayobmanifestation": {
+  "name": "Rock-Cavernous Wayob Manifestation",
+  "category": "Mystical Beasts"
+ },
+ "rockfondrifthound": {
+  "name": "Rockfond Rifthound",
+  "category": "The Abyss"
+ },
+ "rockfondrifthoundwhelp": {
+  "name": "Rockfond Rifthound Whelp",
+  "category": "The Abyss"
+ },
+ "rockshieldhilichurlguard": {
+  "name": "Rock Shield Hilichurl Guard",
+  "category": "Hilichurls"
+ },
+ "rockshieldwallmitachurl": {
+  "name": "Rock Shieldwall Mitachurl",
+  "category": "Hilichurls"
+ },
+ "ruggedelderleshy": {
+  "name": "Rugged Elder Leshy",
+  "category": "Mystical Beasts"
+ },
+ "ruincruiser": {
+  "name": "Ruin Cruiser",
+  "category": "Automatons"
+ },
+ "ruindefender": {
+  "name": "Ruin Defender",
+  "category": "Automatons"
+ },
+ "ruindestroyer": {
+  "name": "Ruin Destroyer",
+  "category": "Automatons"
+ },
+ "ruindrakeearthguard": {
+  "name": "Ruin Drake: Earthguard",
+  "category": "Automatons"
+ },
+ "ruindrakeskywatch": {
+  "name": "Ruin Drake: Skywatch",
+  "category": "Automatons"
+ },
+ "ruingrader": {
+  "name": "Ruin Grader",
+  "category": "Automatons"
+ },
+ "ruinguard": {
+  "name": "Ruin Guard",
+  "category": "Automatons"
+ },
+ "ruinhunter": {
+  "name": "Ruin Hunter",
+  "category": "Automatons"
+ },
+ "ruinscout": {
+  "name": "Ruin Scout",
+  "category": "Automatons"
+ },
+ "ruinserpent": {
+  "name": "Ruin Serpent",
+  "category": "Automatons"
+ },
+ "secretsourceautomatonconfigurationdevice": {
+  "name": "Secret Source Automaton: Configuration Device",
+  "category": "Automatons"
+ },
+ "secretsourceautomatonhunterseeker": {
+  "name": "Secret Source Automaton: Hunter-Seeker",
+  "category": "Automatons"
+ },
+ "secretsourceautomatonoverseerdevice": {
+  "name": "Secret Source Automaton: Overseer Device",
+  "category": "Automatons"
+ },
+ "setekhwenut": {
+  "name": "Setekh Wenut",
+  "category": "Mystical Beasts"
+ },
+ "shadowyhuskdefender": {
+  "name": "Shadowy Husk: Defender",
+  "category": "The Abyss"
+ },
+ "shadowyhusklinebreaker": {
+  "name": "Shadowy Husk: Line Breaker",
+  "category": "The Abyss"
+ },
+ "shadowyhuskstandardbearer": {
+  "name": "Shadowy Husk: Standard Bearer",
+  "category": "The Abyss"
+ },
+ "shatterstonebreacherprimus": {
+  "name": "Shatterstone Breacher Primus",
+  "category": "The Abyss"
+ },
+ "shoukinokamitheprodigal": {
+  "name": "Shouki no Kami, the Prodigal",
+  "category": "Enemies of Note"
+ },
+ "solitarysuanni": {
+  "name": "Solitary Suanni",
+  "category": "Mystical Beasts"
+ },
+ "spiritspeakerwarriorcontemplator": {
+  "name": "Spiritspeaker Warrior: Contemplator",
+  "category": "Other Human Factions"
+ },
+ "spiritspeakerwarriordeterminator": {
+  "name": "Spiritspeaker Warrior: Determinator",
+  "category": "Other Human Factions"
+ },
+ "spiritspeakerwarriorpsychokinetic": {
+  "name": "Spiritspeaker Warrior: Psychokinetic",
+  "category": "Other Human Factions"
+ },
+ "sternshieldcrab": {
+  "name": "Sternshield Crab",
+  "category": "Mystical Beasts"
+ },
+ "stonehidelawachurl": {
+  "name": "Stonehide Lawachurl",
+  "category": "Hilichurls"
+ },
+ "stormterror": {
+  "name": "Stormterror",
+  "category": "Enemies of Note"
+ },
+ "stretchyanemofungus": {
+  "name": "Stretchy Anemo Fungus",
+  "category": "Mystical Beasts"
+ },
+ "stretchyelectrofungus": {
+  "name": "Stretchy Electro Fungus",
+  "category": "Mystical Beasts"
+ },
+ "stretchygeofungus": {
+  "name": "Stretchy Geo Fungus",
+  "category": "Mystical Beasts"
+ },
+ "stretchypyrofungus": {
+  "name": "Stretchy Pyro Fungus",
+  "category": "Mystical Beasts"
+ },
+ "superheavylandrovermechanizedfortress": {
+  "name": "Super-Heavy Landrover: Mechanized Fortress",
+  "category": "Fatui"
+ },
+ "suppressionspecialistmek": {
+  "name": "Suppression Specialist Mek",
+  "category": "Automatons"
+ },
+ "surgingcurrentsfrostnightscion": {
+  "name": "Surging Currents: Frostnight Scion",
+  "category": "Elemental Lifeforms"
+ },
+ "swiftsteparmedcourier": {
+  "name": "Swiftstep Armed Courier",
+  "category": "Other Human Factions"
+ },
+ "swiftstepseeker": {
+  "name": "Swiftstep Seeker",
+  "category": "Other Human Factions"
+ },
+ "swiftstepstormscout": {
+  "name": "Swiftstep Storm Scout",
+  "category": "Other Human Factions"
+ },
+ "taintedwatersplittingphantasm": {
+  "name": "Tainted Water-Splitting Phantasm",
+  "category": "Elemental Lifeforms"
+ },
+ "taintedwaterspoutingphantasm": {
+  "name": "Tainted Water-Spouting Phantasm",
+  "category": "Elemental Lifeforms"
+ },
+ "tangledvinesfrostnightscion": {
+  "name": "Tangled Vines: Frostnight Scion",
+  "category": "Elemental Lifeforms"
+ },
+ "tatankasaurus": {
+  "name": "Tatankasaurus",
+  "category": "Mystical Beasts"
+ },
+ "tatankasauruswarriorskybreaker": {
+  "name": "Tatankasaurus Warrior: Skybreaker",
+  "category": "Other Human Factions"
+ },
+ "tatankasauruswarriorspiritlightchaser": {
+  "name": "Tatankasaurus Warrior: Spiritlight Chaser",
+  "category": "Other Human Factions"
+ },
+ "tatankasaurwhelp": {
+  "name": "Tatankasaur Whelp",
+  "category": "Mystical Beasts"
+ },
+ "tenebrousmimiflora": {
+  "name": "Tenebrous Mimiflora",
+  "category": "The Abyss"
+ },
+ "tenebrouspapillatypei": {
+  "name": "Tenebrous Papilla: Type I",
+  "category": "The Abyss"
+ },
+ "tepetlisaurus": {
+  "name": "Tepetlisaurus",
+  "category": "Mystical Beasts"
+ },
+ "tepetlisauruswarriorrockbreakerblade": {
+  "name": "Tepetlisaurus Warrior: Rockbreaker Blade",
+  "category": "Other Human Factions"
+ },
+ "tepetlisauruswarriorshardstriker": {
+  "name": "Tepetlisaurus Warrior: Shard Striker",
+  "category": "Other Human Factions"
+ },
+ "tepetlisaurwhelp": {
+  "name": "Tepetlisaur Whelp",
+  "category": "Mystical Beasts"
+ },
+ "thedoctor": {
+  "name": "The Doctor",
+  "category": "Enemies of Note"
+ },
+ "thegamebeforethegate": {
+  "name": "The Game Before the Gate",
+  "category": "Enemies of Note"
+ },
+ "theknave": {
+  "name": "The Knave",
+  "category": "Enemies of Note"
+ },
+ "thundercravenrifthound": {
+  "name": "Thundercraven Rifthound",
+  "category": "The Abyss"
+ },
+ "thundercravenrifthoundwhelp": {
+  "name": "Thundercraven Rifthound Whelp",
+  "category": "The Abyss"
+ },
+ "thunderhelmlawachurl": {
+  "name": "Thunderhelm Lawachurl",
+  "category": "Hilichurls"
+ },
+ "thunderingwayobmanifestation": {
+  "name": "Thundering Wayob Manifestation",
+  "category": "Mystical Beasts"
+ },
+ "thundermanifestation": {
+  "name": "Thunder Manifestation",
+  "category": "Elemental Lifeforms"
+ },
+ "treasurehoarderscrusher": {
+  "name": "Treasure Hoarders: Crusher",
+  "category": "Other Human Factions"
+ },
+ "treasurehoarderscryopotioneer": {
+  "name": "Treasure Hoarders: Cryo Potioneer",
+  "category": "Other Human Factions"
+ },
+ "treasurehoarderselectropotioneer": {
+  "name": "Treasure Hoarders: Electro Potioneer",
+  "category": "Other Human Factions"
+ },
+ "treasurehoardersgravedigger": {
+  "name": "Treasure Hoarders: Gravedigger",
+  "category": "Other Human Factions"
+ },
+ "treasurehoardershandyman": {
+  "name": "Treasure Hoarders: Handyman",
+  "category": "Other Human Factions"
+ },
+ "treasurehoardershydropotioneer": {
+  "name": "Treasure Hoarders: Hydro Potioneer",
+  "category": "Other Human Factions"
+ },
+ "treasurehoardersmarksman": {
+  "name": "Treasure Hoarders: Marksman",
+  "category": "Other Human Factions"
+ },
+ "treasurehoarderspugilist": {
+  "name": "Treasure Hoarders: Pugilist",
+  "category": "Other Human Factions"
+ },
+ "treasurehoarderspyropotioneer": {
+  "name": "Treasure Hoarders: Pyro Potioneer",
+  "category": "Other Human Factions"
+ },
+ "treasurehoardersscout": {
+  "name": "Treasure Hoarders: Scout",
+  "category": "Other Human Factions"
+ },
+ "treasurehoardersseaman": {
+  "name": "Treasure Hoarders: Seaman",
+  "category": "Other Human Factions"
+ },
+ "underwaterpatrolmek": {
+  "name": "Underwater Patrol Mek",
+  "category": "Automatons"
+ },
+ "underwatersurveymek": {
+  "name": "Underwater Survey Mek",
+  "category": "Automatons"
+ },
+ "unusualhilichurl": {
+  "name": "Unusual Hilichurl",
+  "category": "Hilichurls"
+ },
+ "veiledcloudchaserfrostnightscion": {
+  "name": "Veiled Cloudchaser: Frostnight Scion",
+  "category": "Elemental Lifeforms"
+ },
+ "volkodlakbasher": {
+  "name": "Volkodlak Basher",
+  "category": "Mystical Beasts"
+ },
+ "volkodlaklobber": {
+  "name": "Volkodlak Lobber",
+  "category": "Mystical Beasts"
+ },
+ "volkodlakraider": {
+  "name": "Volkodlak Raider",
+  "category": "Mystical Beasts"
+ },
+ "volkodlaksharpshooter": {
+  "name": "Volkodlak Sharpshooter",
+  "category": "Mystical Beasts"
+ },
+ "voywolfhunter": {
+  "name": "Voywolf Hunter",
+  "category": "Mystical Beasts"
+ },
+ "watcherfallenvigil": {
+  "name": "Watcher: Fallen Vigil",
+  "category": "Automatons"
+ },
+ "wavebinder": {
+  "name": "Wavebinder",
+  "category": "Mystical Beasts"
+ },
+ "waywardhermeticspiritspeaker": {
+  "name": "Wayward Hermetic Spiritspeaker",
+  "category": "Other Human Factions"
+ },
+ "whirlingcryofungus": {
+  "name": "Whirling Cryo Fungus",
+  "category": "Mystical Beasts"
+ },
+ "whirlingelectrofungus": {
+  "name": "Whirling Electro Fungus",
+  "category": "Mystical Beasts"
+ },
+ "whirlingpyrofungus": {
+  "name": "Whirling Pyro Fungus",
+  "category": "Mystical Beasts"
+ },
+ "wildernessexile": {
+  "name": "Wilderness Exile",
+  "category": "The Abyss"
+ },
+ "wildernesshunter": {
+  "name": "Wilderness Hunter",
+  "category": "The Abyss"
+ },
+ "windoperative": {
+  "name": "Wind Operative",
+  "category": "Fatui"
+ },
+ "wingedcryoshroom": {
+  "name": "Winged Cryoshroom",
+  "category": "Mystical Beasts"
+ },
+ "wingeddendroshroom": {
+  "name": "Winged Dendroshroom",
+  "category": "Mystical Beasts"
+ },
+ "wingedhalberdknight": {
+  "name": "Winged Halberd-Knight",
+  "category": "Mystical Beasts"
+ },
+ "wingedsoarerknight": {
+  "name": "Winged Soarer Knight",
+  "category": "Mystical Beasts"
+ },
+ "wingedwarriorfeathershedder": {
+  "name": "Winged Warrior: Feathershedder",
+  "category": "Other Human Factions"
+ },
+ "wingedwarriorskymaster": {
+  "name": "Winged Warrior: Skymaster",
+  "category": "Other Human Factions"
+ },
+ "wingedwarriorskysoarer": {
+  "name": "Winged Warrior: Skysoarer",
+  "category": "Other Human Factions"
+ },
+ "woodenshieldhilichurlguard": {
+  "name": "Wooden Shield Hilichurl Guard",
+  "category": "Hilichurls"
+ },
+ "woodenshieldwallmitachurl": {
+  "name": "Wooden Shieldwall Mitachurl",
+  "category": "Hilichurls"
+ },
+ "xuanwenbeast": {
+  "name": "Xuanwen Beast",
+  "category": "Mystical Beasts"
+ },
+ "yumkasaurus": {
+  "name": "Yumkasaurus",
+  "category": "Mystical Beasts"
+ },
+ "yumkasauruswarriorflowingskyfire": {
+  "name": "Yumkasaurus Warrior: Flowing Skyfire",
+  "category": "Other Human Factions"
+ },
+ "yumkasauruswarriorwhirlingleaves": {
+  "name": "Yumkasaurus Warrior: Whirling Leaves",
+  "category": "Other Human Factions"
+ },
+ "yumkasaurwhelp": {
+  "name": "Yumkasaur Whelp",
+  "category": "Mystical Beasts"
+ }
+}

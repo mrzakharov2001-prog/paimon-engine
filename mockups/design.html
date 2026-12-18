@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Paimon Choice — макет</title>
+<title>Paimon’s Choice — макет</title>
 <style>
 :root{--bg:#0b1030;--bg2:#1b2158;--panel:rgba(22,28,70,.78);--line:rgba(240,207,130,.35);--txt:#f4f1ff;--mut:#a9abd4;--acc:#f0cf82;--onacc:#231a05;--r:18px;--font:system-ui,-apple-system,"Segoe UI",sans-serif;--head:Georgia,"Times New Roman",serif}
 body[data-v="b"]{--bg:#efe4cc;--bg2:#d9c59c;--panel:rgba(255,250,236,.9);--line:rgba(122,86,40,.35);--txt:#3b2b18;--mut:#7d6a4c;--acc:#9a5b23;--onacc:#fff6e6;--r:8px}
@@ -105,7 +105,7 @@ const C=[['Hutao','Ху Тао','Hu Tao','#c4452d'],['Ayaka','Аяка','Ayaka',
 const UI='https://enka.network/ui/';
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let lang=store.get('pc_lang')||'ru',tab=0,hero=null,step=0;
-const logo=`<svg viewBox="0 0 100 100" fill="none" stroke="#f0cf82" stroke-width="2"><ellipse cx="50" cy="50" rx="45" ry="17" transform="rotate(-24 50 50)" opacity=".6"/><path fill="#f0cf82" stroke="none" d="M50 6C54 36 64 46 94 50 64 54 54 64 50 94 46 64 36 54 6 50 36 46 46 36 50 6Z"/><circle cx="50" cy="50" r="8" fill="#171d52"/><circle cx="87" cy="33" r="4" fill="#fff" stroke="none"/></svg><b>Paimon Choice</b>`;
+const logo=`<svg viewBox="0 0 100 100" fill="none" stroke="#f0cf82" stroke-width="2"><ellipse cx="50" cy="50" rx="45" ry="17" transform="rotate(-24 50 50)" opacity=".6"/><path fill="#f0cf82" stroke="none" d="M50 6C54 36 64 46 94 50 64 54 54 64 50 94 46 64 36 54 6 50 36 46 46 36 50 6Z"/><circle cx="50" cy="50" r="8" fill="#171d52"/><circle cx="87" cy="33" r="4" fill="#fff" stroke="none"/></svg><b>Paimon’s Choice</b>`;
 const ava=c=>`<div class="ava" style="--el:${c[3]}">${c[1][0]}<img alt="" src="${UI}UI_AvatarIcon_${c[0]}.png" onerror="this.remove()"></div>`;
 function render(){
   const t=T[lang];document.documentElement.lang=lang;

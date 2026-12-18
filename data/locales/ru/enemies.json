@@ -1,0 +1,1406 @@
+{
+ "abyssheraldfrostfall": {
+  "name": "Вестник Бездны: Наступление хлада",
+  "category": "Бездна"
+ },
+ "abyssheraldwickedtorrents": {
+  "name": "Вестник Бездны: Злые течения",
+  "category": "Бездна"
+ },
+ "abysslectorfathomlessflames": {
+  "name": "Чтец Бездны: Пламя бездны",
+  "category": "Бездна"
+ },
+ "abysslectorvioletlightning": {
+  "name": "Чтец Бездны: Пурпурная молния",
+  "category": "Бездна"
+ },
+ "aeonblightdrake": {
+  "name": "Дракон вечных бедствий",
+  "category": "Автоматоны"
+ },
+ "algorithmofsemiintransientmatrixofoverseernetwork": {
+  "name": "Алгоритм полуизвечной матрицы оператора наблюдения",
+  "category": "Автоматоны"
+ },
+ "alldevouringnarwhal": {
+  "name": "Всепожирающий нарвал",
+  "category": "Враги, достойные упоминания"
+ },
+ "anemohilichurlrogue": {
+  "name": "Анемо хиличурл-изгой",
+  "category": "Хиличурлы"
+ },
+ "anemohypostasis": {
+  "name": "Анемо гипостазис",
+  "category": "Элементальные существа"
+ },
+ "anemosamachurl": {
+  "name": "Анемо шамачурл",
+  "category": "Хиличурлы"
+ },
+ "anemoslime": {
+  "name": "Анемо слайм",
+  "category": "Элементальные существа"
+ },
+ "anemospecter": {
+  "name": "Анемо призрак",
+  "category": "Элементальные существа"
+ },
+ "angelicseahare": {
+  "name": "Милый морской заяц",
+  "category": "Мистические звери"
+ },
+ "annihilationspecialistmek": {
+  "name": "Спецмек: Ликвидация",
+  "category": "Автоматоны"
+ },
+ "areaalertmek": {
+  "name": "Мек: Сигнализация области",
+  "category": "Автоматоны"
+ },
+ "arithmeticenhancermek": {
+  "name": "Мек: Улучшение вычислений",
+  "category": "Автоматоны"
+ },
+ "armoredcrab": {
+  "name": "Бронекраб",
+  "category": "Мистические звери"
+ },
+ "assaultspecialistmek": {
+  "name": "Спецмек: Штурм",
+  "category": "Автоматоны"
+ },
+ "azhdaha": {
+  "name": "Аждаха",
+  "category": "Враги, достойные упоминания"
+ },
+ "balloctopus": {
+  "name": "Шаровидный осьминог",
+  "category": "Мистические звери"
+ },
+ "bitingcoldwayobmanifestation": {
+  "name": "Воплощение Вайоб пронизывающего хлада",
+  "category": "Мистические звери"
+ },
+ "blackserpentknightrockbreakerax": {
+  "name": "Рыцарь Чёрного Змея: Крушащая камни секира",
+  "category": "Бездна"
+ },
+ "blackserpentknightwindcutter": {
+  "name": "Рыцарь Чёрного Змея: Разрезающий ветер",
+  "category": "Бездна"
+ },
+ "blazingaxemitachurl": {
+  "name": "Митачурл с огненным топором",
+  "category": "Хиличурлы"
+ },
+ "blazingbrilliancefrostnightscion": {
+  "name": "Пылающее сияние: Потомок морозной ночи",
+  "category": "Элементальные существа"
+ },
+ "blubberbeast": {
+  "name": "Пухлень",
+  "category": "Мистические звери"
+ },
+ "bolteaterbathysmalvishap": {
+  "name": "Вишап глубин: Громоглот",
+  "category": "Мистические звери"
+ },
+ "bubblerseahorse": {
+  "name": "Сильный конёк-пузырёк",
+  "category": "Мистические звери"
+ },
+ "bubblyseahorse": {
+  "name": "Конёк-пузырёк",
+  "category": "Мистические звери"
+ },
+ "burningaflamewayobmanifestation": {
+  "name": "Воплощение Вайоб губительного пламени",
+  "category": "Мистические звери"
+ },
+ "channelcontact": {
+  "name": "Связной канала",
+  "category": "Мистические звери"
+ },
+ "cherubicseahare": {
+  "name": "Премилый морской заяц",
+  "category": "Мистические звери"
+ },
+ "childe": {
+  "name": "Чайльд",
+  "category": "Враги, достойные упоминания"
+ },
+ "chimericarmoredbeast": {
+  "name": "Бронешлемовый зверь",
+  "category": "Мистические звери"
+ },
+ "chimericburrowbeast": {
+  "name": "Химера-землерой",
+  "category": "Мистические звери"
+ },
+ "chimericcrocohoof": {
+  "name": "Копытная химера-крокодил",
+  "category": "Мистические звери"
+ },
+ "chimerichornedbear": {
+  "name": "Рогатая химера-медведь",
+  "category": "Мистические звери"
+ },
+ "chimericskorp": {
+  "name": "Химера-скорпион",
+  "category": "Мистические звери"
+ },
+ "chimericwingedelephant": {
+  "name": "Крылатая химера-слон",
+  "category": "Мистические звери"
+ },
+ "chimericwingedlion": {
+  "name": "Крылатая химера-лев",
+  "category": "Мистические звери"
+ },
+ "closecombatscoutlandcruiser": {
+  "name": "Сухопутный крейсер: Разведчик ближнего боя",
+  "category": "Фатуи"
+ },
+ "closecombatstormlandcruiser": {
+  "name": "Сухопутный крейсер: Штурмовик ближнего боя",
+  "category": "Фатуи"
+ },
+ "consecratedfangedbeast": {
+  "name": "Священный клыкастый зверь",
+  "category": "Мистические звери"
+ },
+ "consecratedflyingserpent": {
+  "name": "Священный летучий змей",
+  "category": "Мистические звери"
+ },
+ "consecratedhornedcrocodile": {
+  "name": "Священный рогатый крокодил",
+  "category": "Мистические звери"
+ },
+ "consecratedredvulture": {
+  "name": "Священный красный стервятник",
+  "category": "Мистические звери"
+ },
+ "consecratedscorpion": {
+  "name": "Священный скорпион",
+  "category": "Мистические звери"
+ },
+ "constructionspecialistmek": {
+  "name": "Спецмек: Строительство",
+  "category": "Автоматоны"
+ },
+ "cracklingaxemitachurl": {
+  "name": "Митачурл с электрическим топором",
+  "category": "Хиличурлы"
+ },
+ "cryoabyssmage": {
+  "name": "Крио маг Бездны",
+  "category": "Бездна"
+ },
+ "cryocicin": {
+  "name": "Крио цицин",
+  "category": "Мистические звери"
+ },
+ "cryohilichurlgrenadier": {
+  "name": "Крио хиличурл-гренадёр",
+  "category": "Хиличурлы"
+ },
+ "cryohilichurlshooter": {
+  "name": "Крио хиличурл-стрелок",
+  "category": "Хиличурлы"
+ },
+ "cryohypostasis": {
+  "name": "Крио гипостазис",
+  "category": "Элементальные существа"
+ },
+ "cryoregisvine": {
+  "name": "Крио папоротник",
+  "category": "Мистические звери"
+ },
+ "cryosamachurl": {
+  "name": "Крио шамачурл",
+  "category": "Хиличурлы"
+ },
+ "cryoslime": {
+  "name": "Крио слайм",
+  "category": "Элементальные существа"
+ },
+ "cryospecter": {
+  "name": "Крио призрак",
+  "category": "Элементальные существа"
+ },
+ "cryowhopperflower": {
+  "name": "Крио попрыгунья",
+  "category": "Мистические звери"
+ },
+ "cuttingedgeallpurposescoutlandcruiser": {
+  "name": "Сухопутный крейсер: Новейший многоцелевой разведчик",
+  "category": "Фатуи"
+ },
+ "cuttingedgeallpurposestormlandcruiser": {
+  "name": "Сухопутный крейсер: Новейший многоцелевой штурмовик",
+  "category": "Фатуи"
+ },
+ "cuttingedgefiresupportgroundeffectlandcruiser": {
+  "name": "Сухопутный крейсер: Новейшая наземная огневая поддержка",
+  "category": "Фатуи"
+ },
+ "deepwaterassaultmek": {
+  "name": "Глубоководный штурмовой мек",
+  "category": "Автоматоны"
+ },
+ "dendrohypostasis": {
+  "name": "Дендро гипостазис",
+  "category": "Элементальные существа"
+ },
+ "dendrosamachurl": {
+  "name": "Дендро шамачурл",
+  "category": "Хиличурлы"
+ },
+ "dendroslime": {
+  "name": "Дендро слайм",
+  "category": "Элементальные существа"
+ },
+ "dendrospecter": {
+  "name": "Дендро призрак",
+  "category": "Элементальные существа"
+ },
+ "domainkeeper": {
+  "name": "Хранитель измерения",
+  "category": "Автоматоны"
+ },
+ "electroabyssmage": {
+  "name": "Электро маг Бездны",
+  "category": "Бездна"
+ },
+ "electrocicin": {
+  "name": "Электро цицин",
+  "category": "Мистические звери"
+ },
+ "electrohilichurlgrenadier": {
+  "name": "Электро хиличурл-гренадёр",
+  "category": "Хиличурлы"
+ },
+ "electrohilichurlshooter": {
+  "name": "Электро хиличурл-стрелок",
+  "category": "Хиличурлы"
+ },
+ "electrohypostasis": {
+  "name": "Электро гипостазис",
+  "category": "Элементальные существа"
+ },
+ "electroregisvine": {
+  "name": "Электро папоротник",
+  "category": "Мистические звери"
+ },
+ "electrosamachurl": {
+  "name": "Электро шамачурл",
+  "category": "Хиличурлы"
+ },
+ "electroslime": {
+  "name": "Электро слайм",
+  "category": "Элементальные существа"
+ },
+ "electrospecter": {
+  "name": "Электро призрак",
+  "category": "Элементальные существа"
+ },
+ "electrowhopperflower": {
+  "name": "Электро попрыгунья",
+  "category": "Мистические звери"
+ },
+ "emperoroffireandiron": {
+  "name": "Император огня и железа",
+  "category": "Мистические звери"
+ },
+ "eremiteaxevanguard": {
+  "name": "Топорник Пустынников",
+  "category": "Прочие человеческие фракции"
+ },
+ "eremitecrossbow": {
+  "name": "Арбалетчик Пустынников",
+  "category": "Прочие человеческие фракции"
+ },
+ "eremitedaythunder": {
+  "name": "Пустынник: Полуденный гром",
+  "category": "Прочие человеческие фракции"
+ },
+ "eremitedesertclearwater": {
+  "name": "Пустынник: Родник в песках",
+  "category": "Прочие человеческие фракции"
+ },
+ "eremitefloralringdancer": {
+  "name": "Пустынник: Танцовщица лиственного круга",
+  "category": "Прочие человеческие фракции"
+ },
+ "eremitegalehunter": {
+  "name": "Пустынник: Охотница ветров",
+  "category": "Прочие человеческие фракции"
+ },
+ "eremitelinebreaker": {
+  "name": "Штурмовик Пустынников",
+  "category": "Прочие человеческие фракции"
+ },
+ "eremiteravenbeakhalberdier": {
+  "name": "Алебардщик Пустынников",
+  "category": "Прочие человеческие фракции"
+ },
+ "eremitescorchingloremaster": {
+  "name": "Пустынник: Пылающий повествователь",
+  "category": "Прочие человеческие фракции"
+ },
+ "eremitestoneenchanter": {
+  "name": "Пустынник: Зачарователь камней",
+  "category": "Прочие человеческие фракции"
+ },
+ "eremitesunfrost": {
+  "name": "Пустынник: Пылающий лёд",
+  "category": "Прочие человеческие фракции"
+ },
+ "eremitesworddancer": {
+  "name": "Мечник Пустынников",
+  "category": "Прочие человеческие фракции"
+ },
+ "erodingavataroflava": {
+  "name": "Разлагающееся воплощение лавы",
+  "category": "Мистические звери"
+ },
+ "experimentalfieldgenerator": {
+  "name": "Экспериментальный генератор поля",
+  "category": "Автоматоны"
+ },
+ "eyeofthestorm": {
+  "name": "Глаз бури",
+  "category": "Элементальные существа"
+ },
+ "fangedzealot": {
+  "name": "Безумец с бивнями",
+  "category": "Мистические звери"
+ },
+ "fatuicryocicinmage": {
+  "name": "Фатуи: Маг Крио цицинов",
+  "category": "Фатуи"
+ },
+ "fatuielectrocicinmage": {
+  "name": "Фатуи: Маг Электро цицинов",
+  "category": "Фатуи"
+ },
+ "fatuipyroagent": {
+  "name": "Фатуи: Пиро агент",
+  "category": "Фатуи"
+ },
+ "fatuiskirmisheranemoboxervanguard": {
+  "name": "Застрельщик Фатуи: Анемо борец",
+  "category": "Фатуи"
+ },
+ "fatuiskirmishercryogunnerlegionnaire": {
+  "name": "Застрельщик Фатуи: Крио бомбардир",
+  "category": "Фатуи"
+ },
+ "fatuiskirmisherelectrohammervanguard": {
+  "name": "Застрельщик Фатуи: Электро молотобоец",
+  "category": "Фатуи"
+ },
+ "fatuiskirmishergeochanterbracer": {
+  "name": "Застрельщик Фатуи: Гео заклинатель",
+  "category": "Фатуи"
+ },
+ "fatuiskirmisherhydrogunnerlegionnaire": {
+  "name": "Застрельщик Фатуи: Гидро бомбардир",
+  "category": "Фатуи"
+ },
+ "fatuiskirmisherpyroslingerbracer": {
+  "name": "Застрельщик Фатуи: Пиро мушкетёр",
+  "category": "Фатуи"
+ },
+ "ferociouswarriorgrappler": {
+  "name": "Свирепый воин: Ловец",
+  "category": "Прочие человеческие фракции"
+ },
+ "ferociouswarriorhumanram": {
+  "name": "Свирепый воин: Таран",
+  "category": "Прочие человеческие фракции"
+ },
+ "ferociouswarriorwrestler": {
+  "name": "Свирепый воин: Борец",
+  "category": "Прочие человеческие фракции"
+ },
+ "fisherofhiddendepths": {
+  "name": "Рыболов скрытых глубин",
+  "category": "Бездна"
+ },
+ "floatinganemofungus": {
+  "name": "Парящий Анемо плесенник",
+  "category": "Мистические звери"
+ },
+ "floatingdendrofungus": {
+  "name": "Парящий Дендро плесенник",
+  "category": "Мистические звери"
+ },
+ "floatinghydrofungus": {
+  "name": "Парящий Гидро плесенник",
+  "category": "Мистические звери"
+ },
+ "flowingbladegreasesaw": {
+  "name": "Клинок течений: Режущий",
+  "category": "Прочие человеческие фракции"
+ },
+ "flowingbladeharpoonthrower": {
+  "name": "Клинок течений: Метатель гарпуна",
+  "category": "Прочие человеческие фракции"
+ },
+ "flowingbladeskirmisher": {
+  "name": "Клинок течений: Налётчица",
+  "category": "Прочие человеческие фракции"
+ },
+ "flowinvertedwayobmanifestation": {
+  "name": "Воплощение Вайоб обращённого течения",
+  "category": "Мистические звери"
+ },
+ "fluidavataroflava": {
+  "name": "Текучее воплощение лавы",
+  "category": "Мистические звери"
+ },
+ "foliarswiftwayobmanifestation": {
+  "name": "Воплощение Вайоб стремительности и листвы",
+  "category": "Мистические звери"
+ },
+ "forcerecongroundeffectlandcruiser": {
+  "name": "Сухопутный крейсер: Наземный разведчик",
+  "category": "Фатуи"
+ },
+ "forcereconscoutlandcruiser": {
+  "name": "Сухопутный крейсер: Разведчик наблюдения",
+  "category": "Фатуи"
+ },
+ "forcereconstormlandcruiser": {
+  "name": "Сухопутный крейсер: Штурмовой разведчик",
+  "category": "Фатуи"
+ },
+ "forgedsandinterrogator": {
+  "name": "Кованый песок: Допросчица",
+  "category": "Прочие человеческие фракции"
+ },
+ "forgedsandjavelineer": {
+  "name": "Кованый песок: Копьеносец",
+  "category": "Прочие человеческие фракции"
+ },
+ "forgedsandshieldbreaker": {
+  "name": "Кованый песок: Крушитель щитов",
+  "category": "Прочие человеческие фракции"
+ },
+ "frostarmlawachurl": {
+  "name": "Лавачурл с инеевым панцирем",
+  "category": "Хиличурлы"
+ },
+ "frostnightherra": {
+  "name": "Повелитель морозной ночи",
+  "category": "Элементальные существа"
+ },
+ "frostoperative": {
+  "name": "Оперативник мороза",
+  "category": "Фатуи"
+ },
+ "furnaceshellmountainweasel": {
+  "name": "Термопанцирный горный хорь",
+  "category": "Мистические звери"
+ },
+ "geohypostasis": {
+  "name": "Гео гипостазис",
+  "category": "Элементальные существа"
+ },
+ "geologicalsurveymek": {
+  "name": "Мек: Геологоразведка",
+  "category": "Автоматоны"
+ },
+ "geosamachurl": {
+  "name": "Гео шамачурл",
+  "category": "Хиличурлы"
+ },
+ "geoslime": {
+  "name": "Гео слайм",
+  "category": "Элементальные существа"
+ },
+ "geospecter": {
+  "name": "Гео призрак",
+  "category": "Элементальные существа"
+ },
+ "geovishap": {
+  "name": "Геовишап",
+  "category": "Мистические звери"
+ },
+ "geovishaphatchling": {
+  "name": "Детёныш геовишапа",
+  "category": "Мистические звери"
+ },
+ "gildedsunshardfrostnightscion": {
+  "name": "Золотой осколок солнца: Потомок морозной ночи",
+  "category": "Элементальные существа"
+ },
+ "glacialwarden": {
+  "name": "Стражник льдов",
+  "category": "Мистические звери"
+ },
+ "glaciomancer": {
+  "name": "Колдун льдов",
+  "category": "Мистические звери"
+ },
+ "gleamingchargefrostnightscion": {
+  "name": "Сияющая молния: Потомок морозной ночи",
+  "category": "Элементальные существа"
+ },
+ "gluttonousyumkasaurmountainking": {
+  "name": "Прожорливый Горный король-юмказавр",
+  "category": "Мистические звери"
+ },
+ "goldenwolflord": {
+  "name": "Золотой волчий вожак",
+  "category": "Бездна"
+ },
+ "goldflamequcusaurtyrant": {
+  "name": "Кукузавр-тиран золотого пламени",
+  "category": "Мистические звери"
+ },
+ "groundedgeoshroom": {
+  "name": "Земляной Гео моровик",
+  "category": "Мистические звери"
+ },
+ "groundedhydroshroom": {
+  "name": "Земляной Гидро моровик",
+  "category": "Мистические звери"
+ },
+ "guardianbladeofdriftingsnow": {
+  "name": "Разящая вьюга",
+  "category": "Мистические звери"
+ },
+ "guardianofapepsoasis": {
+  "name": "Страж оазиса Апеп",
+  "category": "Враги, достойные упоминания"
+ },
+ "hatjellyfish": {
+  "name": "Шляповидная медуза",
+  "category": "Мистические звери"
+ },
+ "hilichurl": {
+  "name": "Хиличурл",
+  "category": "Хиличурлы"
+ },
+ "hilichurlberserker": {
+  "name": "Хиличурл-берсерк",
+  "category": "Хиличурлы"
+ },
+ "hilichurlfighter": {
+  "name": "Хиличурл-боец",
+  "category": "Хиличурлы"
+ },
+ "hilichurlgrenadier": {
+  "name": "Хиличурл-гренадёр",
+  "category": "Хиличурлы"
+ },
+ "hilichurlshooter": {
+  "name": "Хиличурл-стрелок",
+  "category": "Хиличурлы"
+ },
+ "huntersray": {
+  "name": "Остроскат",
+  "category": "Мистические звери"
+ },
+ "hydroabyssmage": {
+  "name": "Гидро маг Бездны",
+  "category": "Бездна"
+ },
+ "hydrocicin": {
+  "name": "Гидро цицин",
+  "category": "Мистические звери"
+ },
+ "hydrohilichurlrogue": {
+  "name": "Гидро хиличурл-изгой",
+  "category": "Хиличурлы"
+ },
+ "hydrohypostasis": {
+  "name": "Гидро гипостазис",
+  "category": "Элементальные существа"
+ },
+ "hydrosamachurl": {
+  "name": "Гидро шамачурл",
+  "category": "Хиличурлы"
+ },
+ "hydroslime": {
+  "name": "Гидро слайм",
+  "category": "Элементальные существа"
+ },
+ "hydrospecter": {
+  "name": "Гидро призрак",
+  "category": "Элементальные существа"
+ },
+ "hydrotulpa": {
+  "name": "Гидротульпа",
+  "category": "Элементальные существа"
+ },
+ "iceboundreflection": {
+  "name": "Ледяное отражение",
+  "category": "Элементальные существа"
+ },
+ "iceshieldhilichurlguard": {
+  "name": "Хиличурл с ледяным щитом",
+  "category": "Хиличурлы"
+ },
+ "iceshieldwallmitachurl": {
+  "name": "Митачурл с ледяным щитом",
+  "category": "Хиличурлы"
+ },
+ "icewindsuite": {
+  "name": "Сюита ледяного ветра",
+  "category": "Автоматоны"
+ },
+ "icycrystalfrostnightscion": {
+  "name": "Ледяной кристалл: Потомок морозной ночи",
+  "category": "Элементальные существа"
+ },
+ "iktomisaurus": {
+  "name": "Иктомизавр",
+  "category": "Мистические звери"
+ },
+ "iktomisauruschick": {
+  "name": "Детёныш иктомизавра",
+  "category": "Мистические звери"
+ },
+ "iktomisauruswarriorcryocrystalcannon": {
+  "name": "Иктомизавр-воин: Криокристаллическая пушка",
+  "category": "Прочие человеческие фракции"
+ },
+ "iktomisauruswarrioricytidebearer": {
+  "name": "Иктомизавр-воин: Несущий ледяную волну",
+  "category": "Прочие человеческие фракции"
+ },
+ "ildottore": {
+  "name": "Дотторе",
+  "category": "Враги, достойные упоминания"
+ },
+ "immortalconstruct": {
+  "name": "Бессмертный конструкт",
+  "category": "Мистические звери"
+ },
+ "iniquitousbaptist": {
+  "name": "Чудовищный креститель",
+  "category": "Бездна"
+ },
+ "jadeplumeterrorshroom": {
+  "name": "Пернатый плесенник",
+  "category": "Мистические звери"
+ },
+ "juveniletreesegment": {
+  "name": "Часть молодого дерева",
+  "category": "Мистические звери"
+ },
+ "kairagidancingthunder": {
+  "name": "Кайраги: Громовое вознесение",
+  "category": "Прочие человеческие фракции"
+ },
+ "kairagifierymight": {
+  "name": "Кайраги: Огненная мощь",
+  "category": "Прочие человеческие фракции"
+ },
+ "knuckleduckle": {
+  "name": "Железный утёнок",
+  "category": "Автоматоны"
+ },
+ "koholasaurus": {
+  "name": "Кохолазавр",
+  "category": "Мистические звери"
+ },
+ "koholasauruswarriorreefsplitter": {
+  "name": "Кохолазавр-воин: Дробящая рифы",
+  "category": "Прочие человеческие фракции"
+ },
+ "koholasauruswarriorwaveshuttler": {
+  "name": "Кохолазавр-воин: Пронзающая волны",
+  "category": "Прочие человеческие фракции"
+ },
+ "koholasaurwhelp": {
+  "name": "Детёныш кохолазавра",
+  "category": "Мистические звери"
+ },
+ "largeanemoslime": {
+  "name": "Большой Анемо слайм",
+  "category": "Элементальные существа"
+ },
+ "largecryoslime": {
+  "name": "Большой Крио слайм",
+  "category": "Элементальные существа"
+ },
+ "largedendroslime": {
+  "name": "Большой Дендро слайм",
+  "category": "Элементальные существа"
+ },
+ "largeelectroslime": {
+  "name": "Большой Электро слайм",
+  "category": "Элементальные существа"
+ },
+ "largegeoslime": {
+  "name": "Большой Гео слайм",
+  "category": "Элементальные существа"
+ },
+ "largehydroslime": {
+  "name": "Большой Гидро слайм",
+  "category": "Элементальные существа"
+ },
+ "largeovergrownbreacherprimus": {
+  "name": "Большой прорастающий протоген расщелин",
+  "category": "Бездна"
+ },
+ "largepyroslime": {
+  "name": "Большой Пиро слайм",
+  "category": "Элементальные существа"
+ },
+ "largeshatterstonebreacherprimus": {
+  "name": "Большой камнедробящий протоген расщелин",
+  "category": "Бездна"
+ },
+ "lasignora": {
+  "name": "Синьора",
+  "category": "Враги, достойные упоминания"
+ },
+ "lavadragonstatue": {
+  "name": "Статуя лавового дракона",
+  "category": "Мистические звери"
+ },
+ "legatusgolem": {
+  "name": "Легат големов",
+  "category": "Мистические звери"
+ },
+ "leomastiffguard": {
+  "name": "Левмастиф-страж",
+  "category": "Мистические звери"
+ },
+ "longearedstriker": {
+  "name": "Длинноухий штурмовик",
+  "category": "Мистические звери"
+ },
+ "lordoferodedprimalfire": {
+  "name": "Владыка истлевшего первобытного пламени",
+  "category": "Враги, достойные упоминания"
+ },
+ "lordofthehiddendepthswhispererofnightmares": {
+  "name": "Повелитель скрытых глубин: Шёпот кошмаров",
+  "category": "Бездна"
+ },
+ "lupusboreasdominatorofwolves": {
+  "name": "Лупус Бореалис, Волчий лорд",
+  "category": "Враги, достойные упоминания"
+ },
+ "magatsumitakenarukaminomikoto": {
+  "name": "Магацу митакэ Наруками но микото",
+  "category": "Враги, достойные упоминания"
+ },
+ "maguukenki": {
+  "name": "Магу кэнки",
+  "category": "Автоматоны"
+ },
+ "millennialpearlseahorse": {
+  "name": "Морской конёк тысячелетней жемчужины",
+  "category": "Мистические звери"
+ },
+ "mirrormaiden": {
+  "name": "Зеркальная дева Фатуи",
+  "category": "Фатуи"
+ },
+ "mutantelectroslime": {
+  "name": "Электро слайм-мутант",
+  "category": "Элементальные существа"
+ },
+ "nimbleharvestermek": {
+  "name": "Мек: Быстрый сбор",
+  "category": "Автоматоны"
+ },
+ "nobushihitsukeban": {
+  "name": "Нобуси: Хицукэбан",
+  "category": "Прочие человеческие фракции"
+ },
+ "nobushijintouban": {
+  "name": "Нобуси: Дзинтобан",
+  "category": "Прочие человеческие фракции"
+ },
+ "nobushikikouban": {
+  "name": "Нобуси: Кикобан",
+  "category": "Прочие человеческие фракции"
+ },
+ "oceanid": {
+  "name": "Океанид",
+  "category": "Элементальные существа"
+ },
+ "oprichnikibombardier": {
+  "name": "Опричник: Бомбардир",
+  "category": "Фатуи"
+ },
+ "oprichnikifirebladeshocktrooper": {
+  "name": "Опричник: Штурмовик огненного клинка",
+  "category": "Фатуи"
+ },
+ "oprichnikigrenadier": {
+  "name": "Опричник: Гренадёр",
+  "category": "Фатуи"
+ },
+ "oprichnikihailstormcannoneer": {
+  "name": "Опричник: Град-канонир",
+  "category": "Фатуи"
+ },
+ "oprichnikilinetrooper": {
+  "name": "Опричник: Боец фронта",
+  "category": "Фатуи"
+ },
+ "oprichnikimedic": {
+  "name": "Опричник: Санитар",
+  "category": "Фатуи"
+ },
+ "oprichnikisupporttrooper": {
+  "name": "Опричник: Боец поддержки",
+  "category": "Фатуи"
+ },
+ "oprichnikithunderblitzgvardiya": {
+  "name": "Опричник: Громовой гвардеец",
+  "category": "Фатуи"
+ },
+ "oprichnikivanguard": {
+  "name": "Опричник: Боец авангарда",
+  "category": "Фатуи"
+ },
+ "overgrownbreacherprimus": {
+  "name": "Прорастающий протоген расщелин",
+  "category": "Бездна"
+ },
+ "perpetualmechanicalarray": {
+  "name": "Бесконечный механический массив",
+  "category": "Автоматоны"
+ },
+ "praetoriangolem": {
+  "name": "Преторианец",
+  "category": "Мистические звери"
+ },
+ "precursorssecretsourcematrixofoverseernetwork": {
+  "name": "Предтечная секретная система матрицы оператора наблюдения",
+  "category": "Автоматоны"
+ },
+ "primalconstructprospector": {
+  "name": "Первозданная конструкция: Разведчик",
+  "category": "Автоматоны"
+ },
+ "primalconstructrepulsor": {
+  "name": "Первозданная конструкция: Репульсор",
+  "category": "Автоматоны"
+ },
+ "primalconstructreshaper": {
+  "name": "Первозданная конструкция: Формирователь",
+  "category": "Автоматоны"
+ },
+ "primogeovishap": {
+  "name": "Древний геовишап",
+  "category": "Мистические звери"
+ },
+ "primordialbathysmalvishap": {
+  "name": "Вишап глубин: Исток",
+  "category": "Мистические звери"
+ },
+ "pyroabyssmage": {
+  "name": "Пиро маг Бездны",
+  "category": "Бездна"
+ },
+ "pyrohilichurlshooter": {
+  "name": "Пиро хиличурл-стрелок",
+  "category": "Хиличурлы"
+ },
+ "pyrohypostasis": {
+  "name": "Пиро гипостазис",
+  "category": "Элементальные существа"
+ },
+ "pyroregisvine": {
+  "name": "Пиро орхидея",
+  "category": "Мистические звери"
+ },
+ "pyroslime": {
+  "name": "Пиро слайм",
+  "category": "Элементальные существа"
+ },
+ "pyrospecter": {
+  "name": "Пиро призрак",
+  "category": "Элементальные существа"
+ },
+ "pyrowhopperflower": {
+  "name": "Пиро попрыгунья",
+  "category": "Мистические звери"
+ },
+ "qucusaurus": {
+  "name": "Кукузавр",
+  "category": "Мистические звери"
+ },
+ "qucusauruschick": {
+  "name": "Детёныш кукузавра",
+  "category": "Мистические звери"
+ },
+ "qucusauruswarriorblazingsky": {
+  "name": "Кукузавр-воин: Пылающее небо",
+  "category": "Прочие человеческие фракции"
+ },
+ "qucusauruswarriorheartstarhammer": {
+  "name": "Кукузавр-воин: Молот звёзд",
+  "category": "Прочие человеческие фракции"
+ },
+ "radiantantelope": {
+  "name": "Лучезарная антилопа",
+  "category": "Мистические звери"
+ },
+ "radiantbladehorn": {
+  "name": "Лучезарный мечерог",
+  "category": "Мистические звери"
+ },
+ "radiantglacialwolf": {
+  "name": "Лучезарный ледниковый волк",
+  "category": "Мистические звери"
+ },
+ "radiantlunapod": {
+  "name": "Лучезарный лунапод",
+  "category": "Мистические звери"
+ },
+ "radiantmoonfly": {
+  "name": "Лучезарный мотылёк-призрак",
+  "category": "Мистические звери"
+ },
+ "radiantmoongecko": {
+  "name": "Лучезарный лунный геккон",
+  "category": "Мистические звери"
+ },
+ "reconlogmek": {
+  "name": "Мек: Протокол разведки",
+  "category": "Автоматоны"
+ },
+ "rimebiterbathysmalvishap": {
+  "name": "Вишап глубин: Ледогрыз",
+  "category": "Мистические звери"
+ },
+ "rockcavernouswayobmanifestation": {
+  "name": "Воплощение Вайоб пещер и скал",
+  "category": "Мистические звери"
+ },
+ "rockfondrifthound": {
+  "name": "Гончая Разрыва: Камнегрыз",
+  "category": "Бездна"
+ },
+ "rockfondrifthoundwhelp": {
+  "name": "Щенок Разрыва: Камнегрыз",
+  "category": "Бездна"
+ },
+ "rockshieldhilichurlguard": {
+  "name": "Хиличурл с каменным щитом",
+  "category": "Хиличурлы"
+ },
+ "rockshieldwallmitachurl": {
+  "name": "Митачурл с каменным щитом",
+  "category": "Хиличурлы"
+ },
+ "ruggedelderleshy": {
+  "name": "Суровый леший-старейшина",
+  "category": "Мистические звери"
+ },
+ "ruincruiser": {
+  "name": "Руинный патрульный",
+  "category": "Автоматоны"
+ },
+ "ruindefender": {
+  "name": "Руинный защитник",
+  "category": "Автоматоны"
+ },
+ "ruindestroyer": {
+  "name": "Руинный крушитель",
+  "category": "Автоматоны"
+ },
+ "ruindrakeearthguard": {
+  "name": "Дракон руин: Страж земли",
+  "category": "Автоматоны"
+ },
+ "ruindrakeskywatch": {
+  "name": "Дракон руин: Страж небес",
+  "category": "Автоматоны"
+ },
+ "ruingrader": {
+  "name": "Руинный молотильщик",
+  "category": "Автоматоны"
+ },
+ "ruinguard": {
+  "name": "Страж руин",
+  "category": "Автоматоны"
+ },
+ "ruinhunter": {
+  "name": "Руинный охотник",
+  "category": "Автоматоны"
+ },
+ "ruinscout": {
+  "name": "Руинный шпион",
+  "category": "Автоматоны"
+ },
+ "ruinserpent": {
+  "name": "Змей руин",
+  "category": "Автоматоны"
+ },
+ "secretsourceautomatonconfigurationdevice": {
+  "name": "Автоматон таинственного источника: Конфигуратор",
+  "category": "Автоматоны"
+ },
+ "secretsourceautomatonhunterseeker": {
+  "name": "Автоматон таинственного источника: Охотник-ищейка",
+  "category": "Автоматоны"
+ },
+ "secretsourceautomatonoverseerdevice": {
+  "name": "Автоматон таинственного источника: Надсмотрщик",
+  "category": "Автоматоны"
+ },
+ "setekhwenut": {
+  "name": "Унут Сетеха",
+  "category": "Мистические звери"
+ },
+ "shadowyhuskdefender": {
+  "name": "Чёрный доспех: Гвардеец",
+  "category": "Бездна"
+ },
+ "shadowyhusklinebreaker": {
+  "name": "Чёрный доспех: Штурмовик",
+  "category": "Бездна"
+ },
+ "shadowyhuskstandardbearer": {
+  "name": "Чёрный доспех: Знаменосец",
+  "category": "Бездна"
+ },
+ "shatterstonebreacherprimus": {
+  "name": "Камнедробящий протоген расщелин",
+  "category": "Бездна"
+ },
+ "shoukinokamitheprodigal": {
+  "name": "Сёки но Ками",
+  "category": "Враги, достойные упоминания"
+ },
+ "solitarysuanni": {
+  "name": "Суаньни-отшельник",
+  "category": "Мистические звери"
+ },
+ "spiritspeakerwarriorcontemplator": {
+  "name": "Говорящий с духами воин: Размышляющий",
+  "category": "Прочие человеческие фракции"
+ },
+ "spiritspeakerwarriordeterminator": {
+  "name": "Говорящий с духами воин: Мастер настойчивости",
+  "category": "Прочие человеческие фракции"
+ },
+ "spiritspeakerwarriorpsychokinetic": {
+  "name": "Говорящий с духами воин: Управляющий разумом",
+  "category": "Прочие человеческие фракции"
+ },
+ "sternshieldcrab": {
+  "name": "Бронекраб-щитовик",
+  "category": "Мистические звери"
+ },
+ "stonehidelawachurl": {
+  "name": "Лавачурл с каменным панцирем",
+  "category": "Хиличурлы"
+ },
+ "stormterror": {
+  "name": "Ужас Бури",
+  "category": "Враги, достойные упоминания"
+ },
+ "stretchyanemofungus": {
+  "name": "Растягивающийся Анемо плесенник",
+  "category": "Мистические звери"
+ },
+ "stretchyelectrofungus": {
+  "name": "Растягивающийся Электро плесенник",
+  "category": "Мистические звери"
+ },
+ "stretchygeofungus": {
+  "name": "Растягивающийся Гео плесенник",
+  "category": "Мистические звери"
+ },
+ "stretchypyrofungus": {
+  "name": "Растягивающийся Пиро плесенник",
+  "category": "Мистические звери"
+ },
+ "superheavylandrovermechanizedfortress": {
+  "name": "Сверхтяжёлый сухопутный крейсер: Мобильная крепость",
+  "category": "Фатуи"
+ },
+ "suppressionspecialistmek": {
+  "name": "Спецмек: Подавление",
+  "category": "Автоматоны"
+ },
+ "surgingcurrentsfrostnightscion": {
+  "name": "Буйные течения: Потомок морозной ночи",
+  "category": "Элементальные существа"
+ },
+ "swiftsteparmedcourier": {
+  "name": "Стремительный воин: Вооружённый курьер",
+  "category": "Прочие человеческие фракции"
+ },
+ "swiftstepseeker": {
+  "name": "Стремительный воин: Ищущая",
+  "category": "Прочие человеческие фракции"
+ },
+ "swiftstepstormscout": {
+  "name": "Стремительный воин: Разведчик ветра",
+  "category": "Прочие человеческие фракции"
+ },
+ "taintedwatersplittingphantasm": {
+  "name": "Дробящий воду фантазм",
+  "category": "Элементальные существа"
+ },
+ "taintedwaterspoutingphantasm": {
+  "name": "Извергающий воду фантазм",
+  "category": "Элементальные существа"
+ },
+ "tangledvinesfrostnightscion": {
+  "name": "Переплетённая лоза: Потомок морозной ночи",
+  "category": "Элементальные существа"
+ },
+ "tatankasaurus": {
+  "name": "Татанказавр",
+  "category": "Мистические звери"
+ },
+ "tatankasauruswarriorskybreaker": {
+  "name": "Татанказавр-воин: Разрушитель небес",
+  "category": "Прочие человеческие фракции"
+ },
+ "tatankasauruswarriorspiritlightchaser": {
+  "name": "Татанказавр-воин: Ловчая света",
+  "category": "Прочие человеческие фракции"
+ },
+ "tatankasaurwhelp": {
+  "name": "Детёныш татанказавра",
+  "category": "Мистические звери"
+ },
+ "tenebrousmimiflora": {
+  "name": "Сумрачная мимифлора",
+  "category": "Бездна"
+ },
+ "tenebrouspapillatypei": {
+  "name": "Сумрачная папилла: Тип I",
+  "category": "Бездна"
+ },
+ "tepetlisaurus": {
+  "name": "Тепетлизавр",
+  "category": "Мистические звери"
+ },
+ "tepetlisauruswarriorrockbreakerblade": {
+  "name": "Тепетлизавр-воин: Камнедробитель",
+  "category": "Прочие человеческие фракции"
+ },
+ "tepetlisauruswarriorshardstriker": {
+  "name": "Тепетлизавр-воин: Крушитель осколков",
+  "category": "Прочие человеческие фракции"
+ },
+ "tepetlisaurwhelp": {
+  "name": "Детёныш тепетлизавра",
+  "category": "Мистические звери"
+ },
+ "thedoctor": {
+  "name": "Доктор",
+  "category": "Враги, достойные упоминания"
+ },
+ "thegamebeforethegate": {
+  "name": "Игра пред вратами",
+  "category": "Враги, достойные упоминания"
+ },
+ "theknave": {
+  "name": "Слуга",
+  "category": "Враги, достойные упоминания"
+ },
+ "thundercravenrifthound": {
+  "name": "Гончая Разрыва: Громоед",
+  "category": "Бездна"
+ },
+ "thundercravenrifthoundwhelp": {
+  "name": "Щенок Разрыва: Громоед",
+  "category": "Бездна"
+ },
+ "thunderhelmlawachurl": {
+  "name": "Лавачурл с громовым шлемом",
+  "category": "Хиличурлы"
+ },
+ "thunderingwayobmanifestation": {
+  "name": "Воплощение Вайоб раскатов грома",
+  "category": "Мистические звери"
+ },
+ "thundermanifestation": {
+  "name": "Манифестация грома",
+  "category": "Элементальные существа"
+ },
+ "treasurehoarderscrusher": {
+  "name": "Похитители сокровищ: Сокрушитель",
+  "category": "Прочие человеческие фракции"
+ },
+ "treasurehoarderscryopotioneer": {
+  "name": "Похитители сокровищ: Крио химик",
+  "category": "Прочие человеческие фракции"
+ },
+ "treasurehoarderselectropotioneer": {
+  "name": "Похитители сокровищ: Электро химик",
+  "category": "Прочие человеческие фракции"
+ },
+ "treasurehoardersgravedigger": {
+  "name": "Похитители сокровищ: Могильщик",
+  "category": "Прочие человеческие фракции"
+ },
+ "treasurehoardershandyman": {
+  "name": "Похитители сокровищ: Разнорабочий",
+  "category": "Прочие человеческие фракции"
+ },
+ "treasurehoardershydropotioneer": {
+  "name": "Похитители сокровищ: Гидро химик",
+  "category": "Прочие человеческие фракции"
+ },
+ "treasurehoardersmarksman": {
+  "name": "Похитители сокровищ: Стрелок",
+  "category": "Прочие человеческие фракции"
+ },
+ "treasurehoarderspugilist": {
+  "name": "Похитители сокровищ: Боксёр",
+  "category": "Прочие человеческие фракции"
+ },
+ "treasurehoarderspyropotioneer": {
+  "name": "Похитители сокровищ: Пиро химик",
+  "category": "Прочие человеческие фракции"
+ },
+ "treasurehoardersscout": {
+  "name": "Похитители сокровищ: Разведчик",
+  "category": "Прочие человеческие фракции"
+ },
+ "treasurehoardersseaman": {
+  "name": "Похитители сокровищ: Морячок",
+  "category": "Прочие человеческие фракции"
+ },
+ "underwaterpatrolmek": {
+  "name": "Мек: Подводное патрулирование",
+  "category": "Автоматоны"
+ },
+ "underwatersurveymek": {
+  "name": "Мек: Подводное исследование",
+  "category": "Автоматоны"
+ },
+ "unusualhilichurl": {
+  "name": "Странный хиличурл",
+  "category": "Хиличурлы"
+ },
+ "veiledcloudchaserfrostnightscion": {
+  "name": "Ловец облаков: Потомок морозной ночи",
+  "category": "Элементальные существа"
+ },
+ "volkodlakbasher": {
+  "name": "Волкодлак-громила",
+  "category": "Мистические звери"
+ },
+ "volkodlaklobber": {
+  "name": "Волкодлак-метатель",
+  "category": "Мистические звери"
+ },
+ "volkodlakraider": {
+  "name": "Волкодлак-налётчик",
+  "category": "Мистические звери"
+ },
+ "volkodlaksharpshooter": {
+  "name": "Волкодлак-снайпер",
+  "category": "Мистические звери"
+ },
+ "voywolfhunter": {
+  "name": "Ловчий воющих волков",
+  "category": "Мистические звери"
+ },
+ "watcherfallenvigil": {
+  "name": "Созерцатель: Падший страж",
+  "category": "Автоматоны"
+ },
+ "wavebinder": {
+  "name": "Удерживающий волны",
+  "category": "Мистические звери"
+ },
+ "waywardhermeticspiritspeaker": {
+  "name": "Говорящая с духами отшельница",
+  "category": "Прочие человеческие фракции"
+ },
+ "whirlingcryofungus": {
+  "name": "Кружащий Крио плесенник",
+  "category": "Мистические звери"
+ },
+ "whirlingelectrofungus": {
+  "name": "Кружащий Электро плесенник",
+  "category": "Мистические звери"
+ },
+ "whirlingpyrofungus": {
+  "name": "Кружащий Пиро плесенник",
+  "category": "Мистические звери"
+ },
+ "wildernessexile": {
+  "name": "Изгнанник пустошей",
+  "category": "Бездна"
+ },
+ "wildernesshunter": {
+  "name": "Охотник пустошей",
+  "category": "Бездна"
+ },
+ "windoperative": {
+  "name": "Оперативник ветра",
+  "category": "Фатуи"
+ },
+ "wingedcryoshroom": {
+  "name": "Крылатый Крио моровик",
+  "category": "Мистические звери"
+ },
+ "wingeddendroshroom": {
+  "name": "Крылатый Дендро моровик",
+  "category": "Мистические звери"
+ },
+ "wingedhalberdknight": {
+  "name": "Крылатый рыцарь с алебардой",
+  "category": "Мистические звери"
+ },
+ "wingedsoarerknight": {
+  "name": "Крылатый парящий рыцарь",
+  "category": "Мистические звери"
+ },
+ "wingedwarriorfeathershedder": {
+  "name": "Крылатый воин: Срезающий перья",
+  "category": "Прочие человеческие фракции"
+ },
+ "wingedwarriorskymaster": {
+  "name": "Крылатый воин: Владыка небес",
+  "category": "Прочие человеческие фракции"
+ },
+ "wingedwarriorskysoarer": {
+  "name": "Крылатый воин: Взмывающий ввысь",
+  "category": "Прочие человеческие фракции"
+ },
+ "woodenshieldhilichurlguard": {
+  "name": "Хиличурл с деревянным щитом",
+  "category": "Хиличурлы"
+ },
+ "woodenshieldwallmitachurl": {
+  "name": "Митачурл с деревянным щитом",
+  "category": "Хиличурлы"
+ },
+ "xuanwenbeast": {
+  "name": "Зверь Сюаньвэнь",
+  "category": "Мистические звери"
+ },
+ "yumkasaurus": {
+  "name": "Юмказавр",
+  "category": "Мистические звери"
+ },
+ "yumkasauruswarriorflowingskyfire": {
+  "name": "Юмказавр-воин: Текущий огонь",
+  "category": "Прочие человеческие фракции"
+ },
+ "yumkasauruswarriorwhirlingleaves": {
+  "name": "Юмказавр-воин: Кружащая листва",
+  "category": "Прочие человеческие фракции"
+ },
+ "yumkasaurwhelp": {
+  "name": "Детёныш юмказавра",
+  "category": "Мистические звери"
+ }
+}

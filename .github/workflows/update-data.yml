@@ -52,6 +52,9 @@ jobs:
       - name: Build combat database
         run: node scripts/build-combat-hits.js
 
+      - name: Build enemy database
+        run: node scripts/build-enemies.js
+
       - name: Check expectations
         run: node tests/check.js
 
@@ -72,6 +75,7 @@ jobs:
               'artifacts.json',
               'artifact_effects.json',
               'uid_map.json',
+              'enemies.json',
               'manifest.json'
             ];
             for (const f of files) {
@@ -91,7 +95,7 @@ jobs:
             for (const lang of locales) {
               const dir = 'locales/' + lang;
               if (!fs.existsSync(dir)) { console.error('❌ Нет папки: ' + dir); process.exit(1); }
-              for (const name of ['weapons.json', 'artifacts.json', 'characters.json']) {
+              for (const name of ['weapons.json', 'artifacts.json', 'characters.json', 'enemies.json']) {
                 const p = dir + '/' + name;
                 if (!fs.existsSync(p)) { console.error('❌ Нет файла: ' + p); process.exit(1); }
                 try { JSON.parse(fs.readFileSync(p, 'utf8')); console.log('✅ ' + p); }
