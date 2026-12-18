@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "Время ударов навыков и взрывов вручную по исходникам gcsim v2.47.2 (internal/characters). Кадры 60/с от начала нажатия. fixed — точные кадры; periodic — hit в кадре first + interval*k, пока (кадр - window_start) < window (или <= при inclusive); triggered — удары вызываются действиями игрока, а не временем.",
+  "note": "Время ударов навыков и взрывов вручную по исходникам gcsim v2.47.2 (internal/characters). Кадры 60/с от начала нажатия. fixed — точные кадры; periodic — hit в кадре first + interval*k, пока (кадр - window_start) < window (или <= при inclusive); triggered — удары вызываются действиями игрока, а не временем. Расширения (lib/ticks.js их пока не считает, только читает fixed/periodic): triggered с полями start_frame, window_frames, hit_delay, min_gap_frames, by; fixed_by_param — кадр зависит от параметра (hold); window — окно действия эффекта/длительности без собственного удара.",
   "characters": {
     "xiangling": {
       "source": "gcsim internal/characters/xiangling/{skill,guoba,burst}.go",
@@ -29,6 +29,103 @@
           "duration_frames": [{ "fromC": 0, "frames": 900 }, { "fromC": 2, "frames": 1080 }],
           "swords_per_wave": { "default": [2, 3], "c6": [2, 3, 5] },
           "note": "Волны мечей чередуются по кругу; не чаще раза в секунду"
+        }
+      ]
+    },
+    "raiden_shogun": {
+      "source": "gcsim internal/characters/raiden/{skill,burst}.go",
+      "skill": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [51] },
+        {
+          "hit": "Coordinated ATK DMG", "kind": "triggered", "by": "any_party_damage",
+          "start_frame": 66, "window_frames": [{ "fromC": 0, "frames": 1500 }], "hit_delay": 5, "min_gap_frames": 54,
+          "note": "Глаз у каждого персонажа с баффом: удар по цели после любого урона по врагу, не чаще раза в 54 кадра на отряд. Не срабатывает от реакций ECDamage, горения, гидро-вихря, от нуля урона и от собственных ударов Глаза"
+        }
+      ],
+      "burst": [
+        { "hit": "Musou no Hitotachi Base DMG", "kind": "fixed", "frames": [98], "note": "Бонус Resolve входит в этот же удар (стаки считаются в момент кадра 98)" },
+        {
+          "hit": "1-Hit DMG", "kind": "triggered", "by": "normal_attack",
+          "start_frame": 98, "window_frames": [{ "fromC": 0, "frames": 420 }],
+          "note": "Атаки меча в режиме взрыва (1-5 Hit, Charged, Plunge) идут по кадрам действий игрока; режим длится 420 кадров после кадра 98 и обрывается при смене персонажа"
+        }
+      ]
+    },
+    "nahida": {
+      "source": "gcsim internal/characters/nahida/{nahida,skill,burst}.go",
+      "skill": [
+        { "hit": "Press DMG", "kind": "fixed", "frames": [13] },
+        {
+          "hit": "Hold DMG", "kind": "fixed_by_param", "param": "hold", "min": 1, "max": 300, "offset": 32,
+          "note": "кадр = hold + 32 (hold в кадрах, 1..300), т.е. от 33 до 332"
+        },
+        {
+          "hit": "Tri-Karma Purification DMG", "kind": "triggered", "by": "reaction_or_bloom_damage",
+          "window_frames": [{ "fromC": 0, "frames": 1500 }], "hit_delay": 3,
+          "interval_frames": { "base": 150, "reduced_by": "burst Electro: Trigger Interval Decrease (по числу электро-персонажей, максимум 2)" },
+          "max_marked_enemies": 8,
+          "note": "Метка на враге живёт 1500 кадров от нажатия; метятся до 8 врагов за каст. Срабатывает на любую элементальную реакцию (включая Shatter) и на урон Bloom/Hyperbloom/Burgeon по помеченному врагу; бьёт по всем помеченным; интервал обновляется раз в секунду"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Base Duration", "kind": "window", "start_frame": 66, "frames": 900,
+          "extend_by": "Hydro: Duration Extension (по числу гидро-персонажей, максимум 2)",
+          "note": "Собственного урона нет. Баффы (Pyro: DMG Bonus для Tri-Karma, Electro: интервал) обновляются каждые 30 кадров, пока персонаж в зоне; C6 даёт статус на 600 кадров с кадра 66"
+        }
+      ]
+    },
+    "sangonomiya_kokomi": {
+      "source": "gcsim internal/characters/kokomi/{skill,burst}.go",
+      "skill": [
+        { "hit": "Ripple DMG", "kind": "fixed", "frames": [24, 150, 270, 390, 510, 630, 750], "note": "7 тиков: первый в кадре 24, второй через 126, дальше каждые 120; статус 751 кадр. Новый каст убирает старую медузу" },
+        { "hit": "Regeneration", "kind": "fixed", "frames": [24, 150, 270, 390, 510, 630, 750], "note": "Лечение на тех же тиках, только активному персонажу в зоне" }
+      ],
+      "burst": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [49], "note": "Урон от макс. HP (flat), множитель Mult = 0" },
+        { "hit": "Duration", "kind": "window", "start_frame": 0, "frames": 600, "note": "Ceremonial Garment: 600 кадров от каста, сбрасывается при выходе Кокоми с поля. Бонус к NA/CA/медузе считается по макс. HP в момент удара" }
+      ]
+    },
+    "yae_miko": {
+      "source": "gcsim internal/characters/yaemiko/{skill,kitsune,burst}.go",
+      "skill": [
+        {
+          "hit": "Sesshou Sakura DMG: Level 1", "kind": "periodic", "first": 121, "interval": 176, "window_start": 34, "window": [{ "fromC": 0, "frames": 866 }], "inclusive": false,
+          "note": "Кицунэ появляется в кадре 34, первый тик в кадре 120 (удар +1), дальше раз в 176 кадров, пропадает на 900-м кадре от нажатия (5 ударов). Уровень удара = число кицунэ на поле (1-3), поэтому имя Level 1..3; C2 добавляет к уровню (максимум 4, у кицунэ с C2 стартовый уровень выше). Четвёртая кицунэ вытесняет самую старую. Цель: случайный враг в зоне, иначе гаджет. Бонус Revelation к длительности не учтён"
+        }
+      ],
+      "burst": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [100], "note": "Tenko Kenshin, первичная цель" },
+        { "hit": "Tenko Thunderbolt DMG", "kind": "fixed", "frames": [154, 178, 202], "note": "Молнии на каждую кицунэ на поле: кадры 154 + 24*i; сколько ударов (0-3) = число кицунэ в момент каста. После взрыва все кицунэ исчезают" }
+      ]
+    },
+    "albedo": {
+      "source": "gcsim internal/characters/albedo/{skill,burst,construct}.go",
+      "skill": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [25] },
+        {
+          "hit": "Transient Blossom DMG", "kind": "triggered", "by": "any_damage_to_enemy_in_area",
+          "start_frame": 25, "window_frames": [{ "fromC": 0, "frames": 1800 }], "hit_delay": 1, "min_gap_frames": 120,
+          "note": "Конструкт создаётся в кадре 25 и живёт 1800 кадров; тик по любому урону по врагу в зоне радиуса 10, не чаще раза в 120 кадров (ICD не растягивается хитлагом); собственный первый удар навыка не триггерит. Урон тика от защиты (UseDef)"
+        }
+      ],
+      "burst": [
+        { "hit": "Burst DMG", "kind": "fixed", "frames": [75] },
+        { "hit": "Fatal Blossom DMG", "kind": "fixed", "frames": [145, 150, 155, 160, 165, 170, 175], "note": "7 цветков, только если конструкт навыка активен в кадре 75; кадры 145 + 5*i" }
+      ]
+    },
+    "yelan": {
+      "source": "gcsim internal/characters/yelan/{skill,burst,yelan}.go",
+      "skill": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [36], "note": "Метки в кадре 35, взрыв по меченым врагам в кадре 36 (по умолчанию помечен 1 враг, параметр marked). Удержание не реализовано в gcsim" }
+      ],
+      "burst": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [76] },
+        {
+          "hit": "Exquisite Throw DMG", "kind": "triggered", "by": "normal_attack_or_skill_hit",
+          "start_frame": 76, "window_frames": [{ "fromC": 0, "frames": 900 }], "min_gap_frames": 60,
+          "hits_per_trigger": 3, "hit_delays": [20, 26, 32],
+          "note": "Кости через механику minazuki (обычная атака) с общим ICD 60 кадров; плюс срабатывают, когда попадает навык, пока взрыв активен (без этого ICD). Задержка полёта 20 кадров (параметр travel), три кости с шагом 6. C2: дополнительный удар (14% макс. HP) через 17 кадров, не чаще раза в 108 кадров"
         }
       ]
     }
