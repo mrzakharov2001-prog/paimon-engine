@@ -44,6 +44,12 @@ for (const e of foes.enemies) {
 const guard = foes.enemies.find((e) => e.id === 'ruinguard');
 if (!guard || guard.resistance.physical !== 0.7) errors.push('враг ruinguard: физическое сопротивление должно быть 0.7');
 
+// кривые не должны пустеть из-за сбоя скачивания
+const curves = read('data/curves.json');
+if (!Object.keys(curves.weaponCurve.byLevel || {}).length) errors.push('curves.json: пустая кривая оружия');
+if (!Object.keys(curves.avatarCurve.byLevel || {}).length) errors.push('curves.json: пустая кривая персонажей');
+for (const k of ['artifactMainStats', 'artifactSubstats']) if (!Object.keys(curves[k] || {}).length) errors.push(`curves.json: пусто ${k}`);
+
 if (warnings.length) console.warn(warnings.join('\n'));
 if (errors.length) { console.error(errors.slice(0, 40).join('\n')); console.error('ошибок:', errors.length); process.exit(1); }
 console.log('проверки пройдены');

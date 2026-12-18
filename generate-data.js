@@ -613,6 +613,19 @@ async function generateCurves() {
     reactionDataRaw: reactionRes.data ? dumpObject(reactionRes.data) : null
   };
 
+  // Источник не скачался — оставляем прежние значения, а не пустые поверх хороших
+  const prevFile = path.join(DATA_DIR, 'curves.json');
+  const prev = fs.existsSync(prevFile) ? JSON.parse(fs.readFileSync(prevFile, 'utf8')) : null;
+  const sources = {
+    avatarCurve: avatarCurveRes.data, weaponCurve: weaponCurveRes.data,
+    artifactMainStats: reliquaryLevelRes.data, artifactSubstats: reliquaryAffixRes.data,
+    ascensionByGameId: avatarExcelRes.data && avatarPromoteRes.data,
+    weaponCurveTypeByGameId: weaponExcelRes.data
+  };
+  for (const [key, ok] of Object.entries(sources)) {
+    if (!ok && prev && prev[key]) { curves[key] = prev[key]; console.warn(` ${key}: источник недоступен, оставлены прежние данные`); }
+  }
+
   writeIfChanged('curves.json', JSON.stringify(curves, null, 2));
   console.log(`curves.json: avatarCurve levels=${Object.keys(avatarCurve.byLevel).length}, weaponCurve levels=${Object.keys(weaponCurve.byLevel).length}, artifactMain rarities=${Object.keys(artifactMainStats).length}, ascension gameIds=${Object.keys(ascensionByGameId).length}, weaponCurveTypes=${Object.keys(weaponCurveTypeByGameId).length}, artifactSubstats props=${Object.keys(artifactSubstats).length}`);
   console.log(`artifactSubstats: ${Object.keys(artifactSubstats).length} props, total entries: ${Object.values(artifactSubstats).reduce((s, a) => s + a.length, 0)}`);
