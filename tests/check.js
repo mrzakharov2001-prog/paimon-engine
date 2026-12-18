@@ -33,6 +33,17 @@ for (const [id, list] of Object.entries(effects)) {
   for (const e of list) if (e.from_hit && !names.has(e.from_hit)) errors.push(`${id}: нет строки "${e.from_hit}"`);
 }
 
+// база врагов
+const foes = read('data/enemies.json');
+const foeNames = ['ru', 'en', 'zh'].map((l) => read(`data/locales/${l}/enemies.json`));
+for (const e of foes.enemies) {
+  if (Object.values(e.resistance).filter(Number.isFinite).length !== 8) errors.push(`враг ${e.id}: не 8 сопротивлений`);
+  for (const s of [e.hp, e.atk]) if (!(s.base > 0) || !foes.curves[s.curve]) errors.push(`враг ${e.id}: нет базы или кривой`);
+  if (foeNames.some((n) => !n[e.id] || !n[e.id].name)) errors.push(`враг ${e.id}: нет названия`);
+}
+const guard = foes.enemies.find((e) => e.id === 'ruinguard');
+if (!guard || guard.resistance.physical !== 0.7) errors.push('враг ruinguard: физическое сопротивление должно быть 0.7');
+
 if (warnings.length) console.warn(warnings.join('\n'));
 if (errors.length) { console.error(errors.slice(0, 40).join('\n')); console.error('ошибок:', errors.length); process.exit(1); }
 console.log('проверки пройдены');

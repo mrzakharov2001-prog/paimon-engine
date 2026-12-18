@@ -1,0 +1,9442 @@
+{
+ "source": "genshin-db",
+ "note": "Базовые значения: без щитов, фаз боя и множителей Бездны/коопа. HP на уровне L = hp.base * curves[hp.curve][L - 1].",
+ "curves": {
+  "GROW_CURVE_ATTACK": [
+   2.02052,
+   2.32577,
+   2.65371,
+   3.00456,
+   3.37863,
+   3.77619,
+   4.19745,
+   4.58077,
+   4.98102,
+   5.39831,
+   5.95895,
+   6.54609,
+   7.16003,
+   7.829,
+   8.5272,
+   9.255,
+   10.24456,
+   11.26446,
+   12.31476,
+   13.31608,
+   14.26676,
+   15.24058,
+   16.20382,
+   17.18874,
+   18.19528,
+   18.885,
+   19.58528,
+   20.29613,
+   21.0176,
+   21.74973,
+   22.61761,
+   23.50049,
+   24.3984,
+   25.37062,
+   26.19798,
+   27.03764,
+   28.30728,
+   29.66658,
+   31.05228,
+   32.51703,
+   34.0855,
+   35.68458,
+   37.24761,
+   38.8393,
+   40.45966,
+   41.71497,
+   43.60169,
+   45.52411,
+   47.48235,
+   50.14548,
+   51.97996,
+   53.83439,
+   55.7086,
+   57.60231,
+   59.40968,
+   60.96815,
+   63.18038,
+   65.56533,
+   67.97952,
+   70.615,
+   72.87743,
+   75.3163,
+   77.77995,
+   80.84824,
+   83.39035,
+   85.24774,
+   89.40919,
+   92.12469,
+   94.70249,
+   97.48067,
+   100.11726,
+   102.95798,
+   105.19038,
+   108.15596,
+   111.14884,
+   113.33174,
+   116.23478,
+   119.16229,
+   121.92657,
+   125.41919,
+   128.0491,
+   130.69698,
+   132.59346,
+   134.49483,
+   136.40102,
+   138.65791,
+   141.59421,
+   144.79605,
+   148.02296,
+   151.52367,
+   155.44891,
+   159.68016,
+   163.96825,
+   169.54305,
+   173.8133,
+   175.20334,
+   176.75739,
+   189.76929,
+   191.44691,
+   196.03574,
+   198.73318,
+   203.17648,
+   207.86443,
+   211.70241,
+   215.77017,
+   219.46785,
+   222.85655,
+   225.92986,
+   228.6837,
+   231.11124,
+   233.21205,
+   234.97939,
+   236.41237,
+   237.50792,
+   238.26512,
+   238.6818,
+   239.09863,
+   239.51584,
+   239.9333,
+   240.35098,
+   240.76898,
+   241.18729,
+   241.60585,
+   242.0246,
+   242.4437,
+   242.8631,
+   243.28264,
+   243.70258,
+   244.12279,
+   244.54317,
+   244.96391,
+   245.38495,
+   245.80621,
+   246.2277,
+   246.64955,
+   247.07166,
+   247.49394,
+   247.91658,
+   248.33952,
+   248.76265,
+   249.18608,
+   249.60983,
+   250.03387,
+   250.45807,
+   250.88261,
+   251.30746,
+   251.73248,
+   252.15787,
+   252.58351,
+   253.00934,
+   253.43555,
+   253.86205,
+   254.28874,
+   254.71568,
+   255.14296,
+   255.57056,
+   255.99828,
+   256.4264,
+   256.85474,
+   257.2834,
+   257.71228,
+   258.14145,
+   258.5709,
+   259.00058,
+   259.4306,
+   259.86084,
+   260.29132,
+   260.72217,
+   261.15326,
+   261.58466,
+   262.01617,
+   262.44812,
+   262.8803,
+   263.31268,
+   263.74545,
+   264.17844,
+   264.61163,
+   265.0452,
+   265.47903,
+   265.91312,
+   266.3474,
+   266.78207,
+   267.217,
+   267.65207,
+   268.08752,
+   268.52332,
+   268.95923,
+   269.39548,
+   269.83206,
+   270.2689,
+   270.7059,
+   271.14328,
+   271.5809,
+   272.01877,
+   272.4569,
+   272.8954,
+   273.33414,
+   273.77304,
+   274.2123,
+   274.6519
+  ],
+  "GROW_CURVE_ATTACK_2": [
+   2.020524,
+   2.32577,
+   2.653707,
+   3.004556,
+   3.378627,
+   3.776185,
+   4.197452,
+   4.580768,
+   4.981024,
+   5.39831,
+   5.958953,
+   6.54609,
+   7.160032,
+   7.828999,
+   8.527203,
+   9.254998,
+   10.244559,
+   11.264464,
+   12.314756,
+   13.316083,
+   14.266764,
+   15.240579,
+   16.203821,
+   17.188738,
+   18.195286,
+   18.884996,
+   19.58528,
+   20.296135,
+   21.017605,
+   21.749735,
+   22.617613,
+   23.500486,
+   24.3984,
+   25.37062,
+   26.197983,
+   27.037642,
+   28.307281,
+   29.666578,
+   31.052282,
+   32.51703,
+   33.693382,
+   34.892693,
+   36.064964,
+   37.258736,
+   38.474003,
+   39.41548,
+   40.830524,
+   42.27234,
+   43.74102,
+   45.738365,
+   47.114227,
+   48.505054,
+   49.910706,
+   51.33099,
+   52.686516,
+   53.855373,
+   55.51454,
+   57.303253,
+   59.1139,
+   61.09051,
+   62.78733,
+   64.616486,
+   66.46422,
+   68.765434,
+   70.67202,
+   72.06506,
+   75.18615,
+   77.22278,
+   79.15613,
+   81.23976,
+   84.917175,
+   88.59459,
+   92.27201,
+   95.949425,
+   99.62685,
+   103.30426,
+   106.981674,
+   110.659096,
+   114.33651,
+   118.01392,
+   121.691345,
+   125.36876,
+   129.04617,
+   132.72359,
+   136.401,
+   138.65791,
+   141.59421,
+   144.79605,
+   148.02295,
+   151.52367,
+   155.44891,
+   159.68016,
+   163.96825,
+   169.54305,
+   173.8133,
+   175.20334,
+   176.75739,
+   189.76929,
+   191.44691,
+   196.03574,
+   198.73318,
+   203.17648,
+   207.86443,
+   211.70241,
+   215.77017,
+   219.46785,
+   222.85655,
+   225.92986,
+   228.6837,
+   231.11124,
+   233.21205,
+   234.97939,
+   236.41237,
+   237.50792,
+   238.26512,
+   238.6818,
+   239.09863,
+   239.51584,
+   239.9333,
+   240.35098,
+   240.76898,
+   241.18729,
+   241.60585,
+   242.0246,
+   242.4437,
+   242.8631,
+   243.28264,
+   243.70258,
+   244.12279,
+   244.54317,
+   244.96391,
+   245.38495,
+   245.80621,
+   246.2277,
+   246.64955,
+   247.07166,
+   247.49394,
+   247.91658,
+   248.33952,
+   248.76265,
+   249.18608,
+   249.60983,
+   250.03387,
+   250.45807,
+   250.88261,
+   251.30746,
+   251.73248,
+   252.15787,
+   252.58351,
+   253.00934,
+   253.43555,
+   253.86205,
+   254.28874,
+   254.71568,
+   255.14296,
+   255.57056,
+   255.99828,
+   256.4264,
+   256.85474,
+   257.2834,
+   257.71228,
+   258.14145,
+   258.5709,
+   259.00058,
+   259.4306,
+   259.86084,
+   260.29132,
+   260.72217,
+   261.15326,
+   261.58466,
+   262.01617,
+   262.44812,
+   262.8803,
+   263.31268,
+   263.74545,
+   264.17844,
+   264.61163,
+   265.0452,
+   265.47903,
+   265.91312,
+   266.3474,
+   266.78207,
+   267.217,
+   267.65207,
+   268.08752,
+   268.52332,
+   268.95923,
+   269.39548,
+   269.83206,
+   270.2689,
+   270.7059,
+   271.14328,
+   271.5809,
+   272.01877,
+   272.4569,
+   272.8954,
+   273.33414,
+   273.77304,
+   274.2123,
+   274.6519
+  ],
+  "GROW_CURVE_HP": [
+   5.367859,
+   6.818905,
+   8.421231,
+   10.17484,
+   12.07987,
+   14.13796,
+   16.34828,
+   17.50736,
+   19.26782,
+   21.09865,
+   24.06383,
+   27.14657,
+   30.34872,
+   33.90172,
+   37.58709,
+   41.4068,
+   46.00103,
+   50.05359,
+   54.18154,
+   65.1649,
+   68.61109,
+   72.10564,
+   75.35814,
+   79.78938,
+   84.30028,
+   88.9361,
+   93.66512,
+   98.48837,
+   103.4069,
+   108.4217,
+   114.4719,
+   120.6543,
+   125.744,
+   148.7045,
+   153.7546,
+   158.886,
+   165.88,
+   173.5809,
+   181.4102,
+   198.3841,
+   207.9781,
+   217.7367,
+   227.0249,
+   236.4653,
+   264.514,
+   273.7571,
+   289.6475,
+   305.8628,
+   322.4075,
+   367.8213,
+   384.5919,
+   401.5548,
+   418.7124,
+   436.0667,
+   452.5111,
+   466.241,
+   483.8348,
+   503.1843,
+   522.7799,
+   616.9946,
+   637.3271,
+   659.6903,
+   682.2833,
+   711.7287,
+   734.9008,
+   753.9569,
+   829.3079,
+   855.3966,
+   879.7074,
+   960.8343,
+   987.2563,
+   1016.308,
+   1037.415,
+   1067.75,
+   1098.412,
+   1123.775,
+   1153.119,
+   1182.76,
+   1210.233,
+   1366.735,
+   1394.867,
+   1423.247,
+   1440.909,
+   1485.468,
+   1503.56,
+   1532.91,
+   1563.946,
+   1598.809,
+   1634.08,
+   1792.851,
+   1835.423,
+   1882.428,
+   1930.047,
+   1996.661,
+   2042.759,
+   2055.588,
+   2069.809,
+   2256.937,
+   2272.524,
+   2706.502,
+   2770.433,
+   2835.4514,
+   2901.5706,
+   2968.8042,
+   3199.5806,
+   3272.7993,
+   3347.2341,
+   3422.8992,
+   3499.8083,
+   3938.6274,
+   4026.0747,
+   4114.938,
+   4205.233,
+   4296.975,
+   4496.2227,
+   4593.1924,
+   4691.6914,
+   4791.7363,
+   4893.343,
+   5299.346,
+   5399.217,
+   5500.4624,
+   5603.0977,
+   5707.1353,
+   5812.5903,
+   5919.475,
+   6027.804,
+   6137.592,
+   6248.8506,
+   6361.595,
+   6475.839,
+   6591.5957,
+   6708.8794,
+   6827.7036,
+   6948.0825,
+   7070.0293,
+   7193.5576,
+   7318.682,
+   7445.416,
+   7573.773,
+   7703.7666,
+   7835.411,
+   7968.7207,
+   8103.708,
+   8240.388,
+   8378.772,
+   8518.878,
+   8660.716,
+   8804.302,
+   8949.647,
+   9096.769,
+   9245.679,
+   9396.39,
+   9548.917,
+   9703.274,
+   9859.476,
+   10017.534,
+   10177.463,
+   10339.277,
+   10502.989,
+   10585.562,
+   10668.614,
+   10752.148,
+   10836.165,
+   10920.668,
+   11005.656,
+   11091.134,
+   11177.101,
+   11263.561,
+   11350.513,
+   11437.961,
+   11525.906,
+   11614.35,
+   11703.294,
+   11792.741,
+   11882.691,
+   11973.147,
+   12064.11,
+   12155.583,
+   12247.566,
+   12340.0625,
+   12433.072,
+   12526.599,
+   12620.642,
+   12715.205,
+   12810.289,
+   12905.8955,
+   13002.027,
+   13098.686,
+   13195.871,
+   13293.587,
+   13391.834,
+   13490.613,
+   13589.929,
+   13689.78,
+   13790.17,
+   13891.101,
+   13992.572,
+   14094.587,
+   14197.147
+  ],
+  "GROW_CURVE_HP_2": [
+   5.404888,
+   6.867565,
+   8.483289,
+   10.252208,
+   12.174544,
+   14.251988,
+   16.483805,
+   17.65636,
+   19.436102,
+   21.287472,
+   24.350191,
+   27.538502,
+   30.854609,
+   34.542477,
+   38.37272,
+   42.347908,
+   47.130226,
+   51.37316,
+   57.933083,
+   62.656433,
+   67.4997,
+   72.46275,
+   77.45362,
+   82.53305,
+   87.70267,
+   92.40437,
+   97.388695,
+   102.556755,
+   109.56383,
+   116.679184,
+   123.90555,
+   131.39304,
+   139.20303,
+   147.34232,
+   156.63199,
+   166.4199,
+   176.60277,
+   187.12581,
+   198.11426,
+   209.49992,
+   221.35829,
+   234.31367,
+   248.21857,
+   263.0379,
+   281.4478,
+   300.1646,
+   319.93707,
+   340.79654,
+   362.84512,
+   386.00797,
+   405.81985,
+   426.7509,
+   448.33606,
+   470.60852,
+   500.87494,
+   529.12994,
+   558.18567,
+   588.0836,
+   619.623,
+   652.1601,
+   685.4282,
+   725.286,
+   766.45514,
+   808.56494,
+   857.3944,
+   899.7023,
+   943.45435,
+   987.4856,
+   1032.8478,
+   1078.629,
+   1125.0859,
+   1176.6754,
+   1225.4973,
+   1276.6016,
+   1349.6738,
+   1419.612,
+   1492.4435,
+   1566.4338,
+   1645.9409,
+   1740.0337,
+   1832.4424,
+   1926.5065,
+   2018.1666,
+   2109.6982,
+   2223.0679,
+   2317.169,
+   2412.8042,
+   2510.078,
+   2613.8433,
+   2731.1755,
+   2831.9614,
+   2934.1345,
+   3063.6953,
+   3191.605,
+   3344.277,
+   3495.401,
+   3644.6707,
+   3791.2686,
+   3934.9932,
+   4082.7458,
+   4213.1914,
+   4347.9585,
+   4485.8,
+   4590.9336,
+   4720.8877,
+   4825.014,
+   4906.452,
+   4988.6978,
+   5071.758,
+   5167.5303,
+   5252.9966,
+   5339.3027,
+   5426.455,
+   5514.4604,
+   5603.325,
+   5671.802,
+   5743.3535,
+   5818.048,
+   5895.955,
+   5977.15,
+   6049.2085,
+   6124.507,
+   6203.1187,
+   6285.123,
+   6370.601,
+   6459.6377,
+   6549.583,
+   6640.4424,
+   6732.223,
+   6824.932,
+   6918.575,
+   7013.1597,
+   7108.6914,
+   7205.178,
+   7302.6255,
+   7401.0405,
+   7500.4297,
+   7600.8003,
+   7702.1577,
+   7804.5093,
+   7907.862,
+   8012.2217,
+   8117.5957,
+   8223.99,
+   8331.411,
+   8439.867,
+   8549.362,
+   8659.905,
+   8771.502,
+   8884.159,
+   8997.883,
+   9112.681,
+   9228.559,
+   9345.522,
+   9463.581,
+   9582.738,
+   9703.003,
+   9824.381,
+   9946.879,
+   10070.503,
+   10195.261,
+   10321.158,
+   10448.201,
+   10576.398,
+   10705.755,
+   10836.277,
+   10967.973,
+   11100.848,
+   11234.909,
+   11370.163,
+   11506.616,
+   11644.275,
+   11783.147,
+   11923.239,
+   12064.556,
+   12207.105,
+   12350.894,
+   12495.929,
+   12642.215,
+   12789.761,
+   12938.572,
+   13088.655,
+   13240.018,
+   13392.666,
+   13546.605,
+   13701.845,
+   13858.388,
+   14016.244,
+   14175.419,
+   14335.918,
+   14497.75,
+   14660.92,
+   14825.435,
+   14991.301,
+   15158.526,
+   15327.116,
+   15497.077,
+   15668.417,
+   15841.142,
+   16016.257
+  ],
+  "GROW_CURVE_HP_ENVIRONMENT": [
+   17.165606,
+   18.535048,
+   19.904854,
+   21.274902,
+   22.6454,
+   24.649612,
+   26.640642,
+   28.868587,
+   31.36768,
+   34.143345,
+   37.201,
+   40.66,
+   44.446667,
+   48.56352,
+   53.74848,
+   59.081898,
+   64.420044,
+   69.72446,
+   75.12314,
+   80.58478,
+   86.11203,
+   91.70374,
+   97.24463,
+   102.812645,
+   108.40956,
+   113.20169,
+   118.102905,
+   122.97932,
+   129.72733,
+   136.29291,
+   142.67085,
+   149.02902,
+   155.41699,
+   161.8255,
+   169.10631,
+   176.51808,
+   184.07274,
+   191.70952,
+   199.55692,
+   207.38205,
+   215.3989,
+   224.16566,
+   233.50217,
+   243.35057,
+   256.06308,
+   268.5435,
+   281.52606,
+   295.01364,
+   309.0672,
+   323.6016,
+   336.75754,
+   350.5303,
+   364.4827,
+   378.61917,
+   398.6004,
+   416.39825,
+   434.387,
+   452.5668,
+   471.42627,
+   490.48166,
+   509.50427,
+   532.7718,
+   556.3933,
+   580.103,
+   607.89496,
+   630.20135,
+   652.8668,
+   675.18634,
+   697.78265,
+   720.17035,
+   742.45465,
+   765.2055,
+   784.37463,
+   803.4012,
+   830.9208,
+   854.4033,
+   877.75977,
+   900.11725,
+   923.76666,
+   946.37024,
+   968.63416,
+   991.02936,
+   1013.5271,
+   1036.1329,
+   1066.6237,
+   1089.9642,
+   1114.9645,
+   1141.6626,
+   1171.9418,
+   1202.8137,
+   1233.94,
+   1264.6997,
+   1305.6895,
+   1346.0844,
+   1411.7382,
+   1468.8745,
+   1524.0413,
+   1576.9663,
+   1627.613,
+   1674.8092,
+   1719.8245,
+   1764.7166,
+   1809.4011,
+   1843.193,
+   1884.98,
+   1900.6527,
+   1916.3759,
+   1932.1495,
+   1947.974,
+   1963.8492,
+   1979.7754,
+   1995.7527,
+   2011.7811,
+   2027.8608,
+   2055.472,
+   2074.8945,
+   2094.3809,
+   2113.931,
+   2133.545,
+   2153.223,
+   2172.965,
+   2192.7717,
+   2212.6428,
+   2232.5786,
+   2252.579,
+   2261.1648,
+   2269.7715,
+   2278.3992,
+   2287.048,
+   2295.7183,
+   2304.4097,
+   2313.1223,
+   2321.8564,
+   2330.6116,
+   2339.3884,
+   2348.1865,
+   2357.0063,
+   2365.8474,
+   2374.7102,
+   2383.5947,
+   2392.5007,
+   2401.4285,
+   2410.3782,
+   2419.3496,
+   2428.3428,
+   2437.358,
+   2446.395,
+   2455.454,
+   2464.5352,
+   2473.6382,
+   2482.7634,
+   2491.911,
+   2501.0806,
+   2510.2725,
+   2519.4866,
+   2528.7231,
+   2537.982,
+   2547.2632,
+   2556.5671,
+   2565.8933,
+   2575.2422,
+   2584.6138,
+   2594.0078,
+   2603.4246,
+   2612.864,
+   2622.3264,
+   2631.8115,
+   2641.3196,
+   2650.8506,
+   2660.4045,
+   2669.9814,
+   2679.5813,
+   2689.2043,
+   2698.8506,
+   2708.5198,
+   2718.2124,
+   2727.9282,
+   2737.6675,
+   2747.43,
+   2757.2158,
+   2767.0251,
+   2776.8582,
+   2786.7146,
+   2796.5945,
+   2806.498,
+   2816.4255,
+   2826.3765,
+   2836.351,
+   2846.3496,
+   2856.372,
+   2866.4185,
+   2876.4888,
+   2886.5828,
+   2896.7012,
+   2906.8435,
+   2916.889,
+   2927.0793,
+   2937.294,
+   2947.5327,
+   2957.796
+  ]
+ },
+ "enemies": [
+  {
+   "id": "abyssheraldfrostfall",
+   "gameId": 22020201,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 108.672,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 56.52,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "abyssheraldwickedtorrents",
+   "gameId": 22020101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 108.672,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "abysslectorfathomlessflames",
+   "gameId": 22030201,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 108.672,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 56.52,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "abysslectorvioletlightning",
+   "gameId": 22030101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 108.672,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 56.52,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "aeonblightdrake",
+   "gameId": 24030301,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.7
+   },
+   "hp": {
+    "base": 230.928,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "algorithmofsemiintransientmatrixofoverseernetwork",
+   "gameId": 24050101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 217.344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 82.896,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "alldevouringnarwhal",
+   "gameId": 29090101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BOSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.7,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 543.36,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 125.6,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "anemohilichurlrogue",
+   "gameId": 21040101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.5,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 67.92,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "anemohypostasis",
+   "gameId": 20040201,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "anemosamachurl",
+   "gameId": 21030301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.5,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 50.24,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "anemoslime",
+   "gameId": 20010301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 10.8672,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 15.072,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "anemospecter",
+   "gameId": 20060301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 21.98,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "angelicseahare",
+   "gameId": 26157101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 19.48134,
+    "curve": "GROW_CURVE_HP_ENVIRONMENT"
+   },
+   "atk": {
+    "base": 45,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "annihilationspecialistmek",
+   "gameId": 24069001,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 70.6368,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 57.776,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "areaalertmek",
+   "gameId": 24069101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 19.0176,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "arithmeticenhancermek",
+   "gameId": 24068201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 24.4512,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "armoredcrab",
+   "gameId": 26152101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 19.48134,
+    "curve": "GROW_CURVE_HP_ENVIRONMENT"
+   },
+   "atk": {
+    "base": 45,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "assaultspecialistmek",
+   "gameId": 24068801,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 65.2032,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "azhdaha",
+   "gameId": 29040101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BOSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.7,
+    "physical": 0.4
+   },
+   "hp": {
+    "base": 489.024,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 113.04,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "balloctopus",
+   "gameId": 26156101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 19.48134,
+    "curve": "GROW_CURVE_HP_ENVIRONMENT"
+   },
+   "atk": {
+    "base": 45,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "bitingcoldwayobmanifestation",
+   "gameId": 26260801,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.5,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 57.776,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "blackserpentknightrockbreakerax",
+   "gameId": 22080201,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.5,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 108.672,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "blackserpentknightwindcutter",
+   "gameId": 22080101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.5,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "blazingaxemitachurl",
+   "gameId": 21020201,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 40.752,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 60.288,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "blazingbrilliancefrostnightscion",
+   "gameId": 20080301,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.5,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 176.592,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "blubberbeast",
+   "gameId": 26153101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 32.4689,
+    "curve": "GROW_CURVE_HP_ENVIRONMENT"
+   },
+   "atk": {
+    "base": 50,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "bolteaterbathysmalvishap",
+   "gameId": 26050801,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.3,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 163.008,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "bubblerseahorse",
+   "gameId": 26160301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 64.9378,
+    "curve": "GROW_CURVE_HP_ENVIRONMENT"
+   },
+   "atk": {
+    "base": 60,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "bubblyseahorse",
+   "gameId": 26155101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 19.48134,
+    "curve": "GROW_CURVE_HP_ENVIRONMENT"
+   },
+   "atk": {
+    "base": 45,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "burningaflamewayobmanifestation",
+   "gameId": 26260901,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.5,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 57.776,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "channelcontact",
+   "gameId": 25132801,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 28.5264,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "cherubicseahare",
+   "gameId": 26160201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 64.9378,
+    "curve": "GROW_CURVE_HP_ENVIRONMENT"
+   },
+   "atk": {
+    "base": 60,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "childe",
+   "gameId": 29030101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BOSS",
+   "resistance": {
+    "pyro": 0,
+    "hydro": 0.7,
+    "anemo": 0,
+    "electro": 0.7,
+    "dendro": 0,
+    "cryo": 0,
+    "geo": 0,
+    "physical": 0
+   },
+   "hp": {
+    "base": 135.84,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 100.48,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "chimericarmoredbeast",
+   "gameId": 26310101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.2,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 30.144,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "chimericburrowbeast",
+   "gameId": 26310201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.2,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 30.144,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "chimericcrocohoof",
+   "gameId": 26310701,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.2,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 30.144,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "chimerichornedbear",
+   "gameId": 26310401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.3,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 108.672,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 60.288,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "chimericskorp",
+   "gameId": 26310801,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.3,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 114.1056,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 55.264,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "chimericwingedelephant",
+   "gameId": 26310301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.2,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 30.144,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "chimericwingedlion",
+   "gameId": 26310501,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.5,
+    "electro": 0.5,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 296.1312,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 95.456,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "closecombatscoutlandcruiser",
+   "gameId": 23080201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 32.6016,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "closecombatstormlandcruiser",
+   "gameId": 23080101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 32.6016,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "consecratedfangedbeast",
+   "gameId": 26100201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "consecratedflyingserpent",
+   "gameId": 26100501,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "consecratedhornedcrocodile",
+   "gameId": 26100101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "consecratedredvulture",
+   "gameId": 26100301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "consecratedscorpion",
+   "gameId": 26100401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "constructionspecialistmek",
+   "gameId": 24069201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 37.68,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "cracklingaxemitachurl",
+   "gameId": 21020701,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 40.752,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 60.288,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "cryoabyssmage",
+   "gameId": 22010201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 37.68,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "cryocicin",
+   "gameId": 26060301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.5,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 2.743134,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.529148,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "cryohilichurlgrenadier",
+   "gameId": 21011301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 10.8672,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 11.304,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "cryohilichurlshooter",
+   "gameId": 21010901,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 10.8672,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 11.304,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "cryohypostasis",
+   "gameId": 20040501,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "cryoregisvine",
+   "gameId": 26020101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.7,
+    "geo": 0.1,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "cryosamachurl",
+   "gameId": 21030501,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.5,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 50.24,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "cryoslime",
+   "gameId": 20010801,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 10.8672,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 7.536,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "cryospecter",
+   "gameId": 20060401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 21.98,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "cryowhopperflower",
+   "gameId": 26010101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.5,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 40.752,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "cuttingedgeallpurposescoutlandcruiser",
+   "gameId": 23085201,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 65.83522,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 90.11659,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "cuttingedgeallpurposestormlandcruiser",
+   "gameId": 23085101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "cuttingedgefiresupportgroundeffectlandcruiser",
+   "gameId": 23085301,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 73.150246,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 112.64574,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "deepwaterassaultmek",
+   "gameId": 24068601,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 64.9378,
+    "curve": "GROW_CURVE_HP_ENVIRONMENT"
+   },
+   "atk": {
+    "base": 60,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "dendrohypostasis",
+   "gameId": 20040701,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 122.256,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "dendrosamachurl",
+   "gameId": 21030201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.5,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 50.24,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "dendroslime",
+   "gameId": 20010101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 10.8672,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 7.536,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "dendrospecter",
+   "gameId": 20060701,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 17.584,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "domainkeeper",
+   "gameId": 24110101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "electroabyssmage",
+   "gameId": 22010401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 47.1,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "electrocicin",
+   "gameId": 26060101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.5,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 2.743134,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.529148,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "electrohilichurlgrenadier",
+   "gameId": 21011601,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "electrohilichurlshooter",
+   "gameId": 21011001,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 10.8672,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 16.956,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "electrohypostasis",
+   "gameId": 20040101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "electroregisvine",
+   "gameId": 26020301,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.7,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "electrosamachurl",
+   "gameId": 21030601,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.5,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 50.24,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "electroslime",
+   "gameId": 20010501,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 10.8672,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 7.536,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "electrospecter",
+   "gameId": 20060501,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 35.168,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "electrowhopperflower",
+   "gameId": 26010301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.5,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 40.752,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "emperoroffireandiron",
+   "gameId": 26160302,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.6,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 163.008,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 113.04,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "eremiteaxevanguard",
+   "gameId": 25210101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "eremitecrossbow",
+   "gameId": 25210201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 16.3008,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "eremitedaythunder",
+   "gameId": 25310301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 54.336,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 30.144,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "eremitedesertclearwater",
+   "gameId": 25310101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 48.9024,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 40.192,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "eremitefloralringdancer",
+   "gameId": 25410401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 67.92,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 50.24,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "eremitegalehunter",
+   "gameId": 25410201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 59.7696,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "eremitelinebreaker",
+   "gameId": 25210401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "eremiteravenbeakhalberdier",
+   "gameId": 25210301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 16.3008,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "eremitescorchingloremaster",
+   "gameId": 25410301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 59.7696,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "eremitestoneenchanter",
+   "gameId": 25410101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 67.92,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 50.24,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "eremitesunfrost",
+   "gameId": 25310201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 48.9024,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 40.192,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "eremitesworddancer",
+   "gameId": 25210501,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "erodingavataroflava",
+   "gameId": 26270201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 116.8224,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "experimentalfieldgenerator",
+   "gameId": 24080101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.7,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 213.2688,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 113.04,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "eyeofthestorm",
+   "gameId": 20020101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 67.92,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "fangedzealot",
+   "gameId": 25133601,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.3,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 54.336,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 45.216,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "fatuicryocicinmage",
+   "gameId": 23040101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.5,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 67.92,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 50.24,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "fatuielectrocicinmage",
+   "gameId": 23030101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.5,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 67.92,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 50.24,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "fatuipyroagent",
+   "gameId": 23020101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.5,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 67.92,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 100.48,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "fatuiskirmisheranemoboxervanguard",
+   "gameId": 23010501,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 40.752,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "fatuiskirmishercryogunnerlegionnaire",
+   "gameId": 23010101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 54.336,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 37.68,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "fatuiskirmisherelectrohammervanguard",
+   "gameId": 23010301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 54.336,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "fatuiskirmishergeochanterbracer",
+   "gameId": 23010401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 40.752,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 37.68,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "fatuiskirmisherhydrogunnerlegionnaire",
+   "gameId": 23010201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 40.752,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "fatuiskirmisherpyroslingerbracer",
+   "gameId": 23010601,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 40.752,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 56.52,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "ferociouswarriorgrappler",
+   "gameId": 25505301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "ferociouswarriorhumanram",
+   "gameId": 25502401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "ferociouswarriorwrestler",
+   "gameId": 25504301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "fisherofhiddendepths",
+   "gameId": 22140101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 40.752,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 37.68,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "floatinganemofungus",
+   "gameId": 26090301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.2,
+    "electro": 0.1,
+    "dendro": 0.2,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "floatingdendrofungus",
+   "gameId": 26090201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.25,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "floatinghydrofungus",
+   "gameId": 26090101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.2,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.2,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "flowingbladegreasesaw",
+   "gameId": 25502201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "flowingbladeharpoonthrower",
+   "gameId": 25505201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "flowingbladeskirmisher",
+   "gameId": 25500101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 16.3008,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "flowinvertedwayobmanifestation",
+   "gameId": 26260201,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.5,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 57.776,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "fluidavataroflava",
+   "gameId": 26270101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.7,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 103.2384,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 87.92,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "foliarswiftwayobmanifestation",
+   "gameId": 26260301,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.5,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 57.776,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "forcerecongroundeffectlandcruiser",
+   "gameId": 23080501,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 18.287561,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 45.058296,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "forcereconscoutlandcruiser",
+   "gameId": 23080401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 21.945072,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 45.058296,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "forcereconstormlandcruiser",
+   "gameId": 23080301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 27.632,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "forgedsandinterrogator",
+   "gameId": 25501101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "forgedsandjavelineer",
+   "gameId": 25505101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "forgedsandshieldbreaker",
+   "gameId": 25504101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "frostarmlawachurl",
+   "gameId": 21020401,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.7,
+    "geo": 0.1,
+    "physical": 0.5
+   },
+   "hp": {
+    "base": 122.256,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 150.72,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "frostnightherra",
+   "gameId": 20081001,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 298.848,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 100.48,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "frostoperative",
+   "gameId": 23060101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.5,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 108.672,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 60.288,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "furnaceshellmountainweasel",
+   "gameId": 26290101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.5,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 149.424,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 82.896,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "geohypostasis",
+   "gameId": 20040301,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "geologicalsurveymek",
+   "gameId": 24060401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "geosamachurl",
+   "gameId": 21030401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.5,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 50.24,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "geoslime",
+   "gameId": 20011401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 10.8672,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 7.536,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "geospecter",
+   "gameId": 20060201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 21.98,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "geovishap",
+   "gameId": 26040101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.5,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 108.672,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "geovishaphatchling",
+   "gameId": 26030101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.5,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 40.752,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 54.2592,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "gildedsunshardfrostnightscion",
+   "gameId": 20080701,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.5,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 138.5568,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "glacialwarden",
+   "gameId": 25135101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.3,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 81.504,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "glaciomancer",
+   "gameId": 25135001,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.3,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 16.3008,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 32.656,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "gleamingchargefrostnightscion",
+   "gameId": 20080101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.5,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 138.5568,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "gluttonousyumkasaurmountainking",
+   "gameId": 26220301,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.7,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 366.768,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 105.504,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "goldenwolflord",
+   "gameId": 22060101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.25,
+    "hydro": 0.25,
+    "anemo": 0.25,
+    "electro": 0.25,
+    "dendro": 0.25,
+    "cryo": 0.25,
+    "geo": 0.25,
+    "physical": 0.25
+   },
+   "hp": {
+    "base": 163.008,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 100.48,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "goldflamequcusaurtyrant",
+   "gameId": 26230301,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.7,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 168.4416,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 125.6,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "groundedgeoshroom",
+   "gameId": 26120401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.3,
+    "cryo": 0.1,
+    "geo": 0.3,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 38.0352,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 30.144,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "groundedhydroshroom",
+   "gameId": 26120301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.3,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.3,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 37.68,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "guardianbladeofdriftingsnow",
+   "gameId": 25135202,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.5,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 366.768,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 95.456,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "guardianofapepsoasis",
+   "gameId": 29080101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BOSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.7,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 108.672,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "hatjellyfish",
+   "gameId": 26154101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 19.48134,
+    "curve": "GROW_CURVE_HP_ENVIRONMENT"
+   },
+   "atk": {
+    "base": 45,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "hilichurl",
+   "gameId": 21010101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "hilichurlberserker",
+   "gameId": 21010701,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "hilichurlfighter",
+   "gameId": 21010201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "hilichurlgrenadier",
+   "gameId": 21010601,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 45.216,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "hilichurlshooter",
+   "gameId": 21010401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 10.8672,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 11.304,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "huntersray",
+   "gameId": 26151001,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 19.48134,
+    "curve": "GROW_CURVE_HP_ENVIRONMENT"
+   },
+   "atk": {
+    "base": 45,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "hydroabyssmage",
+   "gameId": 22010301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 37.68,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "hydrocicin",
+   "gameId": 26060201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.5,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.5
+   },
+   "hp": {
+    "base": 6.792,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 10.048,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "hydrohilichurlrogue",
+   "gameId": 21040201,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.5,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 67.92,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "hydrohypostasis",
+   "gameId": 20040401,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 122.256,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 113.04,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "hydrosamachurl",
+   "gameId": 21030101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.5,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 50.24,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "hydroslime",
+   "gameId": 20011001,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 10.8672,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 7.536,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "hydrospecter",
+   "gameId": 20060101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 21.98,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "hydrotulpa",
+   "gameId": 20051201,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 298.848,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 125.6,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "iceboundreflection",
+   "gameId": 20090101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.3,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 122.256,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "iceshieldhilichurlguard",
+   "gameId": 21011401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "iceshieldwallmitachurl",
+   "gameId": 21020601,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 40.752,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 30.144,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "icewindsuite",
+   "gameId": 24070301,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.7,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.7,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 203.76,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "icycrystalfrostnightscion",
+   "gameId": 20080401,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.5,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 176.592,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "iktomisaurus",
+   "gameId": 26240201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.5,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 36.6768,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 33.912,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "iktomisauruschick",
+   "gameId": 26240101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.3,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "iktomisauruswarriorcryocrystalcannon",
+   "gameId": 25511001,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 54.336,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 45.216,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "iktomisauruswarrioricytidebearer",
+   "gameId": 25510901,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 54.336,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 45.216,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "ildottore",
+   "gameId": 29150101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BOSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 869.376,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 150.72,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "immortalconstruct",
+   "gameId": 25140101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.5,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 421.104,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 100.48,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "iniquitousbaptist",
+   "gameId": 22100501,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 135.84,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 100.48,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "jadeplumeterrorshroom",
+   "gameId": 26110101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.25,
+    "hydro": 0.25,
+    "anemo": 0.25,
+    "electro": 0.25,
+    "dendro": 0.8,
+    "cryo": 0.25,
+    "geo": 0.25,
+    "physical": 0.25
+   },
+   "hp": {
+    "base": 190.176,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 87.92,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "juveniletreesegment",
+   "gameId": 25138001,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": -0.2,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.2,
+    "cryo": 0.1,
+    "geo": 0.2,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "kairagidancingthunder",
+   "gameId": 25100101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 65.2032,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 94.2,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "kairagifierymight",
+   "gameId": 25100201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 137.248,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "knuckleduckle",
+   "gameId": 24100101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 366.768,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "koholasaurus",
+   "gameId": 26210201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.5,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 36.6768,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 33.912,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "koholasauruswarriorreefsplitter",
+   "gameId": 25510601,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 54.336,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 45.216,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "koholasauruswarriorwaveshuttler",
+   "gameId": 25510501,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 54.336,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 45.216,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "koholasaurwhelp",
+   "gameId": 26210101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.3,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "largeanemoslime",
+   "gameId": 20010401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 35.168,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "largecryoslime",
+   "gameId": 20010901,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 52.752,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "largedendroslime",
+   "gameId": 20010201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 35.168,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "largeelectroslime",
+   "gameId": 20010601,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 52.752,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "largegeoslime",
+   "gameId": 20011501,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 52.752,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "largehydroslime",
+   "gameId": 20011101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 35.168,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "largeovergrownbreacherprimus",
+   "gameId": 22110301,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.5,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 114.1056,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "largepyroslime",
+   "gameId": 20011301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 52.752,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "largeshatterstonebreacherprimus",
+   "gameId": 22110101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.5,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 97.8048,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 87.92,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "lasignora",
+   "gameId": 29050101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BOSS",
+   "resistance": {
+    "pyro": 0.7,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 190.176,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 60.288,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "lavadragonstatue",
+   "gameId": 26270301,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 366.768,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 100.48,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "legatusgolem",
+   "gameId": 26140101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 217.344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 125.6,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "leomastiffguard",
+   "gameId": 25132601,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 35.3184,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "longearedstriker",
+   "gameId": 25132701,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 25.8096,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 27.632,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "lordoferodedprimalfire",
+   "gameId": 29091101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BOSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 1290.48,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 150.72,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "lordofthehiddendepthswhispererofnightmares",
+   "gameId": 22150101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 366.768,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "lupusboreasdominatorofwolves",
+   "gameId": 29020101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BOSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.3,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.5,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 244.512,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 90.432,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "magatsumitakenarukaminomikoto",
+   "gameId": 29060201,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BOSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 244.512,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "maguukenki",
+   "gameId": 25090101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 271.68,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 100.48,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "millennialpearlseahorse",
+   "gameId": 26180101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.6,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 149.424,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 100.48,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "mirrormaiden",
+   "gameId": 23050101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.5,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 81.504,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 30.144,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "mutantelectroslime",
+   "gameId": 20010701,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 52.752,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "nimbleharvestermek",
+   "gameId": 24068701,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 32.6016,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 17.584,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "nobushihitsukeban",
+   "gameId": 25080201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "nobushijintouban",
+   "gameId": 25080101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "nobushikikouban",
+   "gameId": 25080301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "oceanid",
+   "gameId": 20050101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 135.84,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "oprichnikibombardier",
+   "gameId": 23078101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "oprichnikifirebladeshocktrooper",
+   "gameId": 23079101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 82.29402,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 112.64574,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "oprichnikigrenadier",
+   "gameId": 23073101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "oprichnikihailstormcannoneer",
+   "gameId": 23079201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 54.862682,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 90.11659,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "oprichnikilinetrooper",
+   "gameId": 23070101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 16.3008,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "oprichnikimedic",
+   "gameId": 23076101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 7.315024,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 31.540808,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "oprichnikisupporttrooper",
+   "gameId": 23072101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 9.14378,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 36.04664,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "oprichnikithunderblitzgvardiya",
+   "gameId": 23079301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 64.00646,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 90.11659,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "oprichnikivanguard",
+   "gameId": 23074101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 9.14378,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 40.552467,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "overgrownbreacherprimus",
+   "gameId": 22110401,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.3,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 40.752,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 32.656,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "perpetualmechanicalarray",
+   "gameId": 24021101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.7
+   },
+   "hp": {
+    "base": 217.344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 90.432,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "praetoriangolem",
+   "gameId": 26140201,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 54.336,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "precursorssecretsourcematrixofoverseernetwork",
+   "gameId": 24090601,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 114.1056,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "primalconstructprospector",
+   "gameId": 24040301,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 46.1856,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 45.216,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "primalconstructrepulsor",
+   "gameId": 24040101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 46.1856,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 45.216,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "primalconstructreshaper",
+   "gameId": 24040201,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 46.1856,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 45.216,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "primogeovishap",
+   "gameId": 26050101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.5,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 407.52,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 100.48,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "primordialbathysmalvishap",
+   "gameId": 26050601,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.3,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 108.672,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 50.24,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "pyroabyssmage",
+   "gameId": 22010101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 56.52,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "pyrohilichurlshooter",
+   "gameId": 21010501,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 10.8672,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 16.956,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "pyrohypostasis",
+   "gameId": 20040601,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "pyroregisvine",
+   "gameId": 26020201,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.7,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "pyroslime",
+   "gameId": 20011201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 10.8672,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 7.536,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "pyrospecter",
+   "gameId": 20060601,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 21.98,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "pyrowhopperflower",
+   "gameId": 26010201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.5,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 40.752,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 37.68,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "qucusaurus",
+   "gameId": 26230201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.5,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 40.752,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 37.68,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "qucusauruschick",
+   "gameId": 26230101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.3,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 14.9424,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "qucusauruswarriorblazingsky",
+   "gameId": 25510801,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 54.336,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 50.24,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "qucusauruswarriorheartstarhammer",
+   "gameId": 25510701,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 54.336,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 50.24,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "radiantantelope",
+   "gameId": 26300101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.5,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 149.424,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "radiantbladehorn",
+   "gameId": 26300201,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.5,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 163.008,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 67.824,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "radiantglacialwolf",
+   "gameId": 26300401,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.5,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 149.424,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 82.896,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "radiantlunapod",
+   "gameId": 26300301,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.5,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 135.84,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 82.896,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "radiantmoonfly",
+   "gameId": 26301101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.7,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.7,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 217.344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 100.48,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "radiantmoongecko",
+   "gameId": 26302101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.7,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 285.264,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 87.92,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "reconlogmek",
+   "gameId": 24068101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "rimebiterbathysmalvishap",
+   "gameId": 26050701,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.3,
+    "geo": 0.1,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 163.008,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "rockcavernouswayobmanifestation",
+   "gameId": 26260101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.5,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 57.776,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "rockfondrifthound",
+   "gameId": 22050101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.25,
+    "hydro": 0.25,
+    "anemo": 0.25,
+    "electro": 0.25,
+    "dendro": 0.25,
+    "cryo": 0.25,
+    "geo": 0.25,
+    "physical": 0.25
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 40.192,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "rockfondrifthoundwhelp",
+   "gameId": 22040101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.2,
+    "hydro": 0.2,
+    "anemo": 0.2,
+    "electro": 0.2,
+    "dendro": 0.2,
+    "cryo": 0.2,
+    "geo": 0.2,
+    "physical": 0.2
+   },
+   "hp": {
+    "base": 32.6016,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 15.072,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "rockshieldhilichurlguard",
+   "gameId": 21011201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "rockshieldwallmitachurl",
+   "gameId": 21020301,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 40.752,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 30.144,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "ruggedelderleshy",
+   "gameId": 25137001,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": -0.2,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.3,
+    "cryo": 0.1,
+    "geo": 0.3,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 108.672,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "ruincruiser",
+   "gameId": 24020101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 40.752,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 52.752,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "ruindefender",
+   "gameId": 24020301,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.5
+   },
+   "hp": {
+    "base": 57.0528,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 56.52,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "ruindestroyer",
+   "gameId": 24020201,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 40.752,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 52.752,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "ruindrakeearthguard",
+   "gameId": 24030201,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.5
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 50.24,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "ruindrakeskywatch",
+   "gameId": 24030101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.5
+   },
+   "hp": {
+    "base": 67.92,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "ruingrader",
+   "gameId": 24010301,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.7
+   },
+   "hp": {
+    "base": 122.256,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 87.92,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "ruinguard",
+   "gameId": 24010101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.7
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 60.288,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "ruinhunter",
+   "gameId": 24010201,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.5
+   },
+   "hp": {
+    "base": 81.504,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 175.84,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "ruinscout",
+   "gameId": 24020401,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.5
+   },
+   "hp": {
+    "base": 57.0528,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 48.984,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "ruinserpent",
+   "gameId": 24010401,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.7
+   },
+   "hp": {
+    "base": 217.344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "secretsourceautomatonconfigurationdevice",
+   "gameId": 24090201,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 353.184,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 100.48,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "secretsourceautomatonhunterseeker",
+   "gameId": 24090101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "secretsourceautomatonoverseerdevice",
+   "gameId": 24090501,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 293.4144,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 100.48,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "setekhwenut",
+   "gameId": 26130101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.25,
+    "hydro": 0.25,
+    "anemo": 0.6,
+    "electro": 0.25,
+    "dendro": 0.25,
+    "cryo": 0.25,
+    "geo": 0.25,
+    "physical": 0.25
+   },
+   "hp": {
+    "base": 190.176,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "shadowyhuskdefender",
+   "gameId": 22070301,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.3,
+    "geo": 0.1,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 54.336,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "shadowyhusklinebreaker",
+   "gameId": 22070201,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.3,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 81.504,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 37.68,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "shadowyhuskstandardbearer",
+   "gameId": 22070101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.3,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 67.92,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 50.24,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "shatterstonebreacherprimus",
+   "gameId": 22110201,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.3,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 32.6016,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 45.216,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "shoukinokamitheprodigal",
+   "gameId": 29070101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BOSS",
+   "resistance": {
+    "pyro": 0.3,
+    "hydro": 0.3,
+    "anemo": 0.3,
+    "electro": 0.9,
+    "dendro": 0.3,
+    "cryo": 0.3,
+    "geo": 0.3,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 244.512,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "solitarysuanni",
+   "gameId": 26190101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.7,
+    "anemo": 0.7,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 225.4944,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 100.48,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "spiritspeakerwarriorcontemplator",
+   "gameId": 25503201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "spiritspeakerwarriordeterminator",
+   "gameId": 25501401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "spiritspeakerwarriorpsychokinetic",
+   "gameId": 25502301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "sternshieldcrab",
+   "gameId": 26160101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 64.9378,
+    "curve": "GROW_CURVE_HP_ENVIRONMENT"
+   },
+   "atk": {
+    "base": 60,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "stonehidelawachurl",
+   "gameId": 21020501,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.7,
+    "physical": 0.5
+   },
+   "hp": {
+    "base": 122.256,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 113.04,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "stormterror",
+   "gameId": 29010101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BOSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 122.256,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "stretchyanemofungus",
+   "gameId": 26090801,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.2,
+    "electro": 0.1,
+    "dendro": 0.2,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "stretchyelectrofungus",
+   "gameId": 26091001,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.2,
+    "dendro": 0.2,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "stretchygeofungus",
+   "gameId": 26090901,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.2,
+    "cryo": 0.1,
+    "geo": 0.2,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "stretchypyrofungus",
+   "gameId": 26090701,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.2,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.2,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "superheavylandrovermechanizedfortress",
+   "gameId": 23090101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 298.848,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 100.48,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "suppressionspecialistmek",
+   "gameId": 24068901,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 54.336,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "surgingcurrentsfrostnightscion",
+   "gameId": 20080501,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.5,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 173.8752,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "swiftsteparmedcourier",
+   "gameId": 25503101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "swiftstepseeker",
+   "gameId": 25501201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "swiftstepstormscout",
+   "gameId": 25502101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "taintedwatersplittingphantasm",
+   "gameId": 20051001,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 67.92,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 50.24,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "taintedwaterspoutingphantasm",
+   "gameId": 20051101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 54.336,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 62.8,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "tangledvinesfrostnightscion",
+   "gameId": 20080201,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.5,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 138.5568,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "tatankasaurus",
+   "gameId": 26250201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.5,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 43.4688,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 45.216,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "tatankasauruswarriorskybreaker",
+   "gameId": 25511101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 59.7696,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 50.24,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "tatankasauruswarriorspiritlightchaser",
+   "gameId": 25511201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 59.7696,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 50.24,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "tatankasaurwhelp",
+   "gameId": 26250101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.3,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 16.3008,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "tenebrousmimiflora",
+   "gameId": 22120201,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 46.1856,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 37.68,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "tenebrouspapillatypei",
+   "gameId": 22120101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 217.344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "tepetlisaurus",
+   "gameId": 26200201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.5,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 40.752,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 37.68,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "tepetlisauruswarriorrockbreakerblade",
+   "gameId": 25510201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 59.7696,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 50.24,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "tepetlisauruswarriorshardstriker",
+   "gameId": 25510101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 59.7696,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 50.24,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "tepetlisaurwhelp",
+   "gameId": 26200101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.3,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 14.9424,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "thedoctor",
+   "gameId": 29130201,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BOSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 1204.256,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.988,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "thegamebeforethegate",
+   "gameId": 29122000,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BOSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.7,
+    "anemo": 0.1,
+    "electro": 0.7,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 679.2,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 125.6,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "theknave",
+   "gameId": 29091001,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BOSS",
+   "resistance": {
+    "pyro": 0.7,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 366.768,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 123.088,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "thundercravenrifthound",
+   "gameId": 22050201,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.25,
+    "hydro": 0.25,
+    "anemo": 0.25,
+    "electro": 0.25,
+    "dendro": 0.25,
+    "cryo": 0.25,
+    "geo": 0.25,
+    "physical": 0.25
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 40.192,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "thundercravenrifthoundwhelp",
+   "gameId": 22040201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.2,
+    "hydro": 0.2,
+    "anemo": 0.2,
+    "electro": 0.2,
+    "dendro": 0.2,
+    "cryo": 0.2,
+    "geo": 0.2,
+    "physical": 0.2
+   },
+   "hp": {
+    "base": 32.6016,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 15.072,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "thunderhelmlawachurl",
+   "gameId": 21020801,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.7,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.5
+   },
+   "hp": {
+    "base": 122.256,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 150.72,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "thunderingwayobmanifestation",
+   "gameId": 26261101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.5,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 57.776,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "thundermanifestation",
+   "gameId": 20070101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 190.176,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 90.432,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "treasurehoarderscrusher",
+   "gameId": 25070101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "treasurehoarderscryopotioneer",
+   "gameId": 25010601,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "treasurehoarderselectropotioneer",
+   "gameId": 25010501,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "treasurehoardersgravedigger",
+   "gameId": 25030201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "treasurehoardershandyman",
+   "gameId": 25010701,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "treasurehoardershydropotioneer",
+   "gameId": 25010401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "treasurehoardersmarksman",
+   "gameId": 25020201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 16.3008,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 15.072,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "treasurehoarderspugilist",
+   "gameId": 25060101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "treasurehoarderspyropotioneer",
+   "gameId": 25010301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "treasurehoardersscout",
+   "gameId": 25010201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 16.3008,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 15.072,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "treasurehoardersseaman",
+   "gameId": 25030301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "underwaterpatrolmek",
+   "gameId": 24068501,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 32.4689,
+    "curve": "GROW_CURVE_HP_ENVIRONMENT"
+   },
+   "atk": {
+    "base": 50,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "underwatersurveymek",
+   "gameId": 24068301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 19.48134,
+    "curve": "GROW_CURVE_HP_ENVIRONMENT"
+   },
+   "atk": {
+    "base": 45,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "unusualhilichurl",
+   "gameId": 21011501,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 45.216,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "veiledcloudchaserfrostnightscion",
+   "gameId": 20080601,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ELEMENTAL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.5,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 138.5568,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "volkodlakbasher",
+   "gameId": 25131201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 20.376,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "volkodlaklobber",
+   "gameId": 25131001,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 20.376,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "volkodlakraider",
+   "gameId": 25131401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 17.6592,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "volkodlaksharpshooter",
+   "gameId": 25131601,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 16.3008,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "voywolfhunter",
+   "gameId": 25133701,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.3,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 48.9024,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 56.52,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "watcherfallenvigil",
+   "gameId": 24111101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_AUTOMATRON",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 326.016,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 100.48,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "wavebinder",
+   "gameId": 25134601,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.7,
+    "anemo": 0.1,
+    "electro": -0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 393.936,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 100.48,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "waywardhermeticspiritspeaker",
+   "gameId": 25520101,
+   "type": "BOSS",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.7,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 230.928,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 100.48,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "whirlingcryofungus",
+   "gameId": 26090501,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.2,
+    "cryo": 0.2,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "whirlingelectrofungus",
+   "gameId": 26090401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.2,
+    "dendro": 0.2,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "whirlingpyrofungus",
+   "gameId": 26090601,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.2,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.2,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "wildernessexile",
+   "gameId": 22130001,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 32.6016,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 37.68,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "wildernesshunter",
+   "gameId": 22131001,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_ABYSS",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 141.2736,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "windoperative",
+   "gameId": 23060201,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_FATUI",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.5,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 95.088,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 75.36,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "wingedcryoshroom",
+   "gameId": 26120201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.3,
+    "cryo": 0.3,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 38.0352,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 30.144,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "wingeddendroshroom",
+   "gameId": 26120101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.4,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 37.68,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "wingedhalberdknight",
+   "gameId": 25130101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.2,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 20.376,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 27.632,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "wingedsoarerknight",
+   "gameId": 25130201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.2,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 19.0176,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "wingedwarriorfeathershedder",
+   "gameId": 25501301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 21.7344,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "wingedwarriorskymaster",
+   "gameId": 25504201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 27.168,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 25.12,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "wingedwarriorskysoarer",
+   "gameId": 25500201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 16.3008,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "woodenshieldhilichurlguard",
+   "gameId": 21010301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 22.608,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "woodenshieldwallmitachurl",
+   "gameId": 21020101,
+   "type": "ELITE",
+   "category": "CODEX_SUBTYPE_HILICHURL",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.3
+   },
+   "hp": {
+    "base": 40.752,
+    "curve": "GROW_CURVE_HP"
+   },
+   "atk": {
+    "base": 30.144,
+    "curve": "GROW_CURVE_ATTACK"
+   }
+  },
+  {
+   "id": "xuanwenbeast",
+   "gameId": 26190201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.5,
+    "anemo": 0.5,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 57.0528,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 55.264,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "yumkasaurus",
+   "gameId": 26220201,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.5,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 36.6768,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 33.912,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "yumkasauruswarriorflowingskyfire",
+   "gameId": 25510401,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 54.336,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 45.216,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "yumkasauruswarriorwhirlingleaves",
+   "gameId": 25510301,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_HUMAN",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.1,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": -0.2
+   },
+   "hp": {
+    "base": 54.336,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 45.216,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  },
+  {
+   "id": "yumkasaurwhelp",
+   "gameId": 26220101,
+   "type": "COMMON",
+   "category": "CODEX_SUBTYPE_BEAST",
+   "resistance": {
+    "pyro": 0.1,
+    "hydro": 0.1,
+    "anemo": 0.1,
+    "electro": 0.1,
+    "dendro": 0.3,
+    "cryo": 0.1,
+    "geo": 0.1,
+    "physical": 0.1
+   },
+   "hp": {
+    "base": 13.584,
+    "curve": "GROW_CURVE_HP_2"
+   },
+   "atk": {
+    "base": 20.096,
+    "curve": "GROW_CURVE_ATTACK_2"
+   }
+  }
+ ]
+}

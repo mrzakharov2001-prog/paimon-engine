@@ -1,0 +1,1406 @@
+{
+ "abyssheraldfrostfall": {
+  "name": "深渊使徒·霜落",
+  "category": "深渊"
+ },
+ "abyssheraldwickedtorrents": {
+  "name": "深渊使徒·激流",
+  "category": "深渊"
+ },
+ "abysslectorfathomlessflames": {
+  "name": "深渊咏者·渊火",
+  "category": "深渊"
+ },
+ "abysslectorvioletlightning": {
+  "name": "深渊咏者·紫电",
+  "category": "深渊"
+ },
+ "aeonblightdrake": {
+  "name": "兆载永劫龙兽",
+  "category": "自律机关"
+ },
+ "algorithmofsemiintransientmatrixofoverseernetwork": {
+  "name": "半永恒统辖矩阵",
+  "category": "自律机关"
+ },
+ "alldevouringnarwhal": {
+  "name": "吞星之鲸",
+  "category": "值得铭记的强敌"
+ },
+ "anemohilichurlrogue": {
+  "name": "丘丘风行游侠",
+  "category": "丘丘部族"
+ },
+ "anemohypostasis": {
+  "name": "无相之风",
+  "category": "元素生命"
+ },
+ "anemosamachurl": {
+  "name": "风丘丘萨满",
+  "category": "丘丘部族"
+ },
+ "anemoslime": {
+  "name": "风史莱姆",
+  "category": "元素生命"
+ },
+ "anemospecter": {
+  "name": "风飘浮灵",
+  "category": "元素生命"
+ },
+ "angelicseahare": {
+  "name": "天使海兔",
+  "category": "异种魔兽"
+ },
+ "annihilationspecialistmek": {
+  "name": "歼灭特化型机关",
+  "category": "自律机关"
+ },
+ "areaalertmek": {
+  "name": "机关·区域警戒型",
+  "category": "自律机关"
+ },
+ "arithmeticenhancermek": {
+  "name": "机关·算力增幅器",
+  "category": "自律机关"
+ },
+ "armoredcrab": {
+  "name": "重甲蟹",
+  "category": "异种魔兽"
+ },
+ "assaultspecialistmek": {
+  "name": "攻坚特化型机关",
+  "category": "自律机关"
+ },
+ "azhdaha": {
+  "name": "若陀龙王",
+  "category": "值得铭记的强敌"
+ },
+ "balloctopus": {
+  "name": "球球章鱼",
+  "category": "异种魔兽"
+ },
+ "bitingcoldwayobmanifestation": {
+  "name": "凛冽·大灵显化身",
+  "category": "异种魔兽"
+ },
+ "blackserpentknightrockbreakerax": {
+  "name": "黑蛇骑士·摧岩之钺",
+  "category": "深渊"
+ },
+ "blackserpentknightwindcutter": {
+  "name": "黑蛇骑士·斩风之剑",
+  "category": "深渊"
+ },
+ "blazingaxemitachurl": {
+  "name": "火斧丘丘暴徒",
+  "category": "丘丘部族"
+ },
+ "blazingbrilliancefrostnightscion": {
+  "name": "灼烜·霜夜灵嗣",
+  "category": "元素生命"
+ },
+ "blubberbeast": {
+  "name": "膨膨兽",
+  "category": "异种魔兽"
+ },
+ "bolteaterbathysmalvishap": {
+  "name": "深海龙蜥·吞雷",
+  "category": "异种魔兽"
+ },
+ "bubblerseahorse": {
+  "name": "泡泡雄海马",
+  "category": "异种魔兽"
+ },
+ "bubblyseahorse": {
+  "name": "泡泡海马",
+  "category": "异种魔兽"
+ },
+ "burningaflamewayobmanifestation": {
+  "name": "焚燃·大灵显化身",
+  "category": "异种魔兽"
+ },
+ "channelcontact": {
+  "name": "渠道联络人",
+  "category": "异种魔兽"
+ },
+ "cherubicseahare": {
+  "name": "大天使海兔",
+  "category": "异种魔兽"
+ },
+ "childe": {
+  "name": "「公子」",
+  "category": "值得铭记的强敌"
+ },
+ "chimericarmoredbeast": {
+  "name": "嵌合鍪甲兽",
+  "category": "异种魔兽"
+ },
+ "chimericburrowbeast": {
+  "name": "嵌合梭地兽",
+  "category": "异种魔兽"
+ },
+ "chimericcrocohoof": {
+  "name": "嵌合鳄蹄兽",
+  "category": "异种魔兽"
+ },
+ "chimerichornedbear": {
+  "name": "嵌合角熊",
+  "category": "异种魔兽"
+ },
+ "chimericskorp": {
+  "name": "嵌合蝎尾怪",
+  "category": "异种魔兽"
+ },
+ "chimericwingedelephant": {
+  "name": "嵌合翼象兽",
+  "category": "异种魔兽"
+ },
+ "chimericwingedlion": {
+  "name": "嵌合翼骏狮",
+  "category": "异种魔兽"
+ },
+ "closecombatscoutlandcruiser": {
+  "name": "巡陆艇·近战斥候型",
+  "category": "愚人众"
+ },
+ "closecombatstormlandcruiser": {
+  "name": "巡陆艇·近战攻坚型",
+  "category": "愚人众"
+ },
+ "consecratedfangedbeast": {
+  "name": "圣骸牙兽",
+  "category": "异种魔兽"
+ },
+ "consecratedflyingserpent": {
+  "name": "圣骸飞蛇",
+  "category": "异种魔兽"
+ },
+ "consecratedhornedcrocodile": {
+  "name": "圣骸角鳄",
+  "category": "异种魔兽"
+ },
+ "consecratedredvulture": {
+  "name": "圣骸赤鹫",
+  "category": "异种魔兽"
+ },
+ "consecratedscorpion": {
+  "name": "圣骸毒蝎",
+  "category": "异种魔兽"
+ },
+ "constructionspecialistmek": {
+  "name": "建造特化型机关",
+  "category": "自律机关"
+ },
+ "cracklingaxemitachurl": {
+  "name": "雷斧丘丘暴徒",
+  "category": "丘丘部族"
+ },
+ "cryoabyssmage": {
+  "name": "冰深渊法师",
+  "category": "深渊"
+ },
+ "cryocicin": {
+  "name": "冰萤",
+  "category": "异种魔兽"
+ },
+ "cryohilichurlgrenadier": {
+  "name": "冰弹丘丘人",
+  "category": "丘丘部族"
+ },
+ "cryohilichurlshooter": {
+  "name": "冰箭丘丘人",
+  "category": "丘丘部族"
+ },
+ "cryohypostasis": {
+  "name": "无相之冰",
+  "category": "元素生命"
+ },
+ "cryoregisvine": {
+  "name": "急冻树",
+  "category": "异种魔兽"
+ },
+ "cryosamachurl": {
+  "name": "冰丘丘萨满",
+  "category": "丘丘部族"
+ },
+ "cryoslime": {
+  "name": "冰史莱姆",
+  "category": "元素生命"
+ },
+ "cryospecter": {
+  "name": "冰飘浮灵",
+  "category": "元素生命"
+ },
+ "cryowhopperflower": {
+  "name": "冰霜骗骗花",
+  "category": "异种魔兽"
+ },
+ "cuttingedgeallpurposescoutlandcruiser": {
+  "name": "巡陆艇·尖端全能斥候型",
+  "category": "愚人众"
+ },
+ "cuttingedgeallpurposestormlandcruiser": {
+  "name": "巡陆艇·尖端全能攻坚型",
+  "category": "愚人众"
+ },
+ "cuttingedgefiresupportgroundeffectlandcruiser": {
+  "name": "巡陆艇·尖端火力地效型",
+  "category": "愚人众"
+ },
+ "deepwaterassaultmek": {
+  "name": "机关·深海攻击型",
+  "category": "自律机关"
+ },
+ "dendrohypostasis": {
+  "name": "无相之草",
+  "category": "元素生命"
+ },
+ "dendrosamachurl": {
+  "name": "草丘丘萨满",
+  "category": "丘丘部族"
+ },
+ "dendroslime": {
+  "name": "草史莱姆",
+  "category": "元素生命"
+ },
+ "dendrospecter": {
+  "name": "草飘浮灵",
+  "category": "元素生命"
+ },
+ "domainkeeper": {
+  "name": "辖域守护者",
+  "category": "自律机关"
+ },
+ "electroabyssmage": {
+  "name": "雷深渊法师",
+  "category": "深渊"
+ },
+ "electrocicin": {
+  "name": "雷萤",
+  "category": "异种魔兽"
+ },
+ "electrohilichurlgrenadier": {
+  "name": "雷弹丘丘人",
+  "category": "丘丘部族"
+ },
+ "electrohilichurlshooter": {
+  "name": "雷箭丘丘人",
+  "category": "丘丘部族"
+ },
+ "electrohypostasis": {
+  "name": "无相之雷",
+  "category": "元素生命"
+ },
+ "electroregisvine": {
+  "name": "掣电树",
+  "category": "异种魔兽"
+ },
+ "electrosamachurl": {
+  "name": "雷丘丘萨满",
+  "category": "丘丘部族"
+ },
+ "electroslime": {
+  "name": "雷史莱姆",
+  "category": "元素生命"
+ },
+ "electrospecter": {
+  "name": "雷飘浮灵",
+  "category": "元素生命"
+ },
+ "electrowhopperflower": {
+  "name": "电气骗骗花",
+  "category": "异种魔兽"
+ },
+ "emperoroffireandiron": {
+  "name": "铁甲熔火帝皇",
+  "category": "异种魔兽"
+ },
+ "eremiteaxevanguard": {
+  "name": "镀金旅团·阵前斧手",
+  "category": "其他人类势力"
+ },
+ "eremitecrossbow": {
+  "name": "镀金旅团·机弩兵",
+  "category": "其他人类势力"
+ },
+ "eremitedaythunder": {
+  "name": "镀金旅团·白日鸣雷",
+  "category": "其他人类势力"
+ },
+ "eremitedesertclearwater": {
+  "name": "镀金旅团·沙中净水",
+  "category": "其他人类势力"
+ },
+ "eremitefloralringdancer": {
+  "name": "镀金旅团·叶轮舞者",
+  "category": "其他人类势力"
+ },
+ "eremitegalehunter": {
+  "name": "镀金旅团·灵风猎手",
+  "category": "其他人类势力"
+ },
+ "eremitelinebreaker": {
+  "name": "镀金旅团·破阵者",
+  "category": "其他人类势力"
+ },
+ "eremiteravenbeakhalberdier": {
+  "name": "镀金旅团·鸦喙戟手",
+  "category": "其他人类势力"
+ },
+ "eremitescorchingloremaster": {
+  "name": "镀金旅团·炽沙叙事人",
+  "category": "其他人类势力"
+ },
+ "eremitestoneenchanter": {
+  "name": "镀金旅团·魔岩役使",
+  "category": "其他人类势力"
+ },
+ "eremitesunfrost": {
+  "name": "镀金旅团·炽阳凝冰",
+  "category": "其他人类势力"
+ },
+ "eremitesworddancer": {
+  "name": "镀金旅团·刀舞者",
+  "category": "其他人类势力"
+ },
+ "erodingavataroflava": {
+  "name": "熔岩游像·蚀土者",
+  "category": "异种魔兽"
+ },
+ "experimentalfieldgenerator": {
+  "name": "实验性场力发生装置",
+  "category": "自律机关"
+ },
+ "eyeofthestorm": {
+  "name": "狂风之核",
+  "category": "元素生命"
+ },
+ "fangedzealot": {
+  "name": "牙兽狂徒",
+  "category": "异种魔兽"
+ },
+ "fatuicryocicinmage": {
+  "name": "愚人众·冰萤术士",
+  "category": "愚人众"
+ },
+ "fatuielectrocicinmage": {
+  "name": "愚人众·雷萤术士",
+  "category": "愚人众"
+ },
+ "fatuipyroagent": {
+  "name": "愚人众·火之债务处理人",
+  "category": "愚人众"
+ },
+ "fatuiskirmisheranemoboxervanguard": {
+  "name": "愚人众先遣队·风拳前锋军",
+  "category": "愚人众"
+ },
+ "fatuiskirmishercryogunnerlegionnaire": {
+  "name": "愚人众先遣队·冰铳重卫士",
+  "category": "愚人众"
+ },
+ "fatuiskirmisherelectrohammervanguard": {
+  "name": "愚人众先遣队·雷锤前锋军",
+  "category": "愚人众"
+ },
+ "fatuiskirmishergeochanterbracer": {
+  "name": "愚人众先遣队·岩使游击兵",
+  "category": "愚人众"
+ },
+ "fatuiskirmisherhydrogunnerlegionnaire": {
+  "name": "愚人众先遣队·水铳重卫士",
+  "category": "愚人众"
+ },
+ "fatuiskirmisherpyroslingerbracer": {
+  "name": "愚人众先遣队·火铳游击兵",
+  "category": "愚人众"
+ },
+ "ferociouswarriorgrappler": {
+  "name": "横蛮勇士·抓扑人",
+  "category": "其他人类势力"
+ },
+ "ferociouswarriorhumanram": {
+  "name": "横蛮勇士·冲撞手",
+  "category": "其他人类势力"
+ },
+ "ferociouswarriorwrestler": {
+  "name": "横蛮勇士·摔跤客",
+  "category": "其他人类势力"
+ },
+ "fisherofhiddendepths": {
+  "name": "深黯钓客",
+  "category": "深渊"
+ },
+ "floatinganemofungus": {
+  "name": "浮游风蕈兽",
+  "category": "异种魔兽"
+ },
+ "floatingdendrofungus": {
+  "name": "浮游草蕈兽",
+  "category": "异种魔兽"
+ },
+ "floatinghydrofungus": {
+  "name": "浮游水蕈兽",
+  "category": "异种魔兽"
+ },
+ "flowingbladegreasesaw": {
+  "name": "流刃勇士·锯脂者",
+  "category": "其他人类势力"
+ },
+ "flowingbladeharpoonthrower": {
+  "name": "流刃勇士·掷叉猎手",
+  "category": "其他人类势力"
+ },
+ "flowingbladeskirmisher": {
+  "name": "流刃勇士·游击人",
+  "category": "其他人类势力"
+ },
+ "flowinvertedwayobmanifestation": {
+  "name": "溯流·大灵显化身",
+  "category": "异种魔兽"
+ },
+ "fluidavataroflava": {
+  "name": "熔岩游像·流燃体",
+  "category": "异种魔兽"
+ },
+ "foliarswiftwayobmanifestation": {
+  "name": "疾叶·大灵显化身",
+  "category": "异种魔兽"
+ },
+ "forcerecongroundeffectlandcruiser": {
+  "name": "巡陆艇·强侦地效型",
+  "category": "愚人众"
+ },
+ "forcereconscoutlandcruiser": {
+  "name": "巡陆艇·强侦斥候型",
+  "category": "愚人众"
+ },
+ "forcereconstormlandcruiser": {
+  "name": "巡陆艇·强侦攻坚型",
+  "category": "愚人众"
+ },
+ "forgedsandinterrogator": {
+  "name": "铸砂勇士·叩问人",
+  "category": "其他人类势力"
+ },
+ "forgedsandjavelineer": {
+  "name": "铸砂勇士·投矛手",
+  "category": "其他人类势力"
+ },
+ "forgedsandshieldbreaker": {
+  "name": "铸砂勇士·碎盾者",
+  "category": "其他人类势力"
+ },
+ "frostarmlawachurl": {
+  "name": "丘丘霜铠王",
+  "category": "丘丘部族"
+ },
+ "frostnightherra": {
+  "name": "霜夜巡天灵主",
+  "category": "元素生命"
+ },
+ "frostoperative": {
+  "name": "愚人众·霜役人",
+  "category": "愚人众"
+ },
+ "furnaceshellmountainweasel": {
+  "name": "炉壳山鼬",
+  "category": "异种魔兽"
+ },
+ "geohypostasis": {
+  "name": "无相之岩",
+  "category": "元素生命"
+ },
+ "geologicalsurveymek": {
+  "name": "机关·地质勘探型",
+  "category": "自律机关"
+ },
+ "geosamachurl": {
+  "name": "岩丘丘萨满",
+  "category": "丘丘部族"
+ },
+ "geoslime": {
+  "name": "岩史莱姆",
+  "category": "元素生命"
+ },
+ "geospecter": {
+  "name": "岩飘浮灵",
+  "category": "元素生命"
+ },
+ "geovishap": {
+  "name": "岩龙蜥",
+  "category": "异种魔兽"
+ },
+ "geovishaphatchling": {
+  "name": "幼岩龙蜥",
+  "category": "异种魔兽"
+ },
+ "gildedsunshardfrostnightscion": {
+  "name": "金礞·霜夜灵嗣",
+  "category": "元素生命"
+ },
+ "glacialwarden": {
+  "name": "凝冰戍卫",
+  "category": "异种魔兽"
+ },
+ "glaciomancer": {
+  "name": "凝冰秘法师",
+  "category": "异种魔兽"
+ },
+ "gleamingchargefrostnightscion": {
+  "name": "辉电·霜夜灵嗣",
+  "category": "元素生命"
+ },
+ "gluttonousyumkasaurmountainking": {
+  "name": "贪食匿叶龙山王",
+  "category": "异种魔兽"
+ },
+ "goldenwolflord": {
+  "name": "黄金王兽",
+  "category": "深渊"
+ },
+ "goldflamequcusaurtyrant": {
+  "name": "金焰绒翼龙暴君",
+  "category": "异种魔兽"
+ },
+ "groundedgeoshroom": {
+  "name": "陆行岩本真蕈",
+  "category": "异种魔兽"
+ },
+ "groundedhydroshroom": {
+  "name": "陆行水本真蕈",
+  "category": "异种魔兽"
+ },
+ "guardianbladeofdriftingsnow": {
+  "name": "游雪的护刃",
+  "category": "异种魔兽"
+ },
+ "guardianofapepsoasis": {
+  "name": "阿佩普的绿洲守望者",
+  "category": "值得铭记的强敌"
+ },
+ "hatjellyfish": {
+  "name": "帽子水母",
+  "category": "异种魔兽"
+ },
+ "hilichurl": {
+  "name": "丘丘人",
+  "category": "丘丘部族"
+ },
+ "hilichurlberserker": {
+  "name": "冲锋丘丘人",
+  "category": "丘丘部族"
+ },
+ "hilichurlfighter": {
+  "name": "打手丘丘人",
+  "category": "丘丘部族"
+ },
+ "hilichurlgrenadier": {
+  "name": "爆弹丘丘人",
+  "category": "丘丘部族"
+ },
+ "hilichurlshooter": {
+  "name": "射手丘丘人",
+  "category": "丘丘部族"
+ },
+ "huntersray": {
+  "name": "猎刀鳐",
+  "category": "异种魔兽"
+ },
+ "hydroabyssmage": {
+  "name": "水深渊法师",
+  "category": "深渊"
+ },
+ "hydrocicin": {
+  "name": "水萤",
+  "category": "异种魔兽"
+ },
+ "hydrohilichurlrogue": {
+  "name": "丘丘水行游侠",
+  "category": "丘丘部族"
+ },
+ "hydrohypostasis": {
+  "name": "无相之水",
+  "category": "元素生命"
+ },
+ "hydrosamachurl": {
+  "name": "水丘丘萨满",
+  "category": "丘丘部族"
+ },
+ "hydroslime": {
+  "name": "水史莱姆",
+  "category": "元素生命"
+ },
+ "hydrospecter": {
+  "name": "水飘浮灵",
+  "category": "元素生命"
+ },
+ "hydrotulpa": {
+  "name": "水形幻人",
+  "category": "元素生命"
+ },
+ "iceboundreflection": {
+  "name": "冰结镜映体",
+  "category": "元素生命"
+ },
+ "iceshieldhilichurlguard": {
+  "name": "冰盾丘丘人",
+  "category": "丘丘部族"
+ },
+ "iceshieldwallmitachurl": {
+  "name": "冰盾丘丘暴徒",
+  "category": "丘丘部族"
+ },
+ "icewindsuite": {
+  "name": "冰风组曲",
+  "category": "自律机关"
+ },
+ "icycrystalfrostnightscion": {
+  "name": "凌晶·霜夜灵嗣",
+  "category": "元素生命"
+ },
+ "iktomisaurus": {
+  "name": "暝视龙",
+  "category": "异种魔兽"
+ },
+ "iktomisauruschick": {
+  "name": "幼暝视龙",
+  "category": "异种魔兽"
+ },
+ "iktomisauruswarriorcryocrystalcannon": {
+  "name": "暝视龙武士·冰晶炮手",
+  "category": "其他人类势力"
+ },
+ "iktomisauruswarrioricytidebearer": {
+  "name": "暝视龙武士·寒涌持者",
+  "category": "其他人类势力"
+ },
+ "ildottore": {
+  "name": "多托雷",
+  "category": "值得铭记的强敌"
+ },
+ "immortalconstruct": {
+  "name": "不灭衍生造物",
+  "category": "异种魔兽"
+ },
+ "iniquitousbaptist": {
+  "name": "深罪浸礼者",
+  "category": "深渊"
+ },
+ "jadeplumeterrorshroom": {
+  "name": "翠翎恐蕈",
+  "category": "异种魔兽"
+ },
+ "juveniletreesegment": {
+  "name": "幼嫩的分节树",
+  "category": "异种魔兽"
+ },
+ "kairagidancingthunder": {
+  "name": "海乱鬼·雷腾",
+  "category": "其他人类势力"
+ },
+ "kairagifierymight": {
+  "name": "海乱鬼·炎威",
+  "category": "其他人类势力"
+ },
+ "knuckleduckle": {
+  "name": "重拳出击鸭",
+  "category": "自律机关"
+ },
+ "koholasaurus": {
+  "name": "鳍游龙",
+  "category": "异种魔兽"
+ },
+ "koholasauruswarriorreefsplitter": {
+  "name": "鳍游龙武士·裂礁之涛",
+  "category": "其他人类势力"
+ },
+ "koholasauruswarriorwaveshuttler": {
+  "name": "鳍游龙武士·穿浪之梭",
+  "category": "其他人类势力"
+ },
+ "koholasaurwhelp": {
+  "name": "幼鳍游龙",
+  "category": "异种魔兽"
+ },
+ "largeanemoslime": {
+  "name": "大型风史莱姆",
+  "category": "元素生命"
+ },
+ "largecryoslime": {
+  "name": "大型冰史莱姆",
+  "category": "元素生命"
+ },
+ "largedendroslime": {
+  "name": "大型草史莱姆",
+  "category": "元素生命"
+ },
+ "largeelectroslime": {
+  "name": "大型雷史莱姆",
+  "category": "元素生命"
+ },
+ "largegeoslime": {
+  "name": "大型岩史莱姆",
+  "category": "元素生命"
+ },
+ "largehydroslime": {
+  "name": "大型水史莱姆",
+  "category": "元素生命"
+ },
+ "largeovergrownbreacherprimus": {
+  "name": "大型狂蔓隙境原体",
+  "category": "深渊"
+ },
+ "largepyroslime": {
+  "name": "大型火史莱姆",
+  "category": "元素生命"
+ },
+ "largeshatterstonebreacherprimus": {
+  "name": "大型碎石隙境原体",
+  "category": "深渊"
+ },
+ "lasignora": {
+  "name": "「女士」",
+  "category": "值得铭记的强敌"
+ },
+ "lavadragonstatue": {
+  "name": "熔岩辉龙像",
+  "category": "异种魔兽"
+ },
+ "legatusgolem": {
+  "name": "魔像督军",
+  "category": "异种魔兽"
+ },
+ "leomastiffguard": {
+  "name": "狮獒护卫",
+  "category": "异种魔兽"
+ },
+ "longearedstriker": {
+  "name": "长耳强袭者",
+  "category": "异种魔兽"
+ },
+ "lordoferodedprimalfire": {
+  "name": "蚀灭的源焰之主",
+  "category": "值得铭记的强敌"
+ },
+ "lordofthehiddendepthswhispererofnightmares": {
+  "name": "深黯魇语之主",
+  "category": "深渊"
+ },
+ "lupusboreasdominatorofwolves": {
+  "name": "北风的王狼，奔狼的领主",
+  "category": "值得铭记的强敌"
+ },
+ "magatsumitakenarukaminomikoto": {
+  "name": "祸津御建鸣神命",
+  "category": "值得铭记的强敌"
+ },
+ "maguukenki": {
+  "name": "魔偶剑鬼",
+  "category": "自律机关"
+ },
+ "millennialpearlseahorse": {
+  "name": "千年珍珠骏麟",
+  "category": "异种魔兽"
+ },
+ "mirrormaiden": {
+  "name": "愚人众·藏镜仕女",
+  "category": "愚人众"
+ },
+ "mutantelectroslime": {
+  "name": "变异雷史莱姆",
+  "category": "元素生命"
+ },
+ "nimbleharvestermek": {
+  "name": "机关·灵活采集型",
+  "category": "自律机关"
+ },
+ "nobushihitsukeban": {
+  "name": "野伏·火付番",
+  "category": "其他人类势力"
+ },
+ "nobushijintouban": {
+  "name": "野伏·阵刀番",
+  "category": "其他人类势力"
+ },
+ "nobushikikouban": {
+  "name": "野伏·机巧番",
+  "category": "其他人类势力"
+ },
+ "oceanid": {
+  "name": "纯水精灵",
+  "category": "元素生命"
+ },
+ "oprichnikibombardier": {
+  "name": "愚人众特辖队·掷弹兵",
+  "category": "愚人众"
+ },
+ "oprichnikifirebladeshocktrooper": {
+  "name": "愚人众特辖队·火刃突击队",
+  "category": "愚人众"
+ },
+ "oprichnikigrenadier": {
+  "name": "愚人众特辖队·榴铳手",
+  "category": "愚人众"
+ },
+ "oprichnikihailstormcannoneer": {
+  "name": "愚人众特辖队·冰雹重炮手",
+  "category": "愚人众"
+ },
+ "oprichnikilinetrooper": {
+  "name": "愚人众特辖队·线列军",
+  "category": "愚人众"
+ },
+ "oprichnikimedic": {
+  "name": "愚人众特辖队·疗愈师",
+  "category": "愚人众"
+ },
+ "oprichnikisupporttrooper": {
+  "name": "愚人众特辖队·支援兵",
+  "category": "愚人众"
+ },
+ "oprichnikithunderblitzgvardiya": {
+  "name": "愚人众特辖队·雷霰近卫军",
+  "category": "愚人众"
+ },
+ "oprichnikivanguard": {
+  "name": "愚人众特辖队·先锋士",
+  "category": "愚人众"
+ },
+ "overgrownbreacherprimus": {
+  "name": "狂蔓隙境原体",
+  "category": "深渊"
+ },
+ "perpetualmechanicalarray": {
+  "name": "恒常机关阵列",
+  "category": "自律机关"
+ },
+ "praetoriangolem": {
+  "name": "魔像禁卫",
+  "category": "异种魔兽"
+ },
+ "precursorssecretsourcematrixofoverseernetwork": {
+  "name": "先驱秘源统辖阵列",
+  "category": "自律机关"
+ },
+ "primalconstructprospector": {
+  "name": "元能构装体·勘探机",
+  "category": "自律机关"
+ },
+ "primalconstructrepulsor": {
+  "name": "元能构装体·力场发生器",
+  "category": "自律机关"
+ },
+ "primalconstructreshaper": {
+  "name": "元能构装体·重塑仪",
+  "category": "自律机关"
+ },
+ "primogeovishap": {
+  "name": "古岩龙蜥",
+  "category": "异种魔兽"
+ },
+ "primordialbathysmalvishap": {
+  "name": "深海龙蜥·原种",
+  "category": "异种魔兽"
+ },
+ "pyroabyssmage": {
+  "name": "火深渊法师",
+  "category": "深渊"
+ },
+ "pyrohilichurlshooter": {
+  "name": "火箭丘丘人",
+  "category": "丘丘部族"
+ },
+ "pyrohypostasis": {
+  "name": "无相之火",
+  "category": "元素生命"
+ },
+ "pyroregisvine": {
+  "name": "爆炎树",
+  "category": "异种魔兽"
+ },
+ "pyroslime": {
+  "name": "火史莱姆",
+  "category": "元素生命"
+ },
+ "pyrospecter": {
+  "name": "火飘浮灵",
+  "category": "元素生命"
+ },
+ "pyrowhopperflower": {
+  "name": "炽热骗骗花",
+  "category": "异种魔兽"
+ },
+ "qucusaurus": {
+  "name": "绒翼龙",
+  "category": "异种魔兽"
+ },
+ "qucusauruschick": {
+  "name": "幼绒翼龙",
+  "category": "异种魔兽"
+ },
+ "qucusauruswarriorblazingsky": {
+  "name": "绒翼龙武士·长空明焰",
+  "category": "其他人类势力"
+ },
+ "qucusauruswarriorheartstarhammer": {
+  "name": "绒翼龙武士·膛星之锤",
+  "category": "其他人类势力"
+ },
+ "radiantantelope": {
+  "name": "蕴光奇羊",
+  "category": "异种魔兽"
+ },
+ "radiantbladehorn": {
+  "name": "蕴光刃犀",
+  "category": "异种魔兽"
+ },
+ "radiantglacialwolf": {
+  "name": "蕴光凛狼",
+  "category": "异种魔兽"
+ },
+ "radiantlunapod": {
+  "name": "蕴光璇蛸",
+  "category": "异种魔兽"
+ },
+ "radiantmoonfly": {
+  "name": "蕴光月幻蝶",
+  "category": "异种魔兽"
+ },
+ "radiantmoongecko": {
+  "name": "蕴光月守宫",
+  "category": "异种魔兽"
+ },
+ "reconlogmek": {
+  "name": "机关·侦察记录型",
+  "category": "自律机关"
+ },
+ "rimebiterbathysmalvishap": {
+  "name": "深海龙蜥·啮冰",
+  "category": "异种魔兽"
+ },
+ "rockcavernouswayobmanifestation": {
+  "name": "窟岩·大灵显化身",
+  "category": "异种魔兽"
+ },
+ "rockfondrifthound": {
+  "name": "嗜岩·兽境猎犬",
+  "category": "深渊"
+ },
+ "rockfondrifthoundwhelp": {
+  "name": "嗜岩·兽境幼兽",
+  "category": "深渊"
+ },
+ "rockshieldhilichurlguard": {
+  "name": "岩盾丘丘人",
+  "category": "丘丘部族"
+ },
+ "rockshieldwallmitachurl": {
+  "name": "岩盾丘丘暴徒",
+  "category": "丘丘部族"
+ },
+ "ruggedelderleshy": {
+  "name": "苍遒的木灵长",
+  "category": "异种魔兽"
+ },
+ "ruincruiser": {
+  "name": "遗迹巡弋者",
+  "category": "自律机关"
+ },
+ "ruindefender": {
+  "name": "遗迹防卫者",
+  "category": "自律机关"
+ },
+ "ruindestroyer": {
+  "name": "遗迹歼击者",
+  "category": "自律机关"
+ },
+ "ruindrakeearthguard": {
+  "name": "遗迹龙兽·地巡",
+  "category": "自律机关"
+ },
+ "ruindrakeskywatch": {
+  "name": "遗迹龙兽·空巡",
+  "category": "自律机关"
+ },
+ "ruingrader": {
+  "name": "遗迹重机",
+  "category": "自律机关"
+ },
+ "ruinguard": {
+  "name": "遗迹守卫",
+  "category": "自律机关"
+ },
+ "ruinhunter": {
+  "name": "遗迹猎者",
+  "category": "自律机关"
+ },
+ "ruinscout": {
+  "name": "遗迹侦察者",
+  "category": "自律机关"
+ },
+ "ruinserpent": {
+  "name": "遗迹巨蛇",
+  "category": "自律机关"
+ },
+ "secretsourceautomatonconfigurationdevice": {
+  "name": "秘源机兵·构型械",
+  "category": "自律机关"
+ },
+ "secretsourceautomatonhunterseeker": {
+  "name": "秘源机兵·寻捕械",
+  "category": "自律机关"
+ },
+ "secretsourceautomatonoverseerdevice": {
+  "name": "秘源机兵·统御械",
+  "category": "自律机关"
+ },
+ "setekhwenut": {
+  "name": "风蚀沙虫",
+  "category": "异种魔兽"
+ },
+ "shadowyhuskdefender": {
+  "name": "黯色空壳·近卫",
+  "category": "深渊"
+ },
+ "shadowyhusklinebreaker": {
+  "name": "黯色空壳·破阵",
+  "category": "深渊"
+ },
+ "shadowyhuskstandardbearer": {
+  "name": "黯色空壳·旗令",
+  "category": "深渊"
+ },
+ "shatterstonebreacherprimus": {
+  "name": "碎石隙境原体",
+  "category": "深渊"
+ },
+ "shoukinokamitheprodigal": {
+  "name": "「正机之神」",
+  "category": "值得铭记的强敌"
+ },
+ "solitarysuanni": {
+  "name": "隐山猊兽",
+  "category": "异种魔兽"
+ },
+ "spiritspeakerwarriorcontemplator": {
+  "name": "灵觉勇士·冥思者",
+  "category": "其他人类势力"
+ },
+ "spiritspeakerwarriordeterminator": {
+  "name": "灵觉勇士·执意师",
+  "category": "其他人类势力"
+ },
+ "spiritspeakerwarriorpsychokinetic": {
+  "name": "灵觉勇士·控念师",
+  "category": "其他人类势力"
+ },
+ "sternshieldcrab": {
+  "name": "坚盾重甲蟹",
+  "category": "异种魔兽"
+ },
+ "stonehidelawachurl": {
+  "name": "丘丘岩盔王",
+  "category": "丘丘部族"
+ },
+ "stormterror": {
+  "name": "裂空的魔龙",
+  "category": "值得铭记的强敌"
+ },
+ "stretchyanemofungus": {
+  "name": "伸缩风蕈兽",
+  "category": "异种魔兽"
+ },
+ "stretchyelectrofungus": {
+  "name": "伸缩雷蕈兽",
+  "category": "异种魔兽"
+ },
+ "stretchygeofungus": {
+  "name": "伸缩岩蕈兽",
+  "category": "异种魔兽"
+ },
+ "stretchypyrofungus": {
+  "name": "伸缩火蕈兽",
+  "category": "异种魔兽"
+ },
+ "superheavylandrovermechanizedfortress": {
+  "name": "超重型陆巡舰·机动战垒",
+  "category": "愚人众"
+ },
+ "suppressionspecialistmek": {
+  "name": "压制特化型机关",
+  "category": "自律机关"
+ },
+ "surgingcurrentsfrostnightscion": {
+  "name": "涌流·霜夜灵嗣",
+  "category": "元素生命"
+ },
+ "swiftsteparmedcourier": {
+  "name": "疾迅勇士·重刃讯使",
+  "category": "其他人类势力"
+ },
+ "swiftstepseeker": {
+  "name": "疾迅勇士·引索客",
+  "category": "其他人类势力"
+ },
+ "swiftstepstormscout": {
+  "name": "疾迅勇士·荡风斥候",
+  "category": "其他人类势力"
+ },
+ "taintedwatersplittingphantasm": {
+  "name": "浊水粉碎幻灵",
+  "category": "元素生命"
+ },
+ "taintedwaterspoutingphantasm": {
+  "name": "浊水喷吐幻灵",
+  "category": "元素生命"
+ },
+ "tangledvinesfrostnightscion": {
+  "name": "蔓结·霜夜灵嗣",
+  "category": "元素生命"
+ },
+ "tatankasaurus": {
+  "name": "突角龙",
+  "category": "异种魔兽"
+ },
+ "tatankasauruswarriorskybreaker": {
+  "name": "突角龙武士·破空轰动",
+  "category": "其他人类势力"
+ },
+ "tatankasauruswarriorspiritlightchaser": {
+  "name": "突角龙武士·追缉灵光",
+  "category": "其他人类势力"
+ },
+ "tatankasaurwhelp": {
+  "name": "幼突角龙",
+  "category": "异种魔兽"
+ },
+ "tenebrousmimiflora": {
+  "name": "深邃拟覆叶",
+  "category": "深渊"
+ },
+ "tenebrouspapillatypei": {
+  "name": "深邃摹结株·I型",
+  "category": "深渊"
+ },
+ "tepetlisaurus": {
+  "name": "嵴锋龙",
+  "category": "异种魔兽"
+ },
+ "tepetlisauruswarriorrockbreakerblade": {
+  "name": "嵴锋龙武士·破岩锐刃",
+  "category": "其他人类势力"
+ },
+ "tepetlisauruswarriorshardstriker": {
+  "name": "嵴锋龙武士·碎晶打者",
+  "category": "其他人类势力"
+ },
+ "tepetlisaurwhelp": {
+  "name": "幼嵴锋龙",
+  "category": "异种魔兽"
+ },
+ "thedoctor": {
+  "name": "「博士」",
+  "category": "值得铭记的强敌"
+ },
+ "thegamebeforethegate": {
+  "name": "门扉前的弈局",
+  "category": "值得铭记的强敌"
+ },
+ "theknave": {
+  "name": "「仆人」",
+  "category": "值得铭记的强敌"
+ },
+ "thundercravenrifthound": {
+  "name": "嗜雷·兽境猎犬",
+  "category": "深渊"
+ },
+ "thundercravenrifthoundwhelp": {
+  "name": "嗜雷·兽境幼兽",
+  "category": "深渊"
+ },
+ "thunderhelmlawachurl": {
+  "name": "丘丘雷兜王",
+  "category": "丘丘部族"
+ },
+ "thunderingwayobmanifestation": {
+  "name": "雳震·大灵显化身",
+  "category": "异种魔兽"
+ },
+ "thundermanifestation": {
+  "name": "雷音权现",
+  "category": "元素生命"
+ },
+ "treasurehoarderscrusher": {
+  "name": "盗宝团·粉碎者",
+  "category": "其他人类势力"
+ },
+ "treasurehoarderscryopotioneer": {
+  "name": "盗宝团·冰之药剂师",
+  "category": "其他人类势力"
+ },
+ "treasurehoarderselectropotioneer": {
+  "name": "盗宝团·雷之药剂师",
+  "category": "其他人类势力"
+ },
+ "treasurehoardersgravedigger": {
+  "name": "盗宝团·掘墓者",
+  "category": "其他人类势力"
+ },
+ "treasurehoardershandyman": {
+  "name": "盗宝团·杂工",
+  "category": "其他人类势力"
+ },
+ "treasurehoardershydropotioneer": {
+  "name": "盗宝团·水之药剂师",
+  "category": "其他人类势力"
+ },
+ "treasurehoardersmarksman": {
+  "name": "盗宝团·神射手",
+  "category": "其他人类势力"
+ },
+ "treasurehoarderspugilist": {
+  "name": "盗宝团·拳术家",
+  "category": "其他人类势力"
+ },
+ "treasurehoarderspyropotioneer": {
+  "name": "盗宝团·火之药剂师",
+  "category": "其他人类势力"
+ },
+ "treasurehoardersscout": {
+  "name": "盗宝团·斥候",
+  "category": "其他人类势力"
+ },
+ "treasurehoardersseaman": {
+  "name": "盗宝团·海上男儿",
+  "category": "其他人类势力"
+ },
+ "underwaterpatrolmek": {
+  "name": "机关·水下巡游型",
+  "category": "自律机关"
+ },
+ "underwatersurveymek": {
+  "name": "机关·水下勘测型",
+  "category": "自律机关"
+ },
+ "unusualhilichurl": {
+  "name": "奇怪的丘丘人",
+  "category": "丘丘部族"
+ },
+ "veiledcloudchaserfrostnightscion": {
+  "name": "驰岚·霜夜灵嗣",
+  "category": "元素生命"
+ },
+ "volkodlakbasher": {
+  "name": "兽怪敲打者",
+  "category": "异种魔兽"
+ },
+ "volkodlaklobber": {
+  "name": "兽怪投掷者",
+  "category": "异种魔兽"
+ },
+ "volkodlakraider": {
+  "name": "兽怪捷掠者",
+  "category": "异种魔兽"
+ },
+ "volkodlaksharpshooter": {
+  "name": "兽怪瞄击者",
+  "category": "异种魔兽"
+ },
+ "voywolfhunter": {
+  "name": "嗥狼追猎者",
+  "category": "异种魔兽"
+ },
+ "watcherfallenvigil": {
+  "name": "守望者·堕天",
+  "category": "自律机关"
+ },
+ "wavebinder": {
+  "name": "浪涛锚定者",
+  "category": "异种魔兽"
+ },
+ "waywardhermeticspiritspeaker": {
+  "name": "灵觉隐修的迷者",
+  "category": "其他人类势力"
+ },
+ "whirlingcryofungus": {
+  "name": "旋转冰蕈兽",
+  "category": "异种魔兽"
+ },
+ "whirlingelectrofungus": {
+  "name": "旋转雷蕈兽",
+  "category": "异种魔兽"
+ },
+ "whirlingpyrofungus": {
+  "name": "旋转火蕈兽",
+  "category": "异种魔兽"
+ },
+ "wildernessexile": {
+  "name": "荒野幽徒",
+  "category": "深渊"
+ },
+ "wildernesshunter": {
+  "name": "荒野狂狩士",
+  "category": "深渊"
+ },
+ "windoperative": {
+  "name": "愚人众·风役人",
+  "category": "愚人众"
+ },
+ "wingedcryoshroom": {
+  "name": "有翼冰本真蕈",
+  "category": "异种魔兽"
+ },
+ "wingeddendroshroom": {
+  "name": "有翼草本真蕈",
+  "category": "异种魔兽"
+ },
+ "wingedhalberdknight": {
+  "name": "持戟羽骑士",
+  "category": "异种魔兽"
+ },
+ "wingedsoarerknight": {
+  "name": "舞空羽骑士",
+  "category": "异种魔兽"
+ },
+ "wingedwarriorfeathershedder": {
+  "name": "结羽勇士·削羽人",
+  "category": "其他人类势力"
+ },
+ "wingedwarriorskymaster": {
+  "name": "结羽勇士·驭空客",
+  "category": "其他人类势力"
+ },
+ "wingedwarriorskysoarer": {
+  "name": "结羽勇士·腾空士",
+  "category": "其他人类势力"
+ },
+ "woodenshieldhilichurlguard": {
+  "name": "木盾丘丘人",
+  "category": "丘丘部族"
+ },
+ "woodenshieldwallmitachurl": {
+  "name": "木盾丘丘暴徒",
+  "category": "丘丘部族"
+ },
+ "xuanwenbeast": {
+  "name": "玄文兽",
+  "category": "异种魔兽"
+ },
+ "yumkasaurus": {
+  "name": "匿叶龙",
+  "category": "异种魔兽"
+ },
+ "yumkasauruswarriorflowingskyfire": {
+  "name": "匿叶龙武士·流火鸣空",
+  "category": "其他人类势力"
+ },
+ "yumkasauruswarriorwhirlingleaves": {
+  "name": "匿叶龙武士·旋锯飞叶",
+  "category": "其他人类势力"
+ },
+ "yumkasaurwhelp": {
+  "name": "幼匿叶龙",
+  "category": "异种魔兽"
+ }
+}
