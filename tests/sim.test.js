@@ -47,3 +47,10 @@ test('снаряжение: постоянные бонусы попадают �
   // К/У +40% при шансе 0.5 и К/У 1: средний множитель 1.5 -> 1.7
   assert.ok(Math.abs(geared.total / plain.total - 1.7 / 1.5) < 1e-9);
 });
+
+test('постоянные эффекты персонажа и созвездий', () => {
+  const diona = { id: 'diona', stats, level: 9, constellation: 6 };
+  const plain = simulate([diona], [{ char: 0, action: 'skill' }]);
+  const eff = simulate([{ ...diona, charEffects: true }], [{ char: 0, action: 'skill' }]);
+  assert.ok(eff.total > plain.total);
+});

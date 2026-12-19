@@ -27,3 +27,14 @@ test('статы и бонус к урону', () => {
   assert.ok(Math.abs(e.dmgBonusFor(b, 'skill', 'pyro') - 0.3) < 1e-9);
   assert.ok(Math.abs(e.dmgBonusFor(b, 'normal', 'physical')) < 1e-9);
 });
+
+test('эффекты персонажа зависят от созвездия', () => {
+  const c0 = e.characterBonuses({ id: 'arataki_itto', constellation: 0 });
+  const c6 = e.characterBonuses({ id: 'arataki_itto', constellation: 6 });
+  assert.strictEqual(c0.critDmg, 0);
+  assert.ok(Math.abs(c6.critDmg - 0.7) < 1e-9);
+  const d = e.characterBonuses({ id: 'diona', constellation: 6 });
+  assert.ok(Math.abs(e.dmgBonusFor(d, 'skill', 'cryo') - 0.15) < 1e-9);
+  const m = e.mergeBonuses(c6, d, null);
+  assert.ok(Math.abs(m.critDmg - 0.7) < 1e-9);
+});
