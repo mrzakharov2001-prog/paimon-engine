@@ -424,6 +424,225 @@
         },
         { "hit": "RES Decrease", "kind": "window", "start_frame": 47, "frames": 756, "note": "Окно действия шреда: 720 кадров с кадра 47 (с C2 — 1080) плюс 36 кадров задержки обновления; враги в зоне радиуса 8" }
       ]
+    },
+    "cyno": {
+      "source": "gcsim internal/characters/cyno/{skill,burst}.go",
+      "skill": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [21], "note": "Вне состояния Pactsworn Pathclearer" },
+        {
+          "hit": "Mortuary Rite DMG", "kind": "fixed", "frames": [28],
+          "note": "Только во время взрыва (Pactsworn). С A1 в том же кадре ещё три удара Duststalker Bolt (отдельные удары без своей строки в talents). Каждое использование продлевает взрыв на 240 кадров, максимум дважды"
+        }
+      ],
+      "burst": [
+        { "hit": "Basic Duration", "kind": "window", "start_frame": 0, "frames": 712, "extend_by": "Mortuary Rite: +240 кадров, до двух раз (итого 1192)", "note": "Pactsworn Pathclearer: окно, в котором НА Сайно заменены ударами взрыва и доступен Mortuary Rite; обрывается при выходе Сайно с поля" },
+        { "hit": "Elemental Mastery Bonus", "kind": "window", "start_frame": 0, "frames": 712, "note": "+100 EM на время взрыва (то же окно, что и Basic Duration)" }
+      ]
+    },
+    "tighnari": {
+      "source": "gcsim internal/characters/tighnari/{skill,burst}.go",
+      "skill": [
+        { "hit": "Skill DMG", "kind": "fixed_by_param", "param": "travel", "min": 0, "max": 60, "offset": 15, "default": 5, "note": "Кадр удара = 15 + travel, по умолчанию 20. Поле Vijnana-Khanda 720 кадров; статус Vijnana Suffusion 720 кадров с кадра 13, три Wreath Arrow (их кадры — заряженные выстрелы, в action_frames); C2 запускается после удара" }
+      ],
+      "burst": [
+        { "hit": "Tanglevine Shaft DMG", "kind": "fixed", "frames": [112, 117, 120, 121, 126, 128], "note": "Шесть первых ударов; параметр travel добавляется ко всем кадрам (по умолчанию 0)" },
+        { "hit": "Secondary Tanglevine Shaft DMG", "kind": "fixed", "frames": [147, 153, 160, 161, 171, 175], "note": "Шесть вторичных ударов; параметр travel добавляется ко всем кадрам" }
+      ]
+    },
+    "alhaitham": {
+      "source": "gcsim internal/characters/alhaitham/{skill,burst}.go",
+      "skill": [
+        { "hit": "Rush Attack DMG", "kind": "fixed", "frames": [19], "variants": { "hold": [28] }, "note": "Нажатие — кадр 19, удержание — 28. Зеркала выдаются в кадре 15 (удержание — 23): 2 при отсутствии, иначе +1, максимум 3; каждое исчезает через 233 кадра" },
+        {
+          "hit": "1-Mirror Projection Attack DMG", "kind": "triggered", "by": "own_normal_charged_plunge_hit_with_1_mirror",
+          "min_gap_frames": 96, "hit_frames_after_trigger": [39], "variants": { "right": [40] },
+          "note": "Удар зеркала в кадр 39 или 40 (случайно) после попадания; одно зеркало — один удар. ICD 96 кадров"
+        },
+        {
+          "hit": "2-Mirror Projection Attack DMG", "kind": "triggered", "by": "own_normal_charged_plunge_hit_with_2_mirrors",
+          "min_gap_frames": 96, "hit_frames_after_trigger": [28, 37], "variants": { "right": [26, 35] },
+          "note": "Два удара, сторона случайна. ICD 96 кадров"
+        },
+        {
+          "hit": "3-Mirror Projection Attack DMG", "kind": "triggered", "by": "own_normal_charged_plunge_hit_with_3_mirrors",
+          "min_gap_frames": 96, "hit_frames_after_trigger": [32, 41, 51],
+          "note": "Три удара. ICD 96 кадров. Работает только если Альхайтам активен"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Single-Instance DMG", "kind": "fixed", "frames": [94, 115, 136, 157],
+          "variants": { "mirrors_1": [94, 115, 136, 157, 178, 199], "mirrors_2": [94, 115, 136, 157, 178, 199, 220, 241], "mirrors_3": [94, 115, 136, 157, 178, 199, 220, 241, 262, 283] },
+          "note": "4 + 2 × число зеркал ударов раз в 21 кадр с кадра 94; зеркала расходуются, затем в кадре 184 выдаются заново (до 3)"
+        }
+      ]
+    },
+    "nilou": {
+      "source": "gcsim internal/characters/nilou/{skill,burst,bountifulcore}.go",
+      "skill": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [16], "note": "Первое нажатие; открывает окно Pirouette на 600 кадров, пока оно активно, навык переключается на шаги Sword Dance или Whirling Steps (по 3 действия по кругу)" },
+        { "hit": "Sword Dance/Whirling Steps 1-Hit DMG", "kind": "fixed", "frames": [14], "variants": { "whirling_steps": [21] }, "note": "Первое действие цикла: Sword Dance — кадр 14, Whirling Steps — кадр 21 (от начала этого нажатия)" },
+        { "hit": "Sword Dance/Whirling Steps 2-Hit DMG", "kind": "fixed", "frames": [12], "variants": { "whirling_steps": [29] }, "note": "Второе действие цикла" },
+        { "hit": "Luminous Illusion/Water Wheel DMG", "kind": "fixed", "frames": [35], "variants": { "whirling_steps": [43] }, "note": "Третье действие цикла; у Luminous Illusion прибавляется параметр travel (по умолчанию 0)" },
+        { "hit": "Pirouette Duration", "kind": "window", "start_frame": 0, "frames": 600 },
+        { "hit": "Lunar Prayer Duration", "kind": "window", "start_frame": 30, "frames": 480, "note": "Включается после первого Sword Dance через 30 кадров, 480 кадров" },
+        {
+          "hit": "Tranquility Aura Duration", "kind": "periodic", "first": 41, "interval": 30, "window_start": 41, "window": [{ "fromC": 0, "frames": 720 }, { "fromC": 1, "frames": 1080 }], "inclusive": false,
+          "note": "Аура включается через 40 кадров после первого Whirling Steps и сразу бьёт; 24 удара раз в 30 кадров (с C1 — 36). Кадры отсчитываются от нажатия первого Whirling Steps, а не от первого навыка. Bountiful Core от цветения взрывается через 25 кадров после создания"
+        }
+      ],
+      "burst": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [91] },
+        { "hit": "Lingering Aeon DMG", "kind": "fixed", "frames": [212], "note": "Взрыв через 121 кадр по каждому врагу, задетому первым ударом" }
+      ]
+    },
+    "navia": {
+      "source": "gcsim internal/characters/navia/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Rosula Shardshot Base DMG", "kind": "fixed", "frames": [20],
+          "variants": { "hold": { "kind": "fixed_by_param", "param": "hold", "min": 1, "max": 241, "offset": 49 } },
+          "note": "Нажатие — выстрел в кадре 11, попадания через 9 кадров (кадр 20). Удержание: выстрел в кадре 41 + (hold - 1), попадание +9, hold до 241 (то есть 49 + hold). Дробинок 5 + 2 × min(стаков Shrapnel, 3), каждая — отдельное попадание по врагу в зоне"
+        },
+        { "hit": "Surging Blade DMG", "kind": "triggered", "by": "own_skill_fire", "hit_frames_after_fire": 64, "min_gap_frames": 420, "note": "Arkhe-удар: после выстрела 28 + 36 кадров (кадр 75 у нажатия), КД 420 кадров; в gcsim достаточно самого выстрела навыка. Стаки Crystal Shrapnel (до 6) набираются осколками кристаллизации и ударами взрыва, не по времени" }
+      ],
+      "burst": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [104] },
+        {
+          "hit": "Cannon Fire Support DMG", "kind": "fixed",
+          "frames": [163, 205, 253, 295, 337, 385, 427, 469, 517, 559, 601, 649, 691, 733, 781, 823, 865],
+          "note": "17 выстрелов с кадра 154: интервалы 42, 48, 42, 42, 48, 42... кадров, попадание через 9 кадров; случайная цель в радиусе 10. Статус 720 кадров"
+        }
+      ]
+    },
+    "neuvillette": {
+      "source": "gcsim internal/characters/neuvillette/{skill,burst}.go",
+      "skill": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [23], "note": "Создаёт 3 капли Sourcewater (число и места зависят от расстояния до цели)" },
+        { "hit": "Spiritbreath Thorn DMG", "kind": "fixed", "frames": [60], "note": "Один удар через 37 кадров после первого, не чаще раза в 600 кадров" }
+      ],
+      "burst": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [95], "note": "Создаёт 3 капли" },
+        { "hit": "Waterfall DMG", "kind": "fixed", "frames": [135, 154], "note": "Две волны: в кадре 135 создаются 2 капли, в кадре 154 — 1 капля" }
+      ]
+    },
+    "arlecchino": {
+      "source": "gcsim internal/characters/arlecchino/{skill,burst}.go",
+      "skill": [
+        { "hit": "Spike DMG", "kind": "fixed", "frames": [17] },
+        { "hit": "Cleave DMG", "kind": "fixed", "frames": [38], "note": "Накладывает Blood-Debt Directive на врагов в области, статус 1800 кадров" },
+        { "hit": "Blood-Debt Directive DMG", "kind": "fixed", "frames": [338, 638], "note": "Два удара по помеченному врагу: через 300 и 600 кадров после метки; если директиву поглотил взрыв или статус ушёл, удара нет. Директива копится в долг HP (до 145% макс. HP за каст)" }
+      ],
+      "burst": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [110], "note": "Директивы поглощаются в кадре 22, КД навыка сбрасывается в кадре 107, лечение (Amount of HP Restored) в кадре 123" }
+      ]
+    },
+    "lyney": {
+      "source": "gcsim internal/characters/lyney/{skill,burst,grinmalkinhat}.go",
+      "skill": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [18], "note": "Bewildering Lights; в том же кадре срабатывают все шляпы на поле. Если взрыв Лини активен, навык вместо этого мгновенно вызывает Explosive Firework" }
+      ],
+      "normal": [
+        { "hit": "Pyrotechnic Strike DMG", "kind": "fixed", "frames": [31], "note": "Каждая шляпа Grin-Malkin при взрыве навыком: кадр 18 + 13 (с задержкой полёта pyrotechnicTravel для обычного взрыва шляпы по истечении срока)" }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG", "kind": "fixed", "frames": [112],
+          "note": "Miracle Parade: окно 182 кадра с кадра 100, тик раз в 9 кадров с кадра 112 бьёт всех незамеченных врагов в радиусе 4 по одному разу; враги, вошедшие позже, получают удар на следующих тиках (112 + 9k)"
+        },
+        { "hit": "Explosive Firework DMG", "kind": "fixed", "frames": [288], "note": "Взрыв в конце окна (кадр 282 + 6); создаёт шляпу Grin-Malkin" }
+      ]
+    },
+    "wanderer": {
+      "source": "gcsim internal/characters/wanderer/{skill,burst}.go",
+      "skill": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [2], "note": "Hanega: Song of the Wind" },
+        { "hit": "Initial Kuugoryoku Points", "kind": "window", "start_frame": 0, "frames": 1200, "note": "Windfavored: до 20 секунд, пока не истощатся очки Kuugoryoku (тратятся с кадра 6); Kuugo: Fushoudan/Toufukai — обычные и заряженные атаки в этом окне, их кадры в action_frames" }
+      ],
+      "burst": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [92, 98, 104, 110, 116], "note": "5 ударов раз в 6 кадров; если Странник в Windfavored и очки кончились, к кадрам прибавляется задержка выхода из состояния (в обычном Windfavored-взрыве кадры те же)" }
+      ]
+    },
+    "yanfei": {
+      "source": "gcsim internal/characters/yanfei/{skill,burst}.go",
+      "skill": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [32], "note": "Первое попадание даёт максимум Scarlet Seal на 600 кадров" }
+      ],
+      "burst": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [24] },
+        { "hit": "Scarlet Seal Grant Interval", "kind": "periodic", "first": 60, "interval": 60, "window_start": 60, "window": [{ "fromC": 0, "frames": 840 }], "inclusive": true, "note": "15 раз по 1 Seal раз в 60 кадров, пока активен статус (901 кадр от каста)" },
+        { "hit": "Charged Attack DMG Bonus", "kind": "window", "start_frame": 0, "frames": 900, "note": "Бонус к заряженной атаке на 15 секунд" }
+      ]
+    },
+    "shikanoin_heizou": {
+      "source": "gcsim internal/characters/heizou/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Skill DMG", "kind": "fixed", "frames": [20],
+          "variants": { "hold_0_stacks": [200], "hold_1_stack": [155], "hold_2_stacks": [110], "hold_3_stacks": [65], "hold_full_stacks": [37] },
+          "note": "Нажатие — кадр 20 (18 + 2). Удержание: к кадру 20 прибавляется 45 × число недостающих до 4 стаков Declension, при полных стаках — штраф 17 кадров"
+        }
+      ],
+      "burst": [
+        { "hit": "Fudou Style Vacuum Slugger DMG", "kind": "fixed", "frames": [34] },
+        { "hit": "Windmuster Iris DMG", "kind": "triggered", "by": "burst_hit_on_enemy_with_pyro_hydro_electro_cryo_aura", "start_frame": 34, "hit_delay": 40, "max_targets": 4, "note": "Удар на кадре 74 (34 + 40) по каждому из первых 4 врагов с аурой pyro/hydro/electro/cryo, стихия — по приоритету ауры" }
+      ]
+    },
+    "arataki_itto": {
+      "source": "gcsim internal/characters/itto/{skill,burst}.go",
+      "skill": [
+        { "hit": "Skill DMG", "kind": "fixed_by_param", "param": "travel", "min": 0, "max": 60, "offset": 14, "default": 4, "note": "Кадр удара = 14 + travel, по умолчанию 18. Ушио живёт 360 кадров, стаки Superlative Superstrength даёт попадание, ушио и параметр ushihit" }
+      ],
+      "burst": [
+        { "hit": "ATK Bonus", "kind": "window", "start_frame": 0, "frames": 795, "note": "Супер Ittoryu: 660 + 90 + 45 кадров от каста, бонус атаки от защиты Итто; сбрасывается при выходе с поля" },
+        { "hit": "ATK SPD Bonus", "kind": "window", "start_frame": 0, "frames": 795, "note": "+10% скорости атаки только в состоянии обычной атаки" }
+      ]
+    },
+    "beidou": {
+      "source": "gcsim internal/characters/beidou/{skill,burst}.go",
+      "skill": [
+        { "hit": "Base DMG", "kind": "fixed", "frames": [23], "note": "Щит появляется на том же кадре. Параметр counter 0..2 (контрудар) прибавляет бонусный урон к удару, кадр не меняется" }
+      ],
+      "burst": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [28] },
+        { "hit": "Lightning DMG", "kind": "triggered", "by": "normal_or_extra_attack_hit_by_active_beidou", "start_frame": 28, "window_frames": 900, "hit_delay": 1, "min_gap_frames": 60, "icd_scope": "character", "hits_per_trigger": 3, "note": "Каждая обычная/заряженная атака Бэй Доу (не чаще 1 раза в 60 кадров) бьёт молнией через 1 кадр и перескакивает на других врагов в радиусе 8 м: 3 попадания всего (5 с C2), каждое следующее через 1 кадр" }
+      ]
+    },
+    "razor": {
+      "source": "gcsim internal/characters/razor/{skill,burst}.go",
+      "skill": [
+        { "hit": "Press Skill DMG", "kind": "fixed", "frames": [32], "variants": { "burst_active": [33] }, "note": "Нажатие: 32 кадра (33 во время взрыва), даёт 1 Electro Sigil" },
+        { "hit": "Hold Skill DMG", "kind": "fixed", "frames": [55], "note": "Удержание: кадр 55 в обоих случаях, сбрасывает сигилы" }
+      ],
+      "burst": [
+        { "hit": "Burst DMG", "kind": "fixed", "frames": [32] },
+        { "hit": "Normal ATK SPD Bonus", "kind": "window", "start_frame": 32, "frames": 900, "note": "Бафф исчезает при уходе Рэйзора с поля" },
+        { "hit": "Soul Companion DMG", "kind": "triggered", "by": "normal_attack_hit_during_burst", "start_frame": 32, "window_frames": 900, "hit_delay": 1, "hits_per_trigger": 1, "note": "Один удар Волка за каждую серию обычной атаки (один раз на нажатие), на 1 кадр позже попадания" }
+      ]
+    },
+    "sayu": {
+      "source": "gcsim internal/characters/sayu/{skill,burst}.go",
+      "skill": [
+        { "hit": "Fuufuu Windwheel DMG", "kind": "fixed", "frames": [7], "variants": { "hold": { "kind": "periodic", "first": 18, "interval": 30, "param": "hold", "max_param_frames": 600, "note": "Hold: удары в 18 + 30k, k = 0..hold/30, hold до 600 кадров; короткое удержание — один удар на 18" } }, "note": "Нажатие: DoT на 7" },
+        { "hit": "Fuufuu Whirlwind Kick Press DMG", "kind": "fixed", "frames": [25] },
+        { "hit": "Fuufuu Whirlwind Kick Hold DMG", "kind": "fixed_by_param", "param": "hold", "min": 0, "max": 600, "offset": 67, "default": 0, "variants": { "short_hold": [48] }, "note": "Hold: кадр = 67 + hold (hold 1..600), короткое удержание (short_hold) — 48" },
+        { "hit": "Fuufuu Windwheel Elemental DMG", "kind": "triggered", "by": "windwheel_hit_after_swirl_absorb", "hit_delay": 1, "note": "Через 1 кадр после каждого DoT-удара Hold, пока не закончилась длительность и поглощена стихия; проверка поглощения каждые 12 кадров, начиная с 30" },
+        { "hit": "Fuufuu Whirlwind Kick Elemental DMG", "kind": "triggered", "by": "kick_hit_after_swirl_absorb", "hit_delay": 1 }
+      ],
+      "burst": [
+        { "hit": "Skill Activation DMG", "kind": "fixed", "frames": [12] },
+        { "hit": "Muji-Muji Daruma DMG", "kind": "periodic", "first": 125, "interval": 90, "window_start": 125, "window": [{ "fromC": 0, "frames": 450 }], "inclusive": true, "note": "7 тиков 125 + 90k (k = 0..6, до 665); бьёт только если не нужно лечить (HP > 70%), с C1 — всегда; 6 тиков: 125, 215, …, 575 (цикл до 665 не включая)" }
+      ]
+    },
+    "chongyun": {
+      "source": "gcsim internal/characters/chongyun/{skill,burst}.go",
+      "skill": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [36], "note": "Поле на 600 кадров, возникает на 36" },
+        { "hit": "Field Duration", "kind": "window", "start_frame": 36, "frames": 600 }
+      ],
+      "burst": [
+        { "hit": "Skill DMG", "kind": "fixed", "frames": [50, 59, 67], "variants": { "c6": [50, 59, 67, 77] }, "note": "3 меча, с C6 четвёртый на 77" }
+      ]
     }
   }
 }
