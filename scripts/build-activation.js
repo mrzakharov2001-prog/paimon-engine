@@ -8,7 +8,7 @@ const RULES = [
   ['normal', /normal|обычн/i], ['charged', /charged|заряж/i], ['plunge', /plunge|падени|ground impact/i],
   ['hit', /попадани|попал|\bhit|удар|по цели|по врагу|атак/i],
   ['reaction', /реакци|swirl|bloom|crystallize|glimmer|conduct|overload|vaporize|melt|burning|quicken|spread|frozen|shatter|superconduct|electro-charged/i],
-  ['dmg_dealt', /^элементальный урон$|оба эффекта/i], ['kill', /убийств|defeat|kill/i], ['damage_taken', /получени[ея] (элементального )?урона|получен[а-я]* урон|не получал урон|damaged/i],
+  ['dmg_dealt', /^элементальный урон$|оба эффекта/i], ['kill', /убийств|defeat|\bkill/i], ['damage_taken', /получени[ея] (элементального )?урона|получен[а-я]* урон|не получал урон|damaged/i],
   ['crit', /крит|crit/i], ['heal', /лечен|heal/i], ['hp', /\bhp\b|здоровь/i],
   ['particle', /частиц|сфер|particle|orb|лист/i], ['shield', /щит|shield/i], ['sprint', /рывок|спринт|sprint|dash/i],
   ['field_enter', /выход на поле|появлени|вход в|takes the field/i], ['field_leave', /вне поля|уход с поля|off-?field|смена/i],
