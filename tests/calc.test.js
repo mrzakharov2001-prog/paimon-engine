@@ -49,6 +49,14 @@ test('реакции без крита', () => {
   close(c.transformativeDamage({ reaction: 'swirl', element: 'pyro', charLevel: 100, em: 0 }), 1674.8092 * 0.6 * 0.9, 1e-4);
 });
 
+test('лунные и звёздные реакции', () => {
+  const base = 1446.853458;
+  close(c.specialReactionDamage({ reaction: 'lunarCharged', contributors: [{ em: 0 }] }), base * 3 * 0.6 * 0.9, 1e-4);
+  close(c.specialReactionDamage({ reaction: 'lunarCrystallize', contributors: [{ em: 0 }, { em: 0 }] }), base * 1.6 * 0.9 * 0.9, 1e-4);
+  close(c.specialReactionDamage({ reaction: 'stellarSwirl', stackMult: 3, contributors: [{ em: 0, critRate: 1, critDmg: 1 }] }), base * 3 * 0.6 * 2 * 0.9, 1e-4);
+  assert.throws(() => c.specialReactionDamage({ reaction: 'lunarBloom' }));
+});
+
 test('длительность действий по кадрам', () => {
   close(c.actionSeconds('diluc', ['normal1', 'normal2']), (24 + 46) / 60);
   assert.throws(() => c.actionSeconds('diluc', ['normal9']));
