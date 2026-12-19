@@ -1590,6 +1590,1681 @@
           "note": "Кадр = 108 + travel, по умолчанию 178"
         }
       ]
+    },
+    "baizhu": {
+      "source": "gcsim internal/characters/baizhu/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            13,
+            61,
+            109
+          ],
+          "variants": {
+            "retarget": [
+              13,
+              67,
+              121
+            ]
+          },
+          "note": "3 удара цепочкой: интервал 48 кадров, +6 если следующая цель другая (случайный враг в радиусе 10)"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Spiritvein DMG",
+          "kind": "fixed",
+          "frames": [
+            252,
+            398,
+            544,
+            690,
+            836
+          ],
+          "note": "Щит на 81 (дальше обновление на 223 + 146k, k = 0..4); при обновлении существующего щита вылетает Spiritvein: +21 релиз +8 полёт = +29 кадров"
+        }
+      ]
+    },
+    "barbara": {
+      "source": "gcsim internal/characters/barbara/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Droplet DMG",
+          "kind": "fixed",
+          "frames": [
+            42,
+            78
+          ],
+          "note": "Две капли на 42 и 78 (хитмарки 5 + полёт). Melody Loop: статус 901 кадр, тик лечения/инфузии каждые 300, мелодия-гидро каждые 90 (с кадра 3)"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Regeneration",
+          "kind": "fixed",
+          "frames": [
+            77
+          ],
+          "note": "Урона нет, лечение на кадре 77"
+        }
+      ]
+    },
+    "charlotte": {
+      "source": "gcsim internal/characters/charlotte/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Photo DMG (Press)",
+          "kind": "fixed",
+          "frames": [
+            31
+          ],
+          "note": "Маркирует до 5 врагов, метки Snappy Silhouette бьют по таймеру"
+        },
+        {
+          "hit": "Photo DMG (Hold)",
+          "kind": "fixed_by_param",
+          "param": "hold",
+          "min": 1,
+          "max": 809,
+          "offset": 111,
+          "default": 1,
+          "note": "Кадр = hold + 111"
+        },
+        {
+          "hit": "\"Snappy Silhouette\" Mark DMG",
+          "kind": "triggered",
+          "by": "normal_attack_on_marked_enemy",
+          "start_frame": 31,
+          "hits_per_trigger": 1,
+          "note": "Срабатывание метки при атаке по ней; интервал и длительность из талантов (5 с ICD)"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            53
+          ]
+        },
+        {
+          "hit": "Kamera DMG",
+          "kind": "fixed",
+          "frames": [
+            95,
+            119,
+            143,
+            166,
+            179,
+            203,
+            226,
+            249
+          ],
+          "note": "8 тиков камеры, лечение в те же кадры"
+        }
+      ]
+    },
+    "chevreuse": {
+      "source": "gcsim internal/characters/chevreuse/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Press DMG",
+          "kind": "fixed",
+          "frames": [
+            25
+          ],
+          "note": "Лечение каждые 120 кадров 12 с (статус 721 кадр) от кадра 18+120"
+        },
+        {
+          "hit": "Hold DMG",
+          "kind": "fixed_by_param",
+          "param": "hold",
+          "min": 1,
+          "max": 301,
+          "offset": 19,
+          "default": 1,
+          "note": "Кадр = 19 + (hold − 1); Overcharged Ball после Overloaded тем же кадром"
+        },
+        {
+          "hit": "Surging Blade DMG",
+          "kind": "triggered",
+          "by": "skill_hit",
+          "hit_frames_after_trigger": [
+            34
+          ],
+          "min_gap_frames": 600,
+          "icd_scope": "character",
+          "hits_per_trigger": 1,
+          "note": "Arkhe: press +34 кадров после удара, hold +36; не чаще раза в 600 кадров"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Explosive Grenade DMG",
+          "kind": "fixed",
+          "frames": [
+            59
+          ]
+        },
+        {
+          "hit": "Secondary Explosive Shell DMG",
+          "kind": "fixed",
+          "frames": [
+            83,
+            92,
+            92,
+            101,
+            101,
+            110,
+            110,
+            119
+          ],
+          "note": "8 мин: группы 1/2/2/2/1 с задержками 24/33/42/51/60 после гранаты"
+        }
+      ]
+    },
+    "chiori": {
+      "source": "gcsim internal/characters/chiori/{skill,burst,kinu}.go",
+      "skill": [
+        {
+          "hit": "Upward Sweep Attack DMG",
+          "kind": "fixed",
+          "frames": [
+            21
+          ],
+          "variants": {
+            "hold": [
+              37
+            ]
+          },
+          "note": "Нажатие 21, hold 37; КД с 19/34"
+        },
+        {
+          "hit": "Tamoto DMG",
+          "kind": "periodic",
+          "first": 60,
+          "interval": 216,
+          "window_start": 60,
+          "window": [
+            {
+              "fromC": 0,
+              "frames": 864
+            }
+          ],
+          "inclusive": true,
+          "variants": {
+            "hold": {
+              "first": 75
+            }
+          },
+          "note": "Кукла живёт 1050 кадров, первый тик через 36 после появления (19 или 34) + 5 кадров; интервал 216; дальше удар по основной цели, если она в радиусе; Tamoto-construct (при конструкте рядом) стартует через 72 кадра"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            92
+          ],
+          "note": "Снапшот на кадре 91"
+        }
+      ]
+    },
+    "columbina": {
+      "source": "gcsim internal/characters/columbina/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            21
+          ],
+          "note": "Gravity Ripple 25 с (1500 кадров) с кадра 21"
+        },
+        {
+          "hit": "Gravity Ripple: Continuous DMG",
+          "kind": "periodic",
+          "first": 138,
+          "interval": 117,
+          "window_start": 138,
+          "window": [
+            {
+              "fromC": 0,
+              "frames": 1383
+            }
+          ],
+          "inclusive": true,
+          "note": "12 тиков 138 + 117k (до 1425); радиус 4 (6 при Moonsign ≥ 2)"
+        },
+        {
+          "hit": "Gravity Interference: Lunar-Charged DMG",
+          "kind": "triggered",
+          "by": "gravity_full_60",
+          "hits_per_trigger": 1,
+          "hit_delays": [
+            43
+          ],
+          "note": "Копится Gravity от лунных реакций (+0.5 за 3 кадра), при 60 — срабатывание. Lunar-Charged 1 удар на +43, Lunar-Bloom 5 ударов +51,+56,+62,+71,+82 плюс полёт 20, Lunar-Crystallize 1 удар на +43"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            110
+          ],
+          "note": "Лунная область 20 с (1200 кадров) с кадра 86, баф каждые 48 кадров"
+        }
+      ]
+    },
+    "diona": {
+      "source": "gcsim internal/characters/diona/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Icy Paw DMG",
+          "kind": "fixed",
+          "frames": [
+            10,
+            11
+          ],
+          "variants": {
+            "hold": [
+              34,
+              35,
+              36,
+              37,
+              38
+            ]
+          },
+          "note": "Нажатие: 2 лапки (5 + travel 10 − 5 + i); hold: 5 лапок (29 + travel − 5 + i). Щит при первом попадании"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            58
+          ]
+        },
+        {
+          "hit": "Continuous Field DMG",
+          "kind": "fixed",
+          "frames": [
+            178,
+            298,
+            418,
+            538,
+            658,
+            778
+          ],
+          "note": "6 тиков раз в 120 кадров от 58+120, поле 750 кадров"
+        }
+      ]
+    },
+    "durin": {
+      "source": "gcsim internal/characters/durin/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Transmutation: Confirmation of Purity DMG",
+          "kind": "fixed",
+          "frames": [
+            35
+          ],
+          "note": "Нужна подготовка (первое нажатие открывает окно 360 кадров); затем рекаст: Purity — удар на 35"
+        },
+        {
+          "hit": "Transmutation: Denial of Darkness DMG",
+          "kind": "fixed",
+          "frames": [
+            32,
+            37,
+            42
+          ],
+          "note": "Рекаст в Darkness — три удара"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Principle of Purity: As the Light Shifts DMG",
+          "kind": "fixed",
+          "frames": [
+            97,
+            121,
+            154
+          ],
+          "note": "Тёмная форма (Denial): Principle of Darkness — те же кадры 97/121/154"
+        },
+        {
+          "hit": "Dragon of White Flame DMG",
+          "kind": "fixed",
+          "frames": [
+            156,
+            214,
+            273,
+            332,
+            391,
+            450,
+            508,
+            567,
+            626,
+            685,
+            744,
+            802,
+            861,
+            920,
+            979,
+            1038,
+            1096,
+            1155,
+            1214,
+            1273
+          ],
+          "note": "20 тиков: ceil(155.2 + 58.8 i)"
+        },
+        {
+          "hit": "Dragon of Dark Decay DMG",
+          "kind": "fixed",
+          "frames": [
+            185,
+            258,
+            332,
+            406,
+            479,
+            553,
+            626,
+            700,
+            774,
+            847,
+            921,
+            994,
+            1068,
+            1142,
+            1215,
+            1289
+          ],
+          "note": "16 тиков: ceil(175.4 + 73.6 i) + travel 9 (параметр travel); форма Dark — по статусу denial-of-darkness"
+        }
+      ]
+    },
+    "escoffier": {
+      "source": "gcsim internal/characters/escoffier/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            23
+          ]
+        },
+        {
+          "hit": "Surging Blade DMG",
+          "kind": "triggered",
+          "by": "skill_cast",
+          "hit_frames_after_trigger": [
+            83
+          ],
+          "min_gap_frames": 600,
+          "icd_scope": "character",
+          "hits_per_trigger": 1,
+          "note": "Кадр 83 после каста, не чаще раза в 600 кадров"
+        },
+        {
+          "hit": "Frosty Parfait DMG",
+          "kind": "fixed",
+          "frames": [
+            153,
+            212,
+            270,
+            329,
+            387,
+            446,
+            504,
+            563,
+            621,
+            680,
+            738,
+            797,
+            855,
+            914,
+            972,
+            1031,
+            1089,
+            1148,
+            1206,
+            1265,
+            1323
+          ],
+          "note": "21 тик: 148 + ceil(58.5 i) + travel 5 (параметр travel)"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            92
+          ],
+          "note": "Лечение на 97"
+        }
+      ]
+    },
+    "flins": {
+      "source": "gcsim internal/characters/flins/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Arcane Light",
+          "kind": "fixed",
+          "frames": [
+            19
+          ],
+          "note": "Нулевой урон, включает Manifest Flame на 600 кадров"
+        },
+        {
+          "hit": "Northland Spearstorm DMG",
+          "kind": "fixed",
+          "frames": [
+            23
+          ],
+          "note": "Рекаст в состоянии Manifest Flame; даёт статус Thunderous Symphony 360 кадров"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Initial Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            93
+          ]
+        },
+        {
+          "hit": "Middle Phase Lunar-Charged DMG",
+          "kind": "fixed",
+          "frames": [
+            110,
+            119
+          ],
+          "variants": {
+            "moonsign_2": [
+              110,
+              119,
+              128,
+              137
+            ]
+          },
+          "note": "К кадру 93 прибавляется 17 + 9k"
+        },
+        {
+          "hit": "Final Phase Lunar-Charged DMG",
+          "kind": "fixed",
+          "frames": [
+            164
+          ]
+        },
+        {
+          "hit": "Thunderous Symphony DMG",
+          "kind": "fixed",
+          "frames": [
+            44
+          ],
+          "variants": {
+            "extra": [
+              44,
+              62
+            ]
+          },
+          "note": "Рекаст взрыва в окне симфонии; второй удар на 62 при Moonsign ≥ 2 и активном Lunar-Charged"
+        }
+      ]
+    },
+    "freminet": {
+      "source": "gcsim internal/characters/freminet/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Upward Thrust DMG",
+          "kind": "fixed",
+          "frames": [
+            29
+          ],
+          "note": "Окно Pers Time 600 кадров"
+        },
+        {
+          "hit": "Spiritbreath Thorn DMG",
+          "kind": "triggered",
+          "by": "skill_cast",
+          "hit_frames_after_trigger": [
+            62
+          ],
+          "min_gap_frames": 540,
+          "icd_scope": "character",
+          "hits_per_trigger": 1
+        },
+        {
+          "hit": "Level 0 Shattering Pressure DMG",
+          "kind": "fixed",
+          "frames": [
+            42
+          ],
+          "variants": {
+            "level_4": [
+              37
+            ]
+          },
+          "note": "Рекаст: удар Cryo (уровни 0..3) и физический (уровни 1..4) на кадре 42, при 4 стаках — на 37"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            44
+          ],
+          "note": "Статус Stalking 600 кадров, сбрасывает КД навыка"
+        }
+      ]
+    },
+    "gorou": {
+      "source": "gcsim internal/characters/gorou/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            34
+          ],
+          "note": "Знамя на 600 кадров, баф защиты обновляется каждые 18 кадров"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            31
+          ]
+        },
+        {
+          "hit": "Crystal Collapse DMG",
+          "kind": "periodic",
+          "first": 122,
+          "interval": 90,
+          "window_start": 122,
+          "window": [
+            {
+              "fromC": 0,
+              "frames": 360
+            }
+          ],
+          "inclusive": true,
+          "note": "5 ударов 122..482: тик 90 после каста (31+90), +1 кадр, статус General's Glory 540 кадров; требуется враг в радиусе 8"
+        }
+      ]
+    },
+    "iansan": {
+      "source": "gcsim internal/characters/iansan/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            9
+          ],
+          "note": "Вход в Nightsoul на кадре 3 (16 с, −0.6 каждые 6 кадров)"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            38
+          ],
+          "note": "+15 очков Nightsoul на 40; баф ATK 12 с (720 кадров), пересчёт каждые 18 кадров"
+        }
+      ]
+    },
+    "ineffa": {
+      "source": "gcsim internal/characters/ineffa/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            26
+          ],
+          "note": "Щит на кадре 4 (20 с)"
+        },
+        {
+          "hit": "Birgitta Discharge DMG",
+          "kind": "periodic",
+          "first": 110,
+          "interval": 119,
+          "window_start": 110,
+          "window": [
+            {
+              "fromC": 0,
+              "frames": 1071
+            }
+          ],
+          "inclusive": true,
+          "note": "Birgitta появляется на 68 (26+42), первый разряд +42 = 110, дальше каждые 119 кадров, 10 разрядов за 1200 кадров; перезапуск взрывом: появление на 111, разряды 153 + 119k"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            111
+          ]
+        }
+      ]
+    },
+    "jahoda": {
+      "source": "gcsim internal/characters/jahoda/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Meowball DMG",
+          "kind": "periodic",
+          "first": 142,
+          "interval": 116,
+          "window_start": 142,
+          "window": [
+            {
+              "fromC": 0,
+              "frames": 0
+            }
+          ],
+          "inclusive": true,
+          "note": "Первый удар 129 + travel (13 по умолчанию, параметр travel), затем каждые 116 кадров; число ударов зависит от наполнения колбы (shadow pursuit 334 кадра, наполнение каждые 30 кадров по 20 из 100)"
+        },
+        {
+          "hit": "Filled Treasure Flask DMG",
+          "kind": "triggered",
+          "by": "flask_fill_or_unfill",
+          "hit_delays": [
+            2,
+            4
+          ],
+          "note": "Fill — 2 кадра, Unfill/Drain — 4 кадра после действия"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            43
+          ],
+          "note": "Длительность 790 кадров"
+        },
+        {
+          "hit": "Purrsonal Coordinated Assistance Robot DMG",
+          "kind": "triggered",
+          "by": "robot_absorbs_element",
+          "start_frame": 43,
+          "window_frames": 790,
+          "first_tick_after_apply": 41,
+          "interval_frames": "robotHitmarkInterval",
+          "max_marked_enemies": 3,
+          "note": "Поглощение стихии проверяется (первый робот через 6, интервал 41 кадр), затем удар по 3 ближайшим врагам с интервалом robotHitmarkInterval; лечение каждые 87 кадров с 12"
+        }
+      ]
+    },
+    "kaeya": {
+      "source": "gcsim internal/characters/kaeya/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            28
+          ]
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            53,
+            93,
+            133,
+            173,
+            213,
+            253,
+            293,
+            333,
+            373,
+            413,
+            453,
+            493
+          ],
+          "variants": {
+            "c6": "4 снежинки с шагом 30 кадров: 53+30i + 120k"
+          },
+          "note": "3 снежинки со смещением 40 кадров, каждая бьёт каждые 120 кадров, пока активен статус (534 кадра)"
+        }
+      ]
+    },
+    "kirara": {
+      "source": "gcsim internal/characters/kirara/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Tail-Flicking Flying Kick DMG",
+          "kind": "fixed",
+          "frames": [
+            14
+          ],
+          "note": "Нажатие; щит на 14"
+        },
+        {
+          "hit": "Flipclaw Strike DMG",
+          "kind": "fixed",
+          "frames": [
+            48
+          ],
+          "variants": {
+            "hold": {
+              "kind": "fixed_by_param",
+              "param": "hold",
+              "min": 1,
+              "max": 600,
+              "offset": 36
+            }
+          },
+          "note": "short_hold — 48; hold: 36 + hold"
+        },
+        {
+          "hit": "Urgent Neko Parcel Hit DMG",
+          "kind": "periodic",
+          "first": 16,
+          "interval": 30,
+          "window_start": 16,
+          "window": [
+            {
+              "fromC": 0,
+              "frames": 600
+            }
+          ],
+          "inclusive": true,
+          "variants": {
+            "short_hold": {
+              "first": 17,
+              "count": 1
+            }
+          },
+          "note": "Hold: удары с 16 каждые 30 кадров до hold + 12"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            38
+          ]
+        },
+        {
+          "hit": "Cat Grass Cardamom Explosion DMG",
+          "kind": "fixed",
+          "frames": [
+            180,
+            180,
+            800,
+            818,
+            836,
+            854
+          ],
+          "note": "2 мины на mine_delay (по умолчанию 180, параметр hits=2), остальные 4 взрываются на 80 + 720 + 18i; параметр hits ≤ 6"
+        }
+      ]
+    },
+    "lauma": {
+      "source": "gcsim internal/characters/lauma/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Press DMG",
+          "kind": "fixed",
+          "frames": [
+            16
+          ]
+        },
+        {
+          "hit": "1-Hit Hold DMG",
+          "kind": "fixed",
+          "frames": [
+            45
+          ],
+          "note": "Hold: удар на 45, при наличии росы (до 3) второй удар на 45 − 29 = 16 после списания"
+        },
+        {
+          "hit": "Frostgrove Sanctuary Attack DMG",
+          "kind": "periodic",
+          "first": 62,
+          "interval": 117,
+          "window_start": 62,
+          "window": [
+            {
+              "fromC": 0,
+              "frames": 819
+            }
+          ],
+          "inclusive": true,
+          "note": "8 тиков 62 + 117i (до 881), поле 900 кадров"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Pale Hymn",
+          "kind": "window",
+          "start_frame": 96,
+          "frames": 900,
+          "note": "Урона нет: 18 стаков Pale Hymn выдаются на кадре 96, длятся 900 кадров"
+        }
+      ]
+    },
+    "lisa": {
+      "source": "gcsim internal/characters/lisa/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Press DMG",
+          "kind": "fixed",
+          "frames": [
+            22
+          ],
+          "note": "Наращивает метку Conductive на враге до 3"
+        },
+        {
+          "hit": "Non-Conductive Hold DMG",
+          "kind": "fixed",
+          "frames": [
+            117
+          ],
+          "note": "Hold бьёт всех врагов в радиусе 10 на кадре 117; множитель зависит от метки (0..3), метка сбрасывается"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Discharge DMG",
+          "kind": "fixed",
+          "frames": [
+            56
+          ],
+          "note": "Initial на 56"
+        },
+        {
+          "hit": "Lightning Rose Tick DMG",
+          "kind": "periodic",
+          "first": 119,
+          "interval": 30,
+          "window_start": 119,
+          "window": [
+            {
+              "fromC": 0,
+              "frames": 870
+            }
+          ],
+          "inclusive": true,
+          "note": "30 тиков 119 + 30k (до 989): на случайного врага в радиусе 7; с C4 — до 3 разрядов за тик"
+        }
+      ]
+    },
+    "yumemizuki_mizuki": {
+      "source": "gcsim internal/characters/mizuki/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            2
+          ],
+          "note": "Aisa Utamakura Pilgrimage; КД с 23"
+        },
+        {
+          "hit": "Continuous Attack DMG",
+          "kind": "periodic",
+          "first": 48,
+          "interval": 45,
+          "window_start": 48,
+          "window": [
+            {
+              "fromC": 0,
+              "frames": 252
+            }
+          ],
+          "inclusive": true,
+          "note": "Облако: первый удар cloudFirstHit 18 + travel 30 (параметр travel), затем каждые 45 кадров, состояние Dreamdrifter 300 кадров; список ориентировочный"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            93
+          ]
+        },
+        {
+          "hit": "Munen Shockwave DMG",
+          "kind": "triggered",
+          "by": "snack_pickup",
+          "start_frame": 93,
+          "window_frames": 720,
+          "interval_frames": 90,
+          "hits_per_trigger": 1,
+          "note": "Снеки появляются на 93 + 90i (i = 1..8, 8 штук за 720 кадров); бьют при подборе/контакте"
+        }
+      ]
+    },
+    "nicole": {
+      "source": "gcsim internal/characters/nicole/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            9
+          ],
+          "note": "Щит и баф ATK на кадре 8, 20 с"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            108
+          ]
+        },
+        {
+          "hit": "Arcane Projection DMG",
+          "kind": "triggered",
+          "by": "active_character_hit_on_enemy",
+          "start_frame": 109,
+          "window_frames": 1200,
+          "hit_delay": 30,
+          "min_gap_frames": 180,
+          "icd_scope": "character",
+          "hits_per_trigger": 1,
+          "max_triggers": 4,
+          "note": "Проекция на 30 кадров позже попадания активного персонажа, не чаще раза в 180 кадров, максимум 4"
+        }
+      ]
+    },
+    "noelle": {
+      "source": "gcsim internal/characters/noelle/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            14
+          ],
+          "note": "Щит на 720 кадров сразу; с C4 взрыв щита (Mult 4) при окончании/разрушении"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Burst DMG",
+          "kind": "fixed",
+          "frames": [
+            24
+          ]
+        },
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            65
+          ]
+        },
+        {
+          "hit": "ATK Bonus",
+          "kind": "window",
+          "start_frame": 0,
+          "frames": 980,
+          "note": "900 + 80 кадров (с C6 до +600 кадров, параметр extend 0..10)"
+        }
+      ]
+    },
+    "odette": {
+      "source": "gcsim internal/characters/odette/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            23
+          ],
+          "note": "Двойник (Dance Double) создаётся на 23, первый тик через 134 (≈157), окно рекаста 394 кадра; рекаст: удары 11, 20, 28 и финальный 62, первый тик двойника через 52"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Slash DMG",
+          "kind": "fixed",
+          "frames": [
+            112,
+            128,
+            140
+          ]
+        },
+        {
+          "hit": "Final Slash DMG",
+          "kind": "fixed",
+          "frames": [
+            144
+          ],
+          "note": "Баф Swan's Dream 1200 кадров; двойник появляется на 1, первый тик +252"
+        }
+      ]
+    },
+    "prune": {
+      "source": "gcsim internal/characters/prune/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Ring-A-Ding-Ding! Hexhunter Chime DMG",
+          "kind": "fixed",
+          "frames": [
+            26
+          ],
+          "note": "КД с 25; после Swirl по цели открывается окно рекаста 364 кадра"
+        },
+        {
+          "hit": "Clang Clang! Witch-tribution Comes! DMG",
+          "kind": "fixed",
+          "frames": [
+            30
+          ],
+          "note": "Рекаст в окне после Swirl; стихия по поглощённой"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            34
+          ]
+        },
+        {
+          "hit": "Witchlure Bell DMG",
+          "kind": "periodic",
+          "first": 137,
+          "interval": 117,
+          "window_start": 137,
+          "window": [
+            {
+              "fromC": 0,
+              "frames": 585
+            }
+          ],
+          "inclusive": true,
+          "note": "6 ударов 137..722: статус 756 кадров с кадра 57 (813 всего, +C6), удар по ближайшему врагу в радиусе 10"
+        }
+      ]
+    },
+    "qiqi": {
+      "source": "gcsim internal/characters/qiqi/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Herald of Frost: Initial Damage",
+          "kind": "fixed",
+          "frames": [
+            32
+          ],
+          "note": "Статус Herald 901 кадр; лечение каждые 270 кадров"
+        },
+        {
+          "hit": "Herald of Frost: Skill Damage",
+          "kind": "fixed",
+          "frames": [
+            96,
+            231,
+            291,
+            426,
+            486,
+            621,
+            681,
+            816,
+            876
+          ],
+          "note": "Тики: первый на 96, затем интервалы чередуются 135/60 (231, 291, 426, ...), пока активен статус"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            82
+          ]
+        },
+        {
+          "hit": "Talisman application",
+          "kind": "fixed",
+          "frames": [
+            40
+          ],
+          "note": "Метка на врагах 900 кадров на кадре 40, лечение с КД 60 на врага"
+        }
+      ]
+    },
+    "rosaria": {
+      "source": "gcsim internal/characters/rosaria/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Ravaging Confession (Hit 1)",
+          "kind": "fixed",
+          "frames": [
+            24
+          ]
+        },
+        {
+          "hit": "Ravaging Confession (Hit 2)",
+          "kind": "fixed",
+          "frames": [
+            38
+          ]
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Rites of Termination (Initial 1)",
+          "kind": "fixed",
+          "frames": [
+            15
+          ]
+        },
+        {
+          "hit": "Rites of Termination (Initial 2)",
+          "kind": "fixed",
+          "frames": [
+            56
+          ]
+        },
+        {
+          "hit": "Ice Lance DoT",
+          "kind": "periodic",
+          "first": 176,
+          "interval": 120,
+          "window_start": 176,
+          "window": [
+            {
+              "fromC": 0,
+              "frames": 360
+            },
+            {
+              "fromC": 2,
+              "frames": 600
+            }
+          ],
+          "inclusive": true,
+          "note": "4 тика 176,296,416,536 (6 с C2: +656, 776): 56 + 120k, длительность поля 510 кадров (750 с C2)"
+        }
+      ]
+    },
+    "kujou_sara": {
+      "source": "gcsim internal/characters/sara/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Tengu Juurai: Ambush DMG",
+          "kind": "fixed",
+          "frames": [
+            103
+          ],
+          "note": "Только с C2 (удар на 103, запуск 50); основной эффект навыка — окно баффа ATK 18 с (1080 кадров) без урона; бафф ATK 360 кадров при попадании в область"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Tengu Juurai: Titanbreaker DMG",
+          "kind": "fixed",
+          "frames": [
+            51
+          ]
+        },
+        {
+          "hit": "Tengu Juurai: Stormcluster DMG",
+          "kind": "fixed",
+          "frames": [
+            100,
+            118,
+            136,
+            154,
+            172,
+            190
+          ],
+          "lanes": 4,
+          "note": "4 дорожки (при C6 — больше) по 6 ударов на кадрах 100 + 18j, j = 0..5; каждая дорожка бьёт в своей позиции перед целью"
+        }
+      ]
+    },
+    "sigewinne": {
+      "source": "gcsim internal/characters/sigewinne/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Bolstering Bubblebalm DMG",
+          "kind": "fixed",
+          "frames": [
+            35
+          ],
+          "variants": {
+            "short_hold": [
+              66
+            ],
+            "hold": [
+              90
+            ]
+          },
+          "note": "Первый удар: нажатие 35, short_hold 66, hold 90; дальше шарик подпрыгивает каждые 107 кадров (число прыжков по тиру — bubbleHitLimit)"
+        },
+        {
+          "hit": "Surging Blade DMG",
+          "kind": "triggered",
+          "by": "first_bubble_hit",
+          "hit_frames_after_trigger": [
+            40
+          ],
+          "min_gap_frames": 600,
+          "icd_scope": "character",
+          "hits_per_trigger": 1
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "triggered",
+          "by": "burst_wave",
+          "hit_frames_after_trigger": [
+            0,
+            25
+          ],
+          "interval_frames": 25,
+          "note": "Волны Super Saturated Syringing: первая сразу, далее каждые 25 кадров до maxTick (параметр burst), окно ограничено burstMaxDuration"
+        }
+      ]
+    },
+    "skirk": {
+      "source": "gcsim internal/characters/skirk/burst.go",
+      "skill": [
+        {
+          "hit": "Seven-Phase Flash Mode",
+          "kind": "window",
+          "start_frame": 0,
+          "frames": 720,
+          "note": "Режим Seven-Phase Flash: обычные атаки меняются (1..5 хитов, заряженная, плунж); окно ориентировочно 12 с; кадры атак — в normal-блоке action_frames"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Slash DMG",
+          "kind": "fixed",
+          "frames": [
+            109,
+            111,
+            114,
+            125,
+            135
+          ],
+          "note": "Havoc: Ruin — 5 ударов DoT"
+        },
+        {
+          "hit": "Final Slash DMG",
+          "kind": "fixed",
+          "frames": [
+            158
+          ],
+          "note": "Финальный удар 109 + 2 + 3 + 11 + 10 + 23; режим Extinction (при активном навыке) — отдельный набор ударов по Void Rift"
+        }
+      ]
+    },
+    "varesa": {
+      "source": "gcsim internal/characters/varesa/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Rush DMG",
+          "kind": "fixed",
+          "frames": [
+            5
+          ],
+          "variants": {
+            "fiery_passion": [
+              2
+            ]
+          },
+          "note": "В Nightsoul (Fiery Passion) — кадр 2; +20 очков Nightsoul на 5, окно follow-up 300 кадров"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Flying Kick DMG",
+          "kind": "fixed",
+          "frames": [
+            88
+          ],
+          "note": "В Nightsoul — Fiery Passion Flying Kick (тот же кадр); +максимум очков на 3"
+        },
+        {
+          "hit": "Volcano Kablam DMG",
+          "kind": "fixed",
+          "frames": [
+            42
+          ],
+          "note": "Повторный Burst в состоянии Apex"
+        }
+      ]
+    },
+    "varka": {
+      "source": "gcsim internal/characters/varka/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            40
+          ],
+          "note": "Sturm und Drang на 720 кадров с кадра 39"
+        },
+        {
+          "hit": "Four Winds' Ascension DMG",
+          "kind": "fixed",
+          "frames": [
+            34,
+            43
+          ],
+          "note": "Особый навык: 2 удара (первый — стихия конверсии, второй Anemo); КД 660 кадров"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill 1-Hit DMG",
+          "kind": "fixed",
+          "frames": [
+            112
+          ]
+        },
+        {
+          "hit": "Skill 2-Hit DMG",
+          "kind": "fixed",
+          "frames": [
+            131
+          ],
+          "note": "Продлевает Sturm und Drang на 138 кадров"
+        }
+      ]
+    },
+    "wriothesley": {
+      "source": "gcsim internal/characters/wriothesley/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Enhanced Repelling Fist DMG",
+          "kind": "window",
+          "start_frame": 1,
+          "frames": 600,
+          "note": "Урона нет: статус на 601 кадр, усиленные обычные атаки при HP > 50% (Chilling Penalty −4.5% HP с ICD 6 кадров)"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            99,
+            104,
+            109,
+            114,
+            119
+          ]
+        },
+        {
+          "hit": "Surging Blade DMG",
+          "kind": "triggered",
+          "by": "burst_cast",
+          "hit_frames_after_trigger": [
+            160
+          ],
+          "min_gap_frames": 600,
+          "icd_scope": "character",
+          "hits_per_trigger": 1
+        }
+      ]
+    },
+    "xianyun": {
+      "source": "gcsim internal/characters/xianyun/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            3
+          ],
+          "note": "Skyladder: до 3 нажатий за состояние; длительности состояния 220/238/179 кадров; бьёт каждого врага один раз за серию; Driftcloud Wave — через плунж внутри состояния"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            75
+          ]
+        },
+        {
+          "hit": "Starwicker DMG",
+          "kind": "triggered",
+          "by": "plunge_in_airborne_buff",
+          "start_frame": 75,
+          "window_frames": 960,
+          "hit_delay": 5,
+          "min_gap_frames": 3,
+          "icd_scope": "character",
+          "hits_per_trigger": 1,
+          "max_triggers": 8,
+          "note": "Адептская поддержка: 8 зарядов на 16 с (960 кадров), удар через 5 кадров после плунжа"
+        }
+      ]
+    },
+    "xinyan": {
+      "source": "gcsim internal/characters/xinyan/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Swing DMG",
+          "kind": "fixed",
+          "frames": [
+            15
+          ],
+          "note": "Щит на 28"
+        },
+        {
+          "hit": "DoT",
+          "kind": "triggered",
+          "by": "shield_level_3_active",
+          "start_frame": 28,
+          "window_frames": 720,
+          "interval_frames": 120,
+          "hit_delay": 1,
+          "note": "Каждые 120 кадров +1, только пока щит 3-го уровня"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            22
+          ]
+        },
+        {
+          "hit": "Pyro DoT",
+          "kind": "fixed",
+          "frames": [
+            57,
+            74,
+            91,
+            108,
+            125,
+            142,
+            159
+          ],
+          "note": "Первый удар на 57, затем 6 ударов раз в 17 кадров с 74"
+        }
+      ]
+    },
+    "yaoyao": {
+      "source": "gcsim internal/characters/yaoyao/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "White Jade Radish DMG",
+          "kind": "triggered",
+          "by": "yuegui_throw",
+          "start_frame": 63,
+          "window_frames": 600,
+          "note": "Yuegui в режиме Throw появляется на 63 (15 + 48), 600 кадров, кидает редьку по таймеру гаджета"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            16
+          ]
+        },
+        {
+          "hit": "Adeptal Legacy White Jade Radish DMG",
+          "kind": "fixed",
+          "frames": [
+            104,
+            162,
+            221
+          ],
+          "note": "3 прыжка Yuegui на 104, 162, 221 (+ время полёта), длительность 360 кадров"
+        }
+      ]
+    },
+    "amber": {
+      "source": "gcsim internal/characters/amber/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Explosion DMG",
+          "kind": "fixed_by_param",
+          "param": "hold",
+          "min": 0,
+          "max": 600,
+          "offset": 530,
+          "default": 0,
+          "note": "Кролик приземляется на 45 + hold и живёт 484 кадра: самовзрыв на кадре 45 + hold + 484 + 1 = 530 + hold; ручной взрыв (повторный навык/Overload) — раньше"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Fiery Rain DMG Per Wave",
+          "kind": "fixed",
+          "frames": [
+            84,
+            96,
+            96,
+            108,
+            108,
+            120,
+            120,
+            132,
+            144,
+            144,
+            144,
+            156,
+            168,
+            168,
+            180,
+            180,
+            192,
+            192
+          ],
+          "note": "18 стрел: 5 на 96..192 (шаг 24), 3 на 108,144,180 (шаг 36), 10 на 84..192 (шаг 12), от кадра 72"
+        }
+      ]
+    },
+    "aloy": {
+      "source": "gcsim internal/characters/aloy/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Freeze Bomb DMG",
+          "kind": "fixed_by_param",
+          "param": "travel",
+          "min": 0,
+          "max": 60,
+          "offset": 20,
+          "default": 5,
+          "note": "20 + travel, по умолчанию 25"
+        },
+        {
+          "hit": "Chillwater Bomblet DMG",
+          "kind": "fixed",
+          "frames": [
+            31,
+            37
+          ],
+          "note": "2 бомбочки (bomblets), кадр = 20 + travel + bomb_delay + 6(i+1); 4 попадания дают Rushing Ice на 600 кадров"
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Skill DMG",
+          "kind": "fixed",
+          "frames": [
+            100
+          ]
+        }
+      ]
+    },
+    "aino": {
+      "source": "gcsim internal/characters/aino/{skill,burst}.go",
+      "skill": [
+        {
+          "hit": "Stage 1 DMG",
+          "kind": "fixed",
+          "frames": [
+            15
+          ]
+        },
+        {
+          "hit": "Stage 2 DMG",
+          "kind": "fixed",
+          "frames": [
+            33
+          ]
+        }
+      ],
+      "burst": [
+        {
+          "hit": "Water Ball DMG",
+          "kind": "periodic",
+          "first": 133,
+          "interval": 90,
+          "window_start": 133,
+          "window": [
+            {
+              "fromC": 0,
+              "frames": 810
+            }
+          ],
+          "inclusive": true,
+          "variants": {
+            "moonsign_2_a1": {
+              "interval": 42,
+              "frames": 840
+            }
+          },
+          "note": "10 шаров 133 + 90k (до 943): задача 123 + 90k, +10 кадров на падение; при A1 и Moonsign ≥ 2 интервал 42 (21 шар), радиус больше; цель — случайный враг без метки (метка 48 кадров)"
+        }
+      ]
     }
   }
 }
