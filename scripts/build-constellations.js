@@ -23,8 +23,22 @@ for (const c of read('data/constellations.json')) {
   }
   list.push(entry);
 }
+// Ручной разбор: overrides/constellation_effects.json -> { characters: { id: { "1": [эффекты], ... } } }
+const ovPath = 'overrides/constellation_effects.json';
+let manual = 0;
+if (fs.existsSync(ovPath)) {
+  const ov = read(ovPath).characters || {};
+  for (const [id, levels] of Object.entries(ov)) {
+    for (const [lvl, effects] of Object.entries(levels)) {
+      const entry = (out[id] || []).find((e) => e.c === Number(lvl));
+      if (!entry) { errors.push(`${id} C${lvl}: нет такого созвездия в базе`); continue; }
+      if (entry.kind === 'talent_level') { entry.effects = effects; delete entry.extra; } else { entry.kind = 'effects'; entry.effects = effects; }
+      manual++;
+    }
+  }
+}
 const body = Object.keys(out).sort()
   .map((id) => `  ${JSON.stringify(id)}: ${JSON.stringify(out[id].sort((a, b) => a.c - b.c))}`).join(',\n');
 fs.writeFileSync('data/constellation_effects.json', `{"schema":1,"characters":{\n${body}\n}}\n`);
-console.log(`constellation_effects: персонажей ${Object.keys(out).length}, разобрано ${parsed}`);
+console.log(`constellation_effects: персонажей ${Object.keys(out).length}, разобрано ${parsed}, вручную ${manual}`);
 if (errors.length) console.warn(errors.join('\n'));
