@@ -38,3 +38,13 @@ test('эффекты персонажа зависят от созвездия',
   const m = e.mergeBonuses(c6, d, null);
   assert.ok(Math.abs(m.critDmg - 0.7) < 1e-9);
 });
+
+test('командные эффекты раздаются по отряду', () => {
+  const amber = e.characterBonuses({ id: 'amber', constellation: 6, include: () => true });
+  assert.ok(amber.party && Math.abs(amber.party.atkPct - 0.15) < 1e-9);
+  const t = e.teamBonuses([amber, null, null]);
+  assert.ok(t.every((x) => Math.abs(x.atkPct - 0.15) < 1e-9));
+  const alh = e.characterBonuses({ id: 'alhaitham', constellation: 6, include: () => true });
+  const t2 = e.teamBonuses([alh, amber]);
+  assert.ok(Math.abs(t2[0].atkPct - 0.15) < 1e-9);
+});
