@@ -34,3 +34,31 @@ test('названия ударов есть в combat_hits', () => {
     for (const p of parts) assert.ok(names.has(p.hit), `${id} ${talent}: ${p.hit}`);
   }
 });
+
+test('fixed_by_param: Дори, Кинич, Эмбер', () => {
+  assert.deepStrictEqual(t.schedule('dori', 'skill').map((x) => x.frame).slice(0, 1), [26]);
+  assert.strictEqual(t.schedule('dori', 'skill', 0, { params: { travel: 20 } })[0].frame, 36);
+  assert.strictEqual(t.schedule('amber', 'skill', 0, { params: { hold: 10 } })[0].frame, 540);
+  assert.strictEqual(t.schedule('kinich', 'skill', 0, { params: { hold: 50 }, variant: 'hold' })[0].frame, 80);
+});
+
+test('variants и window', () => {
+  assert.deepStrictEqual(t.schedule('chongyun', 'burst', 6, { variant: 'c6' }).map((x) => x.frame), [50, 59, 67, 77]);
+  assert.deepStrictEqual(t.schedule('chongyun', 'burst', 0).map((x) => x.frame), [50, 59, 67]);
+  const w = t.schedule('razor', 'burst').find((x) => x.hit === 'Normal ATK SPD Bonus');
+  assert.deepStrictEqual([w.frame, w.end], [32, 932]);
+});
+
+test('triggeredHits: Бэй Доу, Нин Гуан не ломается', () => {
+  const h = t.triggeredHits('beidou', 'burst', 0, [10, 40, 100, 130, 1000]);
+  assert.deepStrictEqual(h.map((x) => x.frame), [41, 101]);
+  assert.strictEqual(h[0].hit, 'Lightning DMG');
+  assert.strictEqual(t.triggeredHits('xingqiu', 'burst', 0, [0, 100]).length, 0);
+});
+
+test('периодики новых персонажей', () => {
+  assert.strictEqual(n(t.schedule('sayu', 'burst'), 'Muji-Muji Daruma DMG'), 6);
+  assert.strictEqual(n(t.schedule('rosaria', 'burst', 0), 'Ice Lance DoT'), 4);
+  assert.strictEqual(n(t.schedule('rosaria', 'burst', 2), 'Ice Lance DoT'), 6);
+  assert.strictEqual(n(t.schedule('layla', 'burst'), 'Starlight Slug DMG'), 8);
+});
