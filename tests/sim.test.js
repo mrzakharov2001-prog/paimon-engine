@@ -28,3 +28,14 @@ test('нет таймингов или персонажа — ошибка', () 
   assert.throws(() => simulate([diluc], [{ char: 'nobody', action: 'skill' }]));
   assert.throws(() => simulate([diluc], [{ char: 'diluc', action: 'normal99' }]));
 });
+
+test('энергия: предупреждение, частицы и ER', () => {
+  const rot = [{ char: 'diluc', action: 'skill', particles: 3 }, { char: 'diluc', action: 'burst' }];
+  const r = simulate([diluc], rot);
+  assert.strictEqual(r.warnings.length, 1);
+  const full = simulate([diluc], rot, { fullEnergy: true });
+  assert.strictEqual(full.warnings.length, 0);
+  assert.strictEqual(full.energy.diluc, 0);
+  const er = simulate([{ ...diluc, stats: { ...stats, er: 2 } }], [{ char: 'diluc', action: 'skill', particles: 3 }]);
+  assert.ok(Math.abs(er.energy.diluc - 18) < 1e-9);
+});
