@@ -166,19 +166,20 @@
       "lunar": {
         "types": ["lunarCharged", "lunarCrystallize"],
         "enabled": true,
-        "baseMultipliers": { "lunarCharged": 3, "lunarCrystallize": 1.6, "lunarBloom": null },
+        "baseMultipliers": { "lunarCharged": 3, "lunarCrystallize": 1.6, "lunarBloom": "из навыков" },
         "emBonusFormula": "6 * EM / (2000 + EM)",
         "reactionBonusFormula": "((mult * (1 + 6 * EM / (2000 + EM) + reactBonus) * reactionBase(level) * (1 + baseDmgBonus)) + flat) * (1 + elevation)",
         "contributorWeights": [0.6, 0.3, 0.05, 0.05],
         "contributorNote": "каждый из до 4 участников считает свой удар по формуле; итог = сумма вкладов, отсортированных по порядку, с весами 0.6/0.3/0.05/0.05; крит берётся у первого",
         "canCrit": true,
-        "affectedByDefense": { "lunarCharged": null, "lunarCrystallize": false },
+        "affectedByDefense": { "lunarCharged": false, "lunarCrystallize": false },
         "affectedByDmgBonus": false,
         "affectedByResistance": true,
         "lunarCrystallize": { "element": "geo", "hitFrames": [13, 25, 37], "durationFrames": 540, "moondriftHarmony": "при 3 накоплениях, ICD по последнему кадру" },
-        "lunarBloom": "в gcsim v2.47.2 нет собственного множителя (только вызов OnLunarBloom); значение не определено",
+        "lunarBloom": { "formula": "база из навыков × (1 + 6EM/(2000+EM) + бонус ЛБ) × (1 + К/У) × сопротивление Dendro", "element": "dendro", "baseSource": "множитель задаётся в навыках персонажа; в gcsim v2.47.2 отдельного множителя нет", "affectedByDefense": false, "source": "скриншот wotpack.ru" },
         "source": "gcsim v2.47.2 pkg/core/combat/reaction.go, pkg/reactable/lunar*.go",
-        "notes": "Множители сняты с gcsim v2.47.2; защита у lunarCharged в источнике не проверена."
+        "notes": "Множители сняты с gcsim v2.47.2; формулы сверены со скриншотами wotpack.ru.",
+        "wotpackCheck": "База Лунного заряда на 90 ур. = 2604.34 = 1446.85 × 1.8 (у Инеффы ещё ×1.14); веса 1 / 0.5 / 1/12 / 1/12 × 1.8 = 1.8 / 0.9 / 0.15 / 0.15 = 3 × (0.6/0.3/0.05/0.05) из gcsim, расхождения нет. Формула: база × (1 + 6EM/(2000+EM) + бонус ЛЗ) × (1 + крит. урон) × сопротивление Electro; защита не входит. Лунный кристалл: база из навыка × (1 + 6EM/(2000+EM) + бонус ЛК) × (1 + К/У) × сопротивление Geo."
       },
       "stellar": {
         "types": ["stellarSwirl", "stellarConduct"],
@@ -187,14 +188,16 @@
         "emBonusFormula": "6 * EM / (2000 + EM)",
         "reactionBonusFormula": "stackMult * ((1 + 6 * EM / (2000 + EM) + reactBonus) * reactionBase(level) * (1 + baseDmgBonus) + flat) * (1 + elevation)",
         "requiredElements": { "stellarSwirl": ["anemo", "cryo"], "stellarConduct": ["electro", "cryo"] },
-        "stellarSwirl": { "stackMultiplier": [0, 2, 2, 3, 3, 3, 3], "stackRadius": [0, 6, 6, 8, 8, 8, 8], "durationFrames": 181, "contributorWeights": [0.6, 0.3, 0.05, 0.05], "onlyCryoCharactersContributeOnFrozen": true },
-        "stellarConduct": { "kind": "поле Polestar: не наносит урон, даёт бафф", "buffByStacks": [0.2, 0.29, 0.3, 0.31, 0.32, 0.33, 0.34, 0.35, 0.36, 0.37, 0.38, 0.39, 0.4], "buffStats": ["Cryo DMG%", "Electro DMG%"], "physicalResShred": -0.4, "maxStacks": 12, "stackIcdFrames": 6, "fieldDurationFrames": 360, "tickFrames": 240, "mult": [1, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2], "multNote": "StellarconductMult объявлен в gcsim, но в этой версии не используется" },
+        "stellarSwirl": { "vortexNote": "урон вихря считается из показателей участников реакции по аналогии с Лунным зарядом (подтверждено владельцем)", "directDamageFormula": "множитель таланта × ATK (или EM) × (1 + % базового усиления) × (1 + 6EM/(EM+2000) + % бонус урона ЗР) × (1 + К/У) × сопротивление Cryo × экстра-множитель (консты и т. д.)", "stackMultiplier": [0, 2, 2, 3, 3, 3, 3], "stackRadius": [0, 6, 6, 8, 8, 8, 8], "durationFrames": 181, "contributorWeights": [0.6, 0.3, 0.05, 0.05], "onlyCryoCharactersContributeOnFrozen": true },
+        "stellarConduct": { "kind": "поле Polestar: не наносит урон, даёт бафф", "buffByStacks": [0.2, 0.29, 0.3, 0.31, 0.32, 0.33, 0.34, 0.35, 0.36, 0.37, 0.38, 0.39, 0.4], "buffStats": ["Cryo DMG%", "Electro DMG%"], "physicalResShred": -0.4, "maxStacks": 12, "stackIcdFrames": 6, "fieldDurationFrames": 360, "tickFrames": 240, "mult": [1, 1.45, 1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85, 1.9, 1.95, 2], "multNote": "StellarconductMult объявлен в gcsim, но в этой версии не используется",
+          "directMultByStacksWotpack": { "stacks": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "mult": [1.0, 1.45, 1.5, 1.54, 1.60, 1.64, 1.70, 1.75, 1.79, 1.85, 1.95, 2.0], "note": "по скриншоту wotpack (в игре); таблица gcsim сдвинута на 1 и отличается на стаках 4, 6, 9, 11" },
+          "directDamageFormula": "база ЗП(стаки) × ATK × множитель таланта × (1 + % базового усиления) × (1 + 6EM/(EM+2000) + % бонус урона ЗП) × (1 + К/У) × сопротивление × экстра-множитель (консты, таланты)" },
         "canCrit": true,
         "affectedByDefense": null,
         "affectedByDmgBonus": false,
         "affectedByResistance": true,
         "source": "gcsim v2.47.2 pkg/reactable/stellar*.go",
-        "notes": "Stellar Conduct в gcsim — бафф поля, а не прямой урон; но в созвездиях (Митя C4) он называется Stellar-Conduct reaction DMG, формула этого удара в источнике не найдена."
+        "notes": "Stellar Conduct в gcsim — бафф поля, а не прямой урон; но в созвездиях (Митя C4) он называется Stellar-Conduct reaction DMG, прямой удар Stellar Conduct считается по directDamageFormula (скриншот wotpack)."
       }
     },
     "healing": {
