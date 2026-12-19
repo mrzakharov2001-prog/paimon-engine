@@ -39,3 +39,11 @@ test('энергия: предупреждение, частицы и ER', () =>
   const er = simulate([{ ...diluc, stats: { ...stats, er: 2 } }], [{ char: 'diluc', action: 'skill', particles: 3 }]);
   assert.ok(Math.abs(er.energy.diluc - 18) < 1e-9);
 });
+
+test('снаряжение: постоянные бонусы попадают в урон', () => {
+  const gear = { weapon: { id: 'absolution', refine: 5 } };
+  const plain = simulate([diluc], [{ char: 0, action: 'normal1' }]);
+  const geared = simulate([{ ...diluc, gear }], [{ char: 0, action: 'normal1' }]);
+  // К/У +40% при шансе 0.5 и К/У 1: средний множитель 1.5 -> 1.7
+  assert.ok(Math.abs(geared.total / plain.total - 1.7 / 1.5) < 1e-9);
+});
