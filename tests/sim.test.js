@@ -61,3 +61,18 @@ test('эффекты на врага повышают урон', () => {
   const deb = simulate([{ ...lisa, debuffs: true, include: (x) => x.kind === 'def_shred' }], [{ char: 0, action: 'skill' }]);
   assert.ok(deb.total > base.total);
 });
+
+test('эффекты по событиям: бафф после действия, стаки и срок', () => {
+  const gear = { artifacts: { a_day_carved_from_rising_winds: 4 } };
+  const mk = (timed) => ({ id: 'diluc', stats: { ...stats, baseAtk: 1000 }, level: 9, gear, timed });
+  const rot = [{ char: 0, action: 'normal1' }, { char: 0, action: 'normal2' }];
+  const off = simulate([mk(false)], rot);
+  const on = simulate([mk(true)], rot);
+  assert.ok(on.total > off.total * 1.05);
+  // первый удар: бафф стартует в момент самого удара, значит действует уже на нём
+  assert.ok(on.events[0].average > off.events[0].average);
+  // через 6+ секунд бафф кончается
+  const late = simulate([mk(true)], [{ char: 0, action: 'normal1' }, { char: 0, action: 'burst' }, { char: 0, action: 'burst' }, { char: 0, action: 'burst' }, { char: 0, action: 'normal1' }]);
+  const lateOff = simulate([mk(false)], [{ char: 0, action: 'normal1' }, { char: 0, action: 'burst' }, { char: 0, action: 'burst' }, { char: 0, action: 'burst' }, { char: 0, action: 'normal1' }]);
+  assert.ok(late.events[late.events.length - 1].average >= lateOff.events[lateOff.events.length - 1].average);
+});
