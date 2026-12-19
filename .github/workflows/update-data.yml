@@ -59,6 +59,7 @@ jobs:
       - name: Build constellations and action frames
         run: |
           node scripts/build-constellations.js
+          node scripts/build-activation.js
           node scripts/build-action-frames.js
 
       - name: Check expectations
