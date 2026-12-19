@@ -239,7 +239,9 @@
       "icdDefault": { "hits": 3, "time": 2.5, "resetOn": "newTarget" },
       "gaugeUnits": { "weak": 1, "medium": 2, "strong": 4 },
       "auraDurationPerUnit": null,
-      "reactionGaugeCost": null,
+      "auraDurationSeconds": "7 + 2.5 * U (1U = 9.5 с, 2U = 12 с, 4U = 17 с); распад линейный: U / (7 + 2.5 * U) за секунду",
+      "reactionGaugeCost": { "vaporize": { "hydroOnPyro": 0.5, "pyroOnHydro": 2 }, "melt": { "pyroOnCryo": 0.5, "cryoOnPyro": 2 } },
+      "reactionGaugeNote": "расход единиц ауры = коэффициент × единицы применённого элемента; значения из общих знаний об игре (в genshin-db нет), сверить с gcsim/вики",
       "notes": "Aura durations and gauge costs are not in genshin-db; populate from rules.json/curves.json when available. Default ICD is 3 hits / 2.5s."
     },
     "poise": { "enabled": true, "notes": "Poise/stagger values are not included yet; used for comfort metrics and anti-synergy (Overload)." }
