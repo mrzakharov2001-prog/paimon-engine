@@ -76,3 +76,14 @@ test('эффекты по событиям: бафф после действия
   const lateOff = simulate([mk(false)], [{ char: 0, action: 'normal1' }, { char: 0, action: 'burst' }, { char: 0, action: 'burst' }, { char: 0, action: 'burst' }, { char: 0, action: 'normal1' }]);
   assert.ok(late.events[late.events.length - 1].average >= lateOff.events[lateOff.events.length - 1].average);
 });
+
+test('реакции по ауре врага: гидро затем пиро даёт испарение', () => {
+  const xq = { id: 'xingqiu', stats, level: 9 };
+  const xl = { id: 'xiangling', stats, level: 9 };
+  const rot = [{ char: 0, action: 'skill', gauge: 2 }, { char: 1, action: 'skill' }];
+  const on = simulate([xq, xl], rot, { auras: true });
+  const off = simulate([xq, xl], rot);
+  assert.ok(on.events.some((e) => e.reaction === 'vaporize'));
+  assert.ok(on.total > off.total);
+  assert.ok(off.events.every((e) => !e.reaction));
+});
