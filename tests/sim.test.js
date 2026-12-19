@@ -1,0 +1,41 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert');
+const { simulate } = require('../lib/sim');
+const calc = require('../lib/calc');
+
+const stats = { atk: 2000, hp: 20000, def: 800, em: 200, critRate: 0.5, critDmg: 1 };
+const diluc = { id: 'diluc', stats, level: 9 };
+
+test('обычные атаки: время по cancel и последнего по frames', () => {
+  const r = simulate([diluc], [{ char: 'diluc', action: 'normal1' }, { char: 'diluc', action: 'normal2' }]);
+  assert.strictEqual(r.frames, 24 + 46);
+  assert.strictEqual(r.events.length, 2);
+  const want = calc.hitDamage({ id: 'diluc', talent: 'normal', hit: '1-Hit DMG', level: 9, stats }).average;
+  assert.ok(Math.abs(r.events[0].average - want) < 1e-6);
+  assert.strictEqual(r.events[0].frame, 32);
+});
+
+test('навык по расписанию тиков', () => {
+  const xl = { id: 'xiangling', stats, level: 9 };
+  const r = simulate([xl], [{ char: 0, action: 'skill' }]);
+  const flame = r.events.filter((e) => e.hit === 'Flame DMG').map((e) => e.frame);
+  assert.deepStrictEqual(flame, [126, 226, 326, 426]);
+  assert.ok(r.total > 0 && r.dps > 0);
+});
+
+test('нет таймингов или персонажа — ошибка', () => {
+  assert.throws(() => simulate([diluc], [{ char: 'nobody', action: 'skill' }]));
+  assert.throws(() => simulate([diluc], [{ char: 'diluc', action: 'normal99' }]));
+});
+
+test('энергия: предупреждение, частицы и ER', () => {
+  const rot = [{ char: 'diluc', action: 'skill', particles: 3 }, { char: 'diluc', action: 'burst' }];
+  const r = simulate([diluc], rot);
+  assert.strictEqual(r.warnings.length, 1);
+  const full = simulate([diluc], rot, { fullEnergy: true });
+  assert.strictEqual(full.warnings.length, 0);
+  assert.strictEqual(full.energy.diluc, 0);
+  const er = simulate([{ ...diluc, stats: { ...stats, er: 2 } }], [{ char: 'diluc', action: 'skill', particles: 3 }]);
+  assert.ok(Math.abs(er.energy.diluc - 18) < 1e-9);
+});
