@@ -48,3 +48,13 @@ test('командные эффекты раздаются по отряду', (
   const t2 = e.teamBonuses([alh, amber]);
   assert.ok(Math.abs(t2[0].atkPct - 0.15) < 1e-9);
 });
+
+test('эффекты на врага', () => {
+  const d = e.enemyDebuffs({ id: 'lisa', constellation: 6, include: () => true });
+  assert.ok(Math.abs(d.defShred - 0.15) < 1e-9);
+  assert.strictEqual(e.enemyDebuffs({ id: 'lisa', constellation: 6 }).defShred, 0);
+  const r = { res: [{ elements: ['cryo'], value: 0.2 }, { elements: ['all'], value: 0.1 }], defShred: 0, defIgnore: [{ applies: 'burst', value: 0.3 }], skipped: [] };
+  assert.ok(Math.abs(e.resFor(r, 'cryo') - 0.3) < 1e-9);
+  assert.ok(Math.abs(e.resFor(r, 'pyro') - 0.1) < 1e-9);
+  assert.ok(Math.abs(e.defIgnoreFor(r, 'burst') - 0.3) < 1e-9 && e.defIgnoreFor(r, 'skill') === 0);
+});

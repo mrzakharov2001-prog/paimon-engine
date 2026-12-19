@@ -54,3 +54,10 @@ test('постоянные эффекты персонажа и созвезди
   const eff = simulate([{ ...diona, charEffects: true }], [{ char: 0, action: 'skill' }]);
   assert.ok(eff.total > plain.total);
 });
+
+test('эффекты на врага повышают урон', () => {
+  const lisa = { id: 'lisa', stats, level: 9, constellation: 6 };
+  const base = simulate([lisa], [{ char: 0, action: 'skill' }]);
+  const deb = simulate([{ ...lisa, debuffs: true, include: (x) => x.kind === 'def_shred' }], [{ char: 0, action: 'skill' }]);
+  assert.ok(deb.total > base.total);
+});
