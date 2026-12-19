@@ -87,3 +87,14 @@ test('реакции по ауре врага: гидро затем пиро д
   assert.ok(on.total > off.total);
   assert.ok(off.events.every((e) => !e.reaction));
 });
+
+test('трансформативные реакции отдельными ударами', () => {
+  const fischl = { id: 'fischl', stats, level: 9 };
+  const xl = { id: 'xiangling', stats, level: 9 };
+  const r = simulate([fischl, xl], [{ char: 0, action: 'skill' }, { char: 1, action: 'skill' }], { auras: true });
+  const ov = r.events.filter((e) => e.reaction === 'overloaded');
+  assert.ok(ov.length >= 1);
+  const want = calc.transformativeDamage({ reaction: 'overloaded', em: 200 });
+  assert.ok(Math.abs(ov[0].average - want) < 1e-6);
+  assert.ok(r.total > simulate([fischl, xl], [{ char: 0, action: 'skill' }, { char: 1, action: 'skill' }]).total);
+});
